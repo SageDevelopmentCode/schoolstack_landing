@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { Loader2, MoreHorizontal } from "lucide-react";
 import MarkEnrolledDialog from "@/components/school-admin/admissions/MarkEnrolledDialog";
 import DetailPanelSection from "@/components/school-admin/admissions/DetailPanelSection";
+import { describeAcceptedEnrollment } from "@/lib/admissions/accepted-enrollment-copy";
 import { getApplicationDecisionActions } from "@/lib/admissions/application-status-transitions";
 import type { AdminThemeTokens } from "@/lib/organization-settings/theme";
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
@@ -23,6 +24,8 @@ type AcceptedEnrollmentSectionProps = {
   enrollmentChecklistName?: string | null;
   showStartEnrollment?: boolean;
   hasPublishedChecklist?: boolean;
+  /** The family's enrollment checklist exists (Start enrollment already ran). */
+  hasEnrollmentChecklist?: boolean;
   onStartEnrollment?: () => void;
   onStatusChanged: (status: string) => void;
 };
@@ -43,6 +46,7 @@ export default function AcceptedEnrollmentSection({
   enrollmentChecklistName,
   showStartEnrollment = true,
   hasPublishedChecklist = false,
+  hasEnrollmentChecklist = false,
   onStartEnrollment,
   onStatusChanged,
 }: AcceptedEnrollmentSectionProps) {
@@ -300,23 +304,14 @@ export default function AcceptedEnrollmentSection({
         )
       : null;
 
-  const enrollmentDescription = (() => {
-    if (showStartEnrollment) {
-      if (enrollmentChecklistName && programName) {
-        return `Uses ${enrollmentChecklistName} for ${programName}. Choose the enrollment agreement and send the checklist to the family.`;
-      }
-      if (enrollmentChecklistName) {
-        return `Uses ${enrollmentChecklistName}. Choose the enrollment agreement and send the checklist to the family.`;
-      }
-      return "Choose the enrollment agreement and send the checklist to the family.";
-    }
-
-    if (programName) {
-      return `${programName} has no enrollment checklist — mark enrolled when paperwork and fees were handled offline.`;
-    }
-
-    return "Complete enrollment on the family's behalf when paperwork and fees were handled offline.";
-  })();
+  const enrollmentDescription = describeAcceptedEnrollment({
+    showStartEnrollment,
+    hasEnrollmentChecklist:
+      hasEnrollmentChecklist ||
+      (applicationStatus === "enrolling" && hasPublishedChecklist),
+    programName,
+    enrollmentChecklistName,
+  });
 
   return (
     <>
