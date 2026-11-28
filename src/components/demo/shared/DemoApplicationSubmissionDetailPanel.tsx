@@ -34,6 +34,7 @@ import {
   adminApplicationStatusLabel,
   applicationStatusChipTone,
 } from "@/lib/admissions/application-status-ui";
+import { describeAcceptedEnrollment } from "@/lib/admissions/accepted-enrollment-copy";
 import { deriveSubmissionNextStep } from "@/lib/admissions/admin-submission-next-step";
 import {
   getApplicationDecisionActions,
@@ -129,13 +130,6 @@ function decisionButtonVariant(
   return "soft";
 }
 
-function enrollmentActionDescription(programName: string | null | undefined): string {
-  if (programName) {
-    return `${programName} has no enrollment checklist — mark enrolled when paperwork and fees were handled offline.`;
-  }
-  return "Complete enrollment on the family's behalf when paperwork and fees were handled offline.";
-}
-
 function DemoSubmissionActionCard({
   submission,
 }: {
@@ -155,7 +149,12 @@ function DemoSubmissionActionCard({
       </AdminSectionKicker>
       <p className="mt-2 text-xs leading-relaxed" style={{ color: theme.muted }}>
         {isEnrollment
-          ? enrollmentActionDescription(submission.programName)
+          ? describeAcceptedEnrollment({
+              showStartEnrollment: false,
+              // Demo enrolling rows started enrollment with a checklist.
+              hasEnrollmentChecklist: submission.status === "enrolling",
+              programName: submission.programName,
+            })
           : "Move this application through your admissions workflow."}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">

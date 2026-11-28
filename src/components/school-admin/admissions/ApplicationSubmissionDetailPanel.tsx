@@ -407,6 +407,7 @@ export default function ApplicationSubmissionDetailPanel({
               hasPublishedChecklist={
                 hasPublishedEnrollmentChecklist || hasChecklist
               }
+              hasEnrollmentChecklist={hasChecklist}
               onStartEnrollment={
                 canStartEnrollment ? () => setStartEnrollmentOpen(true) : undefined
               }
