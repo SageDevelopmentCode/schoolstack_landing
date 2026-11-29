@@ -66,6 +66,26 @@ export const inspiredLearningAcademyOutreach: OutreachPlan = {
     token: "vtUJS_bWqds_EWiiXsujAQ",
     preparedOn: "2026-11-22",
     summary: "We read 22 pages of inspiredlearningacademy.org on Nov 22, 2026, plus the tour and call booking pages and the 2026–27 calendar PDF.",
+    strengths: [
+      {
+        title: "Tuition and discounts are spelled out",
+        body: "Annual and monthly prices, the pay-in-full price and the sibling discount are listed.",
+        url: "https://www.inspiredlearningacademy.org/admissions",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "TEFA families are welcome",
+        body: "The FAQ says Inspired is authorized to accept TEFA funds.",
+        url: "https://www.inspiredlearningacademy.org/faq",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Where each grade stands is clear",
+        body: "The home page says which grades have spots and which have a waiting list.",
+        url: "https://www.inspiredlearningacademy.org/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 70, url: "https://www.inspiredlearningacademy.org/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "SDS enrollment pages", usedFor: "Tour and call booking, pre-tour parent and student applications", url: "https://enroll.withsds.com/ila/book-a-tour" },

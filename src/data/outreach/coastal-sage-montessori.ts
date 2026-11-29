@@ -67,6 +67,26 @@ export const coastalSageMontessoriOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 60 pages of coastalsage.org on Nov 22, 2026, plus the tour booking, tuition and event forms.",
+    strengths: [
+      {
+        title: "The steps to apply are written out",
+        body: "Families can see the contact, tour, application and interview in order, with tour days listed.",
+        url: "https://www.coastalsage.org/admission/how-to-apply",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A brand-new school building",
+        body: "The ribbon cutting at the St. Michael's By-the-Sea campus gives families something to see.",
+        url: "https://www.coastalsage.org/ribbon-cutting-ceremony-open-house",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Programs from age 3 through 15",
+        body: "The FAQ covers Primary options, the three-day program and the sibling discount.",
+        url: "https://www.coastalsage.org/admission/faqs",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 48, url: "https://www.coastalsage.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

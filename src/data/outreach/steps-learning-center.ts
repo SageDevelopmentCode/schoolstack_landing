@@ -64,6 +64,26 @@ export const stepsLearningCenterOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 4 pages of stepslearningcenterllc.com on Nov 23, 2026, plus the contact form and the tour booking page.",
+    strengths: [
+      {
+        title: "Pricing and FES-UA are spelled out",
+        body: "Each schedule's price, every fee and how FES-UA payments work are on one page.",
+        url: "https://stepslearningcenterllc.com/services",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Flexible payment plans",
+        body: "Monthly or bi-weekly plans by card or ACH, or FES-UA payments.",
+        url: "https://stepslearningcenterllc.com/services",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Built by an ESE teacher",
+        body: "Alexandra's 10+ years and why she started Steps are on the About page.",
+        url: "https://stepslearningcenterllc.com/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 78, url: "https://stepslearningcenterllc.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

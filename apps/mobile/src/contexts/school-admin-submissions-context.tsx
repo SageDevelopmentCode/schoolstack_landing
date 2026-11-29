@@ -17,6 +17,7 @@ import {
 import {
   createPortalCache,
   resolvePortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/portal-cache';
 import {
   fetchSubmissionPageMeta,
@@ -121,7 +122,7 @@ async function fetchSubmissionsData(organizationId: string): Promise<SchoolAdmin
 
 function fetchAndCacheSubmissions(
   organizationId: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<SchoolAdminSubmissionsData> {
   const key = cacheKey(organizationId);
   return submissionsCache.fetchAndCache(key, () => fetchSubmissionsData(organizationId), options);
@@ -278,7 +279,7 @@ export function SchoolAdminSubmissionsProvider({
       }
 
       try {
-        await fetchAndCacheSubmissions(organizationId);
+        await fetchAndCacheSubmissions(organizationId, { revalidate: true });
         if (cancelled) return;
 
         applyData(submissionsCache.get(key));

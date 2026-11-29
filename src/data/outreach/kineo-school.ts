@@ -66,6 +66,26 @@ export const kineoSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 25 pages of kineoschool.org on Nov 22, 2026, plus the FACTS application page and both Calendly booking pages.",
+    strengths: [
+      {
+        title: "Every fee is listed",
+        body: "Tuition and each fee for 2026–27, with the total and the sibling discount.",
+        url: "https://www.kineoschool.org/tuition",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Families can book tours online",
+        body: "Tours and admissions calls with the Director are booked on a calendar.",
+        url: "https://www.kineoschool.org/book-a-tour",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Small by design since 2016",
+        body: "Founded by two former public school teachers, with room for neurodivergent learners.",
+        url: "https://www.kineoschool.org/story",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 53, url: "https://www.kineoschool.org/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Squarespace forms", usedFor: "Open house sign-up and contact form", url: "https://www.kineoschool.org/openhouse" },

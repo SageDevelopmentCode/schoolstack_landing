@@ -61,6 +61,26 @@ export const journeyAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of journeyacademycolorado.com on Nov 23, 2026, plus the application steps, the FAQ and the enrollment fee form.",
+    strengths: [
+      {
+        title: "Simple, affordable tuition",
+        body: "$7,000 a year, or 10 payments of $700, plus one registration fee.",
+        url: "https://journeyacademycolorado.com/faq/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Studios from age 4 to 18",
+        body: "Five Acton studios, with days, hours and season on the FAQ.",
+        url: "https://journeyacademycolorado.com/faq/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Families come in knowing the model",
+        body: "The Apply page shares the TED talk, virtual tour and Courage to Grow up front.",
+        url: "https://journeyacademycolorado.com/apply/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 65, url: "https://journeyacademycolorado.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

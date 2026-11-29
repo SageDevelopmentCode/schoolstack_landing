@@ -12,8 +12,17 @@ import {
   buildDemoParentBillingPageMeta,
   buildDemoParentChildren,
   buildDemoParentEvents,
+  buildDemoWalkthroughBillingData,
+  buildDemoWalkthroughBillingMeta,
+  buildDemoWalkthroughChildren,
+  buildDemoWalkthroughParentProfile,
   DEMO_PARENT_FAMILY_ID,
 } from "@/data/school-demos/demo-parent-portal-fixtures";
+import { buildDemoRequiredEnrollmentChecklist } from "@/data/school-demos/demo-admin-admissions-fixtures";
+import type {
+  DemoWalkthroughFamily,
+  DemoWalkthroughTuition,
+} from "@/data/school-demos/walkthrough-story";
 import {
   buildDemoParentBranding,
   DEMO_PARENT_FEATURES,
@@ -60,16 +69,21 @@ function tabForPath(pathname: string): DemoParentGardenPortalTab | null {
  * embedded virtual pathname) around the real Garden pages, fed by demo
  * fixtures. Mirrors `ProgramParentPortalPreviewFrame`. Nav links switch the
  * body only for tabs the demo has (Home, Billing); others are ignored. Page
- * bodies stay non-interactive.
+ * bodies stay non-interactive. With `family` and `tuition` it is the walkthrough family's
+ * portal: their one child, the school's tuition, and their name in the header.
  */
 export default function DemoParentGardenPortal({
   config,
   initialTab = "billing",
   billingChildIds,
+  family = null,
+  tuition = null,
 }: {
   config: SchoolParentDemoConfig;
   initialTab?: DemoParentGardenPortalTab;
   billingChildIds?: readonly DemoParentChildId[];
+  family?: DemoWalkthroughFamily | null;
+  tuition?: DemoWalkthroughTuition | null;
 }) {
   applyParentDemoRuntime(config);
   const branding = useMemo(() => buildDemoParentBranding(), []);
@@ -88,23 +102,40 @@ export default function DemoParentGardenPortal({
   const billingKey = billingChildIds?.join(",") ?? "all";
   const billingData = useMemo(
     () =>
-      buildDemoParentBillingInitialData({
-        organizationId: DEMO_PORTAL_ORG_ID,
-        childIds: billingChildIds,
-      }),
+      family && tuition
+        ? buildDemoWalkthroughBillingData({ family, tuition, organizationId: DEMO_PORTAL_ORG_ID })
+        : buildDemoParentBillingInitialData({
+            organizationId: DEMO_PORTAL_ORG_ID,
+            childIds: billingChildIds,
+          }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by the ids' contents, not the array identity
-    [billingKey],
+    [billingKey, family, tuition],
   );
   const billingMeta = useMemo(
     () =>
-      buildDemoParentBillingPageMeta(
-        billingChildIds ? { childIds: billingChildIds } : undefined,
-      ),
+      family && tuition
+        ? buildDemoWalkthroughBillingMeta(billingData)
+        : buildDemoParentBillingPageMeta(
+            billingChildIds ? { childIds: billingChildIds } : undefined,
+          ),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by the ids' contents, not the array identity
-    [billingKey],
+    [billingKey, billingData, family, tuition],
   );
 
-  const familyChildren = useMemo(() => buildDemoParentChildren(), []);
+  const userProfile = useMemo(
+    () => (family ? buildDemoWalkthroughParentProfile(family) : DEMO_PARENT_USER_PROFILE),
+    [family],
+  );
+  const familyChildren = useMemo(
+    () =>
+      family
+        ? buildDemoWalkthroughChildren(
+            family,
+            buildDemoRequiredEnrollmentChecklist("emma").items.length,
+          )
+        : buildDemoParentChildren(),
+    [family],
+  );
   const upcomingEvents = useMemo(() => buildDemoParentEvents(DEMO_PORTAL_ORG_ID), []);
   const quickActions = useMemo(
     () => buildParentQuickActions(DEMO_PORTAL_SLUG, DEMO_PARENT_FEATURES, "#"),
@@ -119,7 +150,7 @@ export default function DemoParentGardenPortal({
         schoolName={schoolName}
         branding={branding}
         features={DEMO_PARENT_FEATURES}
-        userProfile={DEMO_PARENT_USER_PROFILE}
+        userProfile={userProfile}
         parentNavBasePath={DEMO_PARENT_BASE_PATH}
         previewMode
         previewParentBasePath={DEMO_PARENT_BASE_PATH}
@@ -144,7 +175,7 @@ export default function DemoParentGardenPortal({
               schoolSlug={DEMO_PORTAL_SLUG}
               organizationId={DEMO_PORTAL_ORG_ID}
               familyId={DEMO_PARENT_FAMILY_ID}
-              userProfile={DEMO_PARENT_USER_PROFILE}
+              userProfile={userProfile}
               familyChildren={familyChildren}
               quickActions={quickActions}
               upcomingEvents={upcomingEvents}

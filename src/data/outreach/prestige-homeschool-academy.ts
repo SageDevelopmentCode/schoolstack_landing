@@ -63,6 +63,26 @@ export const prestigeHomeschoolAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read all 6 pages of prestigehomeschoolacademy.com and both registration forms it links to on Dec 1, 2026.",
+    strengths: [
+      {
+        title: "Month to month, no long commitment",
+        body: "Families see $400 a month and that the school bills month to month.",
+        url: "https://prestigehomeschoolacademy.com/frequently-asked-%3F",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Small classes and real-life skills",
+        body: "Groups of 12 or fewer, with cooking, finances and etiquette alongside core subjects.",
+        url: "https://prestigehomeschoolacademy.com/what-we-do",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Service is part of every year",
+        body: "Every student does two community service projects.",
+        url: "https://prestigehomeschoolacademy.com/",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "Jotform", usedFor: "Registration form", url: "https://prestigehomeschoolacademy.com/" },
       { name: "Brightwheel", usedFor: "Check-in and check-out", url: "https://prestigehomeschoolacademy.com/frequently-asked-%3F" },

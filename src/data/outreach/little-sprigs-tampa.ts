@@ -63,6 +63,26 @@ export const littleSprigsTampaOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 24 pages of littlesprigsoftampa.org on Nov 22, 2026, plus the Omella inquiry form, the Donorbox payment page and the Ancestral Echoes summer form.",
+    strengths: [
+      {
+        title: "Florida's first African-centered microschool",
+        body: "Small pods, garden-to-table learning and outdoor labs are described on the About page.",
+        url: "https://littlesprigsoftampa.org/about/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Every cost is listed",
+        body: "Monthly tuition, the deposit and each semester fee for 2026–2027.",
+        url: "https://littlesprigsoftampa.org/admissions/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "School life families can taste",
+        body: "Children garden, bake bread and eat family style, with a sample weekly menu.",
+        url: "https://littlesprigsoftampa.org/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 85, url: "https://littlesprigsoftampa.org/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Omella", usedFor: "Microschool inquiry form and summer program payments", url: "https://littlesprigsoftampa.org/admissions/" },

@@ -61,6 +61,26 @@ export const igniteMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 55 pages of igniteingenuity.org on Nov 23, 2026, including the microschool pages, the FAQ, the interest form and the application.",
+    strengths: [
+      {
+        title: "Greenville's first microschool",
+        body: "WYFF 4 covered Ignite before it opened in 2020, which gives families confidence.",
+        url: "https://www.igniteingenuity.org/post/ignite-microschool-on-tv",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Admissions steps are written out",
+        body: "Interest form, a call with Beth, the application, then a committee decision.",
+        url: "https://www.igniteingenuity.org/microschool-faqs",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Built for divergent learners",
+        body: "Beth's About page explains why Ignite exists, in her words.",
+        url: "https://www.igniteingenuity.org/about-ignite",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 66, url: "https://www.igniteingenuity.org/ignite-microschool", checkedOn: "2026-11-23" },
     toolStack: [
       {

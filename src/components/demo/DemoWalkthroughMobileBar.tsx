@@ -80,6 +80,7 @@ export default function DemoWalkthroughMobileBar({
     setHintDismissed(true);
     markHintSeen();
   };
+  /** Every way forward (Next, the hint itself, the steps sheet) also retires the hint: one tap, one step. */
   const goTo = (index: number) => {
     dismissHint();
     onStepSelect(index);
@@ -162,9 +163,16 @@ export default function DemoWalkthroughMobileBar({
               className="absolute -top-[7px] right-7 h-3 w-3 rotate-45 border-l-2 border-t-2 border-[var(--sf-ink)] bg-[var(--sf-butter)]"
               aria-hidden="true"
             />
-            <p className="relative text-[12.5px] font-bold leading-snug text-[var(--sf-ink)]">
-              Tap <span className="font-extrabold">Next</span> to walk through all {total} steps.
-            </p>
+            {/* People tap the bubble's "Next" too; it moves on like the button. */}
+            <button
+              type="button"
+              onClick={() => goTo(activeStep + 1)}
+              className={`relative rounded-lg text-left text-[12.5px] font-bold leading-snug text-[var(--sf-ink)] ${FOCUS}`}
+              data-testid="demo-next-hint-advance"
+            >
+              Tap <span className="font-extrabold underline decoration-2 underline-offset-2">Next</span> to walk
+              through all {total} steps.
+            </button>
             <button
               type="button"
               onClick={dismissHint}

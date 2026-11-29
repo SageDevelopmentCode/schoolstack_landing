@@ -209,8 +209,14 @@ export function useParentBillingScreenController(
 ): ParentBillingScreenController {
   const { initialTab, initialFormId } = options;
   const router = useRouter();
-  const { data, isLoading, isRefreshing, error, refresh } = useParentBilling();
+  const { data, isLoading, isRefreshing, error, refresh, ensureLoaded } = useParentBilling();
   const { reportError } = useMobileErrorReporter(data?.organizationId);
+
+  // Billing loads with the portal when it's a tab; otherwise (e.g. opened from a deep link
+  // or the More menu) it loads here.
+  useEffect(() => {
+    ensureLoaded();
+  }, [ensureLoaded]);
 
   const onEventRef = useRef(options.onEvent);
   useEffect(() => {
@@ -415,12 +421,19 @@ export function useParentBillingScreenController(
     [emit, refresh, reportError],
   );
 
+  // Read through a ref: if this callback changed with `data`, the focus effect below would re-run
+  // after every refresh, and in preview (which refreshes on focus) loop forever.
+  const dataRef = useRef(data);
+  useEffect(() => {
+    dataRef.current = data;
+  }, [data]);
+
   const trySettleFromReturnHandoff = useCallback(async () => {
     const handedOff = consumeCheckoutReturn(slug);
     if (!handedOff) return;
-    const baseline = handedOff.baseline ?? captureCheckoutSettlementBaseline(data);
+    const baseline = handedOff.baseline ?? captureCheckoutSettlementBaseline(dataRef.current);
     await settleCheckoutOnce(handedOff.outcome, baseline);
-  }, [data, settleCheckoutOnce, slug]);
+  }, [settleCheckoutOnce, slug]);
 
   useFocusEffect(
     useCallback(() => {

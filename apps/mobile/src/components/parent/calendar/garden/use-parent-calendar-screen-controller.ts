@@ -19,7 +19,12 @@ export function useParentCalendarScreenController(organizationId: string) {
   const supabase = useMemo(() => getSupabaseClient(), []);
   const { reportError } = useMobileErrorReporter(organizationId);
   const { selectedSchool } = useAuth();
-  const { data, isLoading, isRefreshing, error, refresh } = useParentCalendar();
+  const { data, isLoading, isRefreshing, error, refresh, ensureLoaded } = useParentCalendar();
+
+  // Loads with the portal when Calendar is a tab; otherwise when this screen opens.
+  useEffect(() => {
+    ensureLoaded();
+  }, [ensureLoaded]);
   const { eventId, date: dateParam } = useLocalSearchParams<{
     eventId?: string;
     date?: string;

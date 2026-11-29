@@ -14,7 +14,7 @@ const DemoParentGardenPortal = dynamic(
   { ssr: false },
 );
 
-/** Walkthrough step 5: the real Garden enrollment checklist for a shared demo school. */
+/** Walkthrough step 5: the real Garden enrollment checklist for a shared demo school (pass `family`). */
 export function LazyDemoParentEnrollmentChecklist({
   demoSlug,
   ...props

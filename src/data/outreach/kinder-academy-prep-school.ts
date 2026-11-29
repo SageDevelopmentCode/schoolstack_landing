@@ -70,6 +70,26 @@ export const kinderAcademyPrepSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read every page of kinderacademyprepschool.com on Nov 22, 2026 (home, Microschool, PreK4 and Mother's Day Out, Tutoring and Meet the Owner), its three flyers, both Prenda listings and the Brightwheel registration link.",
+    strengths: [
+      {
+        title: "Kimberly's story is warm and clear",
+        body: "33 years in education and why she started KAPS after retiring.",
+        url: "https://kinderacademyprepschool.com/meet-the-owner-operator",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A shorter day for young learners",
+        body: "8:00 to 1:00, Monday to Thursday, for families who don't want a seven-hour day.",
+        url: "https://kinderacademyprepschool.com/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "TEFA is ready",
+        body: "The home page says KAPS is officially set up for TEFA.",
+        url: "https://kinderacademyprepschool.com/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 75, url: "https://kinderacademyprepschool.com/", checkedOn: "2026-11-22" },
     toolStack: [
       {

@@ -59,6 +59,26 @@ export const bookHooksSchoolhouseOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 11 pages of bookhooklearning.com on Nov 23, 2026, plus the Spark Your School enrollment page.",
+    strengths: [
+      {
+        title: "Admissions is three simple steps",
+        body: "Meet the Director, apply online, then pay the registration fee.",
+        url: "https://bookhooklearning.com/admissions",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "The two programs are easy to tell apart",
+        body: "Explorers and Adventurers each list their grades and days.",
+        url: "https://bookhooklearning.com/about-us",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "TEFA approval is on the admissions page",
+        body: "Texas families can see Book Hooks is a TEFA approved vendor.",
+        url: "https://bookhooklearning.com/admissions",
+        readOn: "2026-11-23",
+      },
+    ],
     toolStack: [
       {
         name: "Spark Your School",

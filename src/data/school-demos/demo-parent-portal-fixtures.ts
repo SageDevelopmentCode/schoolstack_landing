@@ -30,6 +30,11 @@ import type { OrganizationEvent } from "@/lib/school-events/types";
 import type { ParentBillingInitialData } from "@/lib/tuition/load-parent-billing-data";
 import type { ParentBillingPageMeta } from "@/lib/tuition/parent-billing-page-meta";
 import { DEMO_PORTAL_ORG_ID } from "@/data/school-demos/demo-portal-shared";
+import {
+  splitIntoPayments,
+  type DemoWalkthroughFamily,
+  type DemoWalkthroughTuition,
+} from "@/data/school-demos/walkthrough-story";
 
 export const DEMO_PARENT_FAMILY_ID = "demo-parent-family";
 export const DEMO_PARENT_GUARDIAN_ID = "demo-parent-guardian";
@@ -250,15 +255,19 @@ export function buildDemoParentChildProfiles(): Record<string, ChildProfileData>
   };
 }
 
+/** Upcoming events, counted from today so the demo never lists one that already happened. */
 export function buildDemoParentEvents(
   organizationId = DEMO_PORTAL_ORG_ID,
+  today: Date = new Date(),
 ): OrganizationEvent[] {
+  const base = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), 12);
+  const inDays = (days: number) => isoDateUtc(new Date(base + days * 24 * 60 * 60 * 1000));
   return [
     {
       id: "demo-event-1",
       organizationId,
-      title: "Spring art showcase",
-      date: "2026-04-25",
+      title: "Student art showcase",
+      date: inDays(9),
       time: "10:00",
       endTime: "14:00",
       isAllDay: false,
@@ -271,7 +280,7 @@ export function buildDemoParentEvents(
       id: "demo-event-2",
       organizationId,
       title: "Parent coffee morning",
-      date: "2026-05-02",
+      date: inDays(16),
       time: "08:30",
       isAllDay: false,
       type: "community",
@@ -283,7 +292,7 @@ export function buildDemoParentEvents(
       id: "demo-event-3",
       organizationId,
       title: "Field trip — botanical garden",
-      date: "2026-05-09",
+      date: inDays(23),
       time: "09:00",
       endTime: "15:00",
       isAllDay: false,
@@ -511,6 +520,172 @@ export function buildDemoParentBillingInitialData(
     showTaxCreditPaymentBanner: false,
     tuitionAgreements: [],
   };
+}
+
+const DEMO_WALKTHROUGH_STUDENT_KEY = "demo-student-walkthrough";
+const DEMO_WALKTHROUGH_ASSIGNMENT_ID = "demo-assignment-walkthrough";
+const DEMO_WALKTHROUGH_APP_ID = "demo-app-walkthrough";
+
+/** The walkthrough family's parent, for the portal header and checklist (replaces Sarah Mitchell). */
+export function buildDemoWalkthroughParentProfile(family: DemoWalkthroughFamily): FamilyUserProfile {
+  return { email: family.email, displayName: family.guardianName, profilePhotoUrl: null };
+}
+
+/** Home's "Your children": just the walkthrough family's child, enrolled. */
+export function buildDemoWalkthroughChildren(
+  family: DemoWalkthroughFamily,
+  checklistTotal: number,
+): FamilyChildOverview[] {
+  return [
+    {
+      applicationId: DEMO_WALKTHROUGH_APP_ID,
+      studentId: DEMO_WALKTHROUGH_STUDENT_KEY,
+      studentName: family.studentName,
+      profilePhotoUrl: null,
+      grade: family.grade,
+      status: "enrolled",
+      statusLabel: "Enrolled",
+      isEnrolled: true,
+      checklistProgress: { completed: checklistTotal, total: checklistTotal },
+      enrolledPrograms: [],
+    },
+  ];
+}
+
+function addMonthsIso(isoDate: string, months: number): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1 + months, 1, 12));
+  const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+  date.setUTCDate(Math.min(day, lastDay));
+  return isoDateUtc(date);
+}
+
+/**
+ * "Parent pays tuition" for the walkthrough family: one child, the school's tuition split
+ * into the plan's payments (first one sent, due in 18 days; the rest scheduled), so the
+ * header, next payment and schedule all add up. With a funding program (TEFA) the plan line
+ * says what it covers of the full tuition, and each payment is the family's share of the rest.
+ */
+export function buildDemoWalkthroughBillingData({
+  family,
+  tuition,
+  organizationId = DEMO_PORTAL_ORG_ID,
+  today = new Date(),
+}: {
+  family: DemoWalkthroughFamily;
+  tuition: DemoWalkthroughTuition;
+  organizationId?: string;
+  today?: Date;
+}): ParentBillingInitialData {
+  const { sentAt, tuitionDueDate } = buildDemoParentBillingDates(today);
+  const familyId = DEMO_PARENT_FAMILY_ID;
+  const fundingCents = tuition.funding?.amountCents ?? 0;
+  const familyAmounts = splitIntoPayments(tuition.annualCents - fundingCents, tuition.payments);
+  const monthsApart = Math.max(1, Math.floor(12 / familyAmounts.length));
+  // With funding, each payment is the family's share: the program pays the school the rest.
+  const label = tuition.funding
+    ? `Tuition after ${tuition.funding.name} — ${family.studentFirstName}`
+    : `Tuition — ${family.studentFirstName}`;
+
+  const charges: ParentBillingInitialData["charges"] = familyAmounts.map((amountCents, index) => {
+    const first = index === 0;
+    return {
+      id: `demo-walkthrough-charge-${index + 1}`,
+      organizationId,
+      assignmentId: DEMO_WALKTHROUGH_ASSIGNMENT_ID,
+      familyId,
+      guardianId: DEMO_PARENT_GUARDIAN_ID,
+      label: familyAmounts.length > 1 ? `${label} (${index + 1} of ${familyAmounts.length})` : label,
+      baseAmountCents: amountCents,
+      amountCents,
+      paidCents: 0,
+      currency: "usd",
+      dueDate: addMonthsIso(tuitionDueDate, index * monthsApart),
+      status: first ? "sent" : "scheduled",
+      chargeType: "tuition",
+      installmentNumber: index + 1,
+      metadata: { guardianId: DEMO_PARENT_GUARDIAN_ID },
+      sentAt: first ? sentAt : null,
+      paidAt: null,
+      createdAt: sentAt,
+      updatedAt: sentAt,
+    };
+  });
+
+  const totalRemainingCents = familyAmounts.reduce((sum, cents) => sum + cents, 0);
+  const firstCharge = charges[0];
+  const nextCharge = firstCharge
+    ? { label: firstCharge.label, dueDate: firstCharge.dueDate, amountCents: firstCharge.amountCents }
+    : null;
+  const planLabel = tuition.funding
+    ? // Short enough for the pill on a phone ("… · $6,526 remaining" follows); the header says the plan.
+      `${tuition.funding.name} covers ${formatWholeDollars(fundingCents)} of ${formatWholeDollars(tuition.annualCents)}`
+    : tuition.planLabel;
+  const child: ParentBillingInitialData["familySummary"]["children"][number] = {
+    childKey: DEMO_WALKTHROUGH_STUDENT_KEY,
+    studentName: family.studentName,
+    assignmentId: DEMO_WALKTHROUGH_ASSIGNMENT_ID,
+    annualTuitionCents: tuition.annualCents,
+    balanceDueCents: firstCharge?.amountCents ?? 0,
+    totalRemainingCents,
+    nextCharge,
+    nextChargeId: firstCharge?.id ?? null,
+    status: "ready",
+    selectionItem: null,
+    paymentPlanLabel: planLabel,
+  };
+
+  return {
+    charges,
+    allFamilyCharges: charges,
+    payments: [],
+    adjustments: [],
+    readiness: {
+      state: "ready",
+      unassignedEnrollments: [],
+      pendingPaymentPlanAssignments: [],
+      enrollmentChecklistHref: null,
+      firstChargeDue: nextCharge
+        ? { date: nextCharge.dueDate, amountCents: nextCharge.amountCents, label: nextCharge.label }
+        : null,
+      childrenNames: [family.studentName],
+    },
+    familySummary: {
+      balanceDueCents: child.balanceDueCents,
+      totalRemainingCents,
+      familyTotalRemainingCents: totalRemainingCents,
+      annualTuitionCents: tuition.annualCents,
+      hasPendingSchedule: false,
+      nextCharge,
+      children: [child],
+    },
+    autopayEnabled: false,
+    savedPaymentMethod: null,
+    recentAutopayFailure: null,
+    guardianId: DEMO_PARENT_GUARDIAN_ID,
+    hasBillingSplit: false,
+    initialChildKey: DEMO_WALKTHROUGH_STUDENT_KEY,
+    showTaxCreditPaymentBanner: false,
+    tuitionAgreements: [],
+  };
+}
+
+/** Page meta that matches {@link buildDemoWalkthroughBillingData} (header counts, next due). */
+export function buildDemoWalkthroughBillingMeta(data: ParentBillingInitialData): ParentBillingPageMeta {
+  const next = data.familySummary.nextCharge;
+  return {
+    balanceDueCents: data.familySummary.balanceDueCents,
+    totalRemainingCents: data.familySummary.totalRemainingCents,
+    nextDueDate: next?.dueDate ?? null,
+    nextDueAmountCents: next?.amountCents ?? 0,
+    openChargeCount: data.charges.length,
+    paymentCount: data.payments.length,
+    hasBillingSplit: false,
+  };
+}
+
+function formatWholeDollars(cents: number): string {
+  return `$${Math.round(cents / 100).toLocaleString("en-US")}`;
 }
 
 export const DEMO_PARENT_ENROLLMENT_DETAIL_COPY: Record<string, { title: string; body: string }> = {

@@ -59,6 +59,26 @@ export const spyrjaAcademyNewBraunfelsOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 32 pages of sanewbraunfels.org on Nov 23, 2026, plus the 2026–27 tuition sheet and the school calendar PDF.",
+    strengths: [
+      {
+        title: "Fully accredited",
+        body: "WASC accredited as of July 2025.",
+        url: "https://sanewbraunfels.org/about-us-1",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A year-round rhythm",
+        body: "Nine weeks on, three weeks off, for 6th–12th grade.",
+        url: "https://sanewbraunfels.org/about-us-1",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Service every week",
+        body: "Students do a community service project every Friday, plus the annual Pancake Breakfast.",
+        url: "https://sanewbraunfels.org/upcoming-events",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 67, url: "https://sanewbraunfels.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

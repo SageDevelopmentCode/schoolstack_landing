@@ -3,6 +3,18 @@ import type { SchoolWebsiteDemoConfig } from "./types";
 export const athenaMicroacademyConfig: SchoolWebsiteDemoConfig = {
   slug: "athena-microacademy",
   schoolName: "Athena Micro-academy of Austin",
+  // amaustin.org/tuitionpricing.html (read 2026-11-22); TEFA amount from
+  // educationfreedom.texas.gov for an accredited private school, 2026–27.
+  tuition: {
+    program: "Full-Time Program",
+    annual: 17000,
+    plans: [
+      { label: "Monthly", payments: 12 },
+      { label: "Two payments", payments: 2, discountPercent: 3 },
+      { label: "Pay in full", payments: 1, discountPercent: 5 },
+    ],
+    funding: { name: "TEFA", amount: 10474, paidThrough: "Odyssey" },
+  },
   theme: {
     primary: "#C1A367",
     primaryHover: "#A88B4F",

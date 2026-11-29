@@ -72,6 +72,26 @@ export const brazosValleyHonorAcademyOutreach: OutreachPlan = {
     token: "eU-pNn3ouAkJ5ItjImjATg",
     preparedOn: "2026-11-22",
     summary: "We read every page of mybvha.com on Nov 22, 2026, from Tuition and Enrollment to the auction pages, plus both Microsoft enrollment forms.",
+    strengths: [
+      {
+        title: "Monthly tuition is easy to budget",
+        body: "$490 a month, September to May, with the due date and grace period spelled out.",
+        url: "https://www.mybvha.com/tuition",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Discounts are listed",
+        body: "Families see the sibling discount and the pay-in-full discount up front.",
+        url: "https://www.mybvha.com/tuition",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A campus plan families can rally behind",
+        body: "The campaign page shares the vision for a 50-acre campus with agricultural learning and a chapel.",
+        url: "https://www.mybvha.com/support",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 81, url: "https://www.mybvha.com/", checkedOn: "2026-11-22" },
     observations: [
       {

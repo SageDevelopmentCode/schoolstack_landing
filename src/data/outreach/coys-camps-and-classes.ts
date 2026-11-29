@@ -64,6 +64,26 @@ export const coysCampsAndClassesOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 60 pages of coyscampsandclasses.net on Nov 22, 2026, plus the interest form, tournament registration and class flyers.",
+    strengths: [
+      {
+        title: "Every option has a price",
+        body: "Full days, half days, single-day programs and fees are all listed on the FAQ.",
+        url: "https://coyscampsandclasses.net/prodigypreneurs-faq",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "ESA families know they're covered",
+        body: "The FAQ says tuition is kept in the range ESA covers and payments go through ClassWallet.",
+        url: "https://coyscampsandclasses.net/prodigypreneurs-faq",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Molly's credentials are clear",
+        body: "A certified teacher with a Gifted endorsement who also runs her own chess tournaments.",
+        url: "https://coyscampsandclasses.net/about/molly-coy",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 23, url: "https://coyscampsandclasses.net/", checkedOn: "2026-11-23" },
     toolStack: [
       {

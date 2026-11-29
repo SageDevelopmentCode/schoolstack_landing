@@ -245,9 +245,34 @@ export interface DemoSectionVisibility {
   showClosingCta?: boolean;
 }
 
+/** One way to pay a year of tuition (from the school's tuition page). */
+export interface DemoTuitionPlanConfig {
+  label: string;
+  /** How many payments the year is split into. */
+  payments: number;
+  /** Discount for choosing this plan, e.g. 5 for 5% off. */
+  discountPercent?: number;
+}
+
+/**
+ * The school's real tuition, when we know it, for the walkthrough's "Parent pays tuition"
+ * step. Without it the step reads the price off a program's details ("$7,200/yr").
+ */
+export interface DemoTuitionConfig {
+  /** The program the walkthrough family enrolls in (a `programs.items` title). */
+  program: string;
+  /** Full-year tuition in dollars. */
+  annual: number;
+  /** In the school's order; the walkthrough family is on the first one. */
+  plans: DemoTuitionPlanConfig[];
+  /** A state program that pays part of tuition straight to the school. */
+  funding?: { name: string; amount: number; paidThrough?: string };
+}
+
 export interface SchoolWebsiteDemoConfig {
   slug: string;
   schoolName: string;
+  tuition?: DemoTuitionConfig;
   theme: DemoTheme;
   logo: {
     src: string;

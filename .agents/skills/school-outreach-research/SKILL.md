@@ -133,6 +133,15 @@ ask before rewriting it.
    - **Network tools** (e.g. a Jotform on `kaipodlearning.jotform.com`, KaiPod's Newton app): list them
      with `network: "KaiPod"` and add `"Uses KaiPod's Jotform: decide whether to pitch replacing it"` to
      `checkBeforeSending`. The school may be tied to that network's tools.
+   - `strengths` ("What you're already doing well", shown before the gaps): 2–3 things the school
+     genuinely does well for families, each read on their own site, with `title` (≤90 chars), a
+     one-sentence `body`, `url` and `readOn` (same date as the observations). Pick from your sourced
+     facts: clear prices or payment plans, online booking, accreditation, results, a founder story,
+     scholarships they take, something special about the place. Never praise something a gap card
+     criticizes (no "tuition is clear" next to "tuition isn't on the site").
+   - `currentPlatform` (optional): the all-in-one platform they run on today (e.g. "Brightwheel"). It
+     titles the "Switching is on us" block; a toolStack entry named like a /compare rival is used when
+     it's left out.
    - `summary`: one sentence from the audit ("We read 31 pages of amaustin.org on Nov 22."), never padded.
    - `token`: `node -e 'console.log(require("crypto").randomBytes(16).toString("base64url"))'`.
    - Optional mobile speed: `npx tsx --tsconfig tsconfig.json scripts/outreach/snapshot-pagespeed.ts <url>`

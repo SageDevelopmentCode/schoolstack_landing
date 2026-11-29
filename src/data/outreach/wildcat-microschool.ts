@@ -80,6 +80,26 @@ export const wildcatMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read all 13 pages of wildcatmicroschool.weebly.com on Nov 22, 2026, plus the 2025-2026 calendar PDF, the Spring 2025 Wildcat Times and the waitlist form.",
+    strengths: [
+      {
+        title: "Learning in homes and forest",
+        body: "Guides' homes a few miles apart, with transportation between them and acres of forest.",
+        url: "https://wildcatmicroschool.weebly.com/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A robotics team",
+        body: "Wildcat Times shows students building for an NHRL robotics team.",
+        url: "https://wildcatmicroschool.weebly.com/blog/wildcat-times-spring-2025",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Experienced guides",
+        body: "Heather brings 15 years as a preschool teacher, behavior specialist and counselor.",
+        url: "https://wildcatmicroschool.weebly.com/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 55, url: "https://wildcatmicroschool.weebly.com/", checkedOn: "2026-11-22" },
     toolStack: [
       {

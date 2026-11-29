@@ -60,6 +60,20 @@ export const luffLearningOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read lufflearning.org on Dec 1, 2026: the homepage, every link in its menu, Our Programs, the events calendar and the Stories posts.",
+    strengths: [
+      {
+        title: "A school built for kids with ADHD",
+        body: "Luff Learning Virtual Academy is a secular, inclusive virtual microschool for bright middle schoolers with ADHD.",
+        url: "https://lufflearning.org/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Never more than 10 students per teacher",
+        body: "The founder's post explains why all education should be special education.",
+        url: "https://lufflearning.org/luxurious-learning-all-education-should-be-special-education/",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 62, url: "https://lufflearning.org/", checkedOn: "2026-12-01" },
     toolStack: [
       { name: "Sawyer", usedFor: "Class schedule and registration", url: "https://lufflearning.org/programs/" },

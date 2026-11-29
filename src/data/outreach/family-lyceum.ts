@@ -71,6 +71,26 @@ export const familyLyceumOutreach: OutreachPlan = {
     token: "NmiwmorioL6FvIunq-VHmQ",
     preparedOn: "2026-11-22",
     summary: "We read 59 pages of familylyceum.com on Nov 22, 2026, plus the application and contact forms, the school-year calendar PDF and your live Google Calendar.",
+    strengths: [
+      {
+        title: "Tuition is easy to compare",
+        body: "Part-time and full-time prices and both fees are on one page.",
+        url: "https://www.familylyceum.com/tuition-and-fees.html",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Funding options are named",
+        body: "Children's First Education Fund and Utah Fits All are both accepted.",
+        url: "https://www.familylyceum.com/tuition-and-fees.html",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "The live calendar is current",
+        body: "The Google Calendar already has the 2026–27 year.",
+        url: "https://www.familylyceum.com/calendars.html",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 38, url: "https://www.familylyceum.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Jotform", usedFor: "Core Class Application, contact form and FIREFLY registration", url: "https://www.familylyceum.com/core-class-application.html" },

@@ -57,6 +57,26 @@ export const downToEarthHomeschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read all 9 pages of downtoearthhomeschool.org on Nov 22, 2026, plus the 2026-27 membership application.",
+    strengths: [
+      {
+        title: "The payment schedule is spelled out",
+        body: "Families see the $3,500 tuition split into three dated payments.",
+        url: "https://downtoearthhomeschool.org/2026%2F2027-k-8-program-1",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Step Up families have a direct option",
+        body: "Step Up direct pay through the EMA marketplace is offered.",
+        url: "https://downtoearthhomeschool.org/2026%2F2027-k-8-program-1",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Community all year long",
+        body: "Friday park days and field trips continue through the summer.",
+        url: "https://downtoearthhomeschool.org/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 83, url: "https://downtoearthhomeschool.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

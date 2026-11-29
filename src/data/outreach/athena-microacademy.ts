@@ -59,6 +59,26 @@ export const athenaMicroacademyOutreach: OutreachPlan = {
     token: "_4S10rn8WeKBduMSheKCcg",
     preparedOn: "2026-12-01",
     summary: "We read 49 pages of amaustin.org on Dec 1, 2026, from Admissions and Tuition to the Parents and Summer Camps pages.",
+    strengths: [
+      {
+        title: "Tuition, payment plans and discounts are all spelled out",
+        body: "Families see $17,000 full-time, three ways to pay with early-pay discounts, and the sibling discount before they ever call.",
+        url: "https://www.amaustin.org/tuitionpricing.html",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "TEFA families know they can use their account here",
+        body: "The FAQ says Athena is an approved TEFA vendor on Odyssey, which answers the first question many Texas families have this year.",
+        url: "https://www.amaustin.org/faqs.html",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Parents can meet the founder first",
+        body: "Mily's page shares her 22 years in K–12 and why she started Athena, so families know who they're trusting.",
+        url: "https://www.amaustin.org/meet-the-founder.html",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "Google Calendar booking", usedFor: "Booking a discovery call", url: "https://www.amaustin.org/contact-us.html" },
       { name: "Jotform", usedFor: "Inquiry form", url: "https://www.amaustin.org/admissions.html", network: "KaiPod" },

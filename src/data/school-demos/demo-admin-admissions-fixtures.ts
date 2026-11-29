@@ -586,6 +586,12 @@ export type DemoEnrollmentChecklistChildId = "emma" | "jake" | "liam";
 export const DEMO_ENROLLMENT_CHECKLIST_ID = "demo-enrollment-checklist";
 
 /**
+ * What the walkthrough calls the checklist the admin sends (step 4) and the family fills in
+ * (step 5). Neutral on purpose: a program name ("Primary Program") reads wrong for a 6–12 school.
+ */
+export const DEMO_WALKTHROUGH_CHECKLIST_NAME = "Enrollment checklist";
+
+/**
  * Per-child checklist state, item for item with the demo checklist:
  * Emma partly done (7 of 8 required, fee still due), Jake not started
  * (application under review), Liam enrolled (everything done).
@@ -640,9 +646,12 @@ export function buildDemoChildEnrollmentChecklistInstances(
 export function buildDemoEnrollmentChecklistTickFrames(
   childId: DemoEnrollmentChecklistChildId,
   items: EnrollmentChecklistItem[] = DEMO_ENROLLMENT_CHECKLIST_PREVIEW_ITEMS,
-  { finishRequired = true, startDone = 2 }: { finishRequired?: boolean; startDone?: number } = {},
+  {
+    finishRequired = true,
+    startDone = 2,
+    target = DEMO_ENROLLMENT_CHECKLIST_COMPLETIONS[childId],
+  }: { finishRequired?: boolean; startDone?: number; target?: readonly boolean[] } = {},
 ): boolean[][] {
-  const target = DEMO_ENROLLMENT_CHECKLIST_COMPLETIONS[childId];
   const current = items.map((_, index) => index < startDone && target[index] === true);
   const frames: boolean[][] = [[...current]];
   items.forEach((_, index) => {
@@ -660,6 +669,24 @@ export function buildDemoEnrollmentChecklistTickFrames(
     });
   }
   return frames;
+}
+
+/**
+ * The walkthrough's checklist (parent step 5): only the required items, with the child's
+ * state for each. The checklist counts "Item N of M" over its items and progress over the
+ * required ones; with optional items in the list those disagree ("3/8" next to "Item 5 of 10").
+ */
+export function buildDemoRequiredEnrollmentChecklist(
+  childId: DemoEnrollmentChecklistChildId,
+  schoolName?: string,
+): { items: EnrollmentChecklistItem[]; completions: boolean[] } {
+  const all = buildDemoEnrollmentChecklistItems(schoolName);
+  const target = DEMO_ENROLLMENT_CHECKLIST_COMPLETIONS[childId];
+  const kept = all.flatMap((item, index) => (item.required ? [{ item, done: target[index] === true }] : []));
+  return {
+    items: kept.map(({ item }) => item),
+    completions: kept.map(({ done }) => done),
+  };
 }
 
 export function buildDemoPreviewChecklistItemsByTemplateId(): Record<

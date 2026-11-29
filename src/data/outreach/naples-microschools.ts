@@ -65,6 +65,26 @@ export const naplesMicroschoolsOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 13 pages of naplesmicroschools.com on Nov 22, 2026, plus the waitlist, day camp and summer learning forms, both Calendly pages, the Verbal Gerbil booking pages and the course descriptions PDF.",
+    strengths: [
+      {
+        title: "Every program has a price",
+        body: "Yearly and quarterly prices for each program, and the registration fee.",
+        url: "https://www.naplesmicroschools.com/tuition",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Dr. Dee's experience",
+        body: "20+ years in education, a doctorate and time as a founding principal.",
+        url: "https://www.naplesmicroschools.com/about",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "School on a working farm",
+        body: "Selah's Farmhouse and a bucket list of field trips families will love.",
+        url: "https://www.naplesmicroschools.com/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 62, url: "https://www.naplesmicroschools.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Calendly", usedFor: "Discovery call and the required farm tour", url: "https://www.naplesmicroschools.com/admissions" },

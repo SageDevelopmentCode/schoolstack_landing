@@ -1,12 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
 
 import { createParentPortalErrorReporter } from '@/lib/mobile-error-reporter';
 import type {
@@ -17,6 +9,7 @@ import type {
 import { classifyParentFormListStatus } from '@/lib/parent/parent-forms-documents-utils';
 import { createParentPortalCache } from '@/lib/parent/parent-portal-cache';
 import { fetchParentFormsDocuments } from '@/lib/parent/parent-portal-api';
+import { usePortalResource } from '@/lib/use-portal-resource';
 
 type ParentFormsDocumentsContextValue = {
   items: ParentFormListItem[];
@@ -35,21 +28,10 @@ const formsCache = createParentPortalCache<ParentFormsDocumentsPageBundle>(
   'parent_forms_documents:v1:',
 );
 
+const EMPTY_ITEMS: ParentFormListItem[] = [];
+
 function cacheKey(organizationId: string, slug: string): string {
   return `${organizationId}:${slug}`;
-}
-
-async function fetchAndCacheParentFormsDocuments(
-  organizationId: string,
-  slug: string,
-  options?: { refresh?: boolean },
-): Promise<ParentFormsDocumentsPageBundle> {
-  const key = cacheKey(organizationId, slug);
-  return formsCache.fetchAndCache(
-    key,
-    () => fetchParentFormsDocuments(organizationId),
-    options,
-  );
 }
 
 type ParentFormsDocumentsProviderProps = {
@@ -59,117 +41,73 @@ type ParentFormsDocumentsProviderProps = {
   authReady?: boolean;
 };
 
+/** Forms load the first time a forms screen calls `ensureLoaded()`. */
 export function ParentFormsDocumentsProvider({
   children,
   organizationId,
   slug,
   authReady = true,
 }: ParentFormsDocumentsProviderProps) {
-  const key = cacheKey(organizationId, slug);
-  const cached = formsCache.get(key);
-
-  const [items, setItems] = useState(cached?.items ?? []);
-  const [isLoading, setIsLoading] = useState(!cached);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [hasLoaded, setHasLoaded] = useState(Boolean(cached));
-  const fetchPromiseRef = useRef<Promise<void> | null>(null);
-  const loadRequestedRef = useRef(false);
   const reportError = useMemo(
     () => createParentPortalErrorReporter(organizationId),
     [organizationId],
   );
 
-  const load = useCallback(
-    async (options?: { refresh?: boolean }) => {
-      const isRefresh = options?.refresh ?? false;
-
-      if (fetchPromiseRef.current && !isRefresh) {
-        await fetchPromiseRef.current;
-        return;
-      }
-
-      const run = async () => {
-        if (!authReady) {
-          return;
-        }
-
-        const hasCachedData = Boolean(formsCache.get(key));
-        if (isRefresh) {
-          setIsRefreshing(true);
-        } else if (!hasCachedData) {
-          setIsLoading(true);
-        }
-        setError(null);
-
-        try {
-          const nextData = await fetchAndCacheParentFormsDocuments(organizationId, slug, {
-            refresh: isRefresh,
-          });
-          setItems(nextData.items ?? []);
-          setHasLoaded(true);
-        } catch (loadError) {
-          reportError('parent_forms_documents_load', loadError);
-          setError(loadError instanceof Error ? loadError.message : 'Failed to load forms.');
-        } finally {
-          setIsLoading(false);
-          setIsRefreshing(false);
-          fetchPromiseRef.current = null;
-        }
-      };
-
-      const promise = run();
-      fetchPromiseRef.current = promise;
-      await promise;
+  const resource = usePortalResource({
+    cache: formsCache,
+    key: cacheKey(organizationId, slug),
+    fetcher: () => fetchParentFormsDocuments(organizationId),
+    ready: authReady,
+    eager: false,
+    onError: (loadError) => {
+      reportError('parent_forms_documents_load', loadError);
+      return loadError instanceof Error ? loadError.message : 'Failed to load forms.';
     },
-    [authReady, key, organizationId, reportError, slug],
-  );
+  });
 
-  const ensureLoaded = useCallback(() => {
-    if (!authReady || loadRequestedRef.current) return;
-    loadRequestedRef.current = true;
-    void load();
-  }, [authReady, load]);
-
+  const { refresh: refreshResource, mutate } = resource;
   const refresh = useCallback(async () => {
-    await load({ refresh: true });
-  }, [load]);
+    await refreshResource();
+  }, [refreshResource]);
 
-  const applySubmittedForm = useCallback((detail: ParentFormDetail) => {
-    const listStatus = classifyParentFormListStatus(detail.response.status);
-    setItems((current) => {
-      const existing = current.find((item) => item.form.id === detail.form.id);
-      if (!existing) {
-        return [...current, { form: detail.form, response: detail.response, listStatus }];
-      }
-      return current.map((item) =>
-        item.form.id === detail.form.id
-          ? { form: detail.form, response: detail.response, listStatus }
-          : item,
-      );
-    });
-  }, []);
+  const applySubmittedForm = useCallback(
+    (detail: ParentFormDetail) => {
+      const listStatus = classifyParentFormListStatus(detail.response.status);
+      const nextItem = { form: detail.form, response: detail.response, listStatus };
+      mutate((current) => {
+        const items = current.items ?? [];
+        const exists = items.some((item) => item.form.id === detail.form.id);
+        return {
+          ...current,
+          items: exists
+            ? items.map((item) => (item.form.id === detail.form.id ? nextItem : item))
+            : [...items, nextItem],
+        };
+      });
+    },
+    [mutate],
+  );
 
   const value = useMemo(
     (): ParentFormsDocumentsContextValue => ({
-      items,
-      isLoading,
-      isRefreshing,
-      error,
-      hasLoaded,
-      ensureLoaded,
+      items: resource.data?.items ?? EMPTY_ITEMS,
+      isLoading: resource.isLoading,
+      isRefreshing: resource.isRefreshing,
+      error: resource.error,
+      hasLoaded: resource.hasLoaded,
+      ensureLoaded: resource.ensureLoaded,
       refresh,
       applySubmittedForm,
     }),
     [
       applySubmittedForm,
-      ensureLoaded,
-      error,
-      hasLoaded,
-      isLoading,
-      isRefreshing,
-      items,
       refresh,
+      resource.data,
+      resource.ensureLoaded,
+      resource.error,
+      resource.hasLoaded,
+      resource.isLoading,
+      resource.isRefreshing,
     ],
   );
 

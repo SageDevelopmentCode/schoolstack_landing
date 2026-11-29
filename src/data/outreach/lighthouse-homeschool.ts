@@ -52,6 +52,26 @@ export const lighthouseHomeschoolOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read every public page of lighthousehomeschool.com on Dec 1, 2026, including the Family Application and the Admission Application form listed in its sitemap.",
+    strengths: [
+      {
+        title: "Affordable tuition, clearly listed",
+        body: "$2,350 a year in 10 monthly payments, plus one enrollment fee.",
+        url: "https://www.lighthousehomeschool.com/custom/93072",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Parents get monthly lesson plans",
+        body: "Teachers plan for both home and campus days, so parents feel confident.",
+        url: "https://www.lighthousehomeschool.com/custom/93067",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "The hybrid week is easy to picture",
+        body: "Two campus days with drop-off and pickup times, and three days at home.",
+        url: "https://www.lighthousehomeschool.com/custom/93067",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "Homeschool-Life", usedFor: "Family Application and member account", url: "https://www.lighthousehomeschool.com/application" },
       { name: "Google Forms", usedFor: "Admission Application (listed in the site's sitemap)", url: "https://www.lighthousehomeschool.com/sitemap.xml" },

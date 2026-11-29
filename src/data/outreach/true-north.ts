@@ -70,6 +70,26 @@ export const trueNorthOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read all 14 pages of truenortheducation.weebly.com on Nov 22, 2026, including Classes/Tuition, About, Staff, Resources, Info Videos, Contact and the three store pages.",
+    strengths: [
+      {
+        title: "Two days on campus, three at home",
+        body: "Tuesday and Thursday on campus, with assignments for the home days.",
+        url: "https://truenortheducation.weebly.com/about.html",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Grown from 62 to 150+ students",
+        body: "True North has been teaching since 2017.",
+        url: "https://truenortheducation.weebly.com/about.html",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Dual credit with Lone Star College",
+        body: "Thursdays add dual credit, language and enrichment classes.",
+        url: "https://truenortheducation.weebly.com/about.html",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 55, url: "https://truenortheducation.weebly.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "YouTube", usedFor: "Five-part virtual information meeting", url: "https://truenortheducation.weebly.com/info-videos.html" },

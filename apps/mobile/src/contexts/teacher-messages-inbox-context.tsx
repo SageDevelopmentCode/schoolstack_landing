@@ -15,6 +15,7 @@ import { createTeacherPortalErrorReporter } from '@/lib/mobile-error-reporter';
 import {
   createTeacherPortalCache,
   resolveTeacherPortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/teacher/teacher-portal-cache';
 
 export type TeacherMessagesInboxData = {
@@ -57,7 +58,7 @@ function toInboxData(inbox: {
 function fetchAndCacheTeacherMessagesInbox(
   organizationId: string,
   schoolName: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<TeacherMessagesInboxData> {
   const key = cacheKey(organizationId, schoolName);
   return messagesInboxCache.fetchAndCache(
@@ -197,7 +198,7 @@ export function TeacherMessagesInboxProvider({
       }
 
       try {
-        await fetchAndCacheTeacherMessagesInbox(organizationId, schoolName);
+        await fetchAndCacheTeacherMessagesInbox(organizationId, schoolName, { revalidate: true });
         if (cancelled) return;
 
         applyInboxData(messagesInboxCache.get(key));

@@ -5,11 +5,13 @@ import {
   useSyncExternalStore,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
 } from "react";
 import DemoPreviewFrame from "@/components/demo/DemoPreviewFrame";
+import SchoolAppPhoneCard, { type SchoolAppBrand } from "@/components/demo/SchoolAppPhoneCard";
 import MobileAppDownloadBadges from "@/components/download/MobileAppDownloadBadges";
 import { Pill } from "@/components/garden/ui";
 import { TAPES } from "@/components/home-garden/assets";
@@ -17,9 +19,15 @@ import PhoneCard from "@/components/home-garden/PhoneCard";
 import {
   DOWNLOAD_APP_SLIDE_ASPECT_RATIO,
   DOWNLOAD_APP_SLIDES,
+  type DownloadAppSlide,
 } from "@/lib/marketing/download-app-slides";
+import type {
+  DemoWalkthroughFamily,
+  DemoWalkthroughTuition,
+} from "@/data/school-demos/walkthrough-story";
 
-const COUNT = DOWNLOAD_APP_SLIDES.length;
+/** Stands in for the school's own branded phone (rendered, not an image). */
+const SCHOOL_SLIDE_SRC = "school-app-home";
 const AUTO_ADVANCE_MS = 6000;
 /** Vertical room below the stage: caption, controls and store badges. */
 const FOOTER_HEIGHT = 168;
@@ -30,13 +38,13 @@ const SIDE_SCALE = 0.8;
 const SIDE_GAP = 28;
 const TILTS = [-2, 2.5, -1.5, 2, -2.5];
 
-const wrap = (index: number) => ((index % COUNT) + COUNT) % COUNT;
+const wrapIndex = (index: number, count: number) => ((index % count) + count) % count;
 
 /** Signed distance from the active slide, the short way round the loop. */
-function offsetFrom(active: number, index: number) {
+function offsetFrom(active: number, index: number, count: number) {
   let offset = index - active;
-  if (offset > COUNT / 2) offset -= COUNT;
-  if (offset < -COUNT / 2) offset += COUNT;
+  if (offset > count / 2) offset -= count;
+  if (offset < -count / 2) offset += count;
   return offset;
 }
 
@@ -57,10 +65,45 @@ const controlButton =
   "flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--sf-ink)] bg-white text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_0_var(--sf-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-lav)]";
 
 /**
- * The walkthrough's mobile step: the MudKitchen app store screenshots as taped
- * phone cards. Same for every school, so there is no per-demo mobile code.
+ * The walkthrough's mobile step: the school's own parent-app home first (its logo and
+ * colours, the walkthrough family), then the MudKitchen app store screenshots as taped
+ * phone cards. No per-demo mobile code: the branded phone is built from the school's config.
  */
-export default function ScaledMobileAppPreview() {
+export default function ScaledMobileAppPreview({
+  school,
+  family = null,
+  tuition = null,
+}: {
+  school?: SchoolAppBrand;
+  family?: DemoWalkthroughFamily | null;
+  tuition?: DemoWalkthroughTuition | null;
+} = {}) {
+  const slides = useMemo<DownloadAppSlide[]>(
+    () =>
+      school
+        ? [
+            {
+              src: SCHOOL_SLIDE_SRC,
+              alt: `${school.name} in the MudKitchen parent app`,
+              caption: `${school.name}'s parent app: your logo and colors on every family's phone.`,
+              group: "connected",
+            },
+            ...DOWNLOAD_APP_SLIDES,
+          ]
+        : DOWNLOAD_APP_SLIDES,
+    [school],
+  );
+  const COUNT = slides.length;
+  const wrap = useCallback((index: number) => wrapIndex(index, COUNT), [COUNT]);
+  const renderSlide = (
+    s: DownloadAppSlide,
+    card: Omit<Parameters<typeof PhoneCard>[0], "slide">,
+  ) =>
+    s.src === SCHOOL_SLIDE_SRC && school ? (
+      <SchoolAppPhoneCard school={school} family={family} tuition={tuition} />
+    ) : (
+      <PhoneCard slide={s} {...card} />
+    );
   const bodyRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState({ width: 0, height: 0 });
@@ -81,7 +124,7 @@ export default function ScaledMobileAppPreview() {
     return () => ro.disconnect();
   }, []);
 
-  const goTo = useCallback((index: number) => setActive(wrap(index)), []);
+  const goTo = useCallback((index: number) => setActive(wrap(index)), [wrap]);
 
   useEffect(() => {
     if (paused || reducedMotion) return;
@@ -90,7 +133,7 @@ export default function ScaledMobileAppPreview() {
       AUTO_ADVANCE_MS,
     );
     return () => window.clearTimeout(id);
-  }, [active, paused, reducedMotion]);
+  }, [active, paused, reducedMotion, wrap]);
 
   // Phones: keep the snap rail on the active slide (dots, auto-advance).
   useEffect(() => {
@@ -147,7 +190,7 @@ export default function ScaledMobileAppPreview() {
           ),
         )
       : 0;
-  const slide = DOWNLOAD_APP_SLIDES[active];
+  const slide = slides[active] ?? slides[0];
   // Phones: one card, as tall as fits, never wider than ~70% of the frame.
   const railCardWidth = Math.round(Math.min(stage.width * 0.7, cardWidth));
   const railPadding = Math.max(0, (stage.width - railCardWidth) / 2);
@@ -173,8 +216,8 @@ export default function ScaledMobileAppPreview() {
           {/* Desktop and tablet: a fanned stage sized from the frame height. */}
           <div className="absolute inset-0 hidden sm:block">
             {cardWidth > 0 && !isPhone
-              ? DOWNLOAD_APP_SLIDES.map((s, i) => {
-                  const offset = offsetFrom(active, i);
+              ? slides.map((s, i) => {
+                  const offset = offsetFrom(active, i, COUNT);
                   const distance = Math.abs(offset);
                   const visible = distance <= rings;
                   const scale = distance === 0 ? 1 : SIDE_SCALE ** distance;
@@ -201,14 +244,13 @@ export default function ScaledMobileAppPreview() {
                       }}
                     >
                       {offset === 0 ? (
-                        <PhoneCard
-                          slide={s}
-                          tilt={0}
-                          tape={TAPES[i % TAPES.length]}
-                          sizes={`${cardWidth}px`}
-                          showCaption={false}
-                          priority={i === 0}
-                        />
+                        renderSlide(s, {
+                          tilt: 0,
+                          tape: TAPES[i % TAPES.length],
+                          sizes: `${cardWidth}px`,
+                          showCaption: false,
+                          priority: i === 0,
+                        })
                       ) : (
                         <button
                           type="button"
@@ -217,14 +259,13 @@ export default function ScaledMobileAppPreview() {
                           aria-label={`Show screenshot ${i + 1}`}
                           className="block w-full cursor-pointer text-left"
                         >
-                          <PhoneCard
-                            slide={s}
-                            tilt={TILTS[i % TILTS.length]}
-                            tape={null}
-                            sizes={`${Math.round(cardWidth * SIDE_SCALE)}px`}
-                            showCaption={false}
-                            loading={distance <= 1 ? "eager" : "lazy"}
-                          />
+                          {renderSlide(s, {
+                            tilt: TILTS[i % TILTS.length],
+                            tape: null,
+                            sizes: `${Math.round(cardWidth * SIDE_SCALE)}px`,
+                            showCaption: false,
+                            loading: distance <= 1 ? "eager" : "lazy",
+                          })}
                         </button>
                       )}
                     </div>
@@ -241,23 +282,20 @@ export default function ScaledMobileAppPreview() {
             style={{ paddingLeft: railPadding, paddingRight: railPadding }}
           >
             {railCardWidth > 0 && isPhone
-              ? DOWNLOAD_APP_SLIDES.map((s, i) => (
+              ? slides.map((s, i) => (
                   <div
                     key={s.src}
                     className="shrink-0 snap-center"
                     style={{ width: railCardWidth }}
                     aria-hidden={i !== active}
                   >
-                    <PhoneCard
-                      slide={s}
-                      tilt={0}
-                      tape={null}
-                      sizes={`${railCardWidth}px`}
-                      showCaption={false}
-                      loading={
-                        Math.abs(offsetFrom(active, i)) <= 1 ? "eager" : "lazy"
-                      }
-                    />
+                    {renderSlide(s, {
+                      tilt: 0,
+                      tape: null,
+                      sizes: `${railCardWidth}px`,
+                      showCaption: false,
+                      loading: Math.abs(offsetFrom(active, i, COUNT)) <= 1 ? "eager" : "lazy",
+                    })}
                   </div>
                 ))
               : null}
@@ -288,7 +326,7 @@ export default function ScaledMobileAppPreview() {
               />
             </button>
             <div className="flex items-center gap-1.5">
-              {DOWNLOAD_APP_SLIDES.map((s, i) => (
+              {slides.map((s, i) => (
                 <button
                   key={s.src}
                   type="button"

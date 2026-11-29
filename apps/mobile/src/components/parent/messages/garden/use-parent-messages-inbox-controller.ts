@@ -83,16 +83,15 @@ export function useParentMessagesInboxController({
 
   useFocusEffect(
     useCallback(() => {
+      // Claims the consumer slot while the inbox is focused (no open thread). The inbox
+      // itself is refreshed by ParentMessagesInboxRealtimeBridge in the parent layout on
+      // every inbox change, so refreshing here too would fetch it twice.
       return registerInboxConsumer({
         activeThreadId: null,
-        onInboxChange: () => {
-          void refresh({ silent: true });
-        },
-        onThreadMessage: () => {
-          // Inbox changes are handled via onInboxChange.
-        },
+        onInboxChange: () => {},
+        onThreadMessage: () => {},
       });
-    }, [refresh, registerInboxConsumer]),
+    }, [registerInboxConsumer]),
   );
 
   const prefetchedThreadIdsRef = useRef<string>('');

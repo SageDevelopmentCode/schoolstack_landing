@@ -57,6 +57,26 @@ export const elitePerformancePrepFreeportOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read the Freeport center page on Nov 23, 2026, plus the Elite network's locations page and its application form.",
+    strengths: [
+      {
+        title: "Founding-member pricing is clear",
+        body: "Families see yearly and monthly prices for 2 and 4 days, and registration fees.",
+        url: "https://freeport.eliteperformanceprepacademy.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Step Up families are welcome",
+        body: "Elite Freeport says it's an approved Step Up For Students provider.",
+        url: "https://freeport.eliteperformanceprepacademy.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Electives kids get excited about",
+        body: "Art, cooking and PE with T48 Athletics are listed with their prices.",
+        url: "https://freeport.eliteperformanceprepacademy.com/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 81, url: "https://freeport.eliteperformanceprepacademy.com/", checkedOn: "2026-11-23" },
     observations: [
       {

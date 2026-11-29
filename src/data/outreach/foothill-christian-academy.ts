@@ -54,6 +54,26 @@ export const foothillChristianAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 41 pages of foothillchristianacademy.com on Nov 23, 2026, plus the 2026–2027 handbook and the Info Night sign-up form.",
+    strengths: [
+      {
+        title: "One clear price",
+        body: "$4,995 per student for 2026–27, with the application fee listed.",
+        url: "https://www.foothillchristianacademy.com/financial-aid",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Families can book their tour online",
+        body: "The tour and family interview are booked on a calendar page.",
+        url: "https://www.foothillchristianacademy.com/admissions-enrollment",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "The hybrid week is explained",
+        body: "Campus days and home days are laid out on the hybrid page.",
+        url: "https://www.foothillchristianacademy.com/what-is-a-hybrid-homeschool",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 59, url: "https://www.foothillchristianacademy.com/", checkedOn: "2026-11-23" },
     observations: [
       {

@@ -55,6 +55,26 @@ export const adelphiaClassicalChristianAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 42 pages of adelphiaclassical.com on Nov 23, 2026, plus the program fee schedule.",
+    strengths: [
+      {
+        title: "Accredited, with courses that count for college",
+        body: "The site says Adelphia is CLSA and WASC accredited with UC A–G and NCAA-approved courses.",
+        url: "https://www.adelphiaclassical.com/about-us-1",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Results families can see",
+        body: "The home page shares 15 perfect National Latin Exam scores over eight years.",
+        url: "https://www.adelphiaclassical.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Openings by grade are on the home page",
+        body: "Families can see which grades are waitlisted or limited for 2026–2027 before they ask.",
+        url: "https://www.adelphiaclassical.com/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 66, url: "https://www.adelphiaclassical.com/", checkedOn: "2026-11-23" },
     observations: [
       {

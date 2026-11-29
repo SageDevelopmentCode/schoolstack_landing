@@ -53,6 +53,26 @@ export const wonderhereLakelandOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read wonderherelakeland.com on Dec 1, 2026, from the Schoolhouse and South Lakeland Programs pages to the class sign-ups, Contact page and the Schoolhouse application.",
+    strengths: [
+      {
+        title: "Ten acres of farm land",
+        body: "Animals and gardens give children room to explore.",
+        url: "https://wonderhere.com/lakeland-florida/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Three clear Schoolhouse options",
+        body: "Half day, full day, or full day plus Fridays, in one sum or 10 payments.",
+        url: "https://wonderherelakeland.com/schoolhouse/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Founders who cover both sides",
+        body: "Tiffany leads the in-person programs while Jessica leads curriculum and the online community.",
+        url: "https://wonderherelakeland.com/staff/",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "WooCommerce checkout", usedFor: "Friday School registration fee and event tickets", url: "https://wonderherelakeland.com/product/friday-school-south-lakeland-2026-27-registration-fee/" },
       { name: "Brightwheel", usedFor: "Monthly tuition payments and autopay", url: "https://wonderhere.com/lakeland-schoolhouse-application-2026-27/" },

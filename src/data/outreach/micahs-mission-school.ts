@@ -59,6 +59,26 @@ export const micahsMissionSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read all 10 pages of micahsmissionschool.org on Dec 1, 2026, from Enrollment and About Us to Sponsor a Student and Fundraisers.",
+    strengths: [
+      {
+        title: "Small on purpose",
+        body: "Seven microschool seats and 15 hybrid seats, K–12.",
+        url: "https://micahsmissionschool.org/enrol.html",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Every student funded who needs it",
+        body: "As a 501(c)3, Micah's Mission aims to fully fund every student who needs it.",
+        url: "https://micahsmissionschool.org/about_us.html",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Dr. Williams's calling",
+        body: "Her years as a Lead Special Education Teacher and why she started the school.",
+        url: "https://micahsmissionschool.org/",
+        readOn: "2026-12-01",
+      },
+    ],
     observations: [
       {
         area: "find",

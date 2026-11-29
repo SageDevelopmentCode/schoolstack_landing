@@ -152,6 +152,25 @@ describe("outreach plans", () => {
           });
         }
 
+        if (snapshot.strengths) {
+          const strengths = snapshot.strengths;
+          it("lists 2–3 sourced strengths", () => {
+            assert.ok(strengths.length >= 2 && strengths.length <= 3, "2–3 strengths");
+            for (const s of strengths) {
+              assert.ok(s.title.trim() && s.body.trim(), "strength title and body are required");
+              assert.ok(s.title.length <= 90, `strength title too long: ${s.title}`);
+              assert.match(s.url, /^https:\/\//, `strength without an https source: ${s.title}`);
+              assert.match(s.readOn, /^\d{4}-\d{2}-\d{2}$/);
+            }
+          });
+        }
+
+        if (snapshot.currentPlatform !== undefined) {
+          it("names a current platform", () => {
+            assert.ok(snapshot.currentPlatform?.trim(), "currentPlatform is empty: omit it instead");
+          });
+        }
+
         it("only claims what MudKitchen and their demo really have", () => {
           const steps = demoWalkthrough(plan.slug);
           const inDemo = steps ? walkthroughCapabilities(steps) : new Set<CapabilityId>();

@@ -62,6 +62,20 @@ export const mcpAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 29 pages of mcpacademy.org on Nov 23, 2026, including the programs, pricing, calendar and the full family handbook.",
+    strengths: [
+      {
+        title: "Options for every age",
+        body: "Full-time and part-time programs from PreK through 8th grade, plus camps and a homeschool co-op.",
+        url: "https://www.mcpacademy.org/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Lots of ways to pay",
+        body: "Annual, two installments, 10 or 11 monthly payments, or weekly.",
+        url: "https://www.mcpacademy.org/classes",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 76, url: "https://www.mcpacademy.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

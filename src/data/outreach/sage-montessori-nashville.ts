@@ -64,6 +64,26 @@ export const sageMontessoriNashvilleOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 8 pages of sagemontessoriofnashville.org on Nov 23, 2026, plus the tuition chart and the online application.",
+    strengths: [
+      {
+        title: "Tuition based on what families can pay",
+        body: "Five tiers by income and family size make Sage reachable for more families.",
+        url: "https://www.sagemontessoriofnashville.org/admissions",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Three simple admissions steps",
+        body: "Apply, visit, then get a decision.",
+        url: "https://www.sagemontessoriofnashville.org/admissions",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Tennessee's first Wildflower school",
+        body: "A downtown Nashville Montessori for 3–6 year-olds.",
+        url: "https://www.sagemontessoriofnashville.org/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 74, url: "https://www.sagemontessoriofnashville.org/", checkedOn: "2026-11-23" },
     observations: [
       {

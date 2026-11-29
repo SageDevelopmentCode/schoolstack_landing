@@ -65,6 +65,26 @@ export const asheboroHybridAcademyOutreach: OutreachPlan = {
     token: "FI-l456JMLp4hMXHQwy2AA",
     preparedOn: "2026-11-22",
     summary: "We read all 17 pages of asheborohybridacademy.com on Nov 22, 2026, plus the 2026–27 calendar, the supply lists and the new student application form.",
+    strengths: [
+      {
+        title: "The schedule is clear for every level",
+        body: "Elementary, middle and high school days and hours are all on the FAQ.",
+        url: "https://asheborohybridacademy.com/faq-1",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Parents know their role",
+        body: "The About page explains the parent as co-teacher at home: \"education happens together.\"",
+        url: "https://asheborohybridacademy.com/about",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Next year's key dates are posted",
+        body: "Open House, the first day and graduation for 2026–27 are on the calendar page.",
+        url: "https://asheborohybridacademy.com/2627-school-calendar",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 61, url: "https://asheborohybridacademy.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Google Forms", usedFor: "New student application", url: "https://asheborohybridacademy.com/enroll-here" },

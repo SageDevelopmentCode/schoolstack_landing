@@ -55,6 +55,26 @@ export const giftedCollectiveMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of thegiftedcollective.com on Nov 23, 2026, including every microschool, enrollment and fee page.",
+    strengths: [
+      {
+        title: "Tuition is listed by grade and schedule",
+        body: "Hybrid and full-time monthly prices and every fee are on the enrollment page.",
+        url: "https://thegiftedcollective.com/microschool-enrollment",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "ESA timing is explained",
+        body: "The enrollment page tells families when ESA pays and about how much.",
+        url: "https://thegiftedcollective.com/microschool-enrollment",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Two academies for different learners",
+        body: "Advanced Learners and Unique Learners 2e, with classes capped at 16.",
+        url: "https://thegiftedcollective.com/microschool-schedules",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 45, url: "https://thegiftedcollective.com/", checkedOn: "2026-11-23" },
     observations: [
       {

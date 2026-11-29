@@ -74,6 +74,26 @@ export const rootsAndWingsMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read every page of rootsandwingsmicroschool.com on Nov 22, 2026: the home page, How We Work, FAQs, Reviews, the Referral Program and the contact form.",
+    strengths: [
+      {
+        title: "Results parents can see",
+        body: "In year one, the group moved forward an average of three grades in reading and math.",
+        url: "https://rootsandwingsmicroschool.com/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "ESA covers tuition, and it's explained",
+        body: "How We Work walks families through connecting ESA and paying each quarter.",
+        url: "https://rootsandwingsmicroschool.com/summary",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Ten students and a certified teacher",
+        body: "Class size, days and hours are all on the FAQ.",
+        url: "https://rootsandwingsmicroschool.com/faq",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 97, url: "https://rootsandwingsmicroschool.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Contact form", usedFor: "First message about a child", url: "https://rootsandwingsmicroschool.com/contact" },

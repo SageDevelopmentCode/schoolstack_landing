@@ -55,6 +55,26 @@ export const ahbCommunitySchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read the main pages of ahbcs.org on Nov 23, 2026: admissions, apply, tuition, aid, tours, parent resources, FAQ and the new campus.",
+    strengths: [
+      {
+        title: "Price and schedule are on one page",
+        body: "Families see $15,500 a year, $1,292 a month and the Monday–Thursday hours together.",
+        url: "https://www.ahbcs.org/tuition-fees/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Application dates are clear",
+        body: "First-round applications are due January 31 and acceptances go out March 5.",
+        url: "https://www.ahbcs.org/apply/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A new campus families will love",
+        body: "The Crestview campus adds a gym, a commercial kitchen and a lounge shared with parents.",
+        url: "https://www.ahbcs.org/new-campus/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 64, url: "https://www.ahbcs.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

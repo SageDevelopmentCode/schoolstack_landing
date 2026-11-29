@@ -69,6 +69,26 @@ export const morganPrepAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 11 pages of morganprepacademy.org on Nov 23, 2026, plus the Murphy Prep site, the inquiry forms and the school calendar.",
+    strengths: [
+      {
+        title: "Tuition and TEFA are explained",
+        body: "$15,500 including the deposit, and how TEFA families select Morgan Prep in Odyssey.",
+        url: "https://morganprepacademy.org/admissions",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A clear belief about behavior",
+        body: "Dr. Boykins's founder page says behavior is a skill that can be taught without sacrificing academics.",
+        url: "https://morganprepacademy.org/founder",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A growing family of schools",
+        body: "Murphy Prep for girls and Anderson Academy for Pre-K are on the way.",
+        url: "https://morganprepacademy.org/anderson-academy",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 99, url: "https://morganprepacademy.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

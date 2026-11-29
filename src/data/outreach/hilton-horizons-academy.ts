@@ -60,6 +60,26 @@ export const hiltonHorizonsAcademyOutreach: OutreachPlan = {
     token: "G6Zs3wsPn-vdJBYQU51cCQ",
     preparedOn: "2026-12-01",
     summary: "We read all 16 pages of hiltonhorizonsacademy.com on Dec 1, 2026, from each campus page to Enrollment and the FAQ, plus the enrollment form.",
+    strengths: [
+      {
+        title: "Scholarship math done for families",
+        body: "The private school page shows the $7,500 scholarship deducted, leaving $230 a month.",
+        url: "https://www.hiltonhorizonsacademy.com/kingsport-private-school",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Families can book tours and calls online",
+        body: "Tours and calls are booked on a calendar.",
+        url: "https://www.hiltonhorizonsacademy.com/contact",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Four campuses with dates and prices",
+        body: "Each hybrid campus lists 2026–27 start dates and plan prices.",
+        url: "https://www.hiltonhorizonsacademy.com/kingsport-hybrid-microschool",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 55, url: "https://www.hiltonhorizonsacademy.com/", checkedOn: "2026-12-01" },
     toolStack: [
       { name: "Calendly", usedFor: "Booking a tour or call", url: "https://www.hiltonhorizonsacademy.com/enrollment" },

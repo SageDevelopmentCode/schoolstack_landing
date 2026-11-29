@@ -63,6 +63,26 @@ export const prestigeWisdomAcademyOutreach: OutreachPlan = {
     token: "66M8Xwuscp7z4DlKjCyEZA",
     preparedOn: "2026-11-23",
     summary: "We read all 5 pages of prestigewisdomacademy.org on Nov 23, 2026, including the contact form, events calendar and job posts.",
+    strengths: [
+      {
+        title: "Six pillars families can see",
+        body: "Faith & Love, Academic Excellence and Family Partnership are among the values that shape every day.",
+        url: "https://www.prestigewisdomacademy.org/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Zero tolerance for bullying",
+        body: "It's one of the six pillars, which matters to many families.",
+        url: "https://www.prestigewisdomacademy.org/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A quick reply",
+        body: "The Contact page says families typically hear back within one business day.",
+        url: "https://www.prestigewisdomacademy.org/contact",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 78, url: "https://www.prestigewisdomacademy.org/", checkedOn: "2026-11-23" },
     observations: [
       {

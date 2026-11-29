@@ -19,6 +19,7 @@ import {
 import {
   createTeacherPortalCache,
   resolveTeacherPortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/teacher/teacher-portal-cache';
 
 type TeacherCalendarContextValue = {
@@ -42,7 +43,7 @@ function cacheKey(organizationId: string, slug: string): string {
 function fetchAndCacheTeacherCalendar(
   organizationId: string,
   slug: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<TeacherCalendarData> {
   const key = cacheKey(organizationId, slug);
   return calendarCache.fetchAndCache(
@@ -198,7 +199,7 @@ export function TeacherCalendarProvider({
       }
 
       try {
-        await fetchAndCacheTeacherCalendar(organizationId, slug);
+        await fetchAndCacheTeacherCalendar(organizationId, slug, { revalidate: true });
         if (cancelled) return;
 
         setData(calendarCache.get(key));

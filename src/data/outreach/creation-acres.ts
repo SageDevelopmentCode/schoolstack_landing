@@ -65,6 +65,26 @@ export const creationAcresOutreach: OutreachPlan = {
     token: "0HHKqSRrnJ4Q3syL677ZvA",
     preparedOn: "2026-12-01",
     summary: "We read 36 pages of creationacres.com on Dec 1, 2026, from Admissions and Tuition to the Hybrid program, plus the information request form and both applications.",
+    strengths: [
+      {
+        title: "Scholarship families are welcomed",
+        body: "The site explains the NC Opportunity Scholarship and ESA+ for the microschool and hybrid.",
+        url: "https://www.creationacres.com/admissions/opportunity-scholarship",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Tuition is published for next year",
+        body: "2027–28 full-time tuition is listed by age and days.",
+        url: "https://www.creationacres.com/admissions/tuition-financial-aid",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Every admissions step is listed",
+        body: "From the information request to the decision, families can see what comes next and the deadline.",
+        url: "https://www.creationacres.com/admissions",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 66, url: "https://www.creationacres.com/", checkedOn: "2026-12-01" },
     toolStack: [
       { name: "Playground", usedFor: "Information request form", url: "https://www.creationacres.com/admissions/request-information" },

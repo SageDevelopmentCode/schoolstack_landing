@@ -58,6 +58,26 @@ export const monarchHillsEducationOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read all 14 pages of monarchhills.org and the 2024–25 Parent Handbook on Dec 1, 2026, from Programs and Tuition to the Calendar and Summer Camps.",
+    strengths: [
+      {
+        title: "Outside is the main event",
+        body: "Time outdoors is an integral, plentiful part of every day, not just recess.",
+        url: "https://www.monarchhills.org/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Next year's calendar is posted",
+        body: "2026–2027 dates, Friday off-site days and a Winter Solstice hike.",
+        url: "https://www.monarchhills.org/2026-2027-1",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Smaller groups with Cal Poly interns",
+        body: "Interns work alongside educators so children can go deep on their work.",
+        url: "https://www.monarchhills.org/educators",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "Brightwheel", usedFor: "Waitlist, enrollment forms and contracts", url: "https://www.monarchhills.org/" },
       { name: "Google Doc", usedFor: "Gatherings and events", url: "https://www.monarchhills.org/s/Parent-Handbook-2024-25-2.pdf" },

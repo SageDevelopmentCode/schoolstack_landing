@@ -2,9 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -17,14 +15,12 @@ import type {
 } from '@/lib/parent/parent-friday-branch-types';
 import { applyFridayBranchClassDetailToBundle } from '@/lib/parent/parent-friday-branch-utils';
 import { isParentFridayBranchScheduleLoadEnabled } from '@/lib/parent/parent-features';
-import {
-  createParentPortalCache,
-  resolveParentPortalProviderInit,
-} from '@/lib/parent/parent-portal-cache';
+import { createParentPortalCache } from '@/lib/parent/parent-portal-cache';
 import {
   fetchParentFridayBranchSchedule,
   isFridayBranchParentPortalPausedError,
 } from '@/lib/parent/parent-portal-api';
+import { usePortalResource } from '@/lib/use-portal-resource';
 
 const FRIDAY_BRANCH_PAUSED_MESSAGE = 'Friday Branch signup is paused.';
 
@@ -50,26 +46,6 @@ function cacheKey(organizationId: string, slug: string): string {
   return `${organizationId}:${slug}`;
 }
 
-async function fetchAndCacheParentFridayBranch(
-  organizationId: string,
-  slug: string,
-  options?: { refresh?: boolean },
-): Promise<ParentFridayBranchPageBundle> {
-  const key = cacheKey(organizationId, slug);
-  return fridayBranchCache.fetchAndCache(
-    key,
-    () => fetchParentFridayBranchSchedule(organizationId),
-    options,
-  );
-}
-
-export async function hydrateParentFridayBranchFromDisk(
-  organizationId: string,
-  slug: string,
-): Promise<ParentFridayBranchPageBundle | null> {
-  return fridayBranchCache.hydrateFromDisk(cacheKey(organizationId, slug));
-}
-
 type ParentFridayBranchProviderProps = {
   children: ReactNode;
   organizationId: string;
@@ -77,6 +53,10 @@ type ParentFridayBranchProviderProps = {
   authReady?: boolean;
 };
 
+/**
+ * Friday Branch schedule. Loads with the portal only when Home says the school has Friday
+ * Branch on and signup isn't paused; otherwise it never requests anything.
+ */
 export function ParentFridayBranchProvider({
   children,
   organizationId,
@@ -84,223 +64,115 @@ export function ParentFridayBranchProvider({
   authReady = true,
 }: ParentFridayBranchProviderProps) {
   const { data: homeData, hasLoaded: homeHasLoaded } = useParentHome();
-  const scheduleLoadEnabled = useMemo(
-    () => isParentFridayBranchScheduleLoadEnabled(homeData, homeHasLoaded),
-    [homeData, homeHasLoaded],
-  );
-
+  const scheduleLoadEnabled = isParentFridayBranchScheduleLoadEnabled(homeData, homeHasLoaded);
+  const homePaused = Boolean(homeData?.fridayBranchParentPortalPaused);
   const key = cacheKey(organizationId, slug);
-  const cached = fridayBranchCache.get(key);
 
-  const [bundle, setBundleState] = useState<ParentFridayBranchPageBundle | null>(cached);
-  const [isLoading, setIsLoading] = useState(!cached);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [hasLoaded, setHasLoaded] = useState(Boolean(cached));
-  const fetchPromiseRef = useRef<Promise<void> | null>(null);
+  // Set when the schedule request itself says signup is paused (Home may be older).
+  const [pausedByServer, setPausedByServer] = useState(false);
+
   const reportError = useMemo(
     () => createParentPortalErrorReporter(organizationId),
     [organizationId],
   );
 
-  const setBundle = useCallback((nextBundle: ParentFridayBranchPageBundle) => {
-    setBundleState(nextBundle);
-  }, []);
-
-  const handleLoadFailure = useCallback(
-    (loadError: unknown) => {
+  const resource = usePortalResource({
+    cache: fridayBranchCache,
+    key,
+    fetcher: async () => {
+      const bundle = await fetchParentFridayBranchSchedule(organizationId);
+      setPausedByServer(false);
+      return bundle;
+    },
+    ready: authReady && scheduleLoadEnabled,
+    eager: true,
+    onError: (loadError) => {
       if (isFridayBranchParentPortalPausedError(loadError)) {
-        setBundleState(null);
-        setError(FRIDAY_BRANCH_PAUSED_MESSAGE);
-        return;
+        setPausedByServer(true);
+        return FRIDAY_BRANCH_PAUSED_MESSAGE;
       }
-
       reportError('friday_branch.load', loadError);
-      setError(
-        loadError instanceof Error ? loadError.message : 'Failed to load Friday Branch.',
-      );
+      return loadError instanceof Error ? loadError.message : 'Failed to load Friday Branch.';
     },
-    [reportError],
-  );
+  });
 
-  const load = useCallback(
-    async (options?: { refresh?: boolean }) => {
-      if (!scheduleLoadEnabled) {
-        return;
-      }
-
-      const isRefresh = options?.refresh ?? false;
-
-      if (fetchPromiseRef.current && !isRefresh) {
-        await fetchPromiseRef.current;
-        return;
-      }
-
-      const run = async () => {
-        const hasCachedData = Boolean(fridayBranchCache.get(key));
-        if (isRefresh) {
-          setIsRefreshing(true);
-        } else if (!hasCachedData) {
-          setIsLoading(true);
-        }
-        setError(null);
-
-        try {
-          const nextBundle = await fetchAndCacheParentFridayBranch(organizationId, slug, {
-            refresh: isRefresh,
-          });
-          setBundleState(nextBundle);
-          setHasLoaded(true);
-        } catch (loadError) {
-          handleLoadFailure(loadError);
-        } finally {
-          setIsLoading(false);
-          setIsRefreshing(false);
-          fetchPromiseRef.current = null;
-        }
-      };
-
-      const promise = run();
-      if (!isRefresh) {
-        fetchPromiseRef.current = promise;
-      }
-      await promise;
-    },
-    [handleLoadFailure, key, organizationId, scheduleLoadEnabled, slug],
-  );
-
-  const ensureLoaded = useCallback(() => {
-    if (!scheduleLoadEnabled || hasLoaded || fetchPromiseRef.current) {
-      return;
-    }
-    void load();
-  }, [hasLoaded, load, scheduleLoadEnabled]);
+  const { refresh: refreshResource, mutate, ensureLoaded } = resource;
 
   const refresh = useCallback(async () => {
-    await load({ refresh: true });
-  }, [load]);
+    await refreshResource();
+  }, [refreshResource]);
 
   const applyClassDetailUpdate = useCallback(
     (classId: string, detail: ParentFridayBranchClassDetailBundle) => {
-      setBundleState((current) => {
-        if (!current) return current;
-        return applyFridayBranchClassDetailToBundle(current, classId, detail);
-      });
+      mutate((current) => applyFridayBranchClassDetailToBundle(current, classId, detail));
     },
-    [],
+    [mutate],
   );
 
-  useEffect(() => {
-    if (!authReady) {
-      return;
-    }
+  const setBundle = useCallback(
+    (nextBundle: ParentFridayBranchPageBundle) => {
+      fridayBranchCache.set(key, nextBundle, { keepCachedAt: true });
+    },
+    [key],
+  );
 
+  const state = useMemo(() => {
     if (!scheduleLoadEnabled) {
       if (!homeHasLoaded) {
-        setIsLoading(true);
-        return;
+        // Home decides whether Friday Branch is on; show any cached copy until then.
+        return {
+          bundle: resource.data,
+          isLoading: resource.data == null,
+          isRefreshing: false,
+          error: null,
+          hasLoaded: resource.data != null,
+        };
       }
-
-      setBundleState(null);
-      setHasLoaded(true);
-      setIsLoading(false);
-      setIsRefreshing(false);
-      setError(
-        homeData?.fridayBranchParentPortalPaused ? FRIDAY_BRANCH_PAUSED_MESSAGE : null,
-      );
-      return;
+      return {
+        bundle: null,
+        isLoading: false,
+        isRefreshing: false,
+        error: homePaused ? FRIDAY_BRANCH_PAUSED_MESSAGE : null,
+        hasLoaded: true,
+      };
     }
-
-    let cancelled = false;
-
-    async function init() {
-      const resolved = await resolveParentPortalProviderInit(key, fridayBranchCache, () =>
-        hydrateParentFridayBranchFromDisk(organizationId, slug),
-      );
-      if (cancelled) return;
-
-      if (resolved.data) {
-        setBundleState(resolved.data);
-      }
-      setHasLoaded(resolved.hasLoaded);
-      setIsLoading(resolved.isLoading);
-      setError(null);
-
-      if (!resolved.shouldBackgroundRefresh) {
-        return;
-      }
-
-      if (resolved.data) {
-        setIsRefreshing(true);
-      }
-
-      try {
-        await fetchAndCacheParentFridayBranch(organizationId, slug);
-        if (cancelled) return;
-
-        setBundleState(fridayBranchCache.get(key));
-        setHasLoaded(Boolean(fridayBranchCache.get(key)));
-        setError(null);
-      } catch (loadError) {
-        if (cancelled) {
-          return;
-        }
-        if (isFridayBranchParentPortalPausedError(loadError)) {
-          setBundleState(null);
-          setError(FRIDAY_BRANCH_PAUSED_MESSAGE);
-        } else if (!fridayBranchCache.get(key)) {
-          handleLoadFailure(loadError);
-        } else {
-          reportError('friday_branch.load', loadError);
-        }
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false);
-          setIsRefreshing(false);
-        }
-      }
+    if (pausedByServer) {
+      return {
+        bundle: null,
+        isLoading: false,
+        isRefreshing: resource.isRefreshing,
+        error: FRIDAY_BRANCH_PAUSED_MESSAGE,
+        hasLoaded: resource.hasLoaded,
+      };
     }
-
-    void init();
-
-    return () => {
-      cancelled = true;
+    return {
+      bundle: resource.data,
+      isLoading: resource.isLoading,
+      isRefreshing: resource.isRefreshing,
+      error: resource.error,
+      hasLoaded: resource.hasLoaded,
     };
   }, [
-    authReady,
-    handleLoadFailure,
-    homeData?.fridayBranchParentPortalPaused,
     homeHasLoaded,
-    key,
-    organizationId,
-    reportError,
+    homePaused,
+    pausedByServer,
+    resource.data,
+    resource.error,
+    resource.hasLoaded,
+    resource.isLoading,
+    resource.isRefreshing,
     scheduleLoadEnabled,
-    slug,
   ]);
 
   const value = useMemo(
     () => ({
-      bundle,
-      isLoading,
-      isRefreshing,
-      error,
-      hasLoaded,
+      ...state,
       ensureLoaded,
       refresh,
       applyClassDetailUpdate,
       setBundle,
     }),
-    [
-      applyClassDetailUpdate,
-      bundle,
-      ensureLoaded,
-      error,
-      hasLoaded,
-      isLoading,
-      isRefreshing,
-      refresh,
-      setBundle,
-    ],
+    [applyClassDetailUpdate, ensureLoaded, refresh, setBundle, state],
   );
 
   return (

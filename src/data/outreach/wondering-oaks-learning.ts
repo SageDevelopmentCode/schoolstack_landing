@@ -59,6 +59,26 @@ export const wonderingOaksLearningOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read all 11 pages of wonderingoakslearning.com on Dec 1, 2026, plus the registration form, the tuition sheet, the calendar and the 10-page health forms packet.",
+    strengths: [
+      {
+        title: "Affordable, with generous discounts",
+        body: "Full-time and part-time prices, with 5% off for paying annually and a 30% sibling discount.",
+        url: "https://www.wonderingoakslearning.com/tuition",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Time for deep work",
+        body: "A Morning Work Block built for choice and autonomy, drawing on Reggio Emilia and Montessori.",
+        url: "https://www.wonderingoakslearning.com/about",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Christian's Free Forest School roots",
+        body: "The Staff page shares her balance of academics and life skills.",
+        url: "https://www.wonderingoakslearning.com/staff",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 82, url: "https://www.wonderingoakslearning.com/", checkedOn: "2026-12-01" },
     toolStack: [
       { name: "Google Forms", usedFor: "Student registration", url: "https://www.wonderingoakslearning.com/registration" },

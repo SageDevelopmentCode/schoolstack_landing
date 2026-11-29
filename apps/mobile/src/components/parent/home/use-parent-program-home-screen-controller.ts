@@ -21,13 +21,12 @@ import {
   resolveParentDocumentationMobileRoute,
   resolveParentFeatureAnnouncementMobileRoute,
 } from '@/lib/parent/parent-nav';
-import type { ParentSignupAttentionItem } from '@/lib/parent/parent-classroom-signups-types';
 import {
   buildParentActivityNotificationContext,
   fetchParentActivityNotificationUnreadCount,
 } from '@/lib/parent/fetch-activity-notifications';
+import { useParentSignupAttentionItems } from '@/lib/parent/use-parent-signup-attention-items';
 import {
-  fetchParentSignupAttentionItems,
   type ResolvedParentFeatureAnnouncement,
   type ResolvedParentOnboardingItem,
 } from '@/lib/parent/parent-portal-api';
@@ -49,9 +48,7 @@ export function useParentProgramHomeScreenController(
   const { data, isLoading, isRefreshing, error, refresh, ensureLoaded } = useParentProgramHome();
   const { reportError } = useMobileErrorReporter(data?.organizationId);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
-  const [signupAttentionItems, setSignupAttentionItems] = useState<ParentSignupAttentionItem[]>(
-    [],
-  );
+  const signupAttentionItems = useParentSignupAttentionItems(data?.organizationId, reportError);
   const { onUnresolvedNavigation } = options;
 
   useEffect(() => {
@@ -93,25 +90,6 @@ export function useParentProgramHomeScreenController(
       void loadNotificationUnreadCount();
     }, [loadNotificationUnreadCount]),
   );
-
-  useEffect(() => {
-    if (!data?.organizationId) return;
-
-    let cancelled = false;
-    void fetchParentSignupAttentionItems(data.organizationId)
-      .then((items) => {
-        if (!cancelled) {
-          setSignupAttentionItems(items);
-        }
-      })
-      .catch((err) => {
-        reportError('parent.signup_attention.fetch_failed', err);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [data?.organizationId, reportError]);
 
   if (isLoading && !data) {
     return { status: 'loading', data: null, error, refresh };

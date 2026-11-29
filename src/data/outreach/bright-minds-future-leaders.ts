@@ -54,6 +54,26 @@ export const brightMindsFutureLeadersOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 28 pages of brightmindsfutureleaders.com on Nov 23, 2026, plus the tour, application and parent packet pages.",
+    strengths: [
+      {
+        title: "Families can book a tour online",
+        body: "The FAQ says tours can be booked online or by phone, before or after school.",
+        url: "https://brightmindsfutureleaders.com/faq",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Flexible ways to pay",
+        body: "Yearly, monthly over 12 months or biweekly payments are all offered.",
+        url: "https://brightmindsfutureleaders.com/faq",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Angela's story builds trust",
+        body: "Her 30+ years of teaching and roots in New Caney are on the About page.",
+        url: "https://brightmindsfutureleaders.com/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 65, url: "https://brightmindsfutureleaders.com/", checkedOn: "2026-11-23" },
     observations: [
       {

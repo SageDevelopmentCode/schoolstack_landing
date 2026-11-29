@@ -1,29 +1,19 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
 
+import { useIsParentTabFeature } from '@/contexts/parent-portal-context';
 import {
   fetchParentBillingData,
   type ParentBillingData,
 } from '@/lib/parent/parent-portal-api';
 import type { ParentFormDetail } from '@/lib/parent/parent-forms-documents-types';
 import { classifyParentFormListStatus } from '@/lib/parent/parent-forms-documents-utils';
-import {
-  createParentPortalCache,
-  resolveParentPortalProviderInit,
-} from '@/lib/parent/parent-portal-cache';
+import { createParentPortalCache } from '@/lib/parent/parent-portal-cache';
 import {
   parentBillingCacheKey,
   type ParentBillingCacheScope,
 } from '@/lib/parent/parent-billing-cache-key';
 import { createParentPortalErrorReporter } from '@/lib/mobile-error-reporter';
+import { usePortalResource } from '@/lib/use-portal-resource';
 
 type ParentBillingContextValue = {
   data: ParentBillingData | null;
@@ -57,20 +47,6 @@ const ParentBillingContext = createContext<ParentBillingContextValue | null>(nul
 
 const billingCache = createParentPortalCache<ParentBillingData>('parent_billing:');
 
-function fetchAndCacheParentBilling(
-  organizationId: string,
-  slug: string,
-  cacheScope: ParentBillingCacheScope | undefined,
-  options?: { refresh?: boolean },
-): Promise<ParentBillingData> {
-  const key = parentBillingCacheKey(organizationId, slug, cacheScope);
-  return billingCache.fetchAndCache(
-    key,
-    () => fetchParentBillingData(organizationId, slug),
-    options,
-  );
-}
-
 export function prefetchParentBilling(
   organizationId: string,
   slug: string,
@@ -78,16 +54,6 @@ export function prefetchParentBilling(
 ): Promise<void> {
   const key = parentBillingCacheKey(organizationId, slug, cacheScope);
   return billingCache.prefetch(key, () => fetchParentBillingData(organizationId, slug));
-}
-
-export async function hydrateParentBillingFromDisk(
-  organizationId: string,
-  slug: string,
-  cacheScope?: ParentBillingCacheScope,
-): Promise<ParentBillingData | null> {
-  return billingCache.hydrateFromDisk(
-    parentBillingCacheKey(organizationId, slug, cacheScope),
-  );
 }
 
 type ParentBillingProviderProps = {
@@ -105,147 +71,55 @@ export function ParentBillingProvider({
   authReady = true,
   billingCacheScope,
 }: ParentBillingProviderProps) {
-  const key = parentBillingCacheKey(organizationId, slug, billingCacheScope);
-  const cached = billingCache.get(key);
-
-  const [data, setData] = useState<ParentBillingData | null>(cached);
-  const [isLoading, setIsLoading] = useState(!cached);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [hasLoaded, setHasLoaded] = useState(Boolean(cached));
-  const fetchPromiseRef = useRef<Promise<ParentBillingData | null> | null>(null);
   const reportError = useMemo(
     () => createParentPortalErrorReporter(organizationId),
     [organizationId],
   );
+  const isTab = useIsParentTabFeature('billing');
 
-  const load = useCallback(
-    async (options?: { refresh?: boolean }): Promise<ParentBillingData | null> => {
-      const isRefresh = options?.refresh ?? false;
-
-      if (fetchPromiseRef.current && !isRefresh) {
-        return fetchPromiseRef.current;
-      }
-
-      const run = async (): Promise<ParentBillingData | null> => {
-        const hasCachedData = Boolean(billingCache.get(key) ?? data);
-        if (isRefresh) {
-          setIsRefreshing(true);
-        } else if (!hasCachedData) {
-          setIsLoading(true);
-        }
-        setError(null);
-
-        try {
-          const nextData = await fetchAndCacheParentBilling(
-            organizationId,
-            slug,
-            billingCacheScope,
-            {
-              refresh: isRefresh,
-            },
-          );
-          setData(nextData);
-          setHasLoaded(true);
-          return nextData;
-        } catch (loadError) {
-          reportError('parent_billing_load', loadError);
-          setError(loadError instanceof Error ? loadError.message : 'Failed to load billing.');
-          return null;
-        } finally {
-          setIsLoading(false);
-          setIsRefreshing(false);
-          fetchPromiseRef.current = null;
-        }
-      };
-
-      const promise = run();
-      if (!isRefresh) {
-        fetchPromiseRef.current = promise;
-      }
-      return promise;
+  const resource = usePortalResource({
+    cache: billingCache,
+    key: parentBillingCacheKey(organizationId, slug, billingCacheScope),
+    fetcher: () => fetchParentBillingData(organizationId, slug),
+    ready: authReady,
+    // Schools without Billing never request it; it still loads if its screen opens.
+    eager: isTab,
+    onError: (loadError) => {
+      reportError('parent_billing_load', loadError);
+      return loadError instanceof Error ? loadError.message : 'Failed to load billing.';
     },
-    [billingCacheScope, data, key, organizationId, reportError, slug],
+  });
+
+  const { mutate, refresh: refreshResource } = resource;
+  const refresh = useCallback(() => refreshResource(), [refreshResource]);
+  const applySignedAgreement = useCallback(
+    (detail: ParentFormDetail) => {
+      mutate((current) => patchParentBillingAfterAgreementSigned(current, detail));
+    },
+    [mutate],
   );
-
-  const ensureLoaded = useCallback(() => {
-    if (hasLoaded || fetchPromiseRef.current) return;
-    void load();
-  }, [hasLoaded, load]);
-
-  const refresh = useCallback(() => load({ refresh: true }), [load]);
-
-  const applySignedAgreement = useCallback((detail: ParentFormDetail) => {
-    setData((current) =>
-      current ? patchParentBillingAfterAgreementSigned(current, detail) : current,
-    );
-  }, []);
-
-  useEffect(() => {
-    if (!authReady) {
-      return;
-    }
-
-    let cancelled = false;
-
-    async function init() {
-      const resolved = await resolveParentPortalProviderInit(key, billingCache, () =>
-        hydrateParentBillingFromDisk(organizationId, slug, billingCacheScope),
-      );
-      if (cancelled) return;
-
-      setData(resolved.data);
-      setHasLoaded(resolved.hasLoaded);
-      setIsLoading(resolved.isLoading);
-      setError(null);
-
-      if (!resolved.shouldBackgroundRefresh) {
-        return;
-      }
-
-      if (resolved.data) {
-        setIsRefreshing(true);
-      }
-
-      try {
-        await fetchAndCacheParentBilling(organizationId, slug, billingCacheScope);
-        if (cancelled) return;
-
-        setData(billingCache.get(key));
-        setHasLoaded(Boolean(billingCache.get(key)));
-        setError(null);
-      } catch (loadError) {
-        reportError('parent_billing_load', loadError);
-        if (!cancelled && !billingCache.get(key)) {
-          setError(loadError instanceof Error ? loadError.message : 'Failed to load billing.');
-        }
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false);
-          setIsRefreshing(false);
-        }
-      }
-    }
-
-    void init();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [authReady, billingCacheScope, key, organizationId, reportError, slug]);
 
   const value = useMemo(
     () => ({
-      data,
-      isLoading,
-      isRefreshing,
-      error,
-      hasLoaded,
-      ensureLoaded,
+      data: resource.data,
+      isLoading: resource.isLoading,
+      isRefreshing: resource.isRefreshing,
+      error: resource.error,
+      hasLoaded: resource.hasLoaded,
+      ensureLoaded: resource.ensureLoaded,
       refresh,
       applySignedAgreement,
     }),
-    [applySignedAgreement, data, ensureLoaded, error, hasLoaded, isLoading, isRefreshing, refresh],
+    [
+      applySignedAgreement,
+      refresh,
+      resource.data,
+      resource.ensureLoaded,
+      resource.error,
+      resource.hasLoaded,
+      resource.isLoading,
+      resource.isRefreshing,
+    ],
   );
 
   return (

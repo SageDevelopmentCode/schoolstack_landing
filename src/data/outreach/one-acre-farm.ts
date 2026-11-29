@@ -59,6 +59,26 @@ export const oneAcreFarmOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read 19 pages of oneacrefarmtx.com on Dec 1, 2026, plus both Farm School pages, the tour application and the activity sign-ups.",
+    strengths: [
+      {
+        title: "Decades on the farm",
+        body: "Established in 1998, with educational workshops since 1999.",
+        url: "https://oneacrefarmtx.com/about-us.html",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Certified in the Horse Boy Method",
+        body: "Since 2016, One Acre Farm has been certified to train and provide the Horse Boy and Movement Methods.",
+        url: "https://oneacrefarmtx.com/about-us.html",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Catherine's background builds trust",
+        body: "A certified Texas teacher who co-founded the Strides autism program.",
+        url: "https://oneacrefarmtx.com/about-us.html",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 58, url: "https://oneacrefarmtx.com/", checkedOn: "2026-12-01" },
     toolStack: [
       { name: "Canva websites", usedFor: "Farm School tuition and enrollment steps", url: "https://oneacrefarmtx.my.canva.site/elementaryfarmschool" },

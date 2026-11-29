@@ -63,6 +63,26 @@ export const wildHeartsAdventureOutreach: OutreachPlan = {
     token: "VZhnWICb5flDSfQaDeziCQ",
     preparedOn: "2026-12-01",
     summary: "We read 60 pages of wildheartsadventure.co on Dec 1, 2026, including every enrollment and release form.",
+    strengths: [
+      {
+        title: "Affordable monthly tuition",
+        body: "$350 a month for the two-day program, or $200 for one day.",
+        url: "https://wildheartsadventure.co/product/application/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Charter families are welcome",
+        body: "Wild Hearts accepts charter enrichment funds for tuition.",
+        url: "https://wildheartsadventure.co/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Hands-on projects kids love",
+        body: "Woodworking, cooking, mechanics and homesteading.",
+        url: "https://wildheartsadventure.co/about/",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "Shop checkout", usedFor: "Application fee, classes and other payments", url: "https://wildheartsadventure.co/product/application/" },
       { name: "Monthly invoices", usedFor: "Tuition, September to May", url: "https://wildheartsadventure.co/enrollment-form/" },

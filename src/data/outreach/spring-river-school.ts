@@ -60,6 +60,26 @@ export const springRiverSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read 60 pages of springriverschool.org on Dec 1, 2026, from Admissions and Tuition & Fees to the camp, enrichment and Open House pages.",
+    strengths: [
+      {
+        title: "Summer camp with family discounts",
+        body: "Weekly camp prices with lower rates for enrolled families and a sibling discount.",
+        url: "https://www.springriverschool.org/summercamp2026",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Step Up families are welcome",
+        body: "Spring River is a Step Up For Students direct provider.",
+        url: "https://www.springriverschool.org/tuitionandfees2026-27",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "A decade of growing together",
+        body: "From a circle of friends in local parks in 2014 to over 180 students.",
+        url: "https://www.springriverschool.org/about-spring-river",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "FACTS", usedFor: "Inquiry, application, fees and tuition payments", url: "https://www.springriverschool.org/copy-of-admissions-process" },
       { name: "Wix Bookings", usedFor: "School tour booking", url: "https://www.springriverschool.org/booking-calendar/school-tour" },
