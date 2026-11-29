@@ -62,6 +62,26 @@ export const invictusLeanderOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 46 pages of invictusleander.org on Nov 23, 2026, plus the audition form and the Google Sites parent portal.",
+    strengths: [
+      {
+        title: "Tuition is laid out month by month",
+        body: "$14,685, paid monthly September to July, with the fees listed.",
+        url: "https://www.invictusleander.org/tuition",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Families can book tours and calls online",
+        body: "Tours and calls are booked on a calendar.",
+        url: "https://www.invictusleander.org/apply",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Sarah's Acton story",
+        body: "The About page shares how watching her nephew flourish at Acton led her to start Invictus.",
+        url: "https://www.invictusleander.org/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 65, url: "https://www.invictusleander.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

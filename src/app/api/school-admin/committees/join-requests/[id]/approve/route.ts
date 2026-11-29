@@ -8,6 +8,7 @@ import {
   SchoolAdminAuthError,
 } from "@/lib/school-admin/access";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
+import { loadOrganizationIdentity } from "@/lib/school-admin/org-owned-records";
 import { createAdminClient } from "@/utils/supabase/admin";
 
 const ROUTE = "/api/school-admin/committees/join-requests/[id]/approve";
@@ -38,9 +39,18 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   const organizationId = body.organizationId?.trim() ?? "";
-  const schoolSlug = body.schoolSlug?.trim() ?? "";
 
-  if (!organizationId || !schoolSlug || !requestId) {
+  const COMMITTEE_ROLES: CommitteeRole[] = ["member", "lead", "faculty_liaison", "admin"];
+  if (body.memberRole !== undefined && !COMMITTEE_ROLES.includes(body.memberRole)) {
+    return apiError(ROUTE, {
+      request,
+      status: 400,
+      error: "Invalid memberRole.",
+      code: "invalid_request",
+    });
+  }
+
+  if (!organizationId || !requestId) {
     return apiError(ROUTE, {
       request,
       status: 400,
@@ -53,6 +63,8 @@ export async function POST(request: Request, context: RouteContext) {
     const user = await requireSchoolAdminUser(supabase, organizationId, request);
     const profile = getSchoolAdminUserProfile(user);
     const admin = createAdminClient();
+    // The slug goes into the member's notification link: use the stored value.
+    const { slug: schoolSlug } = await loadOrganizationIdentity(admin, organizationId);
 
     const joinRequest = await approveCommitteeJoinRequest(admin, {
       requestId,

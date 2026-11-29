@@ -15,6 +15,7 @@ import type { ParentCommitteesData } from '@/lib/parent/parent-committees-types'
 import {
   createTeacherPortalCache,
   resolveTeacherPortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/teacher/teacher-portal-cache';
 import {
   fetchTeacherCommitteesBrowse,
@@ -32,7 +33,7 @@ function cacheKey(organizationId: string, slug: string): string {
 async function fetchAndCacheTeacherCommittees(
   organizationId: string,
   slug: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<ParentCommitteesData> {
   const key = cacheKey(organizationId, slug);
   return committeesCache.fetchAndCache(
@@ -166,7 +167,7 @@ export function TeacherCommitteesProvider({
       }
 
       try {
-        await fetchAndCacheTeacherCommittees(organizationId, slug);
+        await fetchAndCacheTeacherCommittees(organizationId, slug, { revalidate: true });
         if (cancelled) return;
 
         applyData(committeesCache.get(key));

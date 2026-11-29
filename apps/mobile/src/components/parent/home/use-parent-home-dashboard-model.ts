@@ -12,6 +12,7 @@ import {
   resolveFridayBranchSettingsFromHome,
 } from '@/lib/parent/parent-features';
 import type { ResolvedParentOnboardingItem } from '@/lib/parent/parent-portal-api';
+import { useUnreadNewForYou } from '@/lib/parent/parent-content-reads';
 
 export type ParentHomeGreeting = {
   prefix: 'Good morning' | 'Good afternoon' | 'Good evening';
@@ -96,6 +97,13 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
   const bulletinEnabled = data.bulletinEnabled ?? false;
   const bulletinPosts = useMemo(() => data.bulletinPosts ?? [], [data.bulletinPosts]);
   const messagesEnabled = isParentFeatureEnabled(data.features, 'messages');
+  // "New for you": unread bulletin posts and newsletters (minus anything opened this session).
+  const newForYouItems = useUnreadNewForYou(data.newForYou);
+  const unreadBulletinIds = useMemo(
+    () =>
+      new Set(newForYouItems.filter((item) => item.kind === 'bulletin').map((item) => item.id)),
+    [newForYouItems],
+  );
   const showCoopSchoolUpdates = coopModeEnabled && !bulletinEnabled && messagesEnabled;
   const fridayBranchEnabled =
     isParentHomeFridayBranchEnabled(data.features, resolveFridayBranchSettingsFromHome(data)) &&
@@ -182,6 +190,8 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
     formAttentionItems,
     bulletinEnabled,
     bulletinPosts,
+    newForYouItems,
+    unreadBulletinIds,
     messagesEnabled,
     showCoopSchoolUpdates,
     fridayBranchEnabled,

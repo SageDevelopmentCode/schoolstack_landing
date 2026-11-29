@@ -16,6 +16,17 @@ export async function loadAttendancePickupContacts(
   studentId: string,
   familyId: string,
 ): Promise<AttendancePickupContact[]> {
+  // The ids come from the request: only answer for a student of this school in this family.
+  const { data: student, error: studentError } = await admin
+    .from("students")
+    .select("id")
+    .eq("id", studentId)
+    .eq("organization_id", organizationId)
+    .eq("family_id", familyId)
+    .maybeSingle();
+  if (studentError) throw studentError;
+  if (!student) return [];
+
   const [guardians, authorizedContacts] = await Promise.all([
     listFamilyGuardians(admin, familyId),
     loadStudentAuthorizedPickupContacts(admin, organizationId, studentId),

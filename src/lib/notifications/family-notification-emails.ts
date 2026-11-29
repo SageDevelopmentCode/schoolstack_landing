@@ -44,15 +44,23 @@ async function loadLinkedAuthEmails(
   return authEmails;
 }
 
+/**
+ * Pass `organizationId` whenever `familyId` came from a request rather than a trusted row:
+ * a family from another school then yields no recipients.
+ */
 export async function loadFamilyNotificationEmails(
   admin: SupabaseClient,
   familyId: string,
+  options: { organizationId?: string } = {},
 ): Promise<string[]> {
-  const { data: family, error: familyError } = await admin
+  let familyQuery = admin
     .from("families")
     .select("notification_emails, primary_email")
-    .eq("id", familyId)
-    .maybeSingle();
+    .eq("id", familyId);
+  if (options.organizationId) {
+    familyQuery = familyQuery.eq("organization_id", options.organizationId);
+  }
+  const { data: family, error: familyError } = await familyQuery.maybeSingle();
 
   if (familyError) throw familyError;
   if (!family) return [];

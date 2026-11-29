@@ -164,7 +164,7 @@ export function SchoolAdminCommitteesProvider({
       }
 
       try {
-        const nextData = await committeesCache.fetchAndCache(key, () =>
+        const nextData = await committeesCache.revalidate(key, () =>
           fetchCommitteesData(organizationId),
         );
         if (cancelled) return;

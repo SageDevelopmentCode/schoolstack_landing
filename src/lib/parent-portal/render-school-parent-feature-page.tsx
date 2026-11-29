@@ -68,6 +68,10 @@ import {
   loadParentNewsletterDetailBundle,
   loadParentNewslettersListBundle,
 } from "@/lib/parent-portal/newsletters/load-parent-newsletters";
+import {
+  loadUnreadNewsletterEditionIds,
+  markParentContentRead,
+} from "@/lib/parent-portal/parent-new-for-you";
 import { loadStudentHealthProfilesForStudents } from "@/lib/student-health/load-student-health-profile";
 import { listProgramCoopCurriculumDiscussionMessages } from "@/lib/admissions/program-coop-curriculum-discussion";
 import {
@@ -80,7 +84,9 @@ import {
 } from "@/lib/admissions/program-coop-family-assignments";
 import { listProgramCoopSupplyList } from "@/lib/admissions/program-coop-supply-list-storage";
 import { listProgramCoopTeachingSchedule } from "@/lib/admissions/program-coop-teaching-schedule-storage";
+import { messageFromCause } from "@/lib/api/error-serialization";
 import { getGuardianIdForUser } from "@/lib/messages/messages";
+import { reportOperationalError } from "@/lib/operational-errors";
 import { createAdminClient } from "@/utils/supabase/admin";
 import ParentPhotosPage from "@/components/school-parent/photos/ParentPhotosPage";
 import { isSchoolGalleryEnabled } from "@/lib/school-gallery/gallery-enabled";
@@ -325,6 +331,7 @@ export async function renderSchoolParentFeaturePage(
           programSlug={context.programSlug}
           parentNavBasePath={parentNavBasePath}
           fridayBranchSettings={org.fridayBranchSettings}
+          userId={user.id}
         >
           <Suspense fallback={null}>
             <ParentHomeContentLoader
@@ -338,6 +345,7 @@ export async function renderSchoolParentFeaturePage(
               bulletinEnabled={bulletinEnabled}
               programSlug={context.programSlug}
               parentNavBasePath={parentNavBasePath}
+              userId={user.id}
             />
           </Suspense>
         </ParentHomePageShell>
@@ -490,6 +498,52 @@ export async function renderSchoolParentFeaturePage(
       );
     }
 
+    // Opening an edition clears it from the Home "New for you" strip; the rest get a "New" tag.
+    if (editionParam && detailBundle) {
+      await markParentContentRead(admin, {
+        userId: user.id,
+        organizationId: org.id,
+        contentType: "newsletter_edition",
+        contentId: detailBundle.edition.id,
+      }).catch(async (error: unknown) => {
+        await reportOperationalError({
+          supabase: admin,
+          surface: "parent_portal",
+          organizationId: org.id,
+          organizationName: org.name,
+          organizationSlug: context.slug,
+          operation: "parent_newsletter_mark_read",
+          error:
+            messageFromCause(error) ??
+            "Failed to mark newsletter edition as read.",
+          entityType: "newsletter_edition",
+          entityId: detailBundle.edition.id,
+          actor: { type: "parent", userId: user.id },
+          cause: error,
+        }).catch(() => undefined);
+      });
+    }
+    const newEditionIds = await loadUnreadNewsletterEditionIds(admin, {
+      userId: user.id,
+      organizationId: org.id,
+      editions: initialList.editions,
+    }).catch(async (error: unknown) => {
+      await reportOperationalError({
+        supabase: admin,
+        surface: "parent_portal",
+        organizationId: org.id,
+        organizationName: org.name,
+        organizationSlug: context.slug,
+        operation: "parent_newsletter_unread_ids",
+        error:
+          messageFromCause(error) ??
+          "Failed to load unread newsletter editions.",
+        actor: { type: "parent", userId: user.id },
+        cause: error,
+      }).catch(() => undefined);
+      return [] as string[];
+    });
+
     return (
       <SchoolParentPageShell title={pageName}>
         <ParentNewslettersPage
@@ -503,6 +557,7 @@ export async function renderSchoolParentFeaturePage(
           initialList={initialList}
           detailBundle={detailBundle}
           branding={org.branding}
+          newEditionIds={newEditionIds}
         />
       </SchoolParentPageShell>
     );

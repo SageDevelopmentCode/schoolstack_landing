@@ -67,6 +67,26 @@ export const peninsularPrepOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 17 pages of peninsularprep.com on Nov 23, 2026, plus the inquiry form, the Homeroom camp and enrichment pages and every linked policy file.",
+    strengths: [
+      {
+        title: "Tuition and fees are listed",
+        body: "K–5 and 6–8 tuition, fees and 10 monthly installments.",
+        url: "https://www.peninsularprep.com/tuition-fees",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Scholarships are welcomed",
+        body: "EO, UA and PEP are all accepted, with EO as direct pay.",
+        url: "https://www.peninsularprep.com/faqs",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Admissions dates are clear",
+        body: "Application deadline and notification timing for 2027–28 are on the Apply page.",
+        url: "https://www.peninsularprep.com/apply",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 68, url: "https://www.peninsularprep.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

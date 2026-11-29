@@ -58,6 +58,26 @@ export const praxisEliteSportsAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 11 pages of praxiselite.com on Nov 23, 2026, plus both Omella application forms and the contact form.",
+    strengths: [
+      {
+        title: "Prices and deadlines are clear",
+        body: "Both programs, the deposit and every 2027–28 enrollment date are on one page.",
+        url: "https://www.praxiselite.com/pricing",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A day built for athletes",
+        body: "Two academic and two athletic periods every day, plus an 8th+ GAP year.",
+        url: "https://www.praxiselite.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Coaching families recognize",
+        body: "Nick Barnett's 11 NFL seasons and CIF title are on the About page.",
+        url: "https://www.praxiselite.com/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 61, url: "https://www.praxiselite.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

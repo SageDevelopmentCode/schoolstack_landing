@@ -18,7 +18,9 @@ export const mudkitchenDemoContact = {
     namePlaceholder: "Your name",
     emailLabel: "Your email",
     emailPlaceholder: "you@school.com",
-    contactHint: "Enter your name and email above to confirm a time slot.",
+    schoolLabel: "Your school",
+    schoolPlaceholder: "School name",
+    contactHint: "Enter your name, email and school above to confirm a time slot.",
     successTitle: "You're booked.",
     successMessage:
       "We'll see you on {date} at {time} Central (CT). We'll email your meeting link 24 hours before.",

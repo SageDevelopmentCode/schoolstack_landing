@@ -60,6 +60,26 @@ export const actonAcademyPittsburghOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read more than 40 pages of actonacademypittsburgh.com on Nov 22, 2026, from the Information Kit and FAQs to the application and enrollment-fee pages, plus the inquiry form.",
+    strengths: [
+      {
+        title: "The path in is laid out in five steps",
+        body: "From the first call to the enrollment decision, families can see every step, and the call books right on the page.",
+        url: "https://actonacademypittsburgh.com/application",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Tuition and scholarships are on the FAQ",
+        body: "Families see $11,500 a year and that scholarships can take up to $6,000 off before they reach out.",
+        url: "https://actonacademypittsburgh.com/faqs",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Real apprenticeships in Middle School",
+        body: "Learners spend one to three weeks inside a local business, which is something parents can picture and get excited about.",
+        url: "https://actonacademypittsburgh.com/acton-business-fair-partner",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 48, url: "https://actonacademypittsburgh.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "HighLevel form", usedFor: "Tell Us About Your Family inquiry", url: "https://actonacademypittsburgh.com/faqs" },

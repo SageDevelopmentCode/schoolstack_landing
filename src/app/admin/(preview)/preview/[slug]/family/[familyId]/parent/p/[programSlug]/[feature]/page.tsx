@@ -55,6 +55,7 @@ import ParentNewslettersPage from "@/components/school-parent/newsletters/Parent
 import { loadParentAttendanceEligibleChildren } from "@/lib/parent-portal/attendance/load-parent-attendance-page-data";
 import { loadParentAttendancePreviewHistory } from "@/lib/parent-portal/attendance/load-parent-attendance-preview-data";
 import { loadParentFridayBranchPageBundle } from "@/lib/parent-portal/friday-branch/load-parent-friday-branch";
+import { loadPreviewGuardianUnreadNewsletterEditionIds } from "@/lib/parent-portal/load-parent-portal-home-preview-api-payload";
 import {
   loadParentNewsletterDetailBundle,
   loadParentNewslettersListBundle,
@@ -226,6 +227,7 @@ export default async function FamilyPreviewProgramParentFeaturePage({
               programId={programContext.programId}
               coopModeEnabled={programContext.coopMode}
               fridayBranchSettings={org.fridayBranchSettings}
+              bulletinEnabled={bulletinEnabled}
             />
           </Suspense>
         </ParentHomePageShell>
@@ -556,6 +558,13 @@ export default async function FamilyPreviewProgramParentFeaturePage({
       );
     }
 
+    const newEditionIds = await loadPreviewGuardianUnreadNewsletterEditionIds({
+      admin,
+      organizationId: org.id,
+      familyId,
+      editions: initialList.editions,
+    });
+
     return (
       <SchoolParentPageShell title={pageName}>
         <ParentNewslettersPage
@@ -571,6 +580,7 @@ export default async function FamilyPreviewProgramParentFeaturePage({
           detailBundle={detailBundle}
           branding={org.branding}
           previewMode
+          newEditionIds={newEditionIds}
         />
       </SchoolParentPageShell>
     );

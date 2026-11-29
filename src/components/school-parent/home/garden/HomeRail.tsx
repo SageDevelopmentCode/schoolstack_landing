@@ -6,6 +6,7 @@ import PortalHomeSchoolBulletinLauncher from "@/components/portal-home/PortalHom
 import { DateStamp, GCard, GIcon, QuickLinks, SPRINGY, G_FOCUS, eventWhen, gBtnButterSm } from "@/components/school-parent/garden/ui";
 import type { ParentHomePageProps } from "../parent-home-types";
 import type { ParentHomeModel } from "../useParentHomeModel";
+import { NewDot, NewPill } from "./HomeNewForYou";
 
 /*
  * Home right rail: upcoming events (the page's one dark card, as tickets),
@@ -45,21 +46,45 @@ export function HomeEventsCard({ model, props }: { model: ParentHomeModel; props
 
 const NOTE_ROW = `group relative flex w-full items-center gap-3.5 rounded-[14px] p-4 pt-5 text-left shadow-[0_10px_20px_-14px_rgba(43,36,29,0.55)] hover:-translate-y-0.5 ${SPRINGY} ${G_FOCUS}`;
 
-export function HomeBulletinTile({ model, props }: { model: ParentHomeModel; props: ParentHomePageProps }) {
+export function HomeBulletinTile({
+  model,
+  props,
+  unreadPostCount = 0,
+  openPostId,
+  onOpenPostIdChange,
+  onPostOpened,
+}: {
+  model: ParentHomeModel;
+  props: ParentHomePageProps;
+  /** Posts the parent has not opened yet: red dot + "N new". */
+  unreadPostCount?: number;
+  openPostId?: string | null;
+  onOpenPostIdChange?: (postId: string | null) => void;
+  onPostOpened?: (postId: string) => void;
+}) {
   const posts = props.bulletinPosts ?? [];
   return (
     <PortalHomeSchoolBulletinLauncher
       theme={model.theme}
       bulletinEnabled={props.bulletinEnabled ?? false}
       bulletinPosts={posts}
+      openPostId={openPostId}
+      onOpenPostIdChange={onOpenPostIdChange}
+      onPostOpened={onPostOpened ? (post) => onPostOpened(post.id) : undefined}
       renderTrigger={(open) => (
         <button type="button" onClick={open} className={`${NOTE_ROW} bg-[var(--sf-butter)]`}>
           <span aria-hidden="true" className="absolute left-1/2 top-0 h-3.5 w-12 -translate-x-1/2 -translate-y-1/2 -rotate-2 rounded-sm bg-white/75" />
-          <GIcon size="sm">
-            <Megaphone />
-          </GIcon>
+          <span className="relative">
+            <GIcon size="sm">
+              <Megaphone />
+            </GIcon>
+            {unreadPostCount > 0 ? <NewDot /> : null}
+          </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-extrabold text-[var(--sf-ink)]">School Bulletin</span>
+            <span className="flex items-center gap-2 text-[15px] font-extrabold text-[var(--sf-ink)]">
+              School Bulletin
+              {unreadPostCount > 0 ? <NewPill>{unreadPostCount} new</NewPill> : null}
+            </span>
             {posts[0] ? <span className="block truncate text-[13px] font-semibold text-[var(--sf-ink)]/65">{posts[0].title}</span> : null}
           </span>
           <ChevronRight className="h-4 w-4 text-[var(--sf-ink)]/60 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />

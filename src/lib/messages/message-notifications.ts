@@ -95,14 +95,80 @@ export async function resolveThreadRecipients(
     }
   };
 
-  for (const participant of participants ?? []) {
-    if (participant.participant_kind === "guardian" && participant.guardian_id) {
-      const { data: guardian } = await admin
-        .from("guardians")
-        .select("user_id, email, family_id")
-        .eq("id", participant.guardian_id)
-        .maybeSingle();
+  // One query per participant kind (not per participant), always scoped to this school.
+  const participantRows = participants ?? [];
+  const guardianIds = [
+    ...new Set(
+      participantRows
+        .filter((row) => row.participant_kind === "guardian" && row.guardian_id)
+        .map((row) => String(row.guardian_id)),
+    ),
+  ];
+  const familyIds = [
+    ...new Set(
+      participantRows
+        .filter((row) => row.participant_kind === "family" && row.family_id)
+        .map((row) => String(row.family_id)),
+    ),
+  ];
+  const staffMemberIds = [
+    ...new Set(
+      participantRows
+        .filter((row) => row.participant_kind === "staff_member" && row.staff_member_id)
+        .map((row) => String(row.staff_member_id)),
+    ),
+  ];
 
+  const [guardianResult, familyGuardianResult, staffResult] = await Promise.all([
+    guardianIds.length > 0
+      ? admin
+          .from("guardians")
+          .select("id, user_id, email, family_id")
+          .eq("organization_id", organizationId)
+          .in("id", guardianIds)
+      : Promise.resolve({ data: [], error: null }),
+    familyIds.length > 0
+      ? admin
+          .from("guardians")
+          .select("user_id, email, family_id")
+          .eq("organization_id", organizationId)
+          .in("family_id", familyIds)
+      : Promise.resolve({ data: [], error: null }),
+    staffMemberIds.length > 0
+      ? admin
+          .from("staff_members")
+          .select("id, user_id, email")
+          .eq("organization_id", organizationId)
+          .in("id", staffMemberIds)
+      : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (guardianResult.error) throw new Error(guardianResult.error.message);
+  if (familyGuardianResult.error) throw new Error(familyGuardianResult.error.message);
+  if (staffResult.error) throw new Error(staffResult.error.message);
+
+  type ContactRow = {
+    id?: unknown;
+    user_id: unknown;
+    email: unknown;
+    family_id?: unknown;
+  };
+  const guardiansById = new Map(
+    ((guardianResult.data ?? []) as ContactRow[]).map((row) => [String(row.id), row]),
+  );
+  const guardiansByFamily = new Map<string, ContactRow[]>();
+  for (const row of (familyGuardianResult.data ?? []) as ContactRow[]) {
+    const familyId = String(row.family_id);
+    const list = guardiansByFamily.get(familyId) ?? [];
+    list.push(row);
+    guardiansByFamily.set(familyId, list);
+  }
+  const staffById = new Map(
+    ((staffResult.data ?? []) as ContactRow[]).map((row) => [String(row.id), row]),
+  );
+
+  for (const participant of participantRows) {
+    if (participant.participant_kind === "guardian" && participant.guardian_id) {
+      const guardian = guardiansById.get(String(participant.guardian_id));
       addRecipient(
         guardian?.user_id ? String(guardian.user_id) : null,
         typeof guardian?.email === "string" ? guardian.email : null,
@@ -112,13 +178,7 @@ export async function resolveThreadRecipients(
     }
 
     if (participant.participant_kind === "family" && participant.family_id) {
-      const { data: guardians } = await admin
-        .from("guardians")
-        .select("user_id, email")
-        .eq("family_id", participant.family_id)
-        .eq("organization_id", organizationId);
-
-      for (const guardian of guardians ?? []) {
+      for (const guardian of guardiansByFamily.get(String(participant.family_id)) ?? []) {
         addRecipient(
           guardian.user_id ? String(guardian.user_id) : null,
           typeof guardian.email === "string" ? guardian.email : null,
@@ -129,12 +189,7 @@ export async function resolveThreadRecipients(
     }
 
     if (participant.participant_kind === "staff_member" && participant.staff_member_id) {
-      const { data: staff } = await admin
-        .from("staff_members")
-        .select("user_id, email")
-        .eq("id", participant.staff_member_id)
-        .maybeSingle();
-
+      const staff = staffById.get(String(participant.staff_member_id));
       addRecipient(
         staff?.user_id ? String(staff.user_id) : null,
         typeof staff?.email === "string" ? staff.email : null,
@@ -315,6 +370,7 @@ export async function dispatchMessageNotifications(
                 await loadFamilyNotificationEmails(
                   admin,
                   recipient.familyId,
+                  { organizationId: context.organizationId },
                 ),
               );
             }

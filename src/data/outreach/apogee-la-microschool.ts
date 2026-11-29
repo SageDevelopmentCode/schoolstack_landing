@@ -54,6 +54,26 @@ export const apogeeLaMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 14 pages of apogeela.com on Nov 23, 2026, plus the discovery call page and the scholarship link.",
+    strengths: [
+      {
+        title: "Pathways by age are easy to follow",
+        body: "Explorers, Trailblazers and Innovators tell families right away where their child fits.",
+        url: "https://apogeela.com/programs",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Families get a price range up front",
+        body: "Full-time tuition is shown at around $1,200 a month, with part-time options mentioned.",
+        url: "https://apogeela.com/tuition-and-fees",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Will's experience is right there",
+        body: "Meet the Team shares his teaching in Los Angeles since 2005 and his California credentials.",
+        url: "https://apogeela.com/meet-the-team",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 66, url: "https://apogeela.com/", checkedOn: "2026-11-23" },
     observations: [
       {

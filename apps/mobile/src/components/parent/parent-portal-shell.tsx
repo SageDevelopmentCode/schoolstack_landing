@@ -31,12 +31,18 @@ import {
 } from '@/lib/parent/parent-nav';
 import { prefetchSchoolPortalOptions } from '@/lib/auth/use-school-portal-options';
 import { usePortalPreview, useExitPortalPreviewNavigation } from '@/lib/portal-preview-gating';
+import { useUnreadNewForYou } from '@/lib/parent/parent-content-reads';
+import { useActivePortalNewForYou } from '@/lib/parent/use-active-portal-new-for-you';
 import { useMobileFeatureVisitTracking } from '@/hooks/use-mobile-feature-visit-tracking';
 
 export function ParentPortalShell() {
   const router = useRouter();
   const pathname = usePathname();
   const { unreadCount, refreshUnreadCount } = useMessagesUnread();
+  const newForYou = useActivePortalNewForYou();
+  const unreadNewsletterCount = useUnreadNewForYou(newForYou).filter(
+    (item) => item.kind === 'newsletter',
+  ).length;
   const { isPreview } = usePortalPreview();
   const exitPreview = useExitPortalPreviewNavigation();
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
@@ -199,6 +205,7 @@ export function ParentPortalShell() {
             moreSheetOpen={moreSheetOpen}
             onChange={handleTabChange}
             messagesUnreadCount={unreadCount}
+            moreUnreadCount={unreadNewsletterCount}
           />
         ) : null}
         <ParentMoreMenuSheet

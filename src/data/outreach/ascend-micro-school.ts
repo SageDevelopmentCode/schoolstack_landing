@@ -64,6 +64,26 @@ export const ascendMicroSchoolOutreach: OutreachPlan = {
     token: "Wae8WdLjDxp4WroO_S5DGw",
     preparedOn: "2026-12-01",
     summary: "We read every main page of ascendmicroschool.com on Dec 1, 2026, from Admissions and the FAQs to Our Team, plus both application forms.",
+    strengths: [
+      {
+        title: "The admissions steps are written out",
+        body: "Families can see the call, application, tour, interview and decision in order.",
+        url: "https://ascendmicroschool.com/admissions/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "The week is easy to plan around",
+        body: "Mondays and Wednesdays, 9:00 to 3:00, with an 8:1 ratio, are all on the FAQ.",
+        url: "https://ascendmicroschool.com/faqs/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Help paying is mentioned up front",
+        body: "The site names school aid, Parents Challenge, ACE Scholarships and a sibling discount.",
+        url: "https://ascendmicroschool.com/admissions/",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 95, url: "https://ascendmicroschool.com/", checkedOn: "2026-12-01" },
     toolStack: [
       { name: "Google Forms", usedFor: "Application and reference form", url: "https://ascendmicroschool.com/admissions/" },

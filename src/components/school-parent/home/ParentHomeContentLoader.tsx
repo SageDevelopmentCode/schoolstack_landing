@@ -6,6 +6,8 @@ import { resolveParentPortalHomeBulletinLimit } from "@/lib/parent-portal/load-p
 import { loadHomeBulletinPosts } from "@/lib/school-bulletin/posts-home";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
+import { loadParentNewForYouSafely } from "@/lib/parent-portal/load-parent-portal-home-api-payload";
+import { isParentFeatureEnabled } from "@/lib/organization-settings/parent-routes";
 import ParentHomeContentData from "./ParentHomeContentData";
 
 type ParentHomeContentLoaderProps = {
@@ -19,6 +21,8 @@ type ParentHomeContentLoaderProps = {
   parentNavBasePath?: string;
   coopModeEnabled?: boolean;
   bulletinEnabled?: boolean;
+  /** The signed-in parent (live portal only): loads the "New for you" strip. */
+  userId?: string;
   fridayBranchSettings?: import("@/lib/school-admin/friday-branch/friday-branch-org-settings").OrganizationFridayBranchSettings | null;
 };
 
@@ -33,13 +37,24 @@ export default async function ParentHomeContentLoader({
   parentNavBasePath,
   coopModeEnabled,
   bulletinEnabled = false,
+  userId,
   fridayBranchSettings,
 }: ParentHomeContentLoaderProps) {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
   const admin = createAdminClient();
 
-  const [contentData, bulletinPosts, featureAnnouncements] = await Promise.all([
+  const bulletinPromise = loadHomeBulletinPosts({
+    supabase,
+    signedUrlClient: admin,
+    organizationId,
+    bulletinEnabled,
+    viewer: "parent",
+    programId,
+    limit: resolveParentPortalHomeBulletinLimit(Boolean(coopModeEnabled)),
+  });
+
+  const [contentData, bulletinPosts, featureAnnouncements, newForYou] = await Promise.all([
     familyId
       ? loadParentHomeContentData({
           organizationId,
@@ -53,15 +68,7 @@ export default async function ParentHomeContentLoader({
           supabase,
         })
       : Promise.resolve(null),
-    loadHomeBulletinPosts({
-      supabase,
-      signedUrlClient: admin,
-      organizationId,
-      bulletinEnabled,
-      viewer: "parent",
-      programId,
-      limit: resolveParentPortalHomeBulletinLimit(Boolean(coopModeEnabled)),
-    }),
+    bulletinPromise,
     fetchParentFeatureAnnouncements(admin, organizationId, {
       slug,
       features,
@@ -71,6 +78,16 @@ export default async function ParentHomeContentLoader({
       parentNavBasePath,
       previewBasePath,
     }),
+    // Per signed-in parent; the admin family preview passes no userId.
+    userId && !previewBasePath
+      ? loadParentNewForYouSafely({
+          admin,
+          userId,
+          organizationId,
+          bulletinPosts: bulletinPromise,
+          newslettersEnabled: isParentFeatureEnabled(features, "newsletters"),
+        })
+      : Promise.resolve(undefined),
   ]);
 
   return (
@@ -78,6 +95,7 @@ export default async function ParentHomeContentLoader({
       contentData={contentData}
       bulletinPosts={bulletinPosts}
       featureAnnouncements={featureAnnouncements}
+      newForYou={newForYou}
     />
   );
 }

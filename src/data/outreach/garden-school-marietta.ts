@@ -62,6 +62,26 @@ export const gardenSchoolMariettaOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 19 pages of thegardenmarietta.org on Nov 23, 2026, plus the TADS application, the admissions PDFs and the school calendar.",
+    strengths: [
+      {
+        title: "A 14-acre campus children learn on",
+        body: "Outdoor classrooms across wetlands, farm and garden, rain or shine, from toddlers to 8th grade.",
+        url: "https://thegardenmarietta.org/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Tuition is published by program",
+        body: "Families see 2026–27 prices, fees and the 10-month plan with 5% off for paying at once.",
+        url: "https://thegardenmarietta.org/tuition",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Every age has a clear home",
+        body: "Joyful Beginnings, Forest Kindergarten and Grades 1–8 make it easy to find where a child fits.",
+        url: "https://thegardenmarietta.org/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 45, url: "https://thegardenmarietta.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

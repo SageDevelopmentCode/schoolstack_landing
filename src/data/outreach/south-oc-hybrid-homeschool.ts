@@ -59,6 +59,26 @@ export const southOcHybridHomeschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of southochybridhomeschool.com on Nov 23, 2026, plus the tour and Virtual Tour & Orientation forms.",
+    strengths: [
+      {
+        title: "Programs for every stage",
+        body: "TK/K, CORE elementary and middle school, Arts & Innovations and L.E.A.P.S.",
+        url: "https://southochybridhomeschool.com/programs/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Running since 2017",
+        body: "A secular nonprofit with years of experience behind it.",
+        url: "https://southochybridhomeschool.com/about/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A founding story parents relate to",
+        body: "Natalie's history shares how a co-op of like-minded families grew into SOCHH.",
+        url: "https://southochybridhomeschool.com/about/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 59, url: "https://southochybridhomeschool.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

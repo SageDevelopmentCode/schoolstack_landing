@@ -75,7 +75,7 @@ function splitName(name: string): { firstName: string; lastName: string } {
 /** "After follow-up": the family interview is done and documented. */
 function buildPostSubmitSteps(status: string, submittedAt: string | null): AdminPostSubmitStep[] {
   if (status === "draft") return [];
-  const day = (submittedAt ?? "2026-04-15T11:48:00.000Z").slice(0, 10);
+  const day = (submittedAt ?? new Date().toISOString()).slice(0, 10);
   return [
     {
       actionId: "post-submit-interview",
@@ -132,7 +132,10 @@ function buildHistory(
  * history, payments, and the enrollment checklist that "Start enrollment"
  * sends (so Accept → Start enrollment runs on fixtures).
  */
-export function buildDemoSubmissionDetail(lead: DemoSubmissionLead): SubmissionDetailPreview {
+export function buildDemoSubmissionDetail(
+  lead: DemoSubmissionLead,
+  { checklistName = DEMO_CHECKLIST_NAME }: { checklistName?: string } = {},
+): SubmissionDetailPreview {
   const submission = mapDemoLeadToSubmission(lead);
   const submittedAt = submission.submittedAt ?? (submission.status === "draft" ? null : submission.updatedAt);
   const familyId = `demo-family-${lead.id}`;
@@ -206,11 +209,11 @@ export function buildDemoSubmissionDetail(lead: DemoSubmissionLead): SubmissionD
     payments,
     history: buildHistory(lead, submission),
     hasChecklist,
-    publishedChecklistName: DEMO_CHECKLIST_NAME,
+    publishedChecklistName: checklistName,
     startEnrollment: {
       applicationId: lead.id,
       status: submission.status,
-      templateName: DEMO_CHECKLIST_NAME,
+      templateName: checklistName,
       groups: [
         {
           groupId: "demo-agreement-group",

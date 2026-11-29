@@ -1,6 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { reportMobileGlobalOperationalError } from '@/lib/mobile-global-error-reporting';
+
 export const DEFAULT_PORTAL_CACHE_TTL_MS = 2 * 60 * 1000;
+
+const DISK_WRITE_FAILURE_REPORT_WINDOW_MS = 10 * 60 * 1000;
 
 type DiskCacheEntry<T> = {
   cachedAt: number;
@@ -44,31 +48,61 @@ export async function clearAllPersistedPortalCaches(): Promise<void> {
   }
 }
 
+export type PortalFetchOptions = {
+  refresh?: boolean;
+  revalidate?: boolean;
+};
+
 export type PortalCache<T> = {
   get: (key: string) => T | null;
   getCachedAt: (key: string) => number | undefined;
   has: (key: string) => boolean;
   isStale: (key: string, ttlMs?: number) => boolean;
   hydrateFromDisk: (key: string) => Promise<T | null>;
+  /**
+   * Returns the memory copy when there is one (however old), else fetches.
+   * `{ refresh: true }` always fetches (a new request). `{ revalidate: true }` always
+   * fetches but joins a request already in flight (see `revalidate`).
+   */
   fetchAndCache: (
     key: string,
     fetcher: () => Promise<T>,
-    options?: { refresh?: boolean },
+    options?: PortalFetchOptions,
   ) => Promise<T>;
+  /**
+   * Always fetches, but joins a request already in flight for the key. Use for
+   * stale-while-revalidate: show the cached copy, then call this.
+   */
+  revalidate: (key: string, fetcher: () => Promise<T>) => Promise<T>;
   prefetch: (key: string, fetcher: () => Promise<T>) => Promise<void>;
+  /**
+   * Writes a value (memory + disk) without fetching. `keepCachedAt` keeps the entry's age, for
+   * local patches that shouldn't postpone the next revalidation.
+   */
+  set: (key: string, data: T, options?: { keepCachedAt?: boolean }) => void;
+  /** Called whenever the key gets new data (fetch, revalidate, prefetch, set). */
+  subscribe: (key: string, listener: () => void) => () => void;
   clearMemory: () => void;
 };
 
 export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
   const memoryCache = new Map<string, MemoryCacheEntry<T>>();
   const fetchPromises = new Map<string, Promise<T>>();
+  const listeners = new Map<string, Set<() => void>>();
+  let lastDiskWriteFailureReportAt = 0;
+  /** Bumped by `clearMemory`; fetches started before a clear don't store their result. */
+  let generation = 0;
 
   function diskKey(key: string): string {
     return `${diskCachePrefix}${key}`;
   }
 
-  function setMemory(key: string, data: T, cachedAt = Date.now()): void {
-    memoryCache.set(key, { data, cachedAt });
+  function notify(key: string): void {
+    const keyListeners = listeners.get(key);
+    if (!keyListeners) return;
+    for (const listener of [...keyListeners]) {
+      listener();
+    }
   }
 
   async function readDisk(key: string): Promise<MemoryCacheEntry<T> | null> {
@@ -85,19 +119,71 @@ export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
     }
   }
 
-  async function writeDisk(key: string, data: T, cachedAt: number): Promise<void> {
-    const entry: DiskCacheEntry<T> = { cachedAt, data };
-    await AsyncStorage.setItem(diskKey(key), JSON.stringify(entry));
+  function reportDiskWriteFailure(err: unknown): void {
+    const now = Date.now();
+    if (now - lastDiskWriteFailureReportAt < DISK_WRITE_FAILURE_REPORT_WINDOW_MS) return;
+    lastDiskWriteFailureReportAt = now;
+    reportMobileGlobalOperationalError('portal_cache_disk_write_failed', err, {
+      metadata: { cache: diskCachePrefix },
+    });
+  }
+
+  /**
+   * Disk is only a warm-start copy: a failed write (full storage, quota) must never fail
+   * the fetch that already got fresh data. Reported at most once per window per cache.
+   */
+  function writeDisk(key: string, data: T, cachedAt: number): void {
+    let serialized: string;
+    try {
+      serialized = JSON.stringify({ cachedAt, data } satisfies DiskCacheEntry<T>);
+    } catch (err) {
+      reportDiskWriteFailure(err);
+      return;
+    }
+    AsyncStorage.setItem(diskKey(key), serialized).catch(reportDiskWriteFailure);
+  }
+
+  function store(key: string, data: T, cachedAt = Date.now()): void {
+    memoryCache.set(key, { data, cachedAt });
+    writeDisk(key, data, cachedAt);
+    notify(key);
+  }
+
+  function runFetch(key: string, fetcher: () => Promise<T>, track: boolean): Promise<T> {
+    const startedGeneration = generation;
+    const promise: Promise<T> = fetcher().then(
+      (data) => {
+        if (fetchPromises.get(key) === promise) fetchPromises.delete(key);
+        // A response for a session that was cleared meanwhile (sign-out, preview switch to
+        // another family) must not land in the new session's cache.
+        if (generation === startedGeneration) {
+          store(key, data);
+        }
+        return data;
+      },
+      (error: unknown) => {
+        if (fetchPromises.get(key) === promise) fetchPromises.delete(key);
+        throw error;
+      },
+    );
+    if (track) {
+      fetchPromises.set(key, promise);
+    }
+    return promise;
   }
 
   const clearMemory = () => {
+    generation += 1;
+    const clearedKeys = [...memoryCache.keys()];
     memoryCache.clear();
     fetchPromises.clear();
+    // Mounted hooks re-read (now empty) and load again for the new session or preview.
+    for (const key of clearedKeys) notify(key);
   };
 
   registerPortalMemoryClear(clearMemory);
 
-  return {
+  const cache: PortalCache<T> = {
     get(key: string): T | null {
       return memoryCache.get(key)?.data ?? null;
     },
@@ -119,8 +205,12 @@ export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
       if (memoryCached) return memoryCached.data;
 
       const diskCached = await readDisk(key);
+      // A fetch may have landed while the disk read was pending; never overwrite it.
+      const landed = memoryCache.get(key);
+      if (landed) return landed.data;
       if (diskCached) {
         memoryCache.set(key, diskCached);
+        notify(key);
       }
       return diskCached?.data ?? null;
     },
@@ -128,9 +218,13 @@ export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
     async fetchAndCache(
       key: string,
       fetcher: () => Promise<T>,
-      options?: { refresh?: boolean },
+      options?: PortalFetchOptions,
     ): Promise<T> {
       const isRefresh = options?.refresh ?? false;
+
+      if (options?.revalidate && !isRefresh) {
+        return cache.revalidate(key, fetcher);
+      }
 
       if (!isRefresh) {
         const memoryCached = memoryCache.get(key);
@@ -140,35 +234,46 @@ export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
         if (inFlight) return inFlight;
       }
 
-      const promise = fetcher()
-        .then(async (data) => {
-          const cachedAt = Date.now();
-          setMemory(key, data, cachedAt);
-          await writeDisk(key, data, cachedAt);
-          fetchPromises.delete(key);
-          return data;
-        })
-        .catch((error) => {
-          fetchPromises.delete(key);
-          throw error;
-        });
+      return runFetch(key, fetcher, !isRefresh);
+    },
 
-      if (!isRefresh) {
-        fetchPromises.set(key, promise);
-      }
-
-      return promise;
+    revalidate(key: string, fetcher: () => Promise<T>): Promise<T> {
+      const inFlight = fetchPromises.get(key);
+      if (inFlight) return inFlight;
+      return runFetch(key, fetcher, true);
     },
 
     prefetch(key: string, fetcher: () => Promise<T>): Promise<void> {
-      return this.fetchAndCache(key, fetcher).then(
+      return cache.fetchAndCache(key, fetcher).then(
         () => undefined,
         () => undefined,
       );
     },
 
+    set(key: string, data: T, options?: { keepCachedAt?: boolean }): void {
+      const previous = options?.keepCachedAt ? memoryCache.get(key)?.cachedAt : undefined;
+      store(key, data, previous);
+    },
+
+    subscribe(key: string, listener: () => void): () => void {
+      let keyListeners = listeners.get(key);
+      if (!keyListeners) {
+        keyListeners = new Set();
+        listeners.set(key, keyListeners);
+      }
+      keyListeners.add(listener);
+      return () => {
+        const current = listeners.get(key);
+        if (!current) return;
+        current.delete(listener);
+        if (current.size === 0) listeners.delete(key);
+      };
+    },
+
     clearMemory,
   };
+
+  return cache;
 }
 
 export type PortalProviderInitResult<T> = {

@@ -221,6 +221,8 @@ export type GardenMoreItem<Id extends string> = {
   icon: IoniconName;
   /** Original icon tint; mapped to a Garden pastel. */
   iconBg: string;
+  /** Unread count: a red "N new" tag in place of the arrow. */
+  badge?: number;
 };
 
 export type GardenMoreGroup<Id extends string> = {
@@ -293,6 +295,7 @@ function GardenMoreTile<Id extends string>({
 }) {
   const accent = useGardenAccent();
   const pastel = PASTEL[gardenPastelForColor(item.iconBg)];
+  const badge = item.badge ?? 0;
 
   return (
     <Animated.View
@@ -304,7 +307,7 @@ function GardenMoreTile<Id extends string>({
       }>
       <GPressable
         testID={`more-menu-item-${item.id}`}
-        accessibilityLabel={item.label}
+        accessibilityLabel={badge > 0 ? `${item.label}, ${badge} new` : item.label}
         accessibilityHint={current ? `${item.subtitle}. You're on this page` : item.subtitle}
         accessibilityState={{ selected: current }}
         pressedScale={0.96}
@@ -322,16 +325,18 @@ function GardenMoreTile<Id extends string>({
             <View style={[styles.currentChip, { backgroundColor: accent.clay }]}>
               <Text style={styles.currentChipText}>Open now</Text>
             </View>
+          ) : badge > 0 ? (
+            <View style={styles.newChip}>
+              <Text style={styles.newChipText}>{badge > 9 ? '9+' : badge} new</Text>
+            </View>
           ) : (
             <Ionicons name="arrow-forward" size={16} color={Garden.ink25} />
           )}
         </View>
         <View style={styles.tileCopy}>
-          <Text
-            style={styles.tileLabel}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.8}>
+          {/* No adjustsFontSizeToFit: on iOS it also shrinks to fit the HEIGHT, so a
+              tile with a 2-line subtitle rendered a tiny label. Tiles grow instead. */}
+          <Text style={styles.tileLabel} numberOfLines={1}>
             {item.label}
           </Text>
           <Text style={styles.tileSubtitle} numberOfLines={2}>
@@ -593,7 +598,10 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   tile: {
-    height: TILE_HEIGHT,
+    // minHeight, not height: a fixed height clipped labels when the subtitle wrapped.
+    // `flex: 1` keeps both tiles in a row the same height (the row stretches them).
+    flex: 1,
+    minHeight: TILE_HEIGHT,
     padding: 13,
     gap: 10,
     borderRadius: 20,
@@ -623,6 +631,17 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   currentChipText: {
+    fontFamily: GardenFonts.bodyExtra,
+    fontSize: 11,
+    color: Garden.white,
+  },
+  newChip: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    backgroundColor: Garden.newDot,
+  },
+  newChipText: {
     fontFamily: GardenFonts.bodyExtra,
     fontSize: 11,
     color: Garden.white,

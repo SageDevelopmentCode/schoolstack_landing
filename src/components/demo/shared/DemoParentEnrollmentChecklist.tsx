@@ -7,13 +7,15 @@ import EnrollmentChecklistExperience from "@/components/admissions/EnrollmentChe
 import { applyParentDemoRuntime } from "@/components/demo/shared/parent-demo-runtime";
 import type { SchoolParentDemoConfig } from "@/data/school-demos/demo-dashboard-types";
 import {
-  buildDemoChildEnrollmentChecklistInstances,
   buildDemoEnrollmentChecklistInstances,
-  buildDemoEnrollmentChecklistItems,
   buildDemoEnrollmentChecklistTickFrames,
+  buildDemoRequiredEnrollmentChecklist,
   DEMO_ENROLLMENT_CHECKLIST_ID,
+  DEMO_WALKTHROUGH_CHECKLIST_NAME,
   type DemoEnrollmentChecklistChildId,
 } from "@/data/school-demos/demo-admin-admissions-fixtures";
+import { buildDemoWalkthroughParentProfile } from "@/data/school-demos/demo-parent-portal-fixtures";
+import type { DemoWalkthroughFamily } from "@/data/school-demos/walkthrough-story";
 import {
   buildDemoParentBranding,
   DEMO_PARENT_USER_PROFILE,
@@ -25,9 +27,6 @@ import {
 const FIRST_TICK_DELAY_MS = 1100;
 const TICK_INTERVAL_MS = 1500;
 
-/** Live pages title the checklist with its template name (see the demo admin template). */
-const DEMO_CHECKLIST_TITLE = "Primary Program enrollment checklist";
-
 /**
  * Walkthrough step "Parents complete enrollment": the REAL apply-portal
  * enrollment checklist (`ApplyPortalPageShell` + its navbar +
@@ -35,23 +34,34 @@ const DEMO_CHECKLIST_TITLE = "Primary Program enrollment checklist";
  * It skips `PublicEnrollmentChecklistClient` (router, Supabase, polling), so
  * there is no network and no auth. A timer ticks the child's items off one at
  * a time through the `instances` prop; under reduced motion it shows the
- * child's fixture state without ticking.
+ * child's fixture state without ticking. It lists only the required items, so the
+ * "Item N of M" header and the progress strip count the same list. With `family` it is the
+ * walkthrough family's checklist (the lead the admin just enrolled in step 4).
  */
 export default function DemoParentEnrollmentChecklist({
   config,
   childId = "emma",
+  family = null,
 }: {
   config: SchoolParentDemoConfig;
   childId?: DemoEnrollmentChecklistChildId;
+  family?: DemoWalkthroughFamily | null;
 }) {
   applyParentDemoRuntime(config);
   const reduce = useReducedMotion() === true;
   const branding = useMemo(() => buildDemoParentBranding(), []);
   const schoolName = resolveDemoParentSchoolName();
-  const items = useMemo(() => buildDemoEnrollmentChecklistItems(schoolName), [schoolName]);
+  const profile = useMemo(
+    () => (family ? buildDemoWalkthroughParentProfile(family) : DEMO_PARENT_USER_PROFILE),
+    [family],
+  );
+  const { items, completions } = useMemo(
+    () => buildDemoRequiredEnrollmentChecklist(childId, schoolName),
+    [childId, schoolName],
+  );
   const frames = useMemo(
-    () => buildDemoEnrollmentChecklistTickFrames(childId, items),
-    [childId, items],
+    () => buildDemoEnrollmentChecklistTickFrames(childId, items, { target: completions }),
+    [childId, completions, items],
   );
   const [frameIndex, setFrameIndex] = useState(0);
 
@@ -72,10 +82,12 @@ export default function DemoParentEnrollmentChecklist({
   const checklistId = `${DEMO_ENROLLMENT_CHECKLIST_ID}-${childId}`;
   const instances = useMemo(
     () =>
-      reduce
-        ? buildDemoChildEnrollmentChecklistInstances(childId, items)
-        : buildDemoEnrollmentChecklistInstances(items, frames[frameIndex], checklistId),
-    [checklistId, childId, frameIndex, frames, items, reduce],
+      buildDemoEnrollmentChecklistInstances(
+        items,
+        reduce ? completions : frames[frameIndex],
+        checklistId,
+      ),
+    [checklistId, completions, frameIndex, frames, items, reduce],
   );
 
   /** The item about to tick is the open one; at the end, the last item ticked. */
@@ -100,9 +112,9 @@ export default function DemoParentEnrollmentChecklist({
         schoolName={schoolName}
         schoolSlug={DEMO_PORTAL_SLUG}
         organizationId={DEMO_PORTAL_ORG_ID}
-        userEmail={DEMO_PARENT_USER_PROFILE.email}
-        userDisplayName={DEMO_PARENT_USER_PROFILE.displayName}
-        profilePhotoUrl={DEMO_PARENT_USER_PROFILE.profilePhotoUrl}
+        userEmail={profile.email}
+        userDisplayName={profile.displayName}
+        profilePhotoUrl={profile.profilePhotoUrl}
         previewMode
         previewHomeHref="#"
         fullBleed
@@ -113,7 +125,7 @@ export default function DemoParentEnrollmentChecklist({
         <EnrollmentChecklistExperience
           branding={branding}
           schoolName={schoolName}
-          title={DEMO_CHECKLIST_TITLE}
+          title={DEMO_WALKTHROUGH_CHECKLIST_NAME}
           items={items}
           instances={instances}
           mode="preview"

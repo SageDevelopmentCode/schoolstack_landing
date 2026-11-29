@@ -6,5 +6,6 @@ export {
   resolvePortalProviderInit as resolveTeacherPortalProviderInit,
   unregisterPortalMemoryClear as unregisterTeacherPortalMemoryClear,
   type PortalCache as TeacherPortalCache,
+  type PortalFetchOptions,
   type PortalProviderInitResult as TeacherPortalProviderInitResult,
 } from '@/lib/portal-cache';

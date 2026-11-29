@@ -68,6 +68,26 @@ export const heartsongCottageSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read all 4 pages of heartsongschool.wixsite.com on Nov 22, 2026, plus the Google Forms application.",
+    strengths: [
+      {
+        title: "A simple, affordable monthly total",
+        body: "$250 a month covers tuition and lunch, and the start-of-year fees are listed.",
+        url: "https://heartsongschool.wixsite.com/home/classes",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "The year and the week are clear",
+        body: "Dates, days, hours and the three age groups are on one page.",
+        url: "https://heartsongschool.wixsite.com/home/classes",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A warm meal by candlelight",
+        body: "A daily tradition that tells families exactly what kind of place this is.",
+        url: "https://heartsongschool.wixsite.com/home",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 65, url: "https://heartsongschool.wixsite.com/home", checkedOn: "2026-11-22" },
     toolStack: [
       {

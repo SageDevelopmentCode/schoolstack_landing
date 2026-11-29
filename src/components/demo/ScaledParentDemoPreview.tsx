@@ -5,6 +5,10 @@ import DemoPreviewFrame from "@/components/demo/DemoPreviewFrame";
 import DemoScaledCanvas from "@/components/demo/shared/DemoScaledCanvas";
 import type { DemoTuitionOverride } from "@/data/school-demos/tuition-override";
 import type { DemoWalkthroughParentTab } from "@/data/school-demos/walkthrough-placeholder";
+import type {
+  DemoWalkthroughFamily,
+  DemoWalkthroughTuition,
+} from "@/data/school-demos/walkthrough-story";
 
 const ROOTED_MEADOWS_SLUG = "rooted-meadows";
 
@@ -43,8 +47,13 @@ export default function ScaledParentDemoPreview({
   tuitionOverride,
   initialCommitteeId,
   initialCommitteeSection,
+  family = null,
+  tuition = null,
 }: {
   demoSlug?: string;
+  /** The walkthrough family (steps 3–6) and the school's tuition; shared schools only. */
+  family?: DemoWalkthroughFamily | null;
+  tuition?: DemoWalkthroughTuition | null;
   initialParentTab?: DemoWalkthroughParentTab;
   parentEnrollmentVariant?: "prototype";
   billingChildIds?: readonly ("emma" | "jake" | "liam")[];
@@ -119,12 +128,14 @@ export default function ScaledParentDemoPreview({
       <DemoScaledCanvas>
         {loadedDemo?.kind === "garden" && gardenDemos ? (
           initialParentTab === "enrollment" ? (
-            <gardenDemos.LazyDemoParentEnrollmentChecklist demoSlug={demoSlug} />
+            <gardenDemos.LazyDemoParentEnrollmentChecklist demoSlug={demoSlug} family={family} />
           ) : (
             <gardenDemos.LazyDemoParentGardenPortal
               demoSlug={demoSlug}
               initialTab={initialParentTab === "home" ? "home" : "billing"}
               billingChildIds={billingChildIds}
+              family={family}
+              tuition={tuition}
             />
           )
         ) : null}

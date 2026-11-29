@@ -23,6 +23,7 @@ import type {
 } from "@/lib/parent-portal/newsletters/load-parent-newsletters";
 import { PORTAL_HOME_CONTAINER_CLASS } from "@/lib/portal-home/layout";
 import { newsletterVisualBrandingForPreview } from "@/lib/school-admin/newsletter/newsletter-branding";
+import { NewPill } from "@/components/school-parent/home/garden/HomeNewForYou";
 import { weekLabel } from "@/lib/school-admin/newsletter/newsletter-dates";
 import type { PublishedNewsletterSummary } from "@/lib/school-admin/newsletter/newsletter-db";
 
@@ -39,6 +40,8 @@ export type NewslettersReaderProps = {
   readHref?: (editionId: string) => string;
   documentHref?: (editionId: string) => string;
   previewMode?: boolean;
+  /** Editions the signed-in parent has not opened yet (red "New" tag). Parents only. */
+  newEditionIds?: string[];
   "data-testid"?: string;
 };
 
@@ -69,8 +72,10 @@ export default function NewslettersReader({
   readHref,
   documentHref,
   previewMode = false,
+  newEditionIds,
   "data-testid": testId,
 }: NewslettersReaderProps) {
+  const isNew = (id: string) => newEditionIds?.includes(id) ?? false;
   const editionHref = (id: string) => `${basePath}?edition=${encodeURIComponent(id)}`;
   const backLink = (
     <Link href={basePath} className={`${gLinkSm} ${G_FOCUS}`} data-testid="newsletters-back">
@@ -184,7 +189,7 @@ export default function NewslettersReader({
               </div>
               <div className="flex flex-col justify-center gap-3 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
-                  <GChip tone="warning">Latest</GChip>
+                  {isNew(latest.id) ? <NewPill>New</NewPill> : <GChip tone="warning">Latest</GChip>}
                   <GKicker>{weekLabel(latest)}</GKicker>
                 </div>
                 <h2 className="sf-display m-0 text-[1.9rem] leading-[1] text-[var(--sf-ink)] sm:text-[2.2rem]">
@@ -225,7 +230,10 @@ export default function NewslettersReader({
                           )}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[15px] font-extrabold text-[var(--sf-ink)]">{editionTitle(edition)}</span>
+                          <span className="flex items-center gap-2 text-[15px] font-extrabold text-[var(--sf-ink)]">
+                            <span className="truncate">{editionTitle(edition)}</span>
+                            {isNew(edition.id) ? <NewPill>New</NewPill> : null}
+                          </span>
                           <span className="block text-[13px] font-semibold text-[var(--sf-soft)]">
                             {weekLabel(edition)}
                             {publishedLabel(edition.publishedAt) ? ` · ${publishedLabel(edition.publishedAt)}` : ""}

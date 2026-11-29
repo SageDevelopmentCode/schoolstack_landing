@@ -65,6 +65,26 @@ export const mirusAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of mirus-academy.org on Nov 23, 2026, plus the 2026–27 tuition sheet and every part of the application.",
+    strengths: [
+      {
+        title: "20 years of experience",
+        body: "Founded in 2006 and accredited by Cognia and NIPSA.",
+        url: "https://www.mirus-academy.org/about",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Small and staying that way",
+        body: "Around 25–30 students for over a decade, with no plans to grow large.",
+        url: "https://www.mirus-academy.org/faq",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "TEFA families can apply it here",
+        body: "The FAQ says Mirus is eligible for TEFA.",
+        url: "https://www.mirus-academy.org/faq",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 66, url: "https://www.mirus-academy.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

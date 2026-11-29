@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { apiError } from "@/lib/api/route-errors";
 import {
@@ -12,13 +11,12 @@ import {
   SchoolAdminAuthError,
 } from "@/lib/school-admin/access";
 import { createAdminClient } from "@/utils/supabase/admin";
-import { createClient } from "@/utils/supabase/server";
+import { createClientFromRequest } from "@/lib/supabase/request-client";
 
 const ROUTE = "/api/school-admin/friday-branch/settings";
 
 export async function GET(request: Request) {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = await createClientFromRequest(request);
 
   const { searchParams } = new URL(request.url);
   const organizationId = searchParams.get("organizationId")?.trim() ?? "";
@@ -69,8 +67,7 @@ function parsePatchSettings(body: unknown): OrganizationFridayBranchSettings | n
 }
 
 export async function PATCH(request: Request) {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = await createClientFromRequest(request);
 
   let body: unknown;
   try {

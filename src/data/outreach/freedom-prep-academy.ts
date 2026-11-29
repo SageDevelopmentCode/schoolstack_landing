@@ -77,6 +77,26 @@ export const freedomPrepAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 60 pages of freedomk12.org on Nov 22, 2026, plus the enrollment Typeforms, the 2026–27 calendar, the 2025–26 Student Handbook and the microschool map.",
+    strengths: [
+      {
+        title: "A big map of options",
+        body: "Families can find 29 microschools and learning centers across Arizona.",
+        url: "https://freedomk12.org/microschools/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Gilbert families can book a tour online",
+        body: "The Gilbert Learning Center has a booking link.",
+        url: "https://freedomk12.org/learning-center",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A founder's vision on the About page",
+        body: "Sterling Kellis's words about freedom, spark and guidance set the tone.",
+        url: "https://freedomk12.org/about",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 56, url: "https://freedomk12.org/", checkedOn: "2026-11-22" },
     toolStack: [
       {

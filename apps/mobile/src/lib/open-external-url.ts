@@ -14,6 +14,25 @@ export type OpenExternalUrlOptions = {
   errorMessage?: string;
 };
 
+/**
+ * Schemes we hand to the OS. Links often come from school-authored content (newsletters,
+ * bulletin posts, events), so anything else is refused: our own `schoolstack://` deep links
+ * (which could drive navigation inside the app), Android `intent:` URIs, other apps'
+ * schemes, `file:`, `javascript:` and `data:`.
+ */
+const OS_URL_SCHEMES = new Set(['mailto', 'tel', 'sms', 'maps', 'geo']);
+
+function urlScheme(url: string): string | null {
+  const match = /^([a-z][a-z0-9+.-]*):/i.exec(url.trim());
+  return match ? match[1].toLowerCase() : null;
+}
+
+export function isAllowedExternalUrl(url: string): boolean {
+  const scheme = urlScheme(url);
+  if (!scheme) return false;
+  return scheme === 'http' || scheme === 'https' || OS_URL_SCHEMES.has(scheme);
+}
+
 function describeUrlTarget(url: string): string {
   if (url.startsWith('data:')) return 'data';
   if (url.startsWith('file:')) return 'file';
@@ -25,7 +44,8 @@ function describeUrlTarget(url: string): string {
 }
 
 /**
- * Opens a link in the in-app browser (http/https) or via the OS (mailto:, tel:, ...). Never throws:
+ * Opens a link in the in-app browser (http/https) or via the OS (mailto:, tel:, sms:, maps:,
+ * geo:). Other schemes are refused with the same alert (see `isAllowedExternalUrl`). Never throws:
  * failures are reported through `reportError` (Discord via the mobile operational-errors API) and
  * the user gets a friendly alert instead of a silent no-op or an unhandled rejection.
  */
@@ -36,6 +56,9 @@ export async function openExternalUrlSafely(
   options: OpenExternalUrlOptions = {},
 ): Promise<boolean> {
   try {
+    if (!isAllowedExternalUrl(url)) {
+      throw new Error(`Blocked link scheme: ${urlScheme(url) ?? 'none'}`);
+    }
     if (/^https?:\/\//i.test(url)) {
       await openBrowserAsync(url, {
         presentationStyle: WebBrowserPresentationStyle.AUTOMATIC,

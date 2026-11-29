@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parsePagination } from "@/lib/api/pagination";
 import {
   searchAdminManualVisitBookingTargets,
   type AdminManualBookingContext,
@@ -24,10 +25,7 @@ export async function GET(request: Request) {
   const organizationId = searchParams.get("organizationId")?.trim() ?? "";
   const query = searchParams.get("q")?.trim() ?? "";
   const context = parseContext(searchParams.get("context"));
-  const limit = Math.min(
-    Math.max(Number(searchParams.get("limit") ?? 25), 1),
-    50,
-  );
+  const { limit } = parsePagination(searchParams, { defaultLimit: 25, maxLimit: 50 });
 
   if (!organizationId) {
     return apiError(ROUTE, {

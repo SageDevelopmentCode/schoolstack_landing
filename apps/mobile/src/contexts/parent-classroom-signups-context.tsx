@@ -1,13 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
 
 import { createParentPortalErrorReporter } from '@/lib/mobile-error-reporter';
 import type {
@@ -17,11 +8,9 @@ import type {
   ParentClassroomSignupStudentOption,
 } from '@/lib/parent/parent-classroom-signups-types';
 import { classifyParentClassroomSignupListItem } from '@/lib/parent/parent-classroom-signups-utils';
-import {
-  createParentPortalCache,
-  resolveParentPortalProviderInit,
-} from '@/lib/parent/parent-portal-cache';
+import { createParentPortalCache } from '@/lib/parent/parent-portal-cache';
 import { fetchParentClassroomSignups } from '@/lib/parent/parent-portal-api';
+import { usePortalResource } from '@/lib/use-portal-resource';
 
 type ParentClassroomSignupsContextValue = {
   items: ParentClassroomSignupListItem[];
@@ -44,6 +33,9 @@ const signupsCache = createParentPortalCache<ParentClassroomSignupsPageBundle>(
   'parent_classroom_signups:v2:',
 );
 
+const EMPTY_ITEMS: ParentClassroomSignupListItem[] = [];
+const EMPTY_STUDENT_OPTIONS: ParentClassroomSignupStudentOption[] = [];
+
 function cacheKey(organizationId: string, slug: string): string {
   return `${organizationId}:${slug}`;
 }
@@ -58,34 +50,21 @@ async function fetchParentClassroomSignupsBundle(
   };
 }
 
-async function fetchAndCacheParentClassroomSignups(
-  organizationId: string,
-  slug: string,
-  options?: { refresh?: boolean },
-): Promise<ParentClassroomSignupsPageBundle> {
-  const key = cacheKey(organizationId, slug);
-  return signupsCache.fetchAndCache(
-    key,
-    () => fetchParentClassroomSignupsBundle(organizationId),
-    options,
-  );
-}
-
-export function prefetchParentClassroomSignups(
-  organizationId: string,
-  slug: string,
-): Promise<void> {
-  const key = cacheKey(organizationId, slug);
-  return signupsCache.prefetch(key, () =>
-    fetchAndCacheParentClassroomSignups(organizationId, slug),
-  );
-}
-
-export async function hydrateParentClassroomSignupsFromDisk(
-  organizationId: string,
-  slug: string,
-): Promise<ParentClassroomSignupsPageBundle | null> {
-  return signupsCache.hydrateFromDisk(cacheKey(organizationId, slug));
+/** Re-classifies one signup after the parent responds or withdraws (drops it if now hidden). */
+function patchSignupItem(
+  bundle: ParentClassroomSignupsPageBundle,
+  signupId: string,
+  response: ClassroomSignupResponse | null,
+): ParentClassroomSignupsPageBundle {
+  const existing = bundle.items.find((item) => item.signup.id === signupId);
+  if (!existing) return bundle;
+  const nextItem = classifyParentClassroomSignupListItem(existing.signup, response);
+  return {
+    ...bundle,
+    items: nextItem
+      ? bundle.items.map((item) => (item.signup.id === signupId ? nextItem : item))
+      : bundle.items.filter((item) => item.signup.id !== signupId),
+  };
 }
 
 type ParentClassroomSignupsProviderProps = {
@@ -95,177 +74,61 @@ type ParentClassroomSignupsProviderProps = {
   authReady?: boolean;
 };
 
+/**
+ * Classroom signups load the first time a signups screen calls `ensureLoaded()` (not when the
+ * portal opens), so schools without signups never request them.
+ */
 export function ParentClassroomSignupsProvider({
   children,
   organizationId,
   slug,
   authReady = true,
 }: ParentClassroomSignupsProviderProps) {
-  const key = cacheKey(organizationId, slug);
-  const cached = signupsCache.get(key);
-
-  const [items, setItems] = useState(cached?.items ?? []);
-  const [studentOptions, setStudentOptions] = useState(cached?.studentOptions ?? []);
-  const [isLoading, setIsLoading] = useState(!cached);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [hasLoaded, setHasLoaded] = useState(Boolean(cached));
-  const fetchPromiseRef = useRef<Promise<void> | null>(null);
   const reportError = useMemo(
     () => createParentPortalErrorReporter(organizationId),
     [organizationId],
   );
 
-  const applyData = useCallback((data: ParentClassroomSignupsPageBundle | null | undefined) => {
-    setItems(data?.items ?? []);
-    setStudentOptions(data?.studentOptions ?? []);
-  }, []);
-
-  const load = useCallback(
-    async (options?: { refresh?: boolean }) => {
-      const isRefresh = options?.refresh ?? false;
-
-      if (fetchPromiseRef.current && !isRefresh) {
-        await fetchPromiseRef.current;
-        return;
-      }
-
-      const run = async () => {
-        const hasCachedData = Boolean(signupsCache.get(key));
-        if (isRefresh) {
-          setIsRefreshing(true);
-        } else if (!hasCachedData) {
-          setIsLoading(true);
-        }
-        setError(null);
-
-        try {
-          const nextData = await fetchAndCacheParentClassroomSignups(organizationId, slug, {
-            refresh: isRefresh,
-          });
-          applyData(nextData);
-          setHasLoaded(true);
-        } catch (loadError) {
-          reportError('classroom_signups.load', loadError);
-          setError(
-            loadError instanceof Error ? loadError.message : 'Failed to load classroom signups.',
-          );
-        } finally {
-          setIsLoading(false);
-          setIsRefreshing(false);
-          fetchPromiseRef.current = null;
-        }
-      };
-
-      const promise = run();
-      if (!isRefresh) {
-        fetchPromiseRef.current = promise;
-      }
-      await promise;
+  const resource = usePortalResource({
+    cache: signupsCache,
+    key: cacheKey(organizationId, slug),
+    fetcher: () => fetchParentClassroomSignupsBundle(organizationId),
+    ready: authReady,
+    eager: false,
+    onError: (loadError) => {
+      reportError('classroom_signups.load', loadError);
+      return loadError instanceof Error ? loadError.message : 'Failed to load classroom signups.';
     },
-    [applyData, key, organizationId, reportError, slug],
-  );
+  });
 
-  const ensureLoaded = useCallback(() => {
-    if (hasLoaded || fetchPromiseRef.current) return;
-    void load();
-  }, [hasLoaded, load]);
-
+  const { refresh: refreshResource, mutate } = resource;
   const refresh = useCallback(async () => {
-    await load({ refresh: true });
-  }, [load]);
+    await refreshResource();
+  }, [refreshResource]);
 
   const applySubmittedResponse = useCallback(
     (signupId: string, response: ClassroomSignupResponse) => {
-      setItems((current) => {
-        const existing = current.find((item) => item.signup.id === signupId);
-        if (!existing) return current;
-        const nextItem = classifyParentClassroomSignupListItem(existing.signup, response);
-        if (!nextItem) {
-          return current.filter((item) => item.signup.id !== signupId);
-        }
-        return current.map((item) => (item.signup.id === signupId ? nextItem : item));
-      });
+      mutate((current) => patchSignupItem(current, signupId, response));
     },
-    [],
+    [mutate],
   );
 
-  const applyWithdrawnResponse = useCallback((signupId: string) => {
-    setItems((current) => {
-      const existing = current.find((item) => item.signup.id === signupId);
-      if (!existing) return current;
-      const nextItem = classifyParentClassroomSignupListItem(existing.signup, null);
-      if (!nextItem) {
-        return current.filter((item) => item.signup.id !== signupId);
-      }
-      return current.map((item) => (item.signup.id === signupId ? nextItem : item));
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!authReady) {
-      return;
-    }
-
-    let cancelled = false;
-
-    async function init() {
-      const resolved = await resolveParentPortalProviderInit(key, signupsCache, () =>
-        hydrateParentClassroomSignupsFromDisk(organizationId, slug),
-      );
-      if (cancelled) return;
-
-      applyData(resolved.data);
-      setHasLoaded(resolved.hasLoaded);
-      setIsLoading(resolved.isLoading);
-      setError(null);
-
-      if (!resolved.shouldBackgroundRefresh) {
-        return;
-      }
-
-      if (resolved.data) {
-        setIsRefreshing(true);
-      }
-
-      try {
-        await fetchAndCacheParentClassroomSignups(organizationId, slug);
-        if (cancelled) return;
-
-        applyData(signupsCache.get(key));
-        setHasLoaded(Boolean(signupsCache.get(key)));
-        setError(null);
-      } catch (loadError) {
-        reportError('classroom_signups.load', loadError);
-        if (!cancelled && !signupsCache.get(key)) {
-          setError(
-            loadError instanceof Error ? loadError.message : 'Failed to load classroom signups.',
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false);
-          setIsRefreshing(false);
-        }
-      }
-    }
-
-    void init();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [applyData, authReady, key, organizationId, reportError, slug]);
+  const applyWithdrawnResponse = useCallback(
+    (signupId: string) => {
+      mutate((current) => patchSignupItem(current, signupId, null));
+    },
+    [mutate],
+  );
 
   const value = useMemo(
     () => ({
-      items,
-      studentOptions,
-      isLoading,
-      isRefreshing,
-      error,
-      hasLoaded,
-      ensureLoaded,
+      items: resource.data?.items ?? EMPTY_ITEMS,
+      studentOptions: resource.data?.studentOptions ?? EMPTY_STUDENT_OPTIONS,
+      isLoading: resource.isLoading,
+      isRefreshing: resource.isRefreshing,
+      error: resource.error,
+      hasLoaded: resource.hasLoaded,
+      ensureLoaded: resource.ensureLoaded,
       refresh,
       applySubmittedResponse,
       applyWithdrawnResponse,
@@ -273,14 +136,13 @@ export function ParentClassroomSignupsProvider({
     [
       applySubmittedResponse,
       applyWithdrawnResponse,
-      ensureLoaded,
-      error,
-      hasLoaded,
-      isLoading,
-      isRefreshing,
-      items,
       refresh,
-      studentOptions,
+      resource.data,
+      resource.ensureLoaded,
+      resource.error,
+      resource.hasLoaded,
+      resource.isLoading,
+      resource.isRefreshing,
     ],
   );
 

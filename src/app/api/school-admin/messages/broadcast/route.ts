@@ -16,6 +16,9 @@ import {
 } from "@/lib/messages/parse-admin-broadcast-audience";
 import { reportOperationalError } from "@/lib/operational-errors";
 import { SchoolAdminAuthError } from "@/lib/school-admin/access";
+import { loadOrganizationIdentity } from "@/lib/school-admin/org-owned-records";
+import { MAX_MESSAGE_ATTACHMENTS } from "@/lib/messages/message-attachment-storage";
+import { normalizeBroadcastBatchId } from "@/lib/messages/broadcast-batch-id";
 import { activityClientMetadataFromRequest } from "@/lib/activity-client";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
 import { createAdminClient } from "@/utils/supabase/admin";
@@ -87,15 +90,7 @@ export async function POST(request: Request) {
 
   try {
     const parsed = await parseBroadcastRequest(request);
-    const {
-      organizationId,
-      organizationSlug,
-      schoolName,
-      body,
-      files,
-      audience,
-      broadcastBatchId,
-    } = parsed;
+    const { organizationId, body, files, audience } = parsed;
 
     if (!organizationId) {
       return apiError(ROUTE, {
@@ -115,6 +110,27 @@ export async function POST(request: Request) {
       });
     }
 
+    const broadcastBatchId = parsed.broadcastBatchId
+      ? normalizeBroadcastBatchId(parsed.broadcastBatchId)
+      : null;
+    if (parsed.broadcastBatchId && !broadcastBatchId) {
+      return apiError(ROUTE, {
+        request,
+        status: 400,
+        error: "Invalid broadcastBatchId.",
+        code: "invalid_request",
+      });
+    }
+
+    if (files.length > MAX_MESSAGE_ATTACHMENTS) {
+      return apiError(ROUTE, {
+        request,
+        status: 400,
+        error: `You can attach up to ${MAX_MESSAGE_ATTACHMENTS} files.`,
+        code: "too_many_files",
+      });
+    }
+
     if (!body.trim() && files.length === 0) {
       return apiError(ROUTE, {
         request,
@@ -125,16 +141,16 @@ export async function POST(request: Request) {
     }
 
     const user = await requireSchoolAdminUser(supabase, organizationId, request);
-    const staffMemberId = await getStaffMemberIdForUser(
-      supabase,
-      user.id,
-      organizationId,
-    );
     const admin = createAdminClient();
+    // Name and slug go into every recipient's email and link: use the stored values.
+    const [staffMemberId, { name: schoolName, slug: organizationSlug }] = await Promise.all([
+      getStaffMemberIdForUser(supabase, user.id, organizationId),
+      loadOrganizationIdentity(admin, organizationId),
+    ]);
 
     const result = await adminBroadcastSend(admin, {
       organizationId,
-      organizationSlug: organizationSlug || organizationId,
+      organizationSlug,
       schoolName,
       body,
       files,

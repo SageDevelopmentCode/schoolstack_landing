@@ -73,6 +73,26 @@ export const austinMicroSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 28 pages of austinmicroschool.org on Nov 22, 2026, from Tuition & Fees and the Day Pass to the 2026–27 calendar, plus the Acuity tour booking page.",
+    strengths: [
+      {
+        title: "Tuition and payment rules are spelled out",
+        body: "Families see $18,000 a year, 10 auto-drafted payments, the pay-in-full discount and the sibling discount.",
+        url: "https://www.austinmicroschool.org/tuition-fees",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Families can book a tour online",
+        body: "The 20-minute family tour is booked on a calendar, then a free Day Pass lets the child try a day.",
+        url: "https://www.austinmicroschool.org/process",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "TEFA families know they're welcome",
+        body: "The tuition page says the school accepts TEFA funds.",
+        url: "https://www.austinmicroschool.org/tuition-fees",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 99, url: "https://www.austinmicroschool.org/", checkedOn: "2026-11-22" },
     observations: [
       {

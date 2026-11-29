@@ -66,6 +66,26 @@ export const homeworkHubOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read 60 pages of homeworkhubtutoring.com on Dec 1, 2026, from HwH Academy and The Learning Pod to the registration forms and payment pages.",
+    strengths: [
+      {
+        title: "A small, focused middle school",
+        body: "HwH Academy is grades 5–8 with a 6:1 ratio, Monday to Friday.",
+        url: "https://www.homeworkhubtutoring.com/hwh-academy",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Tracy's experience is right there",
+        body: "Two master's degrees, Orton-Gillingham training and 30+ years with children.",
+        url: "https://www.homeworkhubtutoring.com/our-office-staff",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Flexible payment plans",
+        body: "Monthly, quarterly, two-payment or full-term options are offered.",
+        url: "https://www.homeworkhubtutoring.com/learning-pod-membership-enrollment-agreement",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "PayTrace", usedFor: "Card on file and Make a Payment", url: "https://www.homeworkhubtutoring.com/copy-of-paytrace-gateway-2222222" },
       { name: "PayPal (online class store)", usedFor: "Class sign-up and payment", url: "https://www.homeworkhubtutoring.com/enroll-now-homework-hub" },

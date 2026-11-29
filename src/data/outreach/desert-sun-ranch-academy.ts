@@ -55,6 +55,26 @@ export const desertSunRanchAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 4 pages of desertsunranchacademy.org on Nov 23, 2026, plus the 2026–27 calendar PDF.",
+    strengths: [
+      {
+        title: "Tuition for every schedule is listed",
+        body: "Families see the 2, 3, 4 and 5-day prices and every fee for 2026–27.",
+        url: "https://desertsunranchacademy.org/tuition-details",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Therapy is part of the classroom",
+        body: "The OT works in the classroom all day alongside the lead instructor.",
+        url: "https://desertsunranchacademy.org/about",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A promise of transparency",
+        body: "The About page commits to treating families as partners without frustrating bureaucracy.",
+        url: "https://desertsunranchacademy.org/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 62, url: "https://desertsunranchacademy.org/", checkedOn: "2026-11-23" },
     observations: [
       {

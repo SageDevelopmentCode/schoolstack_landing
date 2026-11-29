@@ -70,6 +70,26 @@ export const honeycombCottageSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read the 22 pages of honeycombcottageschool.com on Nov 22, 2026, plus the Registration Questionnaire and the 2026–2027 school calendar.",
+    strengths: [
+      {
+        title: "Clear monthly tuition",
+        body: "$320 a month, September to May, with both fees and their due dates listed.",
+        url: "https://www.honeycombcottageschool.com/classes",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A school with deep roots",
+        body: "Honeycomb carries on Abella Cottage School's 21 years in Utah Valley.",
+        url: "https://www.honeycombcottageschool.com/about",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Parents are part of it",
+        body: "The About page explains how the board, teachers and parent volunteers run the school together.",
+        url: "https://www.honeycombcottageschool.com/about",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 75, url: "https://www.honeycombcottageschool.com/", checkedOn: "2026-11-22" },
     toolStack: [
       {

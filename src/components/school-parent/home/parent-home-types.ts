@@ -1,3 +1,4 @@
+import type { ParentNewForYou } from "@/lib/parent-portal/parent-new-for-you";
 import type { ParentSignupAttentionItem } from "@/lib/classroom-signups/types";
 import type { ParentPortalHomeMeta } from "@/lib/parent-portal/parent-portal-home-meta";
 import type {
@@ -61,4 +62,11 @@ export type ParentHomePageProps = {
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
   fridayBranchHome?: ParentFridayBranchPageBundle | null;
   fridayBranchSettings?: OrganizationFridayBranchSettings | null;
+  /** Live portal only: unread bulletin posts and newsletters ("New for you"). */
+  newForYou?: ParentNewForYou;
+  /**
+   * Signed-in parent. Session read marks are scoped to this id. Omit in preview and demos so
+   * another account's marks in this tab cannot hide items.
+   */
+  userId?: string;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Megaphone } from "lucide-react";
 import BulletinAllPostsSidebar from "@/components/bulletin/BulletinAllPostsSidebar";
 import BulletinAttachmentFullscreenViewer, {
@@ -17,6 +17,14 @@ type PortalHomeSchoolBulletinLauncherProps = {
   bulletinPosts: BulletinPost[];
   /** Optional custom trigger; receives `open` to show the bulletin sidebar. */
   renderTrigger?: (open: () => void) => ReactNode;
+  /**
+   * Controlled open post (parent Home "New for you" opens a post directly). When
+   * `onOpenPostIdChange` is set the launcher reads the open post from `openPostId`.
+   */
+  openPostId?: string | null;
+  onOpenPostIdChange?: (postId: string | null) => void;
+  /** Called whenever a post opens (parent Home marks it read). */
+  onPostOpened?: (post: BulletinPost) => void;
 };
 
 function buildViewerState(
@@ -38,9 +46,24 @@ export default function PortalHomeSchoolBulletinLauncher({
   bulletinEnabled,
   bulletinPosts,
   renderTrigger,
+  openPostId,
+  onOpenPostIdChange,
+  onPostOpened,
 }: PortalHomeSchoolBulletinLauncherProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [selectedPost, setSelectedPost] = useState<BulletinPost | null>(null);
+  const [internalPost, setInternalPost] = useState<BulletinPost | null>(null);
+  const controlled = onOpenPostIdChange !== undefined;
+  const selectedPost = controlled
+    ? (bulletinPosts.find((post) => post.id === openPostId) ?? null)
+    : internalPost;
+  const setSelectedPost = useCallback(
+    (post: BulletinPost | null) => {
+      if (onOpenPostIdChange) onOpenPostIdChange(post?.id ?? null);
+      else setInternalPost(post);
+      if (post) onPostOpened?.(post);
+    },
+    [onOpenPostIdChange, onPostOpened],
+  );
   const [viewerState, setViewerState] = useState<BulletinAttachmentViewerState | null>(
     null,
   );
@@ -61,7 +84,7 @@ export default function PortalHomeSchoolBulletinLauncher({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [sidebarOpen, selectedPost, viewerState]);
+  }, [sidebarOpen, selectedPost, setSelectedPost, viewerState]);
 
   const handleCloseSidebar = () => {
     setSidebarOpen(false);

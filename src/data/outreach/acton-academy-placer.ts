@@ -65,6 +65,26 @@ export const actonAcademyPlacerOutreach: OutreachPlan = {
     token: "cV_DRVgiEX1rGpckJiKj2w",
     preparedOn: "2026-11-22",
     summary: "We read 17 pages of actonplacer.com on Nov 22, 2026, from Enrollment, Apply Now and the FAQ to all three campus pages and the Academic Calendar.",
+    strengths: [
+      {
+        title: "Tuition is listed plainly",
+        body: "Families see $11,500 for TK–8th and $13,500 for high school on the enrollment page.",
+        url: "https://actonplacer.com/enrollment-5862-5166",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Lots of ways to get to know you",
+        body: "Parent Info Sessions, a call with the President and a chat with a current parent give families real choices.",
+        url: "https://actonplacer.com/enrollment-5862-5166",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Kelsy's story is front and center",
+        body: "The Story page shares her years with Acton since 2014, so parents know who's leading the school.",
+        url: "https://actonplacer.com/the-story-page",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 95, url: "https://actonplacer.com/", checkedOn: "2026-11-22" },
     observations: [
       {

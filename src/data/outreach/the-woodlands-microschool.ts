@@ -59,6 +59,26 @@ export const theWoodlandsMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read all 11 pages of thewoodlandsmicroschool.com on Dec 1, 2026, and the 38-page Student Handbook linked from the Calendar.",
+    strengths: [
+      {
+        title: "Accredited, with a four-hour day",
+        body: "WASC accreditation and a shorter school day are on the home page.",
+        url: "https://thewoodlandsmicroschool.com/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "One price that includes enrollment",
+        body: "$13,500 a year including the enrollment fee, with 12-month plans.",
+        url: "https://thewoodlandsmicroschool.com/3rd-to-6th-gr-and-jr-high",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "A plan for every student",
+        body: "The last admissions step is a counselor meeting for an individualized plan.",
+        url: "https://thewoodlandsmicroschool.com/admissions",
+        readOn: "2026-12-01",
+      },
+    ],
     pageSpeed: { mobileScore: 77, url: "https://thewoodlandsmicroschool.com/", checkedOn: "2026-12-01" },
     observations: [
       {

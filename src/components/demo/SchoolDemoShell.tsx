@@ -20,6 +20,10 @@ import { prefetchSchoolWebsiteDemo } from "@/components/demo/shared/lazySchoolWe
 import type { DemoWalkthroughStep } from "@/data/school-demos/walkthrough-placeholder";
 import type { DemoTuitionOverride } from "@/data/school-demos/tuition-override";
 import type { SchoolWebsiteDemoConfig } from "@/data/school-demos/types";
+import type {
+  DemoWalkthroughLetter,
+  DemoWalkthroughStory,
+} from "@/data/school-demos/walkthrough-story";
 import { getStepGuide } from "@/data/school-demos/walkthroughs/step-guides";
 
 /**
@@ -111,6 +115,10 @@ interface Props {
   config: SchoolWebsiteDemoConfig;
   schoolName: string;
   steps: DemoWalkthroughStep[];
+  /** One family and the school's tuition, so every step agrees. */
+  story?: DemoWalkthroughStory | null;
+  /** Server action: who the handwritten letter went to (only asked for `?via=letter`). */
+  loadLetterGreeting?: (slug: string) => Promise<DemoWalkthroughLetter | null>;
 }
 
 /**
@@ -160,6 +168,8 @@ function SchoolDemoShellInner({
   config,
   schoolName,
   steps,
+  story = null,
+  loadLetterGreeting,
 }: Props) {
   prefetchWebsiteOnce(config.slug);
   const [activeStep, setActiveStep] = useState(0);
@@ -186,6 +196,20 @@ function SchoolDemoShellInner({
     storageKey: `demo-viewed:${config.slug}`,
     body: { slug: config.slug, via: openedVia },
   });
+  // From the letter: the booking step greets the founder and fills in their name.
+  const [letter, setLetter] = useState<DemoWalkthroughLetter | null>(null);
+  useEffect(() => {
+    if (openedVia !== "letter" || !loadLetterGreeting) return;
+    let cancelled = false;
+    loadLetterGreeting(config.slug)
+      .then((greeting) => {
+        if (!cancelled) setLetter(greeting);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [config.slug, loadLetterGreeting, openedVia]);
 
   const handleStepSelect = useCallback(
     (index: number) => {
@@ -323,6 +347,8 @@ function SchoolDemoShellInner({
             initialCommitteeId={steps[activeStep].initialCommitteeId}
             initialCommitteeSection={steps[activeStep].initialCommitteeSection}
             tuitionOverride={demoTuitionOverride}
+            family={story?.family}
+            tuition={story?.tuition}
           />
         ) : activePreview === "contact" ? (
           <DemoContactPanel
@@ -330,9 +356,20 @@ function SchoolDemoShellInner({
             schoolName={schoolName}
             logo={config.logo}
             variant={steps[activeStep].contactPanelVariant ?? "schedule"}
+            letter={letter}
           />
         ) : activePreview === "mobile" ? (
-          <ScaledMobileAppPreview key={steps[activeStep].id} />
+          <ScaledMobileAppPreview
+            key={steps[activeStep].id}
+            school={{
+              name: schoolName,
+              logo: config.logo,
+              accent: config.theme.dark,
+              accentSoft: config.theme.lightBg,
+            }}
+            family={story?.family}
+            tuition={story?.tuition}
+          />
         ) : activePreview === "application" ? (
           <ScaledApplicationDemoPreview
             demoSlug={config.slug}

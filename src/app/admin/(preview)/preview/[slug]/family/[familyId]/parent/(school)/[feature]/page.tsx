@@ -65,6 +65,7 @@ import {
   buildInitialConsentsMap,
   loadStudentPhotoMediaConsents,
 } from "@/lib/students/load-student-photo-media-consents";
+import { loadPreviewGuardianUnreadNewsletterEditionIds } from "@/lib/parent-portal/load-parent-portal-home-preview-api-payload";
 import {
   loadParentNewsletterDetailBundle,
   loadParentNewslettersListBundle,
@@ -220,6 +221,7 @@ export default async function FamilyPreviewParentFeaturePage({
               features={features}
               previewBasePath={previewParentBasePath}
               fridayBranchSettings={org.fridayBranchSettings}
+              bulletinEnabled={bulletinEnabled}
             />
           </Suspense>
         </ParentHomePageShell>
@@ -371,6 +373,13 @@ export default async function FamilyPreviewParentFeaturePage({
       );
     }
 
+    const newEditionIds = await loadPreviewGuardianUnreadNewsletterEditionIds({
+      admin,
+      organizationId: org.id,
+      familyId,
+      editions: initialList.editions,
+    });
+
     return (
       <SchoolParentPageShell title={pageName}>
         <ParentNewslettersPage
@@ -381,6 +390,7 @@ export default async function FamilyPreviewParentFeaturePage({
           detailBundle={detailBundle}
           branding={org.branding}
           previewMode
+          newEditionIds={newEditionIds}
         />
       </SchoolParentPageShell>
     );

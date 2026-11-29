@@ -61,6 +61,26 @@ export const godsLittlePeopleLearningAcademyOutreach: OutreachPlan = {
     token: "sUsNsOjE22KNDC8jB284dQ",
     preparedOn: "2026-11-23",
     summary: "We read all 4 pages of godslittlepeoplemicroschool.com on Nov 23, 2026, plus the inquiry form.",
+    strengths: [
+      {
+        title: "The price is clear",
+        body: "$12,500 for the school year, with a family discount for a third student.",
+        url: "https://www.godslittlepeoplemicroschool.com/about",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "ESA and TEFA families are welcome",
+        body: "The About page says the school accepts ESA and TEFA funding.",
+        url: "https://www.godslittlepeoplemicroschool.com/about",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A founding story parents connect with",
+        body: "A mother-daughter team with over four decades in early childhood education.",
+        url: "https://www.godslittlepeoplemicroschool.com/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 61, url: "https://www.godslittlepeoplemicroschool.com/", checkedOn: "2026-11-23" },
     observations: [
       {

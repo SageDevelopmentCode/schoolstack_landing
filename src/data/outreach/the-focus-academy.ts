@@ -57,6 +57,26 @@ export const theFocusAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 33 pages of thefocusacademy.org on Nov 22, 2026, including the contact form, the blog and the booking and event pages.",
+    strengths: [
+      {
+        title: "Prices are on the home page",
+        body: "Both the 4-Day and 2-Day options list price, days and hours.",
+        url: "https://www.thefocusacademy.org/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A plan for each student",
+        body: "Each boy gets an individualized learning plan, and parents get regular updates.",
+        url: "https://www.thefocusacademy.org/post/how-focus-academy-empowers-neurodivergent-learners",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Helpful posts for parents",
+        body: "Karolyn's blog offers practical support, like getting through November.",
+        url: "https://www.thefocusacademy.org/post/when-the-school-year-gets-hard-5-ways-to-support-your-neurodivergent-child-through-november",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 63, url: "https://www.thefocusacademy.org/", checkedOn: "2026-11-22" },
     observations: [
       {

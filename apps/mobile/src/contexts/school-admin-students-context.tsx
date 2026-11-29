@@ -20,6 +20,7 @@ import { mergeStudentStandingHealthFlags } from '@/lib/school-admin/merge-studen
 import {
   createPortalCache,
   resolvePortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/portal-cache';
 import { fetchSchoolAdminApi } from '@/lib/school-admin-api';
 import {
@@ -154,7 +155,7 @@ async function fetchStudentsData(organizationId: string): Promise<SchoolAdminStu
 
 function fetchAndCacheStudents(
   organizationId: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<SchoolAdminStudentsData> {
   const key = cacheKey(organizationId);
   return studentsCache.fetchAndCache(key, () => fetchStudentsData(organizationId), options);
@@ -281,7 +282,7 @@ export function SchoolAdminStudentsProvider({
       }
 
       try {
-        await fetchAndCacheStudents(organizationId);
+        await fetchAndCacheStudents(organizationId, { revalidate: true });
         if (cancelled) return;
 
         applyData(studentsCache.get(key));

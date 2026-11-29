@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parsePagination } from "@/lib/api/pagination";
 import { apiError } from "@/lib/api/route-errors";
 import { listOrganizationTuitionPaymentsPaginated } from "@/lib/tuition/payments";
 import {
@@ -16,11 +17,10 @@ export async function GET(request: Request) {
   const supabase = await createClientFromRequest(request);
   const { searchParams } = new URL(request.url);
   const organizationId = searchParams.get("organizationId")?.trim() ?? "";
-  const limit = Math.min(
-    Math.max(Number(searchParams.get("limit") ?? DEFAULT_LIMIT), 1),
-    MAX_LIMIT,
-  );
-  const offset = Math.max(Number(searchParams.get("offset") ?? 0), 0);
+  const { limit, offset } = parsePagination(searchParams, {
+    defaultLimit: DEFAULT_LIMIT,
+    maxLimit: MAX_LIMIT,
+  });
 
   if (!organizationId) {
     return apiError(ROUTE, {

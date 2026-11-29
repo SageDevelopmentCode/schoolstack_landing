@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parsePagination } from "@/lib/api/pagination";
 import { apiError } from "@/lib/api/route-errors";
 import { loadAdminFormFamilyOptions } from "@/lib/school-teacher/forms-documents/load-form-family-options";
 import { requireSchoolAdminUser, SchoolAdminAuthError } from "@/lib/school-admin/access";
@@ -14,10 +15,10 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const organizationId = searchParams.get("organizationId")?.trim() ?? "";
   const query = searchParams.get("q")?.trim() ?? "";
-  const limit = Math.min(
-    Math.max(Number(searchParams.get("limit") ?? DEFAULT_LIMIT), 1),
-    MAX_LIMIT,
-  );
+  const { limit } = parsePagination(searchParams, {
+    defaultLimit: DEFAULT_LIMIT,
+    maxLimit: MAX_LIMIT,
+  });
 
   if (!organizationId) {
     return apiError(ROUTE, {

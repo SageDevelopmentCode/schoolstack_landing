@@ -17,7 +17,10 @@ import ApplicationSubmissionsPageShell, {
 } from "@/components/school-admin/admissions/ApplicationSubmissionsPageShell";
 import { schoolAdminDemoConfigs } from "@/data/school-demos/dashboard-registry";
 import type { SchoolAdminDemoConfig } from "@/data/school-demos/demo-dashboard-types";
-import { DEMO_ADMIN_SUBMISSION_LEADS } from "@/data/school-demos/demo-admin-admissions-fixtures";
+import {
+  DEMO_ADMIN_SUBMISSION_LEADS,
+  DEMO_WALKTHROUGH_CHECKLIST_NAME,
+} from "@/data/school-demos/demo-admin-admissions-fixtures";
 import { buildDemoSubmissionDetail } from "@/data/school-demos/demo-admin-submission-detail-fixtures";
 import { DEMO_PORTAL_ORG_ID, DEMO_PORTAL_SLUG } from "@/data/school-demos/demo-portal-shared";
 import type { AdminApplicationSubmission } from "@/lib/admissions/application-submissions";
@@ -124,7 +127,10 @@ export default function DemoAdminGardenAdmissions({
   const detailFor = useCallback(
     (submission: AdminApplicationSubmission) => {
       const lead = leadById?.get(submission.id);
-      return lead ? buildDemoSubmissionDetail(lead) : null;
+      // Same name the family sees on their checklist in step 5.
+      return lead
+        ? buildDemoSubmissionDetail(lead, { checklistName: DEMO_WALKTHROUGH_CHECKLIST_NAME })
+        : null;
     },
     [leadById],
   );

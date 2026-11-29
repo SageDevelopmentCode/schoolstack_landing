@@ -41,6 +41,7 @@ import type {
   ParentNewsletterDetailBundle,
   ParentNewslettersListBundle,
 } from '@/lib/parent/parent-newsletters-types';
+import type { ParentNewForYou } from '@/lib/parent/parent-content-reads';
 import type { AttendanceHistoryResponse } from '@/lib/attendance/attendance-types';
 import type { ParentPortalFeatures } from '@/lib/parent/parent-features';
 import type {
@@ -315,6 +316,8 @@ export type ParentHomeData = {
   fridayBranchParentPortalPaused?: boolean;
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
   documentationGuides?: ParentDocGuide[];
+  /** Unread bulletin posts and newsletters for the Home "New for you" strip. */
+  newForYou?: ParentNewForYou;
 };
 
 export type ProgramCoopLearner = {
@@ -381,6 +384,7 @@ export function normalizeParentHomeData(data: ParentHomeData): ParentHomeData {
     schoolGalleryEnabled: data.schoolGalleryEnabled ?? false,
     parentNewslettersEnabled: data.parentNewslettersEnabled ?? false,
     bulletinPosts: data.bulletinPosts ?? [],
+    newForYou: data.newForYou ?? { items: [] },
     fridayBranchHome: data.fridayBranchHome ?? null,
     featureAnnouncements: data.featureAnnouncements ?? [],
     documentationGuides: slug

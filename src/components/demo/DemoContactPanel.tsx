@@ -1,6 +1,7 @@
 "use client";
 
 import { Mail, Phone } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import SchoolDemoWordmark, {
   type SchoolDemoLogo,
@@ -32,6 +33,7 @@ import { formatSelectedDate } from "@/lib/demo-scheduler";
 import { detectBrowserTimezone } from "@/lib/marketing/demo-timezone-options";
 import { SCHEDULER_TIMEZONE } from "@/lib/demo-scheduler";
 import { MUDKITCHEN_MARKETING_GARDEN_THEME } from "@/lib/marketing/mudkitchen-garden-marketing-theme";
+import type { DemoWalkthroughLetter } from "@/data/school-demos/walkthrough-story";
 
 /** Booking UI on Garden tokens (cream, forest, clay), not the school's colour. */
 const theme = MUDKITCHEN_MARKETING_GARDEN_THEME;
@@ -43,6 +45,35 @@ interface Props {
   schoolName: string;
   logo: SchoolDemoLogo;
   variant?: "schedule" | "feedback";
+  /** The founder Julius wrote to; set only when they came from the letter (`?via=letter`). */
+  letter?: DemoWalkthroughLetter | null;
+}
+
+const JULIUS_PHOTO = { src: "/images/Julius (1).webp", alt: "Julius Cecilia" };
+
+/** Julius, to the founder he wrote to: he'll run the walkthrough of their version himself. */
+function JuliusNote({ letter }: { letter: DemoWalkthroughLetter }) {
+  return (
+    <div
+      className="relative mb-8 flex items-start gap-3 rounded-[24px] border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] px-4 py-4 shadow-[0_4px_0_0_var(--sf-ink)] sm:gap-4 sm:px-5"
+      data-testid="demo-contact-julius-note"
+    >
+      <Image
+        src={JULIUS_PHOTO.src}
+        alt={JULIUS_PHOTO.alt}
+        width={48}
+        height={48}
+        className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-[var(--sf-ink)]"
+      />
+      <div className="min-w-0">
+        <p className="text-[15px] font-bold leading-snug text-[var(--sf-ink)]">
+          Hi {letter.founderFirstName}, I&apos;ll walk you through {letter.shortSchoolName}&apos;s
+          version myself. Pick any time that works.
+        </p>
+        <p className="sf-hand mt-1 text-xl leading-none text-[var(--sf-forest)]">Julius</p>
+      </div>
+    </div>
+  );
 }
 
 /** Shared page frame: dotted cream, co-brand chip, pill, headline. */
@@ -285,13 +316,22 @@ function DemoContactSchedulePanel({
   schoolSlug,
   schoolName,
   logo,
+  letter,
 }: {
   schoolSlug: string;
   schoolName: string;
   logo: SchoolDemoLogo;
+  letter: DemoWalkthroughLetter | null;
 }) {
   const { subheading, scheduler, form } = mudkitchenDemoContact;
-  const [name, setName] = useState("");
+  // From the letter, we already know who they are; they only add an email.
+  const [name, setName] = useState(letter?.founderName ?? "");
+  const [prefilledFor, setPrefilledFor] = useState(letter);
+  if (letter !== prefilledFor) {
+    setPrefilledFor(letter);
+    if (letter && !name.trim()) setName(letter.founderName);
+  }
+  const [school, setSchool] = useState(schoolName);
   const [email, setEmail] = useState("");
   const [booking, setBooking] = useState<DemoSchedulerBooking | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -306,6 +346,7 @@ function DemoContactSchedulePanel({
 
   const canBook =
     name.trim().length > 0 &&
+    school.trim().length > 0 &&
     email.trim().length > 0 &&
     EMAIL_RE.test(email.trim());
 
@@ -354,11 +395,13 @@ function DemoContactSchedulePanel({
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          schoolName,
+          schoolName: school.trim(),
           conceptDemoSlug: schoolSlug,
           role: "other",
           priorities: ["full"],
-          prepNotes: `Booked from school concept demo walkthrough (${schoolSlug}).`,
+          prepNotes: letter
+            ? `Booked from school concept demo walkthrough (${schoolSlug}), opened from the handwritten letter.`
+            : `Booked from school concept demo walkthrough (${schoolSlug}).`,
           scheduledDate: selected.date,
           scheduledTime: selected.time,
           timezone: selected.displayTimezone,
@@ -395,6 +438,7 @@ function DemoContactSchedulePanel({
       accent="next steps?"
       subtitle={subheading}
     >
+      {letter && !booking ? <JuliusNote letter={letter} /> : null}
       {booking ? (
         <SuccessCard title={form.successTitle} message={successMessage} />
       ) : (
@@ -427,6 +471,19 @@ function DemoContactSchedulePanel({
               placeholder={form.emailPlaceholder}
               autoComplete="email"
             />
+            <div className="sm:col-span-2">
+              <GetStartedStoryTextField
+                theme={theme}
+                appearance="garden"
+                variant="intro"
+                id="concept-demo-school"
+                label={form.schoolLabel}
+                value={school}
+                onChange={setSchool}
+                placeholder={form.schoolPlaceholder}
+                autoComplete="organization"
+              />
+            </div>
           </div>
           {!canBook ? (
             <p className="mt-3 text-[13px] font-semibold text-[var(--sf-soft)]">
@@ -485,6 +542,7 @@ export default function DemoContactPanel({
   schoolName,
   logo,
   variant = "schedule",
+  letter = null,
 }: Props) {
   if (variant === "feedback") {
     return (
@@ -501,6 +559,7 @@ export default function DemoContactPanel({
       schoolSlug={schoolSlug}
       schoolName={schoolName}
       logo={logo}
+      letter={letter}
     />
   );
 }

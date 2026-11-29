@@ -63,6 +63,26 @@ export const zoeLearningHouseOutreach: OutreachPlan = {
     token: "DfesH8NjzQOQQW3tNPowOQ",
     preparedOn: "2026-12-01",
     summary: "We read 45 pages of zoelearninghouse.com on Dec 1, 2026, including every program page, Admissions, Camps and the intro packet.",
+    strengths: [
+      {
+        title: "Every schedule from 1 to 5 days",
+        body: "Families can choose the number of days that fits.",
+        url: "https://zoelearninghouse.com/intro-packet",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Home days come with a plan",
+        body: "Weekly Learning Plans in literacy and math support parents at home.",
+        url: "https://zoelearninghouse.com/about-us",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Outside every day",
+        body: "Daily outdoor learning, nature study and gardening.",
+        url: "https://zoelearninghouse.com/nature",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "Text messages", usedFor: "Setting up the call and Family Tour", url: "https://zoelearninghouse.com/interest-form" },
       { name: "Google Drive", usedFor: "Intro packet with program costs", url: "https://zoelearninghouse.com/intro-packet" },

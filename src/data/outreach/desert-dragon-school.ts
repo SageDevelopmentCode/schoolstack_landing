@@ -56,6 +56,26 @@ export const desertDragonSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 11 pages of desertdragonlearning.org on Nov 23, 2026, plus the Request Information form and the screening questionnaire.",
+    strengths: [
+      {
+        title: "Prices for every option",
+        body: "Full-time and part-time prices, by year and by quarter, are on the enrollment page.",
+        url: "https://www.desertdragonlearning.org/enrollment-options",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "ESA and STO options are explained",
+        body: "Families see they can use ESA or apply for STO scholarships.",
+        url: "https://www.desertdragonlearning.org/enrollment-options",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Annie's teaching story",
+        body: "Who We Are shares her years teaching in Tucson and her ASU Prep fellowship.",
+        url: "https://www.desertdragonlearning.org/who-we-are",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 82, url: "https://www.desertdragonlearning.org/", checkedOn: "2026-11-23" },
     observations: [
       {

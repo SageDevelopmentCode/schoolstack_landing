@@ -78,6 +78,26 @@ export const riverOakAcademyOutreach: OutreachPlan = {
     token: "yEVB9BcVkNk6_fRJzEECGQ",
     preparedOn: "2026-11-22",
     summary: "We read 60 pages of riveroakacademy.org on Nov 22, 2026, including every admissions, tuition and studio page, plus the linked calendar PDF and both booking pages.",
+    strengths: [
+      {
+        title: "Accredited and learner-driven",
+        body: "An Acton affiliate where learners earn badges and present at public exhibitions.",
+        url: "https://www.riveroakacademy.org/copy-of-admissions-1",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A rhythm families can plan around",
+        body: "5- to 6-week sessions with a week off between, and Fun Fridays.",
+        url: "https://www.riveroakacademy.org/copy-of-admissions-1",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Real tools, real projects",
+        body: "Vince, one of the founding learners, now shares woodworking with today's learners.",
+        url: "https://www.riveroakacademy.org/",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 39, url: "https://www.riveroakacademy.org/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Appointlet", usedFor: "Introductory phone call booking", url: "https://www.riveroakacademy.org/" },

@@ -1,25 +1,20 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
-import type { User } from "@supabase/supabase-js";
 import SchoolAdminAccessDenied from "@/components/school-admin/SchoolAdminAccessDenied";
 import SchoolAdminBaseline from "@/components/school-admin/SchoolAdminBaseline";
-import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
 import {
   getSchoolAdminUserProfile,
-  SchoolAdminAuthError,
-  requireSchoolAdminUser,
   schoolAdminLoginPath,
 } from "@/lib/school-admin/access";
+import { getSchoolAdminPageAccess } from "@/lib/school-admin/page-access";
 import { getPortalAccountLinkContext } from "@/lib/auth/portal-account-link-context";
 import { portalAccountLinkOpensInNewTab } from "@/lib/auth/portal-switcher-types";
+import { getAdminMessagesUnreadCount } from "@/lib/messages/unread-count-api";
+import { fetchUnreadActivityNotificationCount } from "@/lib/school-admin/activity-notifications";
+import { loadAdminNavCounts } from "@/lib/school-admin/admin-nav-counts";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
-import {
-  getCachedActivityNotificationUnreadCount,
-  getCachedAdminMessagesUnreadCount,
-  getCachedAdminNavCounts,
-} from "@/lib/school-admin/cached-admin-unread-counts";
 
 export const dynamic = "force-dynamic";
 
@@ -33,49 +28,30 @@ export default async function SchoolAdminProtectedLayout({
   params,
 }: LayoutProps) {
   const { slug } = await params;
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  const org = await fetchOrganizationWithSettings(slug);
+  const access = await getSchoolAdminPageAccess(slug);
 
-  if (!org) {
+  if (access.status === "not_found") {
     notFound();
   }
 
-  let user: User | null = null;
-  let deniedUserEmail: string | null | undefined;
-
-  try {
-    user = await requireSchoolAdminUser(supabase, org.id);
-  } catch (error) {
-    if (
-      error instanceof SchoolAdminAuthError &&
-      error.code === "unauthenticated"
-    ) {
-      redirect(schoolAdminLoginPath(slug));
-    }
-
-    if (error instanceof SchoolAdminAuthError && error.code === "forbidden") {
-      const {
-        data: { user: authUser },
-      } = await supabase.auth.getUser();
-
-      deniedUserEmail = authUser?.email ?? null;
-    } else {
-      throw error;
-    }
+  if (access.status === "unauthenticated") {
+    redirect(schoolAdminLoginPath(slug));
   }
 
-  if (deniedUserEmail !== undefined) {
+  if (access.status === "forbidden") {
     return (
       <SchoolAdminAccessDenied
-        branding={org.branding}
-        schoolName={org.name}
-        userEmail={deniedUserEmail}
+        branding={access.org.branding}
+        schoolName={access.org.name}
+        userEmail={access.userEmail}
       />
     );
   }
 
-  const userProfile = user ? getSchoolAdminUserProfile(user) : null;
+  const { org, user } = access;
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
+  const userProfile = getSchoolAdminUserProfile(user);
   const admin = createAdminClient();
   const messagesEnabled = Boolean(org.features.admin.messages);
   const navCountFlags = {
@@ -87,31 +63,21 @@ export default async function SchoolAdminProtectedLayout({
     initialMessagesUnreadCount,
     initialActivityUnreadCount,
     initialNavCounts,
-  ] = user
-    ? await Promise.all([
-        messagesEnabled
-          ? getCachedAdminMessagesUnreadCount(
-              admin,
-              org.id,
-              user.id,
-              org.name,
-            ).catch(() => 0)
-          : Promise.resolve(0),
-        getCachedActivityNotificationUnreadCount(admin, user.id, org.id).catch(
-          () => 0,
-        ),
-        getCachedAdminNavCounts(admin, org.id, navCountFlags, {
-          organizationName: org.name,
-          organizationSlug: slug,
-        }).catch(() => null),
-      ])
-    : [0, 0, null];
+    linkContext,
+  ] = await Promise.all([
+    messagesEnabled
+      ? getAdminMessagesUnreadCount(admin, org.id, user.id, org.name).catch(() => 0)
+      : Promise.resolve(0),
+    fetchUnreadActivityNotificationCount(admin, user.id, org.id).catch(() => 0),
+    loadAdminNavCounts(admin, org.id, navCountFlags, {
+      organizationName: org.name,
+      organizationSlug: slug,
+    }).catch(() => null),
+    getPortalAccountLinkContext(supabase, org.id, user.id),
+  ]);
 
-  const linkContext = user
-    ? await getPortalAccountLinkContext(supabase, org.id, user.id)
-    : null;
   const openPortalLinksInNewTab = portalAccountLinkOpensInNewTab(
-    linkContext?.groupId ?? null,
+    linkContext.groupId,
   );
 
   return (

@@ -1,15 +1,9 @@
-import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import SchoolAdminAccessDenied from "@/components/school-admin/SchoolAdminAccessDenied";
 import SchoolAdminChecklistPreviewShell from "@/components/school-admin/SchoolAdminChecklistPreviewShell";
-import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
-import {
-  SchoolAdminAuthError,
-  requireSchoolAdminUser,
-  schoolAdminLoginPath,
-} from "@/lib/school-admin/access";
-import { createClient } from "@/utils/supabase/server";
+import { schoolAdminLoginPath } from "@/lib/school-admin/access";
+import { getSchoolAdminPageAccess } from "@/lib/school-admin/page-access";
 
 export const dynamic = "force-dynamic";
 
@@ -23,46 +17,27 @@ export default async function SchoolAdminChecklistPreviewLayout({
   params,
 }: LayoutProps) {
   const { slug } = await params;
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  const org = await fetchOrganizationWithSettings(slug);
+  const access = await getSchoolAdminPageAccess(slug);
 
-  if (!org) {
+  if (access.status === "not_found") {
     notFound();
   }
 
-  let deniedUserEmail: string | null | undefined;
-
-  try {
-    await requireSchoolAdminUser(supabase, org.id);
-  } catch (error) {
-    if (
-      error instanceof SchoolAdminAuthError &&
-      error.code === "unauthenticated"
-    ) {
-      redirect(schoolAdminLoginPath(slug));
-    }
-
-    if (error instanceof SchoolAdminAuthError && error.code === "forbidden") {
-      const {
-        data: { user: authUser },
-      } = await supabase.auth.getUser();
-
-      deniedUserEmail = authUser?.email ?? null;
-    } else {
-      throw error;
-    }
+  if (access.status === "unauthenticated") {
+    redirect(schoolAdminLoginPath(slug));
   }
 
-  if (deniedUserEmail !== undefined) {
+  if (access.status === "forbidden") {
     return (
       <SchoolAdminAccessDenied
-        branding={org.branding}
-        schoolName={org.name}
-        userEmail={deniedUserEmail}
+        branding={access.org.branding}
+        schoolName={access.org.name}
+        userEmail={access.userEmail}
       />
     );
   }
+
+  const { org } = access;
 
   return (
     <SchoolAdminChecklistPreviewShell branding={org.branding}>

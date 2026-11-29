@@ -68,6 +68,26 @@ export const renewedRootsForestSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 16 pages of renewedrootsschool.org on Nov 23, 2026, plus the inquiry, application and camp forms and the camp PDFs.",
+    strengths: [
+      {
+        title: "A 70-acre farmstead to learn on",
+        body: "Red River Acres gives every program real land along the river.",
+        url: "https://www.renewedrootsschool.org/forest-school",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Flexible ways to enroll and pay",
+        body: "Yearly, weekly or part-time daily rates, with card, ACH or invoice.",
+        url: "https://www.renewedrootsschool.org/tuition-guide",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A founding story families remember",
+        body: "Our Story shares how a local pastor offered the land.",
+        url: "https://www.renewedrootsschool.org/our-story",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 56, url: "https://www.renewedrootsschool.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

@@ -2,21 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   ClipboardList,
   CreditCard,
   FileSignature,
   Globe,
+  Heart,
   Mail,
   MapPin,
   MessageCircle,
+  MessageSquare,
   Phone,
   Search,
   Sparkles,
+  Truck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { rememberSnapshotPath } from "@/components/demo/useSnapshotLink";
@@ -32,7 +36,8 @@ import {
 } from "@/data/outreach/types";
 import { GET_STARTED_PAGE_PATH } from "@/lib/marketing/book-demo";
 import { MUDKITCHEN_CONTACT } from "@/lib/site";
-import { SNAPSHOT_COPY as COPY } from "./snapshot-copy";
+import DemoPreview, { type DemoPreviewData } from "./DemoPreview";
+import { SNAPSHOT_COPY as COPY, SNAPSHOT_FOUNDERS } from "./snapshot-copy";
 
 const AREA_STYLE: Record<SnapshotArea, { icon: LucideIcon; tint: string; tape: string; rotate: string }> = {
   find: { icon: Search, tint: "bg-[var(--sf-sky)]", tape: "var(--sf-sky)", rotate: "-0.6deg" },
@@ -107,6 +112,34 @@ function LetterGreeting({ firstName, demoHref }: { firstName: string; demoHref: 
   );
 }
 
+/** What a family sees today, why it matters, and where we read it. */
+function ObservationDetails({ o }: { o: OutreachSnapshot["observations"][number] }) {
+  return (
+    <>
+      <div>
+        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--sf-soft)]">{COPY.todayLabel}</p>
+        <p className="mt-2 text-[15.5px] leading-relaxed text-[var(--sf-ink)]/85">{o.saw}</p>
+      </div>
+      <div>
+        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--sf-clay-deep)]">{COPY.impactLabel}</p>
+        <p className="mt-1 text-[15px] leading-relaxed text-[var(--sf-ink)]/85">{o.impact}</p>
+      </div>
+      <p className="mt-auto text-[13px] text-[var(--sf-soft)]">
+        {COPY.sourceLabel}:{" "}
+        <a
+          href={o.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`font-extrabold underline decoration-[var(--sf-moss)] underline-offset-2 hover:text-[var(--sf-ink)] ${focusRing}`}
+        >
+          {o.source || hostOf(o.url)}
+        </a>{" "}
+        · {formatDate(o.readOn)}
+      </p>
+    </>
+  );
+}
+
 export default function SnapshotPage({
   slug,
   token,
@@ -114,6 +147,8 @@ export default function SnapshotPage({
   demoHref,
   snapshot,
   letterFirstName,
+  demoPreview,
+  platform,
 }: {
   slug: string;
   token: string;
@@ -123,6 +158,10 @@ export default function SnapshotPage({
   snapshot: OutreachSnapshot;
   /** Founder's first name when the plan has a handwritten letter; greets them after a QR scan. */
   letterFirstName?: string;
+  /** Their demo homepage, drawn in a phone frame at the top. Null when the demo has no website config. */
+  demoPreview?: DemoPreviewData | null;
+  /** The all-in-one platform they run on today, for the switching block. */
+  platform?: { name: string; compareHref?: string };
 }) {
   const fromLetter = useCameFromLetter();
   const previewVisit = useIsPreviewVisit();
@@ -149,32 +188,51 @@ export default function SnapshotPage({
   const observations = [...snapshot.observations].sort(
     (a, b) => SNAPSHOT_AREAS.indexOf(a.area) - SNAPSHOT_AREAS.indexOf(b.area),
   );
+  // Three to lead with: ones they can click through in their demo first, then journey order.
+  const quickWins = observations
+    .map((o, i) => ({ o, i }))
+    .sort((a, b) => Number(b.o.fix.label === "in_demo") - Number(a.o.fix.label === "in_demo") || a.i - b.i)
+    .slice(0, 3)
+    .sort((a, b) => a.i - b.i);
+  const greeted = fromLetter && Boolean(letterFirstName);
+  // The phone bar waits until they scroll past the first screen, which already has the demo button.
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowStickyBar(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <div className="overflow-x-clip text-[var(--sf-ink)]">
+    <div className="overflow-x-clip pb-20 text-[var(--sf-ink)] lg:pb-0">
       {/* Top bar */}
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 pt-6 sm:px-10">
         <Link href="/" className={`inline-flex items-center gap-2 rounded-full ${focusRing}`} aria-label="MudKitchen home">
           <Image src={MUDKITCHEN_LOGO} alt="" width={36} height={36} className="h-9 w-9" />
           <span className="text-lg font-extrabold">MudKitchen</span>
         </Link>
-        <p className="hidden text-sm font-extrabold text-[var(--sf-soft)] sm:block">{COPY.preparedBy}</p>
+        <p className="text-right text-[12px] font-extrabold leading-tight text-[var(--sf-soft)] sm:text-sm">{COPY.preparedBy}</p>
       </header>
 
-      {fromLetter && letterFirstName ? <LetterGreeting firstName={letterFirstName} demoHref={demoLink()} /> : null}
+      {greeted && letterFirstName ? <LetterGreeting firstName={letterFirstName} demoHref={demoLink()} /> : null}
 
       {/* Hero */}
       <section className="sf-grid">
-        <div className="mx-auto max-w-6xl px-6 pb-14 pt-12 sm:px-10 lg:pb-20 lg:pt-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-12 sm:px-10 lg:grid-cols-[1fr_320px] lg:pb-20 lg:pt-16">
+          <div>
           <h1 className="sf-display max-w-4xl text-[11vw] leading-[0.9] sm:text-6xl lg:text-[4.6rem]">
             {COPY.title(schoolName)}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--sf-soft)]">{COPY.intro(schoolName)}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link href={demoLink()} target="_blank" rel="noopener noreferrer" className={btnPop}>
-              {COPY.ctaDemo}
-              <ArrowUpRight className="h-5 w-5" strokeWidth={2.4} aria-hidden />
-            </Link>
+            {/* The letter greeting above already has this button. */}
+            {greeted ? null : (
+              <Link href={demoLink()} target="_blank" rel="noopener noreferrer" className={btnPop}>
+                {COPY.ctaDemo}
+                <ArrowUpRight className="h-5 w-5" strokeWidth={2.4} aria-hidden />
+              </Link>
+            )}
             <a
               href="#snapshot-noticed"
               className={`inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-extrabold tabular-nums ring-2 ring-[var(--sf-ink)] transition-colors hover:bg-[var(--sf-butter)] ${focusRing}`}
@@ -183,8 +241,95 @@ export default function SnapshotPage({
               <ArrowDown className="h-4 w-4 motion-safe:animate-bounce" strokeWidth={2.6} aria-hidden />
             </a>
           </div>
+          </div>
+
+          {demoPreview ? (
+            <Link
+              href={demoLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group mx-auto block w-full max-w-[320px] rounded-[30px] ${focusRing}`}
+              data-testid="snapshot-demo-preview"
+            >
+              <p className="text-center text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--sf-forest)]">{COPY.previewKicker}</p>
+              <div className="mt-3 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1" style={{ rotate: "-1.5deg" }}>
+                <DemoPreview data={demoPreview} />
+              </div>
+              <p className="mt-4 text-center text-[15px] font-extrabold leading-snug">{COPY.previewCaption(schoolName)}</p>
+              <p className="mx-auto mt-1 max-w-[280px] text-center text-[13.5px] leading-snug text-[var(--sf-soft)]">{COPY.previewBody}</p>
+              <span className="mt-2 flex items-center justify-center gap-1 text-sm font-extrabold text-[var(--sf-clay-deep)] group-hover:underline">
+                {COPY.ctaDemo}
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+              </span>
+            </Link>
+          ) : null}
         </div>
       </section>
+
+      {/* What they already do well, before any gaps */}
+      {snapshot.strengths && snapshot.strengths.length > 0 ? (
+        <section className="pb-12 lg:pb-16" aria-labelledby="snapshot-strengths">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--sf-forest)]">{COPY.strengthsKicker}</p>
+            <h2 id="snapshot-strengths" className="sf-display mt-1 text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">
+              {COPY.strengthsTitle}
+            </h2>
+            <ul className="m-0 mt-5 grid list-none gap-4 p-0 md:grid-cols-3">
+              {snapshot.strengths.map((s) => (
+                <li key={s.title} className="flex flex-col rounded-2xl bg-[var(--sf-mint)] p-4 ring-2 ring-[var(--sf-ink)]">
+                  <Heart className="h-5 w-5 text-[var(--sf-forest)]" strokeWidth={2.4} aria-hidden />
+                  <p className="mt-2 text-[16px] font-extrabold leading-snug">{s.title}</p>
+                  <p className="mt-1 text-[14.5px] leading-relaxed text-[var(--sf-ink)]/80">{s.body}</p>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-auto pt-2 text-[12.5px] font-bold text-[var(--sf-soft)] underline decoration-[var(--sf-moss)] underline-offset-2 ${focusRing}`}
+                  >
+                    {hostOf(s.url)} · {formatDate(s.readOn)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* The three to read first */}
+      {observations.length > 3 ? (
+        <section className="pb-12 lg:pb-16" aria-labelledby="snapshot-quick-wins">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+            <div className="rounded-[28px] border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] p-5 shadow-[0_6px_0_0_var(--sf-ink)] sm:p-7">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#6b4f00]">{COPY.quickWinsKicker}</p>
+              <h2 id="snapshot-quick-wins" className="sf-display mt-1 text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">
+                {COPY.quickWinsTitle(quickWins.length)}
+              </h2>
+              <ol className="m-0 mt-4 grid list-none gap-2.5 p-0 md:grid-cols-3">
+                {quickWins.map(({ o, i }) => (
+                  <li key={i}>
+                    <a
+                      href={`#snapshot-obs-${i + 1}`}
+                      className={`flex h-full items-start gap-3 rounded-2xl bg-white px-4 py-3 ring-2 ring-[var(--sf-ink)] transition-colors hover:bg-[var(--sf-cream)] ${focusRing}`}
+                    >
+                      <span className="sf-display text-xl leading-none tabular-nums text-[var(--sf-clay-deep)]">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-extrabold leading-snug">{o.gap}</span>
+                        <span className="mt-0.5 block text-[13px] font-bold text-[var(--sf-forest)]">
+                          {SNAPSHOT_FIX_LABEL[o.fix.label]}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <a href="#snapshot-noticed" className={`mt-4 inline-flex items-center gap-1 rounded-full text-sm font-extrabold hover:underline ${focusRing}`}>
+                {COPY.quickWinsAll(observations.length)}
+                <ArrowDown className="h-4 w-4" strokeWidth={2.6} aria-hidden />
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Tools families juggle today → one place */}
       {snapshot.toolStack && snapshot.toolStack.length >= 2 ? (
@@ -246,7 +391,8 @@ export default function SnapshotPage({
               return (
                 <li
                   key={`${o.area}-${i}`}
-                  className="relative rounded-[28px] border-2 border-[var(--sf-ink)] bg-[var(--sf-paper)] p-5 shadow-[0_6px_0_0_var(--sf-ink)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:!rotate-0 sm:p-7"
+                  id={`snapshot-obs-${i + 1}`}
+                  className="relative scroll-mt-8 rounded-[28px] border-2 border-[var(--sf-ink)] bg-[var(--sf-paper)] p-5 shadow-[0_6px_0_0_var(--sf-ink)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:!rotate-0 sm:p-7"
                   style={{ rotate: style.rotate }}
                 >
                   <Tape color={style.tape} className="-top-3 left-10 -rotate-3" />
@@ -266,29 +412,22 @@ export default function SnapshotPage({
                   </div>
 
                   <div className="mt-5 grid gap-4 md:grid-cols-2">
-                    <div className="flex flex-col gap-3 rounded-2xl bg-[var(--sf-cream)] p-4">
-                      <div>
-                        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--sf-soft)]">{COPY.todayLabel}</p>
-                        <p className="mt-2 text-[15.5px] leading-relaxed text-[var(--sf-ink)]/85">{o.saw}</p>
+                    {/* Phones: the fix first, the details one tap away. Wider screens: side by side. */}
+                    <details className="group order-2 rounded-2xl bg-[var(--sf-cream)] md:hidden">
+                      <summary
+                        className={`flex cursor-pointer list-none items-center justify-between gap-2 rounded-2xl px-4 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--sf-soft)] [&::-webkit-details-marker]:hidden ${focusRing}`}
+                      >
+                        {COPY.showDetails}
+                        <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" strokeWidth={2.6} aria-hidden />
+                      </summary>
+                      <div className="flex flex-col gap-3 px-4 pb-4">
+                        <ObservationDetails o={o} />
                       </div>
-                      <div>
-                        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--sf-clay-deep)]">{COPY.impactLabel}</p>
-                        <p className="mt-1 text-[15px] leading-relaxed text-[var(--sf-ink)]/85">{o.impact}</p>
-                      </div>
-                      <p className="mt-auto text-[13px] text-[var(--sf-soft)]">
-                        {COPY.sourceLabel}:{" "}
-                        <a
-                          href={o.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`font-extrabold underline decoration-[var(--sf-moss)] underline-offset-2 hover:text-[var(--sf-ink)] ${focusRing}`}
-                        >
-                          {o.source || hostOf(o.url)}
-                        </a>{" "}
-                        · {formatDate(o.readOn)}
-                      </p>
+                    </details>
+                    <div className="hidden flex-col gap-3 rounded-2xl bg-[var(--sf-cream)] p-4 md:flex">
+                      <ObservationDetails o={o} />
                     </div>
-                    <div className={`flex flex-col rounded-2xl p-4 ${inDemo ? "bg-[var(--sf-mint)]" : "bg-[var(--sf-butter)]/60"}`}>
+                    <div className={`order-1 flex flex-col rounded-2xl p-4 md:order-none ${inDemo ? "bg-[var(--sf-mint)]" : "bg-[var(--sf-butter)]/60"}`}>
                       <span
                         className={`inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-extrabold ring-1 ring-[var(--sf-ink)]/25 ${
                           inDemo ? "text-[var(--sf-forest)]" : "text-[#6b4f00]"
@@ -368,10 +507,57 @@ export default function SnapshotPage({
                       {MUDKITCHEN_CONTACT.phoneDisplay}
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href={MUDKITCHEN_CONTACT.smsHref}
+                      className={`inline-flex items-center gap-2 rounded-md text-[14px] font-extrabold text-[var(--sf-ink)] hover:text-[var(--sf-clay-deep)] hover:underline ${focusRing}`}
+                    >
+                      <MessageSquare className="h-4 w-4 shrink-0 text-[var(--sf-forest)]" strokeWidth={2.4} aria-hidden />
+                      {COPY.textMe}
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      {/* Switching: the objection a school with software already has */}
+      <section className="pb-16 lg:pb-24" aria-labelledby="snapshot-switch">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10">
+          <div className="rounded-[28px] border-2 border-[var(--sf-ink)] bg-white p-5 shadow-[0_6px_0_0_var(--sf-ink)] sm:p-8">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--sf-forest)]">
+              <Truck className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+              {COPY.switchKicker}
+            </div>
+            <h2 id="snapshot-switch" className="sf-display mt-1 text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">
+              {COPY.switchTitle(platform?.name)}
+            </h2>
+            <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-[var(--sf-soft)]">{COPY.switchBody}</p>
+            <ul className="m-0 mt-5 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+              {COPY.switchPoints.map((point) => (
+                <li key={point.title} className="rounded-2xl bg-[var(--sf-cream)] p-4">
+                  <p className="flex items-center gap-2 text-[15px] font-extrabold">
+                    <Tick className="h-5 w-5 shrink-0" />
+                    {point.title}
+                  </p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--sf-ink)]/80">{point.body}</p>
+                </li>
+              ))}
+            </ul>
+            {platform?.compareHref ? (
+              <Link
+                href={platform.compareHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-5 inline-flex items-center gap-1.5 rounded-full text-sm font-extrabold text-[var(--sf-forest)] hover:underline ${focusRing}`}
+              >
+                {COPY.switchCompare(platform.name)}
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+              </Link>
+            ) : null}
+          </div>
         </div>
       </section>
 
@@ -384,6 +570,21 @@ export default function SnapshotPage({
               {COPY.proofLead} <span className="text-[var(--sf-butter)]">{COPY.proofAccent}</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{COPY.proofBody}</p>
+            <div className="mt-5 flex items-center gap-3">
+              <div className="flex -space-x-3">
+                {SNAPSHOT_FOUNDERS.map((f) => (
+                  <Image
+                    key={f.src}
+                    src={f.src}
+                    alt={f.alt}
+                    width={56}
+                    height={56}
+                    className="h-14 w-14 rounded-full object-cover ring-[3px] ring-[var(--sf-forest)]"
+                  />
+                ))}
+              </div>
+              <p className="sf-hand ml-1 text-[22px] leading-tight text-[var(--sf-butter)]">{COPY.proofPeople}</p>
+            </div>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href={GET_STARTED_PAGE_PATH} className={btnButter}>
                 {COPY.ctaBook}
@@ -418,7 +619,32 @@ export default function SnapshotPage({
 
       <footer className="mx-auto max-w-6xl px-6 pb-12 sm:px-10">
         <p className="max-w-2xl text-sm leading-relaxed text-[var(--sf-soft)]">{COPY.footnote}</p>
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-dashed border-[var(--sf-ink)]/15 pt-5 text-[13px] font-bold text-[var(--sf-soft)]">
+          <span>© {new Date().getFullYear()} MudKitchen</span>
+          <Link href="/about" className={`rounded hover:underline ${focusRing}`}>About us</Link>
+          <Link href="/privacy" className={`rounded hover:underline ${focusRing}`}>Privacy</Link>
+        </p>
       </footer>
+
+      {/* Phones: the two things to do, in reach once they scroll past the first screen */}
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t-2 border-[var(--sf-ink)] bg-[var(--sf-cream)]/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 lg:hidden ${
+          showStickyBar ? "translate-y-0" : "translate-y-full"
+        }`}
+        aria-hidden={!showStickyBar}
+        inert={!showStickyBar}
+        data-testid="snapshot-sticky-bar"
+      >
+        <div className="mx-auto flex max-w-md gap-2.5">
+          <Link href={demoLink()} target="_blank" rel="noopener noreferrer" className={`${btnPop} flex-1 !px-4 !py-3 text-[15px]`}>
+            {COPY.stickyDemo}
+          </Link>
+          <a href={MUDKITCHEN_CONTACT.smsHref} className={`${btnOutline} flex-1 !px-4 !py-[10px] text-[15px]`}>
+            <MessageSquare className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+            {COPY.stickyText}
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

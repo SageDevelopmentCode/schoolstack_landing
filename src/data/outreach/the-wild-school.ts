@@ -62,6 +62,26 @@ export const theWildSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of thewildschool.org on Nov 23, 2026, including every preschool location page, the application process and the pricing page.",
+    strengths: [
+      {
+        title: "The largest nature school in Texas",
+        body: "Fully outdoor programs from infancy through adolescence.",
+        url: "https://www.thewildschool.org/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Seven Houston-area locations",
+        body: "Families across the city can find a Wild Preschool near them.",
+        url: "https://www.thewildschool.org/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Lindsay's founder story",
+        body: "Her training as a nature-based educator and Texas Master Naturalist builds trust.",
+        url: "https://www.thewildschool.org/founder-s-story",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 66, url: "https://www.thewildschool.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

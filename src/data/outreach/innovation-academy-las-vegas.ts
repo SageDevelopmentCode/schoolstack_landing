@@ -60,6 +60,26 @@ export const innovationAcademyLasVegasOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 5 pages of innovationacademylv.com on Nov 23, 2026, including the Pricing and Contact pages and every link on them.",
+    strengths: [
+      {
+        title: "A truly nut-free campus",
+        body: "The About page explains why the whole campus is peanut and tree-nut free.",
+        url: "https://innovationacademylv.com/about/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "A Purple Star School",
+        body: "Military families can see the Military Child Education Coalition designation.",
+        url: "https://innovationacademylv.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Montessori with STEAM",
+        body: "The home page describes a non-profit, Montessori-based K–8 with a STEAM curriculum.",
+        url: "https://innovationacademylv.com/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 94, url: "https://innovationacademylv.com/", checkedOn: "2026-11-23" },
     observations: [
       {

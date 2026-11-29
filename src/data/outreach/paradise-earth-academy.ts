@@ -61,6 +61,26 @@ export const paradiseEarthAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-12-01",
     summary:
       "We read all 21 pages of paradiseearthacademy.com on Dec 1, 2026, from Enroll Now and Rules & FAQs to every staff page, plus the forms they link to.",
+    strengths: [
+      {
+        title: "Melissa's 25 years in education",
+        body: "Families can see the experience behind the school on Who We Are.",
+        url: "https://paradiseearthacademy.com/who-we-are/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Small classrooms",
+        body: "About 10 students per K–8 classroom.",
+        url: "https://paradiseearthacademy.com/rules-faqs/",
+        readOn: "2026-12-01",
+      },
+      {
+        title: "Growing to new campuses",
+        body: "Pre-enrollment is open for Queen Creek, Glendale and Scottsdale.",
+        url: "https://paradiseearthacademy.com/",
+        readOn: "2026-12-01",
+      },
+    ],
     toolStack: [
       { name: "School Cues", usedFor: "Gilbert admission inquiry and quarterly tuition", url: "https://paradiseearthacademy.com/enrollment/" },
       { name: "Omella", usedFor: "New-campus waitlists, Nature Day registration, school tee orders", url: "https://paradiseearthacademy.com/enrollment/" },

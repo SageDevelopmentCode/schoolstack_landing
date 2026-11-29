@@ -55,6 +55,26 @@ export const bmfMicroschoolsOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 8 pages of bmfmicroschools.org on Nov 23, 2026, plus the tour and enrollment links.",
+    strengths: [
+      {
+        title: "Families can book a tour online",
+        body: "The Enroll/Tour page's Schedule My Tour button opens a booking calendar.",
+        url: "https://bmfmicroschools.org/enroll%2Ftour",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "ESA covering tuition is said clearly",
+        body: "The site tells Arizona families their ESA can fully cover tuition.",
+        url: "https://bmfmicroschools.org/learning-model",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Small groups, clearly described",
+        body: "Each microschool has 10–12 students and one coach, across Pre-K through high school.",
+        url: "https://bmfmicroschools.org/about-us",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 57, url: "https://bmfmicroschools.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

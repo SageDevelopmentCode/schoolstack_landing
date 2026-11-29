@@ -58,6 +58,26 @@ export const exodusAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of educationwithexodus.com on Nov 23, 2026, plus the Parent/Student Handbook and the 2026–27 calendar.",
+    strengths: [
+      {
+        title: "Year-round enrollment",
+        body: "The home page says new students are welcomed throughout the year as space allows.",
+        url: "https://www.educationwithexodus.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Options for every age",
+        body: "Full-time 5K–12, a 2- or 3-day hybrid and Genesis Kids for the youngest.",
+        url: "https://www.educationwithexodus.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "An outdoor campus in the works",
+        body: "The Envelope Challenge shares plans for swings, hammocks and a covered lunch spot.",
+        url: "https://www.educationwithexodus.com/post/praying-over-every-envelope-the-exodus-academy-1-200-envelope-challenge",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 63, url: "https://www.educationwithexodus.com/", checkedOn: "2026-11-23" },
     observations: [
       {

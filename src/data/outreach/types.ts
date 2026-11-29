@@ -143,6 +143,26 @@ export type OutreachSnapshot = {
    * confirmed on its page. Family-facing only. Shown as "Your tools today → one place" (2+ tools).
    */
   toolStack?: SnapshotTool[];
+  /**
+   * 2–3 things the school genuinely does well, each read on their own pages. Shown before the gaps as
+   * "What you're already doing well", so the page reads as a friendly look rather than an audit.
+   */
+  strengths?: SnapshotStrength[];
+  /**
+   * The all-in-one platform the school runs on today, if any (e.g. "Brightwheel"). Titles the
+   * "Switching is on us" block. When omitted, a toolStack entry named like a /compare rival is used.
+   */
+  currentPlatform?: string;
+};
+
+export type SnapshotStrength = {
+  /** Short and specific, e.g. "Tuition and payment plans are on one clear page". */
+  title: string;
+  /** One sentence on why it helps families. */
+  body: string;
+  url: string;
+  /** YYYY-MM-DD. */
+  readOn: string;
 };
 
 export type SnapshotTool = {

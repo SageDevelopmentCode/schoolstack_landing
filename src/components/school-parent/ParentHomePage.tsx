@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { PORTAL_HOME_CONTAINER_CLASS } from "@/lib/portal-home/layout";
 import ParentGardenFrame from "@/components/school-parent/garden/ParentGardenFrame";
 import ParentGardenPageHeader from "@/components/school-parent/garden/ParentGardenPageHeader";
@@ -8,6 +8,11 @@ import { useParentHomeModel } from "@/components/school-parent/home/useParentHom
 import type { ParentHomePageProps } from "@/components/school-parent/home/parent-home-types";
 import HomeStartHereCard from "@/components/school-parent/home/garden/HomeStartHereCard";
 import HomeChildrenCard from "@/components/school-parent/home/garden/HomeChildrenCard";
+import HomeNewForYou from "@/components/school-parent/home/garden/HomeNewForYou";
+import {
+  markParentContentRead,
+  useUnreadNewForYou,
+} from "@/lib/parent-portal/parent-content-reads-client";
 import {
   HomeBulletinTile,
   HomeEventsCard,
@@ -36,6 +41,11 @@ export type { ParentHomePageProps };
  */
 export default function ParentHomePage(props: ParentHomePageProps) {
   const model = useParentHomeModel(props);
+  // "New for you": unread bulletin posts and newsletters. In the admin family preview it shows
+  // the previewed parent's list, read-only.
+  const newItems = useUnreadNewForYou(props.newForYou, props.userId);
+  const unreadBulletinCount = newItems.filter((item) => item.kind === "bulletin").length;
+  const [openBulletinPostId, setOpenBulletinPostId] = useState<string | null>(null);
   const hasForms = Boolean(props.formSnapshot) || (Boolean(props.contentDeferred) && model.formsFeatureEnabled);
   const hasNews = (props.featureAnnouncements ?? []).length > 0;
   const coopLabel =
@@ -56,11 +66,30 @@ export default function ParentHomePage(props: ParentHomePageProps) {
             subtitle={<>Here&apos;s what your family needs for {model.todayLabel}.</>}
           />
 
+          <HomeNewForYou props={props} items={newItems} onOpenBulletinPost={setOpenBulletinPostId} />
+
           <div className="grid items-start gap-5 lg:grid-cols-[1.55fr_1fr]">
             <HomeStartHereCard model={model} props={props} />
             <div className="flex min-w-0 flex-col gap-5">
               <HomeEventsCard model={model} props={props} />
-              <HomeBulletinTile model={model} props={props} />
+              <HomeBulletinTile
+                model={model}
+                props={props}
+                unreadPostCount={unreadBulletinCount}
+                openPostId={openBulletinPostId}
+                onOpenPostIdChange={setOpenBulletinPostId}
+                onPostOpened={
+                  props.previewMode
+                    ? undefined
+                    : (postId) =>
+                        markParentContentRead(
+                          props.organizationId,
+                          "bulletin_post",
+                          postId,
+                          props.userId,
+                        )
+                }
+              />
               <HomeMessagesTile model={model} props={props} />
               <HomeJumpToCard props={props} />
             </div>

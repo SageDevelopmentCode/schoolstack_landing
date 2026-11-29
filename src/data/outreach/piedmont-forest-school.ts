@@ -65,6 +65,26 @@ export const piedmontForestSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read all 12 pages of piedmontforestschool.org on Nov 22, 2026, plus both enrollment inquiry forms and the 2026–27 calendar.",
+    strengths: [
+      {
+        title: "Monthly prices for every option",
+        body: "Forest Kindergarten and Nature Explorers list monthly prices by days a week.",
+        url: "https://piedmontforestschool.org/programs",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Scholarships are explained",
+        body: "The ALC page explains ESA+ and the Opportunity Scholarship, with typical amounts.",
+        url: "https://piedmontforestschool.org/alc",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Back to where it began",
+        body: "PFS returns to Little Creek Park, its first home, with sandy creeksides and clay deposits to explore.",
+        url: "https://piedmontforestschool.org/about-us/our-location",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 94, url: "https://piedmontforestschool.org/", checkedOn: "2026-11-22" },
     toolStack: [
       {

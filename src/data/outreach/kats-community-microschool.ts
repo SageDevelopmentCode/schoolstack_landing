@@ -83,6 +83,26 @@ export const katsCommunityMicroschoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read every section of katscommunitymicroschool.com (a single page) on Nov 22, 2026, opened each FAQ answer and calendar month, and followed its links to Prenda and the Facebook group.",
+    strengths: [
+      {
+        title: "Tuition-free for most Arizona families",
+        body: "The site explains that AZ ESA can cover the cost, and Kathleen walks families through it.",
+        url: "https://katscommunitymicroschool.com/#faq",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Ten students and an experienced guide",
+        body: "Kathleen's 15+ years of teaching and her M.Ed. are right on the page.",
+        url: "https://katscommunitymicroschool.com/#owner",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Meals and extracurriculars included",
+        body: "Breakfast, lunch and snacks, plus Outschool classes families choose.",
+        url: "https://katscommunitymicroschool.com/#services",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 62, url: "https://katscommunitymicroschool.com/", checkedOn: "2026-11-22" },
     toolStack: [
       {

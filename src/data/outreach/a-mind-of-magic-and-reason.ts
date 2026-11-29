@@ -54,6 +54,26 @@ export const aMindOfMagicAndReasonOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 6 pages of amindofmagicandreason.com on Nov 23, 2026, plus both interest forms and the discovery call booking page.",
+    strengths: [
+      {
+        title: "ESA families can pay you directly",
+        body: "AMOMAR takes Arizona ESA direct pay through ClassWallet, and the pricing page says how a family covers any difference.",
+        url: "https://amindofmagicandreason.com/pricing",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "The year has a clear rhythm",
+        body: "Five 7-week sessions from August to June give families an easy way to picture the year.",
+        url: "https://amindofmagicandreason.com/pricing",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Parents get to know April first",
+        body: "Our Story shares her 10 years as a public educator and how families' requests led her to open AMOMAR.",
+        url: "https://amindofmagicandreason.com/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 47, url: "https://amindofmagicandreason.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

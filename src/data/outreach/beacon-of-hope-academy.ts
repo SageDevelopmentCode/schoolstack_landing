@@ -67,6 +67,26 @@ export const beaconOfHopeAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read all 19 pages of beaconofhopeacademy.org on Nov 22, 2026, plus the Apply Now interest form.",
+    strengths: [
+      {
+        title: "Tuition and fees are on one page",
+        body: "Part-time and full-time prices and both fees are listed on Enroll Now.",
+        url: "https://www.beaconofhopeacademy.org/enroll-now",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Therapy is built into the day",
+        body: "A daily 10:15 block for occupational, speech or behavioral therapy shows parents how their child will be supported.",
+        url: "https://www.beaconofhopeacademy.org/our-daily-schedule",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Cassandra's welcome sets the tone",
+        body: "Her message about a career serving students with special needs tells families who will care for their child.",
+        url: "https://www.beaconofhopeacademy.org/welcome-message",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 72, url: "https://www.beaconofhopeacademy.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

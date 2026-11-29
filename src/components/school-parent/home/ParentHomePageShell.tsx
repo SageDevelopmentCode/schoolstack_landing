@@ -15,6 +15,7 @@ import type { OrganizationEvent } from "@/lib/school-events/types";
 import type { BulletinPost } from "@/lib/school-bulletin/types";
 import type { ResolvedParentFeatureAnnouncement } from "@/lib/parent-portal/parent-feature-announcements";
 import ParentHomePage from "@/components/school-parent/ParentHomePage";
+import type { ParentNewForYou } from "@/lib/parent-portal/parent-new-for-you";
 import { ParentHomePageContext } from "./parent-home-page-context";
 
 type ParentHomePageShellProps = {
@@ -40,6 +41,8 @@ type ParentHomePageShellProps = {
   parentNavBasePath?: string;
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
   fridayBranchSettings?: import("@/lib/school-admin/friday-branch/friday-branch-org-settings").OrganizationFridayBranchSettings | null;
+  /** Live portal only. Scopes "New for you" read marks to this parent. */
+  userId?: string;
   children?: React.ReactNode;
 };
 
@@ -66,6 +69,7 @@ export default function ParentHomePageShell({
   parentNavBasePath,
   featureAnnouncements = [],
   fridayBranchSettings,
+  userId,
   children,
 }: ParentHomePageShellProps) {
   const [homeContent, setHomeContent] = useState<ParentHomeContentData | null>(null);
@@ -75,6 +79,7 @@ export default function ParentHomePageShell({
   >(null);
   const [streamedFeatureAnnouncements, setStreamedFeatureAnnouncements] =
     useState<ResolvedParentFeatureAnnouncement[] | null>(null);
+  const [newForYou, setNewForYou] = useState<ParentNewForYou | null>(null);
 
   const hydrateHomeContent = useCallback((data: ParentHomeHydration) => {
     if (data.contentData) {
@@ -86,6 +91,9 @@ export default function ParentHomePageShell({
     }
     if (data.featureAnnouncements !== undefined) {
       setStreamedFeatureAnnouncements(data.featureAnnouncements);
+    }
+    if (data.newForYou !== undefined) {
+      setNewForYou(data.newForYou);
     }
   }, []);
 
@@ -128,6 +136,8 @@ export default function ParentHomePageShell({
           streamedFeatureAnnouncements ?? featureAnnouncements
         }
         fridayBranchSettings={fridayBranchSettings}
+        newForYou={newForYou ?? undefined}
+        userId={userId}
       />
       {children}
     </ParentHomePageContext.Provider>

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { useRouter } from 'expo-router';
+import { type Href, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -19,6 +19,7 @@ import {
 } from '@/lib/committees/committees-portal-config';
 import { useCommitteeUnreadSummary } from '@/lib/committees/use-committee-unread-summary';
 import { calmEnter, staggerDelay } from '@/lib/motion/portal-motion';
+import { goBackOrReplace } from '@/lib/navigation';
 import {
   REQUEST_STATUS_CHIP,
   committeesSubtitle,
@@ -238,7 +239,9 @@ export function CommitteesGardenScreen({
       <GBackHeader
         backLabel="More"
         backAccessibilityLabel="Back"
-        onBack={() => router.back()}
+        // Opened from the More sheet there is no screen behind this one, so a bare
+        // `router.back()` did nothing ("GO_BACK was not handled").
+        onBack={() => goBackOrReplace(router, `/${portal}/${slug}/home` as Href)}
         title={committeesTitle(activeTab)}
         accentWord={activeTab === 'explore' ? 'Explore' : 'committees'}
         subtitle={committeesSubtitle(activeTab, browseCommittees.length, myCommittees.length)}

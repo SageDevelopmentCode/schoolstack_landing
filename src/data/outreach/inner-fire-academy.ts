@@ -59,6 +59,26 @@ export const innerFireAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 43 pages of innerfiresf.com on Nov 23, 2026, plus the visit and application forms, the enrollment overview and the camp registration page.",
+    strengths: [
+      {
+        title: "Openings are shown on the home page",
+        body: "Families can see exactly how many full-time and part-time spots are open for 2026–27.",
+        url: "https://innerfiresf.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Tuition is clear, with scholarships",
+        body: "Full-time and part-time pricing and need-based scholarships are on the tuition page.",
+        url: "https://innerfiresf.com/tuition",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Lots of ways to meet the school",
+        body: "In-person visits, video intros and a free trial day are all offered.",
+        url: "https://innerfiresf.com/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 61, url: "https://innerfiresf.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

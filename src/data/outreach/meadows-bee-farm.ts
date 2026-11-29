@@ -62,6 +62,26 @@ export const meadowsBeeFarmOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 60 pages of meadowsbee.com on Nov 22, 2026, including every program page in the education store, plus youngfarmerstarts.com.",
+    strengths: [
+      {
+        title: "A program with a long track record",
+        body: "Since 2012, over 750 Young Farmers a year and 400+ badges awarded.",
+        url: "https://www.meadowsbee.com/education-1",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Simple pricing with meals included",
+        body: "$40 a session, with two farm meals each day.",
+        url: "https://www.meadowsbee.com/education-1-JfThH/p/yfpspring2026",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Badges kids work toward",
+        body: "Three levels of badges in over 30 subjects give Young Farmers goals to reach.",
+        url: "https://www.meadowsbee.com/education-1",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 64, url: "https://www.meadowsbee.com/", checkedOn: "2026-11-22" },
     toolStack: [
       {

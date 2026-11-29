@@ -76,6 +76,26 @@ export const gatheredOakFarmOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read the 22 pages of gatheredoakfarm.com on Nov 22, 2026, plus the Fall 2026 registration form, the elective schedule it links and the summer camp forms.",
+    strengths: [
+      {
+        title: "A real farm for a classroom",
+        body: "A 2,000-square-foot barn and 2.5 acres with a garden, oak grove, chickens, goats and pigs.",
+        url: "https://www.gatheredoakfarm.com/",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Programs from TK to 8th grade",
+        body: "Junior Farm School, Monday and 3 Day Farm School, and a 6th–8th program.",
+        url: "https://www.gatheredoakfarm.com/ourprograms",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Next year's dates are posted",
+        body: "The 2026-2027 calendar is up, from the first day to the last.",
+        url: "https://www.gatheredoakfarm.com/calendar",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 69, url: "https://www.gatheredoakfarm.com/", checkedOn: "2026-11-22" },
     toolStack: [
       {

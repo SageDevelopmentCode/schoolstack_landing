@@ -39,64 +39,51 @@ export const DEMO_SUBMISSION_FLOW_LABELS: Record<string, string> = {
   "flow-5": "Schedule a Tour",
 };
 
-const DEMO_LEAD_ISO_BY_ID: Record<
+const MINUTE_MS = 60 * 1000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
+
+/**
+ * How long ago each demo lead was created, updated and submitted, counted back from now
+ * so the demo never shows a stale date (it used to say "Submitted Apr 15, 2026"). They
+ * match the leads' own "12 minutes ago" / "5 hours ago" labels.
+ */
+const DEMO_LEAD_AGE_MS_BY_ID: Record<
   string,
-  { createdAt: string; updatedAt: string; submittedAt: string | null }
+  { created: number; updated: number; submitted: number | null }
 > = {
-  l0: {
-    createdAt: "2026-04-15T11:48:00.000Z",
-    updatedAt: "2026-04-15T11:48:00.000Z",
-    submittedAt: null,
-  },
-  l1: {
-    createdAt: "2026-04-15T11:42:00.000Z",
-    updatedAt: "2026-04-15T11:42:00.000Z",
-    submittedAt: null,
-  },
-  l2: {
-    createdAt: "2026-04-15T07:00:00.000Z",
-    updatedAt: "2026-04-15T09:15:00.000Z",
-    submittedAt: null,
-  },
-  l3: {
-    createdAt: "2026-03-20T10:00:00.000Z",
-    updatedAt: "2026-03-20T14:30:00.000Z",
-    submittedAt: "2026-03-20T14:30:00.000Z",
-  },
-  l4: {
-    createdAt: "2026-04-15T09:00:00.000Z",
-    updatedAt: "2026-04-15T09:00:00.000Z",
-    submittedAt: null,
-  },
-  l5: {
-    createdAt: "2026-03-15T08:00:00.000Z",
-    updatedAt: "2026-03-16T11:00:00.000Z",
-    submittedAt: "2026-03-16T11:00:00.000Z",
-  },
-  l6: {
-    createdAt: "2026-02-10T08:00:00.000Z",
-    updatedAt: "2026-04-01T16:00:00.000Z",
-    submittedAt: "2026-02-12T10:00:00.000Z",
-  },
+  l0: { created: 12 * MINUTE_MS, updated: 12 * MINUTE_MS, submitted: null },
+  l1: { created: 18 * MINUTE_MS, updated: 18 * MINUTE_MS, submitted: null },
+  l2: { created: 5 * HOUR_MS, updated: 3 * HOUR_MS, submitted: null },
+  l3: { created: 8 * DAY_MS, updated: 8 * DAY_MS - 4 * HOUR_MS, submitted: 8 * DAY_MS - 4 * HOUR_MS },
+  l4: { created: 3 * HOUR_MS, updated: 3 * HOUR_MS, submitted: null },
+  l5: { created: 13 * DAY_MS, updated: 12 * DAY_MS, submitted: 12 * DAY_MS },
+  l6: { created: 48 * DAY_MS, updated: 9 * DAY_MS, submitted: 46 * DAY_MS },
 };
 
-function demoLeadTimestamps(lead: DemoSubmissionLead): {
+function demoLeadTimestamps(
+  lead: DemoSubmissionLead,
+  now: number = Date.now(),
+): {
   createdAt: string;
   updatedAt: string;
   submittedAt: string | null;
 } {
-  const known = DEMO_LEAD_ISO_BY_ID[lead.id];
-  if (known) return known;
+  const iso = (ageMs: number) => new Date(now - ageMs).toISOString();
+  const known = DEMO_LEAD_AGE_MS_BY_ID[lead.id];
+  if (known) {
+    return {
+      createdAt: iso(known.created),
+      updatedAt: iso(known.updated),
+      submittedAt: known.submitted === null ? null : iso(known.submitted),
+    };
+  }
 
   const idNum = Number.parseInt(lead.id.replace(/\D/g, ""), 10) || 0;
-  const created = new Date("2026-04-01T12:00:00.000Z");
-  created.setDate(created.getDate() - idNum * 2);
-  const updated = new Date(created);
-  updated.setHours(updated.getHours() + 4);
-
+  const createdAge = (3 + idNum * 2) * DAY_MS;
   return {
-    createdAt: created.toISOString(),
-    updatedAt: updated.toISOString(),
+    createdAt: iso(createdAge),
+    updatedAt: iso(createdAge - 4 * HOUR_MS),
     submittedAt: null,
   };
 }

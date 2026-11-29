@@ -55,6 +55,26 @@ export const choiceActonAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of choice-education.org on Nov 23, 2026, including the enrollment, financial agreement, tour and FAQ pages.",
+    strengths: [
+      {
+        title: "Tuition and payments are spelled out",
+        body: "$11,500 for 2026/27, paid as a deposit and nine monthly payments.",
+        url: "https://choice-education.org/enrollment/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Utah Fits All is explained",
+        body: "The financial agreement shows the Odyssey amount and what the family pays.",
+        url: "https://choice-education.org/4-financial-agreement/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "The Hero's Chronicle shows school life",
+        body: "Posts like \"Who is your Frodo?\" let parents see the learners' quests.",
+        url: "https://choice-education.org/who-is-your-frodo/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 30, url: "https://choice-education.org/", checkedOn: "2026-11-23" },
     observations: [
       {

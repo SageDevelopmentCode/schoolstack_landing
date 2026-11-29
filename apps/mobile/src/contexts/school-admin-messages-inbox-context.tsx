@@ -19,6 +19,7 @@ import {
   createPortalCache,
   DEFAULT_PORTAL_CACHE_TTL_MS,
   resolvePortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/portal-cache';
 import { createSchoolAdminErrorReporter } from '@/lib/mobile-error-reporter';
 
@@ -108,7 +109,7 @@ async function fetchMessagesInboxData(
 function fetchAndCacheMessagesInbox(
   organizationId: string,
   schoolName: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<SchoolAdminMessagesInboxData> {
   const key = cacheKey(organizationId, schoolName);
   return messagesInboxCache.fetchAndCache(
@@ -317,7 +318,7 @@ export function SchoolAdminMessagesInboxProvider({
       }
 
       try {
-        await fetchAndCacheMessagesInbox(organizationId, schoolName);
+        await fetchAndCacheMessagesInbox(organizationId, schoolName, { revalidate: true });
         if (cancelled) return;
 
         applyInboxData(messagesInboxCache.get(key));

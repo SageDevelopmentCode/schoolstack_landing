@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import AdminDocumentationPage from "@/components/school-admin/AdminDocumentationPage";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
+import { requireSchoolAdminPage } from "@/lib/school-admin/page-access";
 
 export const dynamic = "force-dynamic";
 
@@ -25,11 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SchoolAdminDocumentationRoute({ params }: PageProps) {
   const { slug } = await params;
-  const org = await fetchOrganizationWithSettings(slug);
-
-  if (!org) {
-    notFound();
-  }
+  const { org } = await requireSchoolAdminPage(slug);
 
   return (
     <Suspense fallback={null}>

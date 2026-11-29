@@ -17,6 +17,7 @@ import {
 import {
   createTeacherPortalCache,
   resolveTeacherPortalProviderInit,
+  type PortalFetchOptions,
 } from '@/lib/teacher/teacher-portal-cache';
 
 type TeacherHomeContextValue = {
@@ -48,7 +49,7 @@ function cacheKey(organizationId: string, slug: string): string {
 function fetchAndCacheTeacherHome(
   organizationId: string,
   slug: string,
-  options?: { refresh?: boolean },
+  options?: PortalFetchOptions,
 ): Promise<TeacherHomeData> {
   const key = cacheKey(organizationId, slug);
   return homeCache.fetchAndCache(key, () => fetchTeacherHomeData(organizationId, slug), options);
@@ -202,7 +203,7 @@ export function TeacherHomeProvider({
       }
 
       try {
-        await fetchAndCacheTeacherHome(organizationId, slug);
+        await fetchAndCacheTeacherHome(organizationId, slug, { revalidate: true });
         if (cancelled) return;
 
         setData(homeCache.get(key));

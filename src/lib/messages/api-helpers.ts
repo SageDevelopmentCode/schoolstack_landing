@@ -18,6 +18,7 @@ import {
 } from "@/lib/staff/teacher-portal-access";
 import { requireTeacherPortalUser } from "@/lib/staff/teacher-portal-access-server";
 import { requireSchoolAdminUser } from "@/lib/school-admin/access";
+import { recordBelongsToOrganization } from "@/lib/school-admin/org-owned-records";
 
 /**
  * Thread access for a parent, using the access snapshot already loaded by `withParentPortalRoute`
@@ -107,6 +108,33 @@ export async function assertTeacherCanAccessThread(
 
 export { assertSchoolAdminCanAccessThread };
 
+/**
+ * Contact ids come from the request body and are used with the service-role client, so every
+ * guardian, family and staff id must belong to this school before a thread is created with it.
+ */
+async function assertContactInOrganization(
+  admin: SupabaseClient,
+  organizationId: string,
+  contact: MessageContactInput,
+): Promise<void> {
+  const checks: Promise<boolean>[] = [];
+  if (contact.guardianId) {
+    checks.push(recordBelongsToOrganization(admin, "guardians", contact.guardianId, organizationId));
+  }
+  if (contact.familyId) {
+    checks.push(recordBelongsToOrganization(admin, "families", contact.familyId, organizationId));
+  }
+  if (contact.staffMemberId) {
+    checks.push(
+      recordBelongsToOrganization(admin, "staff_members", contact.staffMemberId, organizationId),
+    );
+  }
+  const results = await Promise.all(checks);
+  if (results.some((belongs) => !belongs)) {
+    throw new PortalRouteError("This contact isn't part of this school.", 404, "not_found");
+  }
+}
+
 export async function resolveParticipantsForContact(
   admin: SupabaseClient,
   organizationId: string,
@@ -119,6 +147,8 @@ export async function resolveParticipantsForContact(
     viewer: "parent" | "teacher" | "admin";
   },
 ): Promise<MessageParticipantInput[]> {
+  await assertContactInOrganization(admin, organizationId, contact);
+
   if (context.viewer === "parent") {
     if (!context.guardianId) {
       throw new Error("No guardian profile found for this account.");

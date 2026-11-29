@@ -54,6 +54,26 @@ export const blueHorizonStudioOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read all 19 pages of bluehorizonstudio.org on Nov 23, 2026, plus the 2027 Tuition and Studio Guide.",
+    strengths: [
+      {
+        title: "Founders Club pricing is on the site",
+        body: "Families see both monthly rates, the 10-month plan and that the rate is locked for life.",
+        url: "https://www.bluehorizonstudio.org/tuition",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Charter families know how it works",
+        body: "The tuition page explains enrolling as homeschoolers and using California charter funds.",
+        url: "https://www.bluehorizonstudio.org/tuition",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Pop-ups show learning in action",
+        body: "The Outdoor Science Pop-Up at Champions Park gives families a feel for the school before it opens.",
+        url: "https://www.bluehorizonstudio.org/calendar",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 58, url: "https://www.bluehorizonstudio.org/", checkedOn: "2026-11-23" },
     toolStack: [
       {

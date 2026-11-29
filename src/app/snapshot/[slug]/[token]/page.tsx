@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GardenRoot from "@/components/garden/GardenRoot";
+import { demoPreviewData } from "@/components/outreach-snapshot/DemoPreview";
 import SnapshotPage from "@/components/outreach-snapshot/SnapshotPage";
-import Footer from "@/components/sections/Footer";
 import { getOutreachPlan, listOutreachPlans } from "@/data/outreach";
-import { schoolDemoHref } from "@/data/school-demos";
+import { getSchoolDemoConfig, schoolDemoHref } from "@/data/school-demos";
+import { comparePath } from "@/lib/marketing/compare";
+import { RIVALS } from "@/lib/marketing/features/rivals";
 
 type Params = { slug: string; token: string };
 
@@ -22,6 +24,18 @@ export function generateStaticParams(): Params[] {
   return listOutreachPlans().flatMap((plan) =>
     plan.snapshot && !plan.doNotEmail ? [{ slug: plan.slug, token: plan.snapshot.token }] : [],
   );
+}
+
+/** The platform the school runs on today: set on the plan, or a toolStack entry named like a /compare rival. */
+function currentPlatform(snapshot: NonNullable<ReturnType<typeof getOutreachPlan>>["snapshot"]) {
+  if (!snapshot) return undefined;
+  const fromTools = snapshot.toolStack
+    ?.map((tool) => RIVALS.find((r) => r.name.toLowerCase() === tool.name.trim().toLowerCase()))
+    .find(Boolean);
+  const name = snapshot.currentPlatform?.trim() || fromTools?.name;
+  if (!name) return undefined;
+  const rival = RIVALS.find((r) => r.name.toLowerCase() === name.toLowerCase());
+  return { name, compareHref: rival ? comparePath(rival.id) : undefined };
 }
 
 function findSnapshot({ slug, token }: Params) {
@@ -44,8 +58,9 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         demoHref={schoolDemoHref(found.plan.slug)}
         snapshot={found.snapshot}
         letterFirstName={found.plan.letter?.founder.firstName}
+        demoPreview={demoPreviewData(getSchoolDemoConfig(found.plan.slug))}
+        platform={currentPlatform(found.snapshot)}
       />
-      <Footer />
     </GardenRoot>
   );
 }

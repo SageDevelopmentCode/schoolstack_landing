@@ -65,6 +65,26 @@ export const tapestryAcademyOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 43 pages of tapestryacademy.com on Nov 22, 2026, plus the tuition sheet, the 2026–27 calendar and the microschool interest form.",
+    strengths: [
+      {
+        title: "Tuition and savings are listed",
+        body: "Four-day and two-day prices, the sibling discount and pay-in-full savings for 2026–2027.",
+        url: "https://www.tapestryacademy.com/tuition",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "A Science Olympiad tradition",
+        body: "Boca Buddies students have competed at FAU since 2015.",
+        url: "https://www.tapestryacademy.com/scienceclub",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Something new for homeschoolers",
+        body: "Homeschool Commons, a Wednesday enrichment day for ages 5–16.",
+        url: "https://www.tapestryacademy.com/homeschool-commons",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 99, url: "https://www.tapestryacademy.com/", checkedOn: "2026-11-22" },
     toolStack: [
       { name: "Google Forms", usedFor: "Microschool interest form", url: "https://www.tapestryacademy.com/enrollment" },

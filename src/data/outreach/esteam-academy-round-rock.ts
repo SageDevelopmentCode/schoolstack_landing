@@ -68,6 +68,26 @@ export const esteamAcademyRoundRockOutreach: OutreachPlan = {
     preparedOn: "2026-11-23",
     summary:
       "We read 60 pages of esteamacademyrr.com on Nov 23, 2026, including Programs, Tuition, Apply Now, the FAQ and the Parent Portal.",
+    strengths: [
+      {
+        title: "A long track record",
+        body: "ESTEAM has been learner-driven in Round Rock since 2014.",
+        url: "https://esteamacademyrr.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "TEFA families know they can use it",
+        body: "The home page says ESTEAM is a TEFA participating school.",
+        url: "https://esteamacademyrr.com/",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Part of the Acton network",
+        body: "As an Acton Academy affiliate, families know the learner-driven model behind it.",
+        url: "https://esteamacademyrr.com/",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 53, url: "https://esteamacademyrr.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

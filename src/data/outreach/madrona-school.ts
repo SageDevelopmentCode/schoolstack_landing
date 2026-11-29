@@ -68,6 +68,26 @@ export const madronaSchoolOutreach: OutreachPlan = {
     preparedOn: "2026-11-22",
     summary:
       "We read 60 pages of madronaschool.org on Nov 22, 2026, plus the 2026–27 calendar and family handbook PDFs and the tour booking page.",
+    strengths: [
+      {
+        title: "Tuition for every program is published",
+        body: "From Parent-Child sessions to grades 1–6, with fees and discounts.",
+        url: "https://www.madronaschool.org/tuition-and-fees",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Bainbridge Island's Waldorf school since 1999",
+        body: "Founded by parents and teachers, now serving 72 children.",
+        url: "https://www.madronaschool.org/about-us",
+        readOn: "2026-11-22",
+      },
+      {
+        title: "Monthly payments are automatic",
+        body: "Tuition can be paid by auto withdrawal over 12 months.",
+        url: "https://www.madronaschool.org/tuition-and-fees",
+        readOn: "2026-11-22",
+      },
+    ],
     pageSpeed: { mobileScore: 58, url: "https://www.madronaschool.org/", checkedOn: "2026-11-22" },
     toolStack: [
       {

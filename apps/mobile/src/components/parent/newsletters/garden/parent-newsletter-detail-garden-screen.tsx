@@ -67,10 +67,17 @@ export function ParentNewsletterDetailGardenScreen({
    * Keep the newsletter in place: only the edition document loads in the
    * WebView. Any link a school pasted (target="_blank" lands here on iOS and
    * Android) opens in the in-app browser, or the OS for mailto:/tel:.
+   * Sub-frame loads (iOS reports embeds with `isTopFrame: false`) stay inside the
+   * page, so an embed never pops the browser open on load.
    */
-  const handleShouldStartLoad = (request: { url: string }) => {
+  const handleShouldStartLoad = (request: { url: string; isTopFrame?: boolean }) => {
     const url = request.url;
-    if (!webSource || url === 'about:blank' || documentKey(url) === documentKey(webSource.uri)) {
+    if (
+      !webSource ||
+      request.isTopFrame === false ||
+      url === 'about:blank' ||
+      documentKey(url) === documentKey(webSource.uri)
+    ) {
       return true;
     }
     void openExternalUrlSafely(url, reportError, {

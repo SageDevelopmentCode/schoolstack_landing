@@ -803,11 +803,15 @@ export async function sendPreApplicationCampusTourAdminNotifications(
       .from("families")
       .select("name, primary_email")
       .eq("id", input.familyId)
+      .eq("organization_id", input.organizationId)
       .maybeSingle();
 
     if (familyError) throw familyError;
+    if (!family) return;
 
-    const emails = await loadFamilyNotificationEmails(admin, input.familyId);
+    const emails = await loadFamilyNotificationEmails(admin, input.familyId, {
+      organizationId: input.organizationId,
+    });
     const contactEmail =
       emails[0] ??
       (family?.primary_email ? String(family.primary_email) : undefined);

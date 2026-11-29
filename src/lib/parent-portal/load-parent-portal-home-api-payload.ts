@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { messageFromCause } from "@/lib/api/error-serialization";
+import { reportOperationalError } from "@/lib/operational-errors";
 import type { ProgramCoopFamily } from "@/lib/admissions/program-coop-directory";
 import { loadProgramParentPortalContext } from "@/lib/admissions/program-parent-portal-access";
 import { buildParentQuickActions } from "@/lib/organization-settings/parent-home";
@@ -34,9 +36,16 @@ import { loadResolvedParentOnboardingItems } from "@/lib/admissions/parent-onboa
 import { isSchoolGalleryEnabled } from "@/lib/school-gallery/gallery-enabled";
 import { isParentFeatureEnabled } from "@/lib/organization-settings/parent-routes";
 import {
-  resolveParentPortalHomeAccess,
+  parentPortalHomeAccessFromSnapshot,
   userHasProgramEnrollment,
 } from "@/lib/parent-portal/resolve-parent-portal-home-access";
+import type { ParentPortalAccess } from "@/lib/parent-portal/parent-portal-access-rpc";
+import { getFamilyUserProfile } from "@/lib/admissions/parent-portal-access";
+import {
+  EMPTY_PARENT_NEW_FOR_YOU,
+  loadParentNewForYou,
+  type ParentNewForYou,
+} from "@/lib/parent-portal/parent-new-for-you";
 
 type OrganizationWithSettings = NonNullable<Awaited<ReturnType<typeof fetchOrganizationWithSettings>>>;
 type ResolvedParentOnboardingItem = Awaited<
@@ -80,7 +89,34 @@ export type ParentPortalHomeApiPayload = {
   coopFamilies?: ProgramCoopFamily[];
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
   documentationGuides?: ParentDocGuide[];
+  /** Unread bulletin posts and newsletters for the Home "New for you" strip. */
+  newForYou: ParentNewForYou;
 };
+
+/** "New for you" never fails the Home: on error the strip is just empty. */
+export async function loadParentNewForYouSafely(
+  input: Parameters<typeof loadParentNewForYou>[0],
+): Promise<ParentNewForYou> {
+  try {
+    return await Sentry.startSpan(
+      { name: "parent_home.new_for_you", op: "parent_home.new_for_you" },
+      () => loadParentNewForYou(input),
+    );
+  } catch (error) {
+    await reportOperationalError({
+      supabase: input.admin,
+      surface: "parent_portal",
+      organizationId: input.organizationId,
+      operation: "parent_home.new_for_you",
+      error:
+        messageFromCause(error) ??
+        "Failed to load unread bulletin posts and newsletters.",
+      actor: { type: "parent", userId: input.userId },
+      cause: error,
+    }).catch(() => undefined);
+    return EMPTY_PARENT_NEW_FOR_YOU;
+  }
+}
 
 function featuresPayload(features: OrganizationFeatures): ParentPortalHomeApiPayload["features"] {
   return {
@@ -111,6 +147,7 @@ async function loadMainPortalHomeFeeds(input: {
   features: OrganizationFeatures;
   bulletinEnabled: boolean;
   familyId: string | undefined;
+  familyIds: string[];
   userId: string;
   fridayBranchSettings: OrganizationWithSettings["fridayBranchSettings"];
 }) {
@@ -134,6 +171,7 @@ async function loadMainPortalHomeFeeds(input: {
             slug: input.slug,
             features: input.features,
             fridayBranchSettings: input.fridayBranchSettings,
+            familyIds: input.familyIds,
           }),
       )
     : Promise.resolve(null);
@@ -200,6 +238,7 @@ async function loadProgramPortalHomeFeeds(input: {
   coopModeEnabled: boolean;
   parentNavBasePath: string;
   familyId: string | undefined;
+  familyIds: string[];
   userId: string;
   fridayBranchSettings: OrganizationWithSettings["fridayBranchSettings"];
 }) {
@@ -226,6 +265,7 @@ async function loadProgramPortalHomeFeeds(input: {
             coopModeEnabled: input.coopModeEnabled,
             fridayBranchSettings: input.fridayBranchSettings,
             programAccessVerified: true,
+            familyIds: input.familyIds,
           }),
       )
     : Promise.resolve(null);
@@ -289,6 +329,8 @@ export async function loadParentPortalHomeApiPayload(input: {
   org: OrganizationWithSettings;
   slug: string;
   programSlug?: string;
+  /** The `parent_portal_access` snapshot from `withParentPortalRoute`. */
+  access: ParentPortalAccess;
 }): Promise<ParentPortalHomeApiPayload> {
   const { supabase, user, org, slug } = input;
   const userId = user.id;
@@ -297,51 +339,52 @@ export async function loadParentPortalHomeApiPayload(input: {
   const schoolGalleryEnabled = isSchoolGalleryEnabled(org.features);
   const parentNewslettersEnabled = isParentFeatureEnabled(org.features, "newsletters");
   const admin = createAdminClient();
-  const hasProgramSlug = Boolean(input.programSlug?.trim());
 
-  const access = await Sentry.startSpan(
-    {
-      name: "parent_home.access",
-      op: "parent_home.access",
-      attributes: parentHomeSpanAttributes({
-        organizationId,
-        hasProgramSlug,
-        features: org.features,
-        bulletinEnabled,
-      }),
-    },
-    () =>
-      resolveParentPortalHomeAccess({
-        supabase,
-        userId,
-        organizationId,
-        user,
-      }),
-  );
+  const access = parentPortalHomeAccessFromSnapshot(input.access);
 
   if (!access.hasEnrolledAccess) {
     throw new Error("forbidden");
   }
 
-  const { familyId, userProfile } = access;
+  const { familyId, familyIds } = access;
+  // One guardians read; runs alongside the feeds instead of ahead of them.
+  const userProfilePromise = getFamilyUserProfile(supabase, userId, organizationId, user);
+  // Avoid an unhandled rejection if a later access check throws before it is awaited.
+  userProfilePromise.catch(() => undefined);
 
   if (!input.programSlug) {
     if (!access.hasMainPortalEnrollment) {
       throw new Error("forbidden");
     }
 
-    const { contentData, upcomingEvents, bulletinPosts, featureAnnouncements } =
-      await loadMainPortalHomeFeeds({
-        supabase,
+    const feedsPromise = loadMainPortalHomeFeeds({
+      supabase,
+      admin,
+      organizationId,
+      slug,
+      features: org.features,
+      bulletinEnabled,
+      familyId,
+      familyIds,
+      userId,
+      fridayBranchSettings: org.fridayBranchSettings,
+    });
+
+    const [
+      { contentData, upcomingEvents, bulletinPosts, featureAnnouncements },
+      userProfile,
+      newForYou,
+    ] = await Promise.all([
+      feedsPromise,
+      userProfilePromise,
+      loadParentNewForYouSafely({
         admin,
-        organizationId,
-        slug,
-        features: org.features,
-        bulletinEnabled,
-        familyId,
         userId,
-        fridayBranchSettings: org.fridayBranchSettings,
-      });
+        organizationId,
+        bulletinPosts: feedsPromise.then((feeds) => feeds.bulletinPosts),
+        newslettersEnabled: parentNewslettersEnabled,
+      }),
+    ]);
 
     const documentationGuides = buildParentDocumentationGuides({
       slug,
@@ -373,6 +416,7 @@ export async function loadParentPortalHomeApiPayload(input: {
       fridayBranchParentPortalPaused: org.fridayBranchSettings.parent_portal_paused,
       featureAnnouncements,
       documentationGuides,
+      newForYou,
     };
   }
 
@@ -396,22 +440,38 @@ export async function loadParentPortalHomeApiPayload(input: {
   const coopModeEnabled = programContext.coopMode;
   const programId = programContext.programId;
 
-  const { contentData, upcomingEvents, bulletinPosts, featureAnnouncements } =
-    await loadProgramPortalHomeFeeds({
-      supabase,
+  const feedsPromise = loadProgramPortalHomeFeeds({
+    supabase,
+    admin,
+    organizationId,
+    slug,
+    programSlug: input.programSlug,
+    programId,
+    features,
+    bulletinEnabled,
+    coopModeEnabled,
+    parentNavBasePath: programContext.parentNavBasePath,
+    familyId,
+    familyIds,
+    userId,
+    fridayBranchSettings: org.fridayBranchSettings,
+  });
+
+  const [
+    { contentData, upcomingEvents, bulletinPosts, featureAnnouncements },
+    userProfile,
+    newForYou,
+  ] = await Promise.all([
+    feedsPromise,
+    userProfilePromise,
+    loadParentNewForYouSafely({
       admin,
-      organizationId,
-      slug,
-      programSlug: input.programSlug,
-      programId,
-      features,
-      bulletinEnabled,
-      coopModeEnabled,
-      parentNavBasePath: programContext.parentNavBasePath,
-      familyId,
       userId,
-      fridayBranchSettings: org.fridayBranchSettings,
-    });
+      organizationId,
+      bulletinPosts: feedsPromise.then((feeds) => feeds.bulletinPosts),
+      newslettersEnabled: isParentFeatureEnabled(features, "newsletters"),
+    }),
+  ]);
 
   const documentationGuides = buildParentDocumentationGuides({
     slug,
@@ -455,5 +515,6 @@ export async function loadParentPortalHomeApiPayload(input: {
     coopFamilies: contentData?.coopFamilies,
     featureAnnouncements,
     documentationGuides,
+    newForYou,
   };
 }

@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -9,6 +10,9 @@ import {
 } from 'react';
 
 import { useMessageRealtime } from '@/lib/messages/use-message-realtime';
+
+/** Change events closer together than this are delivered as one update. */
+export const REALTIME_COALESCE_MS = 300;
 
 type MessagesInboxRealtimeConsumer = {
   activeThreadId: string | null;
@@ -58,21 +62,54 @@ export function MessagesRealtimeProvider({
     };
   }, []);
 
-  const onInboxChange = useCallback(() => {
-    notifyMessagesUpdated();
-    inboxConsumerRef.current?.onInboxChange();
+  // One message usually arrives as several change events (message INSERT, thread UPDATE,
+  // edits, read receipts). Coalesce a burst into one dispatch so listeners refetch once.
+  const pendingInboxRef = useRef(false);
+  const pendingThreadIdsRef = useRef(new Set<string>());
+  const flushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const flush = useCallback(() => {
+    flushTimerRef.current = null;
+    const inboxChanged = pendingInboxRef.current;
+    const threadIds = [...pendingThreadIdsRef.current];
+    pendingInboxRef.current = false;
+    pendingThreadIdsRef.current.clear();
+
+    if (inboxChanged) {
+      notifyMessagesUpdated();
+      inboxConsumerRef.current?.onInboxChange();
+    }
+
+    const consumer = inboxConsumerRef.current;
+    if (consumer?.activeThreadId && threadIds.includes(consumer.activeThreadId)) {
+      consumer.onThreadMessage(consumer.activeThreadId);
+    }
   }, [notifyMessagesUpdated]);
 
-  const onThreadMessage = useCallback((threadId: string) => {
-    const consumer = inboxConsumerRef.current;
-    if (
-      consumer &&
-      consumer.activeThreadId &&
-      consumer.activeThreadId === threadId
-    ) {
-      consumer.onThreadMessage(threadId);
-    }
-  }, []);
+  const scheduleFlush = useCallback(() => {
+    if (flushTimerRef.current) return;
+    flushTimerRef.current = setTimeout(flush, REALTIME_COALESCE_MS);
+  }, [flush]);
+
+  useEffect(
+    () => () => {
+      if (flushTimerRef.current) clearTimeout(flushTimerRef.current);
+    },
+    [],
+  );
+
+  const onInboxChange = useCallback(() => {
+    pendingInboxRef.current = true;
+    scheduleFlush();
+  }, [scheduleFlush]);
+
+  const onThreadMessage = useCallback(
+    (threadId: string) => {
+      pendingThreadIdsRef.current.add(threadId);
+      scheduleFlush();
+    },
+    [scheduleFlush],
+  );
 
   useMessageRealtime({
     organizationId,

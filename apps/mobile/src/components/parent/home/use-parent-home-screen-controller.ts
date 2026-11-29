@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import type { ParentHomeAttentionItem } from '@/components/parent/home/parent-home-attention';
 import type { ParentHomeDashboardProps } from '@/components/parent/home/parent-home-types';
@@ -13,18 +13,18 @@ import {
   parentEnrollmentItemRoute,
   parentFormDetailRoute,
   parentFormsDocumentsRoute,
+  parentNewsletterEditionRoute,
   parentTabRoute,
   resolveParentAttentionNavigation,
   resolveParentDocumentationMobileRoute,
   resolveParentFeatureAnnouncementMobileRoute,
 } from '@/lib/parent/parent-nav';
-import type { ParentSignupAttentionItem } from '@/lib/parent/parent-classroom-signups-types';
 import {
   buildParentActivityNotificationContext,
   fetchParentActivityNotificationUnreadCount,
 } from '@/lib/parent/fetch-activity-notifications';
+import { useParentSignupAttentionItems } from '@/lib/parent/use-parent-signup-attention-items';
 import {
-  fetchParentSignupAttentionItems,
   type ParentHomeData,
   type ResolvedParentFeatureAnnouncement,
   type ResolvedParentOnboardingItem,
@@ -68,9 +68,7 @@ export function useParentHomeScreenController(
   const { data, isLoading, isRefreshing, error, refresh } = useParentHome();
   const { reportError } = useMobileErrorReporter(data?.organizationId);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
-  const [signupAttentionItems, setSignupAttentionItems] = useState<ParentSignupAttentionItem[]>(
-    [],
-  );
+  const signupAttentionItems = useParentSignupAttentionItems(data?.organizationId, reportError);
   const { onUnresolvedNavigation } = options;
 
   useAuthRequiredRedirect(error);
@@ -95,28 +93,6 @@ export function useParentHomeScreenController(
       void loadNotificationUnreadCount();
     }, [loadNotificationUnreadCount]),
   );
-
-  useEffect(() => {
-    if (!data?.organizationId) return;
-
-    let cancelled = false;
-    void fetchParentSignupAttentionItems(data.organizationId)
-      .then((items) => {
-        if (!cancelled) {
-          setSignupAttentionItems(items);
-        }
-      })
-      .catch((err) => {
-        // Signup attention is non-blocking for the user, but failures are still reported.
-        if (!cancelled) {
-          reportError('parent.signup_attention.fetch_failed', err);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [data?.organizationId, reportError]);
 
   if (isLoading && !data) {
     return { status: 'loading', data: null, error, refresh };
@@ -195,6 +171,7 @@ export function useParentHomeScreenController(
     onOpenForm: (formId) => router.push(parentFormDetailRoute(slug, formId)),
     onViewAllForms: () => router.push(parentFormsDocumentsRoute(slug)),
     onOpenBulletinPost: (postId) => router.push(parentBulletinDetailRoute(slug, postId)),
+    onOpenNewsletter: (editionId) => router.push(parentNewsletterEditionRoute(slug, editionId)),
     onFeatureAnnouncement: (announcement: ResolvedParentFeatureAnnouncement) => {
       const route = resolveParentFeatureAnnouncementMobileRoute(slug, announcement.href);
       if (route) {

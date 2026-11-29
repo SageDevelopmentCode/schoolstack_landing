@@ -9,6 +9,7 @@ import { sendMessageForViewer } from "@/lib/messages/api-helpers-server";
 import { parseMessagePostRequest } from "@/lib/messages/parse-message-post-request";
 import { MAX_MESSAGE_ATTACHMENTS } from "@/lib/messages/message-attachment-storage";
 import { SchoolAdminAuthError } from "@/lib/school-admin/access";
+import { loadOrganizationIdentity } from "@/lib/school-admin/org-owned-records";
 import { activityClientMetadataFromRequest } from "@/lib/activity-client";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
 import { createAdminClient } from "@/utils/supabase/admin";
@@ -23,13 +24,7 @@ export async function POST(request: Request, context: RouteContext) {
 
   try {
     const parsed = await parseMessagePostRequest(request);
-    const {
-      organizationId,
-      organizationSlug,
-      schoolName,
-      body: messageBody,
-      files,
-    } = parsed;
+    const { organizationId, body: messageBody, files } = parsed;
 
     if (!organizationId || (!messageBody && files.length === 0)) {
       return apiError(ROUTE, {
@@ -50,16 +45,16 @@ export async function POST(request: Request, context: RouteContext) {
     }
 
     const user = await requireSchoolAdminUser(supabase, organizationId, request);
-    const staffMemberId = await getStaffMemberIdForUser(
-      supabase,
-      user.id,
-      organizationId,
-    );
-
     const admin = createAdminClient();
+    // Name and slug go into notification emails and links: use the stored values.
+    const [staffMemberId, { name: schoolName, slug: organizationSlug }] = await Promise.all([
+      getStaffMemberIdForUser(supabase, user.id, organizationId),
+      loadOrganizationIdentity(admin, organizationId),
+    ]);
+
     const message = await sendMessageForViewer(admin, {
       organizationId,
-      organizationSlug: organizationSlug || organizationId,
+      organizationSlug,
       threadId,
       body: messageBody,
       files,

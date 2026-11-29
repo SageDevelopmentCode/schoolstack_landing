@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parsePagination } from "@/lib/api/pagination";
 import { apiError } from "@/lib/api/route-errors";
 import {
   listOrgEnrolledStudentsPage,
@@ -28,14 +29,10 @@ export async function GET(request: Request) {
   const supabase = await createClientFromRequest(request);
   const { searchParams } = new URL(request.url);
   const organizationId = searchParams.get("organizationId")?.trim() ?? "";
-  const limit = Math.min(
-    Math.max(
-      Number(searchParams.get("limit") ?? ORG_ENROLLED_STUDENTS_PAGE_DEFAULT_LIMIT),
-      1,
-    ),
-    ORG_ENROLLED_STUDENTS_PAGE_MAX_LIMIT,
-  );
-  const offset = Math.max(Number(searchParams.get("offset") ?? 0), 0);
+  const { limit, offset } = parsePagination(searchParams, {
+    defaultLimit: ORG_ENROLLED_STUDENTS_PAGE_DEFAULT_LIMIT,
+    maxLimit: ORG_ENROLLED_STUDENTS_PAGE_MAX_LIMIT,
+  });
   const filter = searchParams.get("filter")?.trim() || "all";
   const search = searchParams.get("q")?.trim() ?? "";
   const includeMeta = searchParams.get("includeMeta") === "1";

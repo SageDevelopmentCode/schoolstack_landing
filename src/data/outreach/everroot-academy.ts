@@ -62,6 +62,26 @@ export const everrootAcademyOutreach: OutreachPlan = {
     token: "5gAvPm2Zn31OPBli9IYtiw",
     preparedOn: "2026-11-23",
     summary: "We read all 4 pages of everrootacademy.com on Nov 23, 2026, plus the contact form and Eventbrite sessions.",
+    strengths: [
+      {
+        title: "Every plan has a price",
+        body: "The 4 Day, 3 Day and Tutoring plans are listed with what each includes.",
+        url: "https://www.everrootacademy.com/about",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Discounts and Step Up are welcome",
+        body: "Founding family, sibling and military discounts are listed, and Step Up funding is accepted.",
+        url: "https://www.everrootacademy.com/about",
+        readOn: "2026-11-23",
+      },
+      {
+        title: "Built for families who move",
+        body: "Katelynn designed EverRoot for mobile and neurodivergent learners.",
+        url: "https://www.everrootacademy.com/about",
+        readOn: "2026-11-23",
+      },
+    ],
     pageSpeed: { mobileScore: 49, url: "https://www.everrootacademy.com/", checkedOn: "2026-11-23" },
     toolStack: [
       {

@@ -11,6 +11,7 @@ import {
 import { usePathname, useRouter } from 'expo-router';
 import type { Href } from 'expo-router';
 
+import { ParentProgramHomeProvider } from '@/contexts/parent-program-home-context';
 import {
   fetchParentPortalContexts,
   type ParentPortalContextOptionMobile,
@@ -128,27 +129,26 @@ export function ParentPortalContextProvider({
     void load();
   }, [load]);
 
-  const detected = useMemo(
-    () => detectMobilePortalContextFromPathname(pathname),
-    [pathname],
-  );
+  const refresh = useCallback(() => load({ refresh: true }), [load]);
 
-  const activeProgramSlug =
-    detected.mode === 'program' ? detected.portalSlug : null;
+  // Reduce the pathname to a string so the value below only changes when the portal
+  // (main vs a program) changes, not on every navigation.
+  const detected = detectMobilePortalContextFromPathname(pathname);
+  const activeProgramSlug = detected.mode === 'program' ? detected.portalSlug : null;
 
-  const contexts = data?.contexts ?? [];
+  const contexts = useMemo(() => data?.contexts ?? [], [data?.contexts]);
 
   const activeContext = useMemo(() => {
     if (contexts.length === 0) return null;
-    if (detected.mode === 'program') {
+    if (activeProgramSlug) {
       return (
-        contexts.find((context) => context.portalSlug === detected.portalSlug) ??
+        contexts.find((context) => context.portalSlug === activeProgramSlug) ??
         contexts[0] ??
         null
       );
     }
     return contexts.find((context) => context.id === 'main') ?? contexts[0] ?? null;
-  }, [contexts, detected]);
+  }, [activeProgramSlug, contexts]);
 
   const activePortalFeatures = useMemo((): ActivePortalFeatures | null => {
     if (activeProgramSlug && data?.programsByPortalSlug[activeProgramSlug]) {
@@ -206,7 +206,7 @@ export function ParentPortalContextProvider({
       isLoading,
       error,
       switchToContext,
-      refresh: () => load({ refresh: true }),
+      refresh,
     }),
     [
       activeContext,
@@ -218,16 +218,30 @@ export function ParentPortalContextProvider({
       data?.redirectAwayFromMainPortal,
       error,
       isLoading,
-      load,
       organizationId,
+      refresh,
       slug,
       switchToContext,
       tabBarTabs,
     ],
   );
 
+  // Known program only: an unknown slug is the layout's redirect, not a fetch.
+  const programHomeSlug =
+    activeProgramSlug && data?.programsByPortalSlug[activeProgramSlug]
+      ? activeProgramSlug
+      : null;
+
   return (
-    <ParentPortalContext.Provider value={value}>{children}</ParentPortalContext.Provider>
+    <ParentPortalContext.Provider value={value}>
+      <ParentProgramHomeProvider
+        organizationId={organizationId}
+        slug={slug}
+        programSlug={programHomeSlug}
+        authReady={authReady}>
+        {children}
+      </ParentProgramHomeProvider>
+    </ParentPortalContext.Provider>
   );
 }
 
@@ -241,4 +255,24 @@ export function useParentPortalContext(): ParentPortalContextValue {
 
 export function useOptionalParentPortalContext(): ParentPortalContextValue | null {
   return useContext(ParentPortalContext);
+}
+
+/**
+ * True when `featureKey` is a tab in the active portal's tab bar, i.e. worth loading as soon as
+ * the portal opens. False while portals or features are still unknown, and while a co-op-only
+ * family is about to be redirected into its program. Features that aren't tabs still load when
+ * their screen calls `ensureLoaded()`, so a false here never hides anything.
+ */
+export function useIsParentTabFeature(featureKey: string): boolean {
+  const {
+    isLoading,
+    activePortalFeatures,
+    tabBarTabs,
+    redirectAwayFromMainPortal,
+    activeProgramSlug,
+  } = useParentPortalContext();
+
+  if (isLoading || !activePortalFeatures) return false;
+  if (redirectAwayFromMainPortal && !activeProgramSlug) return false;
+  return tabBarTabs.some((tab) => tab.featureKey === featureKey);
 }

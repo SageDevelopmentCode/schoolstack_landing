@@ -30,7 +30,7 @@ import { createEmptyNewsletterWorkspace } from "@/lib/school-admin/newsletter/ne
 import { parseProgramParentPortalOrgConfig } from "@/lib/admissions/program-parent-portal-governance";
 import { parseAdmissionsOrgSettings } from "@/lib/admissions/admissions-org-settings";
 import { ParentThemeProvider } from "@/components/school-parent/ParentThemeContext";
-import { getRequestUser } from "@/lib/auth/session";
+import { requireSchoolAdminPage } from "@/lib/school-admin/page-access";
 import { loadAdminStaffHoursPageData } from "@/lib/school-admin/staff-hours/load-admin-staff-hours-page-data";
 import { loadAdminFormsDocumentsPageData } from "@/lib/school-admin/forms-documents/load-forms-documents-page-data";
 import { getStaffMemberIdForUser } from "@/lib/staff/teacher-portal-access";
@@ -144,13 +144,10 @@ export default async function SchoolAdminSubtabPage({
       : Array.isArray(editionParam)
         ? editionParam[0] ?? null
         : null;
+  // Before any data loads: the layout's check does not run on client-side navigations.
+  const { org, user } = await requireSchoolAdminPage(slug);
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
-  const org = await fetchOrganizationWithSettings(slug);
-
-  if (!org) {
-    notFound();
-  }
 
   const upgradePath = freePlanUpgradePath(slug, org.plan, feature, subtab);
   if (upgradePath) {
@@ -224,8 +221,6 @@ export default async function SchoolAdminSubtabPage({
   }
 
   if (feature === "admissions" && subtab === "submissions") {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
     const initialMeta = await fetchSubmissionPageMeta(supabase, org.id);
 
     return (
@@ -272,8 +267,6 @@ export default async function SchoolAdminSubtabPage({
   }
 
   if (feature === "my_school" && subtab === "tuition") {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
     const setupStatus = await fetchTuitionSetupStatus(supabase, org.id);
 
     return (
@@ -419,12 +412,11 @@ export default async function SchoolAdminSubtabPage({
   }
 
   if (feature === "my_school" && subtab === "forms_documents") {
-    const user = await getRequestUser();
-    const staffMemberId = user
-      ? await getStaffMemberIdForUser(supabase, user.id, org.id)
-      : null;
     const admin = createAdminClient();
-    const pageData = await loadAdminFormsDocumentsPageData(admin, org.id);
+    const [staffMemberId, pageData] = await Promise.all([
+      getStaffMemberIdForUser(supabase, user.id, org.id),
+      loadAdminFormsDocumentsPageData(admin, org.id),
+    ]);
 
     return (
       <ParentThemeProvider branding={org.branding}>
