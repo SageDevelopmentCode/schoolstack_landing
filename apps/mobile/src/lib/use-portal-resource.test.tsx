@@ -159,6 +159,51 @@ describe('usePortalResource', () => {
     expect(latest?.data).toEqual({ value: 'lazy' });
   });
 
+  it('lazy resources revalidate stale cached data once ensureLoaded is called', async () => {
+    const cache = freshCache();
+    cache.set('k', { value: 'prefetched' });
+    const fetcher = jest.fn(async () => ({ value: 'current' }));
+    await mount({ cache, key: 'k', fetcher, onError, eager: false, ttlMs: -1 });
+    expect(fetcher).not.toHaveBeenCalled();
+
+    await act(async () => {
+      latest?.ensureLoaded();
+    });
+    await flush();
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(latest?.data).toEqual({ value: 'current' });
+  });
+
+  it('lazy resources with fresh cached data revalidate on foreground after ensureLoaded', async () => {
+    let appStateListener: ((state: string) => void) | null = null;
+    jest.spyOn(AppState, 'addEventListener').mockImplementation(((
+      _type: string,
+      listener: (state: string) => void,
+    ) => {
+      appStateListener = listener;
+      return { remove: jest.fn() };
+    }) as unknown as typeof AppState.addEventListener);
+
+    const cache = freshCache();
+    cache.set('k', { value: 'morning' });
+    const fetcher = jest.fn(async () => ({ value: 'afternoon' }));
+    await mount({ cache, key: 'k', fetcher, onError, eager: false, ttlMs: 60_000 });
+
+    await act(async () => {
+      latest?.ensureLoaded();
+    });
+    await flush();
+    expect(fetcher).not.toHaveBeenCalled();
+
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 2 * 60_000);
+    await act(async () => {
+      appStateListener?.('active');
+    });
+    await flush();
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(latest?.data).toEqual({ value: 'afternoon' });
+  });
+
   it('shows an error when nothing is cached, and ensureLoaded retries once per call', async () => {
     const cache = freshCache();
     const fetcher = jest
@@ -257,5 +302,40 @@ describe('usePortalResource', () => {
     await flush();
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(latest?.data).toEqual({ value: 'afternoon' });
+  });
+
+  it('clears a pull-to-refresh error after a later background load succeeds', async () => {
+    let appStateListener: ((state: string) => void) | null = null;
+    jest.spyOn(AppState, 'addEventListener').mockImplementation(((
+      _type: string,
+      listener: (state: string) => void,
+    ) => {
+      appStateListener = listener;
+      return { remove: jest.fn() };
+    }) as unknown as typeof AppState.addEventListener);
+
+    const cache = freshCache();
+    cache.set('k', { value: 'shown' });
+    const fetcher = jest
+      .fn<Promise<Payload>, []>()
+      .mockRejectedValueOnce(new Error('Offline'))
+      .mockResolvedValueOnce({ value: 'recovered' });
+    await mount({ cache, key: 'k', fetcher, onError, ttlMs: 60_000 });
+    expect(fetcher).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await latest?.refresh();
+    });
+    expect(latest?.error).toBe('Offline');
+    expect(latest?.data).toEqual({ value: 'shown' });
+
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 2 * 60_000);
+    await act(async () => {
+      appStateListener?.('active');
+    });
+    await flush();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(latest?.data).toEqual({ value: 'recovered' });
+    expect(latest?.error).toBeNull();
   });
 });

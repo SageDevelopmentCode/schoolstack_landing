@@ -24,6 +24,7 @@ import {
   GTape,
   gText,
 } from '@/components/parent/garden/ui';
+import { NewTag } from '@/components/parent/home/sections/new-for-you';
 import { ParentNewslettersGardenSkeleton } from '@/components/parent/newsletters/garden/parent-newsletters-garden-skeleton';
 import { NEWSLETTERS_HEADER } from '@/components/parent/newsletters/garden/parent-newsletters-header';
 import type { ParentNewslettersScreenController } from '@/components/parent/newsletters/garden/use-parent-newsletters-screen-controller';
@@ -37,24 +38,26 @@ const TWO_COLUMN_MIN_WIDTH = 520;
 const H_PADDING = 16;
 const GRID_GAP = 12;
 
-function editionCopy(item: ParentNewsletterListItem) {
+function editionCopy(item: ParentNewsletterListItem, isNew = false) {
   const week = formatNewsletterWeekLabel(item);
   const published = formatNewsletterPublishedDate(item.publishedAt);
   const title = item.title.trim() || 'School newsletter';
-  const accessibilityLabel = `${title}, ${week}${published ? `, published ${published}` : ''}. Open newsletter`;
+  const accessibilityLabel = `${isNew ? 'New: ' : ''}${title}, ${week}${published ? `, published ${published}` : ''}. Open newsletter`;
   return { week, published, title, accessibilityLabel };
 }
 
 /** Newest edition: butter card with tape, "Latest" chip, cover, week, title and date. */
 function LatestEditionCard({
   item,
+  isNew,
   onOpen,
 }: {
   item: ParentNewsletterListItem;
+  isNew: boolean;
   onOpen: () => void;
 }) {
   const accent = useGardenAccent();
-  const { week, published, title, accessibilityLabel } = editionCopy(item);
+  const { week, published, title, accessibilityLabel } = editionCopy(item, isNew);
 
   return (
     <GPressable
@@ -65,7 +68,7 @@ function LatestEditionCard({
       <GTape />
       <View style={styles.cardTop}>
         <GIcon name="newspaper-outline" size="sm" />
-        <GChip label="Latest" tone="warning" style={styles.latestChip} />
+        {isNew ? <NewTag /> : <GChip label="Latest" tone="warning" style={styles.latestChip} />}
         {published ? <GChip label={published} tone="neutral" style={styles.date} /> : null}
       </View>
       {item.coverImage ? (
@@ -89,13 +92,15 @@ function LatestEditionCard({
 function EditionRow({
   item,
   width,
+  isNew,
   onOpen,
 }: {
   item: ParentNewsletterListItem;
   width?: number;
+  isNew: boolean;
   onOpen: () => void;
 }) {
-  const { week, published, title, accessibilityLabel } = editionCopy(item);
+  const { week, published, title, accessibilityLabel } = editionCopy(item, isNew);
 
   return (
     <GPressable
@@ -121,7 +126,7 @@ function EditionRow({
         </Text>
         {published ? <Text style={gText.meta}>{published}</Text> : null}
       </View>
-      <Ionicons name="chevron-forward" size={18} color={Garden.soft} />
+      {isNew ? <NewTag /> : <Ionicons name="chevron-forward" size={18} color={Garden.soft} />}
     </GPressable>
   );
 }
@@ -133,8 +138,11 @@ function EditionRow({
 export function ParentNewslettersGardenScreen({
   controller,
   testID = 'parent-newsletters-screen',
+  unreadEditionIds,
 }: {
   controller: ParentNewslettersScreenController;
+  /** Editions the parent has not opened yet (red "New" tag). Parents only. */
+  unreadEditionIds?: ReadonlySet<string>;
   /** The staff app reuses this screen with its own test id. */
   testID?: string;
 }) {
@@ -186,7 +194,11 @@ export function ParentNewslettersGardenScreen({
       ) : null}
 
       {latest ? (
-        <LatestEditionCard item={latest} onOpen={() => controller.openEdition(latest.id)} />
+        <LatestEditionCard
+          item={latest}
+          isNew={unreadEditionIds?.has(latest.id) ?? false}
+          onOpen={() => controller.openEdition(latest.id)}
+        />
       ) : null}
 
       {older.length > 0 ? <GKicker style={styles.olderKicker}>Earlier editions</GKicker> : null}
@@ -215,6 +227,7 @@ export function ParentNewslettersGardenScreen({
           <EditionRow
             item={item}
             width={columnWidth}
+            isNew={unreadEditionIds?.has(item.id) ?? false}
             onOpen={() => controller.openEdition(item.id)}
           />
         )}

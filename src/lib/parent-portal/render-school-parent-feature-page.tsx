@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -68,6 +69,10 @@ import {
   loadParentNewsletterDetailBundle,
   loadParentNewslettersListBundle,
 } from "@/lib/parent-portal/newsletters/load-parent-newsletters";
+import {
+  loadUnreadNewsletterEditionIds,
+  markParentContentRead,
+} from "@/lib/parent-portal/parent-new-for-you";
 import { loadStudentHealthProfilesForStudents } from "@/lib/student-health/load-student-health-profile";
 import { listProgramCoopCurriculumDiscussionMessages } from "@/lib/admissions/program-coop-curriculum-discussion";
 import {
@@ -338,6 +343,7 @@ export async function renderSchoolParentFeaturePage(
               bulletinEnabled={bulletinEnabled}
               programSlug={context.programSlug}
               parentNavBasePath={parentNavBasePath}
+              userId={user.id}
             />
           </Suspense>
         </ParentHomePageShell>
@@ -490,6 +496,26 @@ export async function renderSchoolParentFeaturePage(
       );
     }
 
+    // Opening an edition clears it from the Home "New for you" strip; the rest get a "New" tag.
+    if (editionParam && detailBundle) {
+      await markParentContentRead(admin, {
+        userId: user.id,
+        organizationId: org.id,
+        contentType: "newsletter_edition",
+        contentId: detailBundle.edition.id,
+      }).catch((error: unknown) => {
+        Sentry.captureException(error, { tags: { operation: "parent_newsletter_mark_read" } });
+      });
+    }
+    const newEditionIds = await loadUnreadNewsletterEditionIds(admin, {
+      userId: user.id,
+      organizationId: org.id,
+      editions: initialList.editions,
+    }).catch((error: unknown) => {
+      Sentry.captureException(error, { tags: { operation: "parent_newsletter_unread_ids" } });
+      return [] as string[];
+    });
+
     return (
       <SchoolParentPageShell title={pageName}>
         <ParentNewslettersPage
@@ -503,6 +529,7 @@ export async function renderSchoolParentFeaturePage(
           initialList={initialList}
           detailBundle={detailBundle}
           branding={org.branding}
+          newEditionIds={newEditionIds}
         />
       </SchoolParentPageShell>
     );

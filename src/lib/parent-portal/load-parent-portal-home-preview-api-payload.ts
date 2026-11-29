@@ -1,5 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  EMPTY_PARENT_NEW_FOR_YOU,
+  type ParentNewForYou,
+} from "@/lib/parent-portal/parent-new-for-you";
+import { loadParentNewForYouSafely } from "@/lib/parent-portal/load-parent-portal-home-api-payload";
+import { getFamilyPreviewGuardianUserId } from "@/lib/admissions/family-preview-access";
+import {
   familyHasEnrolledAccessInProgram,
   loadProgramParentPortalContext,
 } from "@/lib/admissions/program-parent-portal-access";
@@ -40,6 +46,38 @@ function featuresPayload(features: OrganizationFeatures): ParentPortalHomeApiPay
     parent: (features.parent ?? {}) as Record<string, boolean>,
     parent_home: (features.parent_home ?? {}) as Record<string, boolean>,
   };
+}
+
+/**
+ * Staff preview of a family: "New for you" as the previewed guardian sees it (their own read
+ * marks). Read-only: preview never records reads. Empty when the guardian has no login.
+ */
+export async function loadPreviewGuardianNewForYou(input: {
+  admin: SupabaseClient;
+  organizationId: string;
+  familyId: string;
+  previewGuardianId?: string | null;
+  bulletinPosts: Parameters<typeof loadParentNewForYouSafely>[0]["bulletinPosts"];
+  newslettersEnabled: boolean;
+}): Promise<ParentNewForYou> {
+  try {
+    const userId = await getFamilyPreviewGuardianUserId(
+      input.admin,
+      input.organizationId,
+      input.familyId,
+      input.previewGuardianId,
+    );
+    if (!userId) return EMPTY_PARENT_NEW_FOR_YOU;
+    return await loadParentNewForYouSafely({
+      admin: input.admin,
+      userId,
+      organizationId: input.organizationId,
+      bulletinPosts: input.bulletinPosts,
+      newslettersEnabled: input.newslettersEnabled,
+    });
+  } catch {
+    return EMPTY_PARENT_NEW_FOR_YOU;
+  }
 }
 
 export async function loadParentPortalHomePreviewApiPayload(input: {
@@ -106,7 +144,17 @@ export async function loadParentPortalHomePreviewApiPayload(input: {
       bulletinEnabled,
     });
 
+    const newForYou = await loadPreviewGuardianNewForYou({
+      admin,
+      organizationId,
+      familyId,
+      previewGuardianId,
+      bulletinPosts,
+      newslettersEnabled: parentNewslettersEnabled,
+    });
+
     return {
+      newForYou,
       branding: org.branding,
       schoolSlug: slug,
       schoolName: org.name,
@@ -208,7 +256,17 @@ export async function loadParentPortalHomePreviewApiPayload(input: {
     previewBasePath: previewParentBasePath.replace(/\/parent$/, ""),
   });
 
+  const newForYou = await loadPreviewGuardianNewForYou({
+    admin,
+    organizationId,
+    familyId,
+    previewGuardianId,
+    bulletinPosts,
+    newslettersEnabled: isParentFeatureEnabled(features, "newsletters"),
+  });
+
   return {
+    newForYou,
     branding: org.branding,
     schoolSlug: slug,
     schoolName: org.name,

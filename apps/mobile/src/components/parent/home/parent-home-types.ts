@@ -38,6 +38,7 @@ export type ParentHomeDashboardProps = {
   onOpenForm: (formId: string) => void;
   onViewAllForms: () => void;
   onOpenBulletinPost: (postId: string) => void;
+  onOpenNewsletter: (editionId: string) => void;
   onFeatureAnnouncement: (announcement: ResolvedParentFeatureAnnouncement) => void;
   onDocumentationStep: (href: string) => void;
   onCoopMessageThread: (threadId: string) => void;

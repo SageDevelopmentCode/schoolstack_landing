@@ -41,6 +41,7 @@ export function ParentHomeSheets({
       <ParentBulletinSheet
         visible={model.bulletinOpen}
         posts={model.bulletinPosts}
+        unreadPostIds={model.unreadBulletinIds}
         onClose={() => model.setBulletinOpen(false)}
         onOpenPost={(postId) => {
           model.setBulletinOpen(false);

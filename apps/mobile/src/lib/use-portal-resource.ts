@@ -110,9 +110,15 @@ export function usePortalResource<T>(options: PortalResourceOptions<T>): PortalR
       try {
         // Background loads join a request in flight (a prefetch, another provider); explicit
         // and realtime refreshes always start a new one so they never get an older answer.
-        return mode === 'background'
-          ? await cache.revalidate(runKey, () => fetcherRef.current())
-          : await cache.fetchAndCache(runKey, () => fetcherRef.current(), { refresh: true });
+        const result =
+          mode === 'background'
+            ? await cache.revalidate(runKey, () => fetcherRef.current())
+            : await cache.fetchAndCache(runKey, () => fetcherRef.current(), { refresh: true });
+        // A failed pull-to-refresh leaves an error up even when cached data is showing.
+        // A later success (foreground revalidation, silent refresh) has current data, so
+        // drop that message. A failure that settles afterward can still set its own.
+        setErrorState((current) => (current?.key === runKey ? null : current));
+        return result;
       } catch (error) {
         const message = onErrorRef.current(error);
         if (isCurrent() && (mode === 'refresh' || cache.get(runKey) == null)) {
@@ -173,10 +179,11 @@ export function usePortalResource<T>(options: PortalResourceOptions<T>): PortalR
 
   const ensureLoaded = useCallback(() => {
     const currentKey = keyRef.current;
-    if (cache.get(currentKey) != null) return;
+    // Activate a lazy resource even when data is cached, so the stale and foreground checks run.
     if (!eager) {
       setRequestedKey((current) => (current === currentKey ? current : currentKey));
     }
+    if (cache.get(currentKey) != null) return;
     // A previous attempt for this key failed: try again.
     if (
       readyRef.current &&

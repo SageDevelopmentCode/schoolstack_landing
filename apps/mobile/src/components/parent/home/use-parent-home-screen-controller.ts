@@ -13,6 +13,7 @@ import {
   parentEnrollmentItemRoute,
   parentFormDetailRoute,
   parentFormsDocumentsRoute,
+  parentNewsletterEditionRoute,
   parentTabRoute,
   resolveParentAttentionNavigation,
   resolveParentDocumentationMobileRoute,
@@ -170,6 +171,7 @@ export function useParentHomeScreenController(
     onOpenForm: (formId) => router.push(parentFormDetailRoute(slug, formId)),
     onViewAllForms: () => router.push(parentFormsDocumentsRoute(slug)),
     onOpenBulletinPost: (postId) => router.push(parentBulletinDetailRoute(slug, postId)),
+    onOpenNewsletter: (editionId) => router.push(parentNewsletterEditionRoute(slug, editionId)),
     onFeatureAnnouncement: (announcement: ResolvedParentFeatureAnnouncement) => {
       const route = resolveParentFeatureAnnouncementMobileRoute(slug, announcement.href);
       if (route) {

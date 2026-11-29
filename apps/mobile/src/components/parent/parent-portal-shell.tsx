@@ -16,6 +16,7 @@ import {
 import { ParentFloatingTabBar } from '@/components/parent/parent-floating-tab-bar';
 import { ParentHomeSkeleton } from '@/components/parent/parent-home-skeleton';
 import { useMessagesUnread } from '@/contexts/messages-unread-context';
+import { useParentHome } from '@/contexts/parent-home-context';
 import { useParentPortalContext } from '@/contexts/parent-portal-context';
 import {
   getParentActiveTabFromPathname,
@@ -31,12 +32,17 @@ import {
 } from '@/lib/parent/parent-nav';
 import { prefetchSchoolPortalOptions } from '@/lib/auth/use-school-portal-options';
 import { usePortalPreview, useExitPortalPreviewNavigation } from '@/lib/portal-preview-gating';
+import { useUnreadNewForYou } from '@/lib/parent/parent-content-reads';
 import { useMobileFeatureVisitTracking } from '@/hooks/use-mobile-feature-visit-tracking';
 
 export function ParentPortalShell() {
   const router = useRouter();
   const pathname = usePathname();
   const { unreadCount, refreshUnreadCount } = useMessagesUnread();
+  const { data: homeData } = useParentHome();
+  const unreadNewsletterCount = useUnreadNewForYou(homeData?.newForYou).filter(
+    (item) => item.kind === 'newsletter',
+  ).length;
   const { isPreview } = usePortalPreview();
   const exitPreview = useExitPortalPreviewNavigation();
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
@@ -199,6 +205,7 @@ export function ParentPortalShell() {
             moreSheetOpen={moreSheetOpen}
             onChange={handleTabChange}
             messagesUnreadCount={unreadCount}
+            moreUnreadCount={unreadNewsletterCount}
           />
         ) : null}
         <ParentMoreMenuSheet

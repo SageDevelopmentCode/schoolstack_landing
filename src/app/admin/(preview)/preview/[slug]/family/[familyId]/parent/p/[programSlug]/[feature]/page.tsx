@@ -226,6 +226,7 @@ export default async function FamilyPreviewProgramParentFeaturePage({
               programId={programContext.programId}
               coopModeEnabled={programContext.coopMode}
               fridayBranchSettings={org.fridayBranchSettings}
+              bulletinEnabled={bulletinEnabled}
             />
           </Suspense>
         </ParentHomePageShell>

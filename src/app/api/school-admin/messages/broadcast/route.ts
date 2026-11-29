@@ -18,7 +18,7 @@ import { reportOperationalError } from "@/lib/operational-errors";
 import { SchoolAdminAuthError } from "@/lib/school-admin/access";
 import { loadOrganizationIdentity } from "@/lib/school-admin/org-owned-records";
 import { MAX_MESSAGE_ATTACHMENTS } from "@/lib/messages/message-attachment-storage";
-import { isUuid } from "@/lib/school-events/event-payload";
+import { normalizeBroadcastBatchId } from "@/lib/messages/broadcast-batch-id";
 import { activityClientMetadataFromRequest } from "@/lib/activity-client";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
 import { createAdminClient } from "@/utils/supabase/admin";
@@ -90,7 +90,7 @@ export async function POST(request: Request) {
 
   try {
     const parsed = await parseBroadcastRequest(request);
-    const { organizationId, body, files, audience, broadcastBatchId } = parsed;
+    const { organizationId, body, files, audience } = parsed;
 
     if (!organizationId) {
       return apiError(ROUTE, {
@@ -110,7 +110,10 @@ export async function POST(request: Request) {
       });
     }
 
-    if (broadcastBatchId && !isUuid(broadcastBatchId)) {
+    const broadcastBatchId = parsed.broadcastBatchId
+      ? normalizeBroadcastBatchId(parsed.broadcastBatchId)
+      : null;
+    if (parsed.broadcastBatchId && !broadcastBatchId) {
       return apiError(ROUTE, {
         request,
         status: 400,

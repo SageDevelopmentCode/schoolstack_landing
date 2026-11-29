@@ -29,12 +29,20 @@ import {
   WhatsNewSection,
 } from '@/components/parent/home/sections/more';
 import { UrgentStrip } from '@/components/parent/home/sections/urgent-strip';
+import { NewDot, NewForYouCard } from '@/components/parent/home/sections/new-for-you';
 import type { ParentHomeCtx } from '@/components/parent/home/parent-home-ctx';
 import {
   getQuickActionIconStyle,
   resolveParentWebParentHrefToMobileRoute,
 } from '@/lib/parent/parent-nav';
 import { useStatusBarBleed } from '@/hooks/use-status-bar-bleed';
+import { useOptionalMessagesUnread } from '@/contexts/messages-unread-context';
+import {
+  contentTypeForKind,
+  markParentContentRead,
+  type NewForYouItem,
+} from '@/lib/parent/parent-content-reads';
+import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
 
 /* ------------------------------------------------------------------ */
 /* Widget                                                              */
@@ -47,6 +55,7 @@ function Widget({
   accessibilityLabel,
   accessibilityHint,
   onPress,
+  showNewDot = false,
   children,
 }: {
   kicker: string;
@@ -55,6 +64,8 @@ function Widget({
   accessibilityLabel: string;
   accessibilityHint?: string;
   onPress: () => void;
+  /** Red "new" dot on the widget icon. */
+  showNewDot?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -68,6 +79,7 @@ function Widget({
         <Text style={styles.widgetKicker}>{kicker}</Text>
         <View style={styles.widgetIcon}>
           <Ionicons name={icon} size={15} color={Garden.ink} />
+          {showNewDot ? <NewDot size={11} style={styles.widgetDot} /> : null}
         </View>
       </View>
       <View style={styles.widgetBody}>{children}</View>
@@ -172,6 +184,24 @@ export function ParentHomeHub({ ctx }: { ctx: ParentHomeCtx }) {
   const nextEvent = model.nextEvent;
   const snapshot = props.data.formSnapshot ?? null;
   const unread = props.notificationUnreadCount;
+  const messagesUnread = useOptionalMessagesUnread()?.unreadCount ?? 0;
+  const { reportError } = useMobileErrorReporter(props.data.organizationId);
+  const unreadBulletinCount = model.unreadBulletinIds.size;
+  const latestBulletin = model.bulletinPosts[0] ?? null;
+
+  const openNewItem = (item: NewForYouItem) => {
+    // Staff previewing a family see the parent's list; opening never marks it read for them.
+    if (!props.isPreview) {
+      markParentContentRead(
+        props.data.organizationId,
+        contentTypeForKind(item.kind),
+        item.id,
+        reportError,
+      );
+    }
+    if (item.kind === 'bulletin') props.onOpenBulletinPost(item.id);
+    else props.onOpenNewsletter(item.id);
+  };
 
   const closeThen = (close: () => void, action: () => void) => {
     close();
@@ -202,6 +232,13 @@ export function ParentHomeHub({ ctx }: { ctx: ParentHomeCtx }) {
           />
         }>
         <HomeHeader ctx={ctx} compact subtitle={model.greeting.todayLabel} />
+
+        <NewForYouCard
+          items={model.newForYouItems}
+          unreadMessages={model.messagesEnabled ? messagesUnread : 0}
+          onOpenMessages={model.messagesEnabled ? props.onOpenMessages : undefined}
+          onOpenItem={openNewItem}
+        />
 
         <View style={styles.grid} testID="parent-home-widgets">
           <Widget
@@ -252,12 +289,25 @@ export function ParentHomeHub({ ctx }: { ctx: ParentHomeCtx }) {
               kicker="Bulletin"
               tint={Garden.sky}
               icon="megaphone-outline"
-              accessibilityLabel={`School bulletin, ${model.bulletinPosts.length} posts`}
+              accessibilityLabel={
+                unreadBulletinCount > 0
+                  ? `School bulletin, ${unreadBulletinCount} new ${unreadBulletinCount === 1 ? 'post' : 'posts'}`
+                  : `School bulletin, ${model.bulletinPosts.length} posts`
+              }
+              showNewDot={unreadBulletinCount > 0}
               onPress={() => model.setBulletinOpen(true)}>
-              <BigNumber
-                value={model.bulletinPosts.length}
-                caption={model.bulletinPosts[0]?.title ?? 'No posts right now.'}
-              />
+              {unreadBulletinCount > 0 ? (
+                <BigNumber
+                  value={unreadBulletinCount}
+                  caption={unreadBulletinCount === 1 ? 'new post' : 'new posts'}
+                  meta={latestBulletin?.title}
+                />
+              ) : (
+                <BigNumber
+                  value={model.bulletinPosts.length}
+                  caption={latestBulletin?.title ?? 'No posts right now.'}
+                />
+              )}
             </Widget>
           ) : model.showCoopSchoolUpdates ? (
             <Widget
@@ -422,6 +472,11 @@ const styles = StyleSheet.create({
     backgroundColor: Garden.white,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  widgetDot: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
   },
   widgetBody: {
     flex: 1,

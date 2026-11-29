@@ -4,12 +4,15 @@ import { BulletinAttachmentPreviewGrid } from '@/components/bulletin/bulletin-at
 import { GSheet } from '@/components/parent/garden/sheet';
 import { Garden, GardenFonts, useGardenAccent } from '@/components/parent/garden/tokens';
 import { GChip, GIcon, GPressable, GTape } from '@/components/parent/garden/ui';
+import { NewTag } from '@/components/parent/home/sections/new-for-you';
 import { bulletinBodyExcerpt, formatBulletinListDate } from '@/lib/school-bulletin/bulletin-format';
 import type { BulletinPost } from '@/lib/school-bulletin/types';
 
 type ParentBulletinSheetProps = {
   visible: boolean;
   posts: BulletinPost[];
+  /** Posts the parent has not opened yet (red "New" tag). */
+  unreadPostIds?: ReadonlySet<string>;
   onClose: () => void;
   onOpenPost: (postId: string) => void;
 };
@@ -17,10 +20,12 @@ type ParentBulletinSheetProps = {
 function BulletinPostCard({
   post,
   latest,
+  isNew,
   onOpen,
 }: {
   post: BulletinPost;
   latest: boolean;
+  isNew: boolean;
   onOpen: () => void;
 }) {
   const excerpt = bulletinBodyExcerpt(post.body, 160);
@@ -30,14 +35,15 @@ function BulletinPostCard({
 
   return (
     <GPressable
-      accessibilityLabel={`${post.title}${dateLabel ? `, ${dateLabel}` : ''}. Open post`}
+      accessibilityLabel={`${isNew ? 'New: ' : ''}${post.title}${dateLabel ? `, ${dateLabel}` : ''}. Open post`}
       pressedScale={0.98}
       onPress={onOpen}
       style={[styles.card, latest && styles.cardLatest]}>
       {latest ? <GTape /> : null}
       <View style={styles.cardTop}>
         <GIcon name="megaphone-outline" size="sm" />
-        {latest ? <GChip label="Latest" tone="warning" style={styles.latestChip} /> : null}
+        {isNew ? <NewTag /> : null}
+        {latest && !isNew ? <GChip label="Latest" tone="warning" style={styles.latestChip} /> : null}
         {dateLabel ? <GChip label={dateLabel} tone="neutral" style={styles.date} /> : null}
       </View>
       <Text style={styles.title}>{post.title}</Text>
@@ -58,7 +64,13 @@ function BulletinPostCard({
 }
 
 /** Parent Home: the school bulletin as a Garden card feed. */
-export function ParentBulletinSheet({ visible, posts, onClose, onOpenPost }: ParentBulletinSheetProps) {
+export function ParentBulletinSheet({
+  visible,
+  posts,
+  unreadPostIds,
+  onClose,
+  onOpenPost,
+}: ParentBulletinSheetProps) {
   return (
     <GSheet
       visible={visible}
@@ -77,6 +89,7 @@ export function ParentBulletinSheet({ visible, posts, onClose, onOpenPost }: Par
             key={post.id}
             post={post}
             latest={index === 0}
+            isNew={unreadPostIds?.has(post.id) ?? false}
             onOpen={() => onOpenPost(post.id)}
           />
         ))

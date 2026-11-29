@@ -39,6 +39,11 @@ import {
 } from "@/lib/parent-portal/resolve-parent-portal-home-access";
 import type { ParentPortalAccess } from "@/lib/parent-portal/parent-portal-access-rpc";
 import { getFamilyUserProfile } from "@/lib/admissions/parent-portal-access";
+import {
+  EMPTY_PARENT_NEW_FOR_YOU,
+  loadParentNewForYou,
+  type ParentNewForYou,
+} from "@/lib/parent-portal/parent-new-for-you";
 
 type OrganizationWithSettings = NonNullable<Awaited<ReturnType<typeof fetchOrganizationWithSettings>>>;
 type ResolvedParentOnboardingItem = Awaited<
@@ -82,7 +87,27 @@ export type ParentPortalHomeApiPayload = {
   coopFamilies?: ProgramCoopFamily[];
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
   documentationGuides?: ParentDocGuide[];
+  /** Unread bulletin posts and newsletters for the Home "New for you" strip. */
+  newForYou: ParentNewForYou;
 };
+
+/** "New for you" never fails the Home: on error the strip is just empty. */
+export async function loadParentNewForYouSafely(
+  input: Parameters<typeof loadParentNewForYou>[0],
+): Promise<ParentNewForYou> {
+  try {
+    return await Sentry.startSpan(
+      { name: "parent_home.new_for_you", op: "parent_home.new_for_you" },
+      () => loadParentNewForYou(input),
+    );
+  } catch (error) {
+    Sentry.captureException(error, {
+      tags: { operation: "parent_home.new_for_you" },
+      extra: { organizationId: input.organizationId },
+    });
+    return EMPTY_PARENT_NEW_FOR_YOU;
+  }
+}
 
 function featuresPayload(features: OrganizationFeatures): ParentPortalHomeApiPayload["features"] {
   return {
@@ -323,23 +348,33 @@ export async function loadParentPortalHomeApiPayload(input: {
       throw new Error("forbidden");
     }
 
+    const feedsPromise = loadMainPortalHomeFeeds({
+      supabase,
+      admin,
+      organizationId,
+      slug,
+      features: org.features,
+      bulletinEnabled,
+      familyId,
+      familyIds,
+      userId,
+      fridayBranchSettings: org.fridayBranchSettings,
+    });
+
     const [
       { contentData, upcomingEvents, bulletinPosts, featureAnnouncements },
       userProfile,
+      newForYou,
     ] = await Promise.all([
-      loadMainPortalHomeFeeds({
-        supabase,
-        admin,
-        organizationId,
-        slug,
-        features: org.features,
-        bulletinEnabled,
-        familyId,
-        familyIds,
-        userId,
-        fridayBranchSettings: org.fridayBranchSettings,
-      }),
+      feedsPromise,
       userProfilePromise,
+      loadParentNewForYouSafely({
+        admin,
+        userId,
+        organizationId,
+        bulletinPosts: feedsPromise.then((feeds) => feeds.bulletinPosts),
+        newslettersEnabled: parentNewslettersEnabled,
+      }),
     ]);
 
     const documentationGuides = buildParentDocumentationGuides({
@@ -372,6 +407,7 @@ export async function loadParentPortalHomeApiPayload(input: {
       fridayBranchParentPortalPaused: org.fridayBranchSettings.parent_portal_paused,
       featureAnnouncements,
       documentationGuides,
+      newForYou,
     };
   }
 
@@ -395,27 +431,37 @@ export async function loadParentPortalHomeApiPayload(input: {
   const coopModeEnabled = programContext.coopMode;
   const programId = programContext.programId;
 
+  const feedsPromise = loadProgramPortalHomeFeeds({
+    supabase,
+    admin,
+    organizationId,
+    slug,
+    programSlug: input.programSlug,
+    programId,
+    features,
+    bulletinEnabled,
+    coopModeEnabled,
+    parentNavBasePath: programContext.parentNavBasePath,
+    familyId,
+    familyIds,
+    userId,
+    fridayBranchSettings: org.fridayBranchSettings,
+  });
+
   const [
     { contentData, upcomingEvents, bulletinPosts, featureAnnouncements },
     userProfile,
+    newForYou,
   ] = await Promise.all([
-    loadProgramPortalHomeFeeds({
-      supabase,
-      admin,
-      organizationId,
-      slug,
-      programSlug: input.programSlug,
-      programId,
-      features,
-      bulletinEnabled,
-      coopModeEnabled,
-      parentNavBasePath: programContext.parentNavBasePath,
-      familyId,
-      familyIds,
-      userId,
-      fridayBranchSettings: org.fridayBranchSettings,
-    }),
+    feedsPromise,
     userProfilePromise,
+    loadParentNewForYouSafely({
+      admin,
+      userId,
+      organizationId,
+      bulletinPosts: feedsPromise.then((feeds) => feeds.bulletinPosts),
+      newslettersEnabled: isParentFeatureEnabled(features, "newsletters"),
+    }),
   ]);
 
   const documentationGuides = buildParentDocumentationGuides({
@@ -460,5 +506,6 @@ export async function loadParentPortalHomeApiPayload(input: {
     coopFamilies: contentData?.coopFamilies,
     featureAnnouncements,
     documentationGuides,
+    newForYou,
   };
 }

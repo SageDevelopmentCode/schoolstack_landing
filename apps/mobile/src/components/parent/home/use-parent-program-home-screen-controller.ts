@@ -187,6 +187,10 @@ export function useParentProgramHomeScreenController(
     onOpenForm: (formId) => router.push(programFormDetailRoute(formId)),
     onViewAllForms: () => router.push(parentProgramMoreRoute(slug, programSlug, 'forms-documents')),
     onOpenBulletinPost: (postId) => router.push(parentBulletinDetailRoute(slug, postId)),
+    onOpenNewsletter: (editionId) =>
+      router.push(
+        `${parentProgramMoreRoute(slug, programSlug, 'newsletters')}/${encodeURIComponent(editionId)}` as Href,
+      ),
     onFeatureAnnouncement: (announcement: ResolvedParentFeatureAnnouncement) => {
       const route = resolveParentFeatureAnnouncementMobileRoute(
         slug,

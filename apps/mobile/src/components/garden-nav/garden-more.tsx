@@ -221,6 +221,8 @@ export type GardenMoreItem<Id extends string> = {
   icon: IoniconName;
   /** Original icon tint; mapped to a Garden pastel. */
   iconBg: string;
+  /** Unread count: a red "N new" tag in place of the arrow. */
+  badge?: number;
 };
 
 export type GardenMoreGroup<Id extends string> = {
@@ -293,6 +295,7 @@ function GardenMoreTile<Id extends string>({
 }) {
   const accent = useGardenAccent();
   const pastel = PASTEL[gardenPastelForColor(item.iconBg)];
+  const badge = item.badge ?? 0;
 
   return (
     <Animated.View
@@ -304,7 +307,7 @@ function GardenMoreTile<Id extends string>({
       }>
       <GPressable
         testID={`more-menu-item-${item.id}`}
-        accessibilityLabel={item.label}
+        accessibilityLabel={badge > 0 ? `${item.label}, ${badge} new` : item.label}
         accessibilityHint={current ? `${item.subtitle}. You're on this page` : item.subtitle}
         accessibilityState={{ selected: current }}
         pressedScale={0.96}
@@ -321,6 +324,10 @@ function GardenMoreTile<Id extends string>({
           {current ? (
             <View style={[styles.currentChip, { backgroundColor: accent.clay }]}>
               <Text style={styles.currentChipText}>Open now</Text>
+            </View>
+          ) : badge > 0 ? (
+            <View style={styles.newChip}>
+              <Text style={styles.newChipText}>{badge > 9 ? '9+' : badge} new</Text>
             </View>
           ) : (
             <Ionicons name="arrow-forward" size={16} color={Garden.ink25} />
@@ -624,6 +631,17 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   currentChipText: {
+    fontFamily: GardenFonts.bodyExtra,
+    fontSize: 11,
+    color: Garden.white,
+  },
+  newChip: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    backgroundColor: Garden.newDot,
+  },
+  newChipText: {
     fontFamily: GardenFonts.bodyExtra,
     fontSize: 11,
     color: Garden.white,

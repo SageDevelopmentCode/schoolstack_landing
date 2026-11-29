@@ -29,6 +29,8 @@ export const Garden = {
   ink25: 'rgba(43,36,29,0.25)',
   ink60: 'rgba(43,36,29,0.60)',
   ink65: 'rgba(43,36,29,0.65)',
+  /** The "new / unread" dot. Fixed red on purpose so it reads as new on every school colour (white text 5.1:1). */
+  newDot: '#C93A2B',
 } as const;
 
 export const GardenFonts = {

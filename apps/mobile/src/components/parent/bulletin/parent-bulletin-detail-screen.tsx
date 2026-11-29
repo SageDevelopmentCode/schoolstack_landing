@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,6 +19,9 @@ import { SCREEN_HORIZONTAL_PADDING } from '@/constants/screen-layout';
 import { Spacing } from '@/constants/theme';
 import { buildBulletinImageViewerState } from '@/lib/school-bulletin/attachment-preview';
 import { formatBulletinDetailDate } from '@/lib/school-bulletin/bulletin-format';
+import { markParentContentRead } from '@/lib/parent/parent-content-reads';
+import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
+import { usePortalPreview } from '@/lib/portal-preview-gating';
 
 type ParentBulletinDetailScreenProps = {
   postId: string;
@@ -36,6 +39,16 @@ export function ParentBulletinDetailScreen({ postId }: ParentBulletinDetailScree
   );
 
   const dateLabel = post ? formatBulletinDetailDate(post.publishedAt, post.createdAt) : '';
+
+  const organizationId = data?.organizationId;
+  const { reportError } = useMobileErrorReporter(organizationId);
+  const { isPreview } = usePortalPreview();
+  const postFound = post != null;
+  // Opening the post clears it from the Home "New for you" strip (never in staff preview).
+  useEffect(() => {
+    if (!postFound || isPreview) return;
+    markParentContentRead(organizationId, 'bulletin_post', postId, reportError);
+  }, [isPreview, organizationId, postFound, postId, reportError]);
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: Story.paper }]} edges={['top', 'bottom']}>

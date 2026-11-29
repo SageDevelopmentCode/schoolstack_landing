@@ -220,6 +220,7 @@ export default async function FamilyPreviewParentFeaturePage({
               features={features}
               previewBasePath={previewParentBasePath}
               fridayBranchSettings={org.fridayBranchSettings}
+              bulletinEnabled={bulletinEnabled}
             />
           </Suspense>
         </ParentHomePageShell>

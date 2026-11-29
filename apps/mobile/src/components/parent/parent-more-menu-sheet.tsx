@@ -15,6 +15,7 @@ import {
   type GardenMoreGroup,
 } from '@/components/garden-nav/garden-more';
 import { useGardenToast } from '@/components/parent/garden/toast';
+import { useUnreadNewForYou } from '@/lib/parent/parent-content-reads';
 import { PreviewAccountPortalSwitcherPanel } from '@/components/platform-admin/preview-account-portal-switcher-panel';
 import { ProgramSwitcherPanel, useProgramSwitcherVisibility } from '@/components/program-switcher-panel';
 import { useAuth } from '@/contexts/auth-context';
@@ -223,12 +224,19 @@ export function ParentMoreMenuSheet({
     schoolGalleryEnabled,
   ]);
 
+  const unreadNewForYou = useUnreadNewForYou(homeData?.newForYou);
+  const unreadNewsletterCount = unreadNewForYou.filter((item) => item.kind === 'newsletter').length;
+
   const visibleMenuItems = useMemo(
     () =>
       visibleMenuItemIds
-        .map((id) => ({ id, ...PARENT_MORE_MENU_META[id] }))
+        .map((id) => ({
+          id,
+          ...PARENT_MORE_MENU_META[id],
+          badge: id === 'newsletters' ? unreadNewsletterCount : undefined,
+        }))
         .filter((item) => item.label),
-    [visibleMenuItemIds],
+    [unreadNewsletterCount, visibleMenuItemIds],
   );
 
   const showCoopResourcesKicker = Boolean(

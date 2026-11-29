@@ -16,6 +16,8 @@ type ParentFloatingTabBarProps = {
   activeTab: ParentTab;
   onChange: (tab: ParentTab) => void;
   messagesUnreadCount?: number;
+  /** Unread newsletters: a badge on the More tab (Newsletters lives in the More sheet). */
+  moreUnreadCount?: number;
   /** True while the More sheet is open (the More tab shows a close chevron). */
   moreSheetOpen?: boolean;
   /** When true, omit absolute positioning (parent supplies bottom chrome stack). */
@@ -29,6 +31,7 @@ export function ParentFloatingTabBar({
   activeTab,
   onChange,
   messagesUnreadCount = 0,
+  moreUnreadCount = 0,
   moreSheetOpen = false,
   embedded = false,
   header,
@@ -40,11 +43,16 @@ export function ParentFloatingTabBar({
         label: tab.label,
         icon: tab.iconOutline as keyof typeof Ionicons.glyphMap,
         iconActive: tab.iconFilled as keyof typeof Ionicons.glyphMap,
-        badge: tab.tabId === 'messages' ? messagesUnreadCount : undefined,
+        badge:
+          tab.tabId === 'messages'
+            ? messagesUnreadCount
+            : tab.tabId === 'more'
+              ? moreUnreadCount
+              : undefined,
         sheetToggle: tab.tabId === 'more',
         testID: `parent-tab-${tab.tabId}`,
       })),
-    [messagesUnreadCount, tabs],
+    [messagesUnreadCount, moreUnreadCount, tabs],
   );
 
   return (

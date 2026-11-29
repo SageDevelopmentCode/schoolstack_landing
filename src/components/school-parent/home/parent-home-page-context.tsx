@@ -4,11 +4,13 @@ import { createContext, useContext } from "react";
 import type { ParentHomeContentData } from "@/lib/parent-portal/load-parent-home-content-data";
 import type { ResolvedParentFeatureAnnouncement } from "@/lib/parent-portal/parent-feature-announcements";
 import type { BulletinPost } from "@/lib/school-bulletin/types";
+import type { ParentNewForYou } from "@/lib/parent-portal/parent-new-for-you";
 
 export type ParentHomeHydration = {
   contentData?: ParentHomeContentData | null;
   bulletinPosts?: BulletinPost[];
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
+  newForYou?: ParentNewForYou;
 };
 
 type ParentHomePageContextValue = {

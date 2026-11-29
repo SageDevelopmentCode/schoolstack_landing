@@ -19,6 +19,7 @@ type ParentNewslettersPageProps = {
   detailBundle?: ParentNewsletterDetailBundle | null;
   branding: OrganizationBranding;
   previewMode?: boolean;
+  newEditionIds?: string[];
 };
 
 /** Parent Newsletters (Garden). Also used by the admin family preview. */
@@ -30,6 +31,7 @@ export default function ParentNewslettersPage({
   detailBundle,
   branding,
   previewMode = false,
+  newEditionIds,
 }: ParentNewslettersPageProps) {
   const { theme } = useParentTheme();
   const searchParams = useSearchParams();
@@ -45,6 +47,7 @@ export default function ParentNewslettersPage({
       detailBundle={detailBundle}
       basePath={base}
       previewMode={previewMode}
+      newEditionIds={newEditionIds}
       readHref={(id) => `/school/${slug}/parent/newsletters/${encodeURIComponent(id)}/read`}
       documentHref={(id) => parentNewsletterDocumentApiPath(organizationId, id)}
       data-testid="parent-newsletters-page"
