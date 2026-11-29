@@ -23,6 +23,8 @@ function parseView(value: string | null): AdminStaffHoursView {
   return "all";
 }
 
+const MAX_RANGE_DAYS = 400;
+
 export async function GET(request: Request) {
   const supabase = await createClientFromRequest(request);
   const { searchParams } = new URL(request.url);
@@ -46,6 +48,19 @@ export async function GET(request: Request) {
 
     if (fromParam) parseMyHoursDateKey(fromParam);
     if (toParam) parseMyHoursDateKey(toParam);
+    // Every entry in the range is loaded, so cap the span (a school year plus slack).
+    if (fromParam && toParam) {
+      const spanDays =
+        (Date.parse(`${toParam}T00:00:00Z`) - Date.parse(`${fromParam}T00:00:00Z`)) /
+        86_400_000;
+      if (!Number.isFinite(spanDays) || spanDays < 0 || spanDays > MAX_RANGE_DAYS) {
+        throw new MyHoursMutationError(
+          `Choose a date range of up to ${MAX_RANGE_DAYS} days.`,
+          "invalid_range",
+          400,
+        );
+      }
+    }
 
     const admin = createAdminClient();
     const pageData = await loadAdminStaffHoursPageData(admin, organizationId, {

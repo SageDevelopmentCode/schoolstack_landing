@@ -537,12 +537,12 @@ export async function loadAdminManualVisitAvailability(
     throw new Error("Scheduling step not found.");
   }
 
-  if (contextRow.applicationStatus === "draft") {
-    throw new Error("Submit the application before scheduling visits.");
-  }
-
   if (contextRow.organizationId !== params.organizationId) {
     throw new Error("Application not found.");
+  }
+
+  if (contextRow.applicationStatus === "draft") {
+    throw new Error("Submit the application before scheduling visits.");
   }
 
   return getBookableAvailabilityForAction(

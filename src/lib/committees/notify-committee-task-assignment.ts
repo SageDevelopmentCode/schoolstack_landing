@@ -40,29 +40,7 @@ export async function notifyCommitteeTaskAssignment(
   if (taskError) throw new Error(taskError.message);
   if (!task?.committee_id) return { notified: false, reason: "task_not_found" };
 
-  const assigneeMemberId = task.assignee_member_id
-    ? String(task.assignee_member_id)
-    : null;
-
-  if (!assigneeMemberId) {
-    return { notified: false, reason: "no_assignee" };
-  }
-
-  const previousAssigneeMemberId = input.previousAssigneeMemberId
-    ? String(input.previousAssigneeMemberId)
-    : null;
-
-  if (previousAssigneeMemberId && previousAssigneeMemberId === assigneeMemberId) {
-    return { notified: false, reason: "unchanged_assignee" };
-  }
-
-  if (
-    input.actorMemberId &&
-    String(input.actorMemberId) === assigneeMemberId
-  ) {
-    return { notified: false, reason: "self_assigned" };
-  }
-
+  // Check the task's school before any other answer, so ids from other schools reveal nothing.
   const { data: committeeRow, error: committeeError } = await supabase
     .from("committees")
     .select("id, name, organization_id, organizations(name, slug)")
@@ -87,6 +65,29 @@ export async function notifyCommitteeTaskAssignment(
     !organization.name
   ) {
     return { notified: false, reason: "task_not_found" };
+  }
+
+  const assigneeMemberId = task.assignee_member_id
+    ? String(task.assignee_member_id)
+    : null;
+
+  if (!assigneeMemberId) {
+    return { notified: false, reason: "no_assignee" };
+  }
+
+  const previousAssigneeMemberId = input.previousAssigneeMemberId
+    ? String(input.previousAssigneeMemberId)
+    : null;
+
+  if (previousAssigneeMemberId && previousAssigneeMemberId === assigneeMemberId) {
+    return { notified: false, reason: "unchanged_assignee" };
+  }
+
+  if (
+    input.actorMemberId &&
+    String(input.actorMemberId) === assigneeMemberId
+  ) {
+    return { notified: false, reason: "self_assigned" };
   }
 
   const assigneeMember = await loadCommitteeTaskAssigneeMember(

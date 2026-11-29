@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FreeSchoolHome from "@/components/school-admin/FreeSchoolHome";
-import { getRequestUser } from "@/lib/auth/session";
+import { requireSchoolAdminPage } from "@/lib/school-admin/page-access";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
 
 function savedFirstName(
@@ -32,15 +32,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function FreeSchoolHomePage({ params }: PageProps) {
-  const [{ slug }, user] = await Promise.all([params, getRequestUser()]);
-  const org = await fetchOrganizationWithSettings(slug);
+  const { slug } = await params;
+  const { org, user } = await requireSchoolAdminPage(slug);
 
-  if (!org || org.plan !== "free") {
+  if (org.plan !== "free") {
     notFound();
   }
 
   const initialName = savedFirstName(
-    user?.user_metadata as Record<string, unknown> | undefined,
+    user.user_metadata as Record<string, unknown> | undefined,
   );
 
   return (

@@ -37,6 +37,8 @@ const ALLOWED_MIME_TYPES = new Set(["application/pdf"]);
 
 function isAllowedAttachment(file: File): boolean {
   if (!file.type) return false;
+  // SVG can carry script; screenshots and photos never need it.
+  if (file.type === "image/svg+xml") return false;
   if (ALLOWED_MIME_TYPES.has(file.type)) return true;
   return ALLOWED_MIME_PREFIXES.some((prefix) => file.type.startsWith(prefix));
 }

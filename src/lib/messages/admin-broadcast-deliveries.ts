@@ -10,6 +10,7 @@ export type BroadcastDeliveryRecord = {
 
 export async function loadBroadcastDeliveries(
   admin: SupabaseClient,
+  organizationId: string,
   broadcastBatchId: string,
 ): Promise<Map<string, BroadcastDeliveryRecord>> {
   const deliveries = new Map<string, BroadcastDeliveryRecord>();
@@ -17,6 +18,7 @@ export async function loadBroadcastDeliveries(
   const { data, error } = await admin
     .from("message_broadcast_deliveries")
     .select("guardian_id, thread_id, message_id")
+    .eq("organization_id", organizationId)
     .eq("broadcast_batch_id", broadcastBatchId);
 
   if (error) throw new Error(error.message);

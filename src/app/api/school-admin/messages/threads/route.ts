@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PortalRouteError } from "@/lib/api/portal-route-errors";
 import { apiError } from "@/lib/api/route-errors";
 import {
   findOrCreateThread,
@@ -110,6 +111,15 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ threadId });
   } catch (err) {
+    if (err instanceof PortalRouteError) {
+      return apiError(ROUTE, {
+        request,
+        status: err.status,
+        error: err.message,
+        code: err.code,
+      });
+    }
+
     if (err instanceof SchoolAdminAuthError) {
       return apiError(ROUTE, {
         request,

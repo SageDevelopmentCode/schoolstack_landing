@@ -24,7 +24,7 @@ import {
   freePlanUpgradePath,
 } from "@/lib/school-admin/free-plan-upgrade";
 import { loadAdminMessagesViewerContext } from "@/lib/messages/admin-messages";
-import { getRequestUser } from "@/lib/auth/session";
+import { requireSchoolAdminPage } from "@/lib/school-admin/page-access";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 
@@ -84,13 +84,10 @@ export async function generateMetadata({
 
 export default async function SchoolAdminFeaturePage({ params }: PageProps) {
   const { slug, feature } = await params;
+  // Before any data loads: the layout's check does not run on client-side navigations.
+  const { org, user } = await requireSchoolAdminPage(slug);
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
-  const org = await fetchOrganizationWithSettings(slug);
-
-  if (!org) {
-    notFound();
-  }
 
   const upgradePath = freePlanUpgradePath(slug, org.plan, feature);
   if (upgradePath) {
@@ -140,10 +137,9 @@ export default async function SchoolAdminFeaturePage({ params }: PageProps) {
   }
 
   if (feature === "dashboard") {
-    const user = await getRequestUser();
     const userFirstName =
-      user?.user_metadata?.first_name ??
-      user?.user_metadata?.full_name?.split(" ")?.[0] ??
+      user.user_metadata?.first_name ??
+      user.user_metadata?.full_name?.split(" ")?.[0] ??
       null;
 
     return (
@@ -159,11 +155,6 @@ export default async function SchoolAdminFeaturePage({ params }: PageProps) {
   }
 
   if (feature === "messages") {
-    const user = await getRequestUser();
-    if (!user) notFound();
-
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
     const admin = createAdminClient();
     const viewerContext = await loadAdminMessagesViewerContext(
       admin,

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import EnrollmentChecklistPreviewPageClient from "@/components/school-admin/admissions/EnrollmentChecklistPreviewPageClient";
 import { getEnrollmentChecklistWithItems } from "@/lib/admissions/enrollment-checklist-templates";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
+import { requireSchoolAdminPage } from "@/lib/school-admin/page-access";
 import { createClient } from "@/utils/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -34,11 +35,8 @@ export default async function EnrollmentChecklistPreviewPage({
   const { item: initialItemId } = await searchParams;
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
-  const org = await fetchOrganizationWithSettings(slug);
-
-  if (!org) {
-    notFound();
-  }
+  // Before any data loads: the layout's check does not run on client-side navigations.
+  const { org } = await requireSchoolAdminPage(slug);
 
   const loaded = await getEnrollmentChecklistWithItems(supabase, checklistId);
   if (!loaded || loaded.template.organizationId !== org.id) {

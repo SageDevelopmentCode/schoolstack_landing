@@ -125,7 +125,11 @@ export async function adminBroadcastSend(
     );
   }
 
-  const existingDeliveries = await loadBroadcastDeliveries(admin, broadcastBatchId);
+  const existingDeliveries = await loadBroadcastDeliveries(
+    admin,
+    input.organizationId,
+    broadcastBatchId,
+  );
 
   const messageContext = {
     families: new Map(),

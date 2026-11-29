@@ -36,6 +36,7 @@ import {
   requireSchoolAdminUser,
   SchoolAdminAuthError,
 } from "@/lib/school-admin/access";
+import { recordBelongsToOrganization } from "@/lib/school-admin/org-owned-records";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
 
@@ -209,11 +210,21 @@ export async function POST(request: Request) {
     }
 
     if (isFamilyTour && familyId) {
+      if (!(await recordBelongsToOrganization(admin, "families", familyId, organizationId))) {
+        return apiError(ROUTE, {
+          request,
+          status: 404,
+          error: "Family not found.",
+          code: "not_found",
+        });
+      }
+
       if (sendConfirmationEmail) {
         const { data: family } = await admin
           .from("families")
           .select("primary_email")
           .eq("id", familyId)
+          .eq("organization_id", organizationId)
           .maybeSingle();
         if (!family?.primary_email?.trim()) {
           return apiError(ROUTE, {
