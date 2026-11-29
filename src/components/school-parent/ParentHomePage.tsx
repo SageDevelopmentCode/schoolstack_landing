@@ -43,7 +43,7 @@ export default function ParentHomePage(props: ParentHomePageProps) {
   const model = useParentHomeModel(props);
   // "New for you": unread bulletin posts and newsletters. In the admin family preview it shows
   // the previewed parent's list, read-only.
-  const newItems = useUnreadNewForYou(props.newForYou);
+  const newItems = useUnreadNewForYou(props.newForYou, props.userId);
   const unreadBulletinCount = newItems.filter((item) => item.kind === "bulletin").length;
   const [openBulletinPostId, setOpenBulletinPostId] = useState<string | null>(null);
   const hasForms = Boolean(props.formSnapshot) || (Boolean(props.contentDeferred) && model.formsFeatureEnabled);
@@ -81,7 +81,13 @@ export default function ParentHomePage(props: ParentHomePageProps) {
                 onPostOpened={
                   props.previewMode
                     ? undefined
-                    : (postId) => markParentContentRead(props.organizationId, "bulletin_post", postId)
+                    : (postId) =>
+                        markParentContentRead(
+                          props.organizationId,
+                          "bulletin_post",
+                          postId,
+                          props.userId,
+                        )
                 }
               />
               <HomeMessagesTile model={model} props={props} />

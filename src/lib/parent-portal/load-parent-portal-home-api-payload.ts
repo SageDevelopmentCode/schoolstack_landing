@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { messageFromCause } from "@/lib/api/error-serialization";
+import { reportOperationalError } from "@/lib/operational-errors";
 import type { ProgramCoopFamily } from "@/lib/admissions/program-coop-directory";
 import { loadProgramParentPortalContext } from "@/lib/admissions/program-parent-portal-access";
 import { buildParentQuickActions } from "@/lib/organization-settings/parent-home";
@@ -101,10 +103,17 @@ export async function loadParentNewForYouSafely(
       () => loadParentNewForYou(input),
     );
   } catch (error) {
-    Sentry.captureException(error, {
-      tags: { operation: "parent_home.new_for_you" },
-      extra: { organizationId: input.organizationId },
-    });
+    await reportOperationalError({
+      supabase: input.admin,
+      surface: "parent_portal",
+      organizationId: input.organizationId,
+      operation: "parent_home.new_for_you",
+      error:
+        messageFromCause(error) ??
+        "Failed to load unread bulletin posts and newsletters.",
+      actor: { type: "parent", userId: input.userId },
+      cause: error,
+    }).catch(() => undefined);
     return EMPTY_PARENT_NEW_FOR_YOU;
   }
 }

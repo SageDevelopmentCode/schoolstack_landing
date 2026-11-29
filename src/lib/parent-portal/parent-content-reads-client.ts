@@ -11,6 +11,10 @@ import type {
  * Browser side of "New for you": items opened on this page load are hidden at once (strip,
  * bulletin tile, sidebar) while the read is recorded on the server. Mirrors the mobile
  * `parent-content-reads` module.
+ *
+ * Marks stay in this module for the life of the tab (`router.refresh` / `router.replace` do not
+ * reload it), so each signed-in parent has their own set. A missing user id applies no marks:
+ * preview and demos must not inherit whoever last used the tab.
  */
 
 export function contentTypeForKind(kind: NewForYouItem["kind"]): ParentContentType {
@@ -19,7 +23,7 @@ export function contentTypeForKind(kind: NewForYouItem["kind"]): ParentContentTy
 
 const key = (contentType: ParentContentType, contentId: string) => `${contentType}:${contentId}`;
 
-let readKeys: ReadonlySet<string> = new Set();
+const readsByUser = new Map<string, ReadonlySet<string>>();
 const listeners = new Set<() => void>();
 const EMPTY: ReadonlySet<string> = new Set();
 
@@ -30,31 +34,56 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function useUnreadNewForYou(newForYou: ParentNewForYou | null | undefined): NewForYouItem[] {
+function keysFor(userId: string | null | undefined): ReadonlySet<string> {
+  if (!userId) return EMPTY;
+  return readsByUser.get(userId) ?? EMPTY;
+}
+
+function filterUnread(items: readonly NewForYouItem[], keys: ReadonlySet<string>): NewForYouItem[] {
+  if (keys.size === 0) return [...items];
+  return items.filter((item) => !keys.has(key(contentTypeForKind(item.kind), item.id)));
+}
+
+/** Unread items for this parent, minus anything they opened in this tab. No user id hides nothing. */
+export function selectUnreadNewForYou(
+  newForYou: ParentNewForYou | null | undefined,
+  userId: string | null | undefined,
+): NewForYouItem[] {
+  return filterUnread(newForYou?.items ?? [], keysFor(userId));
+}
+
+export function useUnreadNewForYou(
+  newForYou: ParentNewForYou | null | undefined,
+  userId?: string | null,
+): NewForYouItem[] {
   const keys = useSyncExternalStore(
     subscribe,
-    () => readKeys,
+    () => keysFor(userId),
     () => EMPTY,
   );
   return useMemo(
-    () =>
-      (newForYou?.items ?? []).filter(
-        (item) => !keys.has(key(contentTypeForKind(item.kind), item.id)),
-      ),
+    () => filterUnread(newForYou?.items ?? [], keys),
     [keys, newForYou],
   );
 }
 
-/** Hides the item now and records the read (once per page load). Never throws. */
+/**
+ * Hides the item now for this parent and records the read (once per user per page load).
+ * Without a user id, nothing is stored locally. Never throws.
+ */
 export function markParentContentRead(
   organizationId: string | undefined,
   contentType: ParentContentType,
   contentId: string,
+  userId?: string | null,
 ): void {
-  const k = key(contentType, contentId);
-  if (readKeys.has(k)) return;
-  readKeys = new Set([...readKeys, k]);
-  listeners.forEach((listener) => listener());
+  if (userId) {
+    const k = key(contentType, contentId);
+    const current = keysFor(userId);
+    if (current.has(k)) return;
+    readsByUser.set(userId, new Set([...current, k]));
+    listeners.forEach((listener) => listener());
+  }
   if (!organizationId) return;
 
   void fetch("/api/parent-portal/content-reads", {

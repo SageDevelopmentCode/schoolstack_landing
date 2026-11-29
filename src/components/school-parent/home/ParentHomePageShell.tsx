@@ -41,6 +41,8 @@ type ParentHomePageShellProps = {
   parentNavBasePath?: string;
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];
   fridayBranchSettings?: import("@/lib/school-admin/friday-branch/friday-branch-org-settings").OrganizationFridayBranchSettings | null;
+  /** Live portal only. Scopes "New for you" read marks to this parent. */
+  userId?: string;
   children?: React.ReactNode;
 };
 
@@ -67,6 +69,7 @@ export default function ParentHomePageShell({
   parentNavBasePath,
   featureAnnouncements = [],
   fridayBranchSettings,
+  userId,
   children,
 }: ParentHomePageShellProps) {
   const [homeContent, setHomeContent] = useState<ParentHomeContentData | null>(null);
@@ -134,6 +137,7 @@ export default function ParentHomePageShell({
         }
         fridayBranchSettings={fridayBranchSettings}
         newForYou={newForYou ?? undefined}
+        userId={userId}
       />
       {children}
     </ParentHomePageContext.Provider>

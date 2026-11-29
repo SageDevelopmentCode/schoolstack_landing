@@ -11,6 +11,7 @@ import {
 import { usePathname, useRouter } from 'expo-router';
 import type { Href } from 'expo-router';
 
+import { ParentProgramHomeProvider } from '@/contexts/parent-program-home-context';
 import {
   fetchParentPortalContexts,
   type ParentPortalContextOptionMobile,
@@ -225,8 +226,22 @@ export function ParentPortalContextProvider({
     ],
   );
 
+  // Known program only: an unknown slug is the layout's redirect, not a fetch.
+  const programHomeSlug =
+    activeProgramSlug && data?.programsByPortalSlug[activeProgramSlug]
+      ? activeProgramSlug
+      : null;
+
   return (
-    <ParentPortalContext.Provider value={value}>{children}</ParentPortalContext.Provider>
+    <ParentPortalContext.Provider value={value}>
+      <ParentProgramHomeProvider
+        organizationId={organizationId}
+        slug={slug}
+        programSlug={programHomeSlug}
+        authReady={authReady}>
+        {children}
+      </ParentProgramHomeProvider>
+    </ParentPortalContext.Provider>
   );
 }
 

@@ -34,7 +34,11 @@ type ParentProgramHomeProviderProps = {
   children: ReactNode;
   organizationId: string;
   slug: string;
-  programSlug: string;
+  /**
+   * Null on the main portal. The provider stays mounted either way so switching
+   * into a program does not remount the shell.
+   */
+  programSlug: string | null;
   authReady?: boolean;
 };
 
@@ -50,11 +54,14 @@ export function ParentProgramHomeProvider({
     [organizationId],
   );
 
+  const hasProgram = Boolean(programSlug);
   const resource = usePortalResource({
     cache: programHomeCache,
-    key: cacheKey(organizationId, slug, programSlug),
-    fetcher: () => fetchParentProgramHomeData(organizationId, slug, programSlug),
-    ready: authReady,
+    key: programSlug
+      ? cacheKey(organizationId, slug, programSlug)
+      : `idle:${organizationId}:${slug}`,
+    fetcher: () => fetchParentProgramHomeData(organizationId, slug, programSlug ?? ''),
+    ready: authReady && hasProgram,
     onError: (loadError) => {
       reportError('parent_program_home_load', loadError);
       return loadError instanceof Error ? loadError.message : 'Failed to load home.';
@@ -81,11 +88,11 @@ export function ParentProgramHomeProvider({
 
   const value = useMemo(
     () => ({
-      data,
-      isLoading: resource.isLoading,
-      isRefreshing: resource.isRefreshing,
-      error: resource.error,
-      hasLoaded: resource.hasLoaded,
+      data: hasProgram ? data : null,
+      isLoading: hasProgram ? resource.isLoading : false,
+      isRefreshing: hasProgram ? resource.isRefreshing : false,
+      error: hasProgram ? resource.error : null,
+      hasLoaded: hasProgram ? resource.hasLoaded : false,
       ensureLoaded: resource.ensureLoaded,
       refresh,
       applySignedForm,
@@ -93,6 +100,7 @@ export function ParentProgramHomeProvider({
     [
       applySignedForm,
       data,
+      hasProgram,
       refresh,
       resource.ensureLoaded,
       resource.error,
@@ -113,4 +121,9 @@ export function useParentProgramHome(): ParentProgramHomeContextValue {
     throw new Error('useParentProgramHome must be used within ParentProgramHomeProvider');
   }
   return context;
+}
+
+/** Null outside the parent portal. On the main portal, `data` stays null. */
+export function useOptionalParentProgramHome(): ParentProgramHomeContextValue | null {
+  return useContext(ParentProgramHomeContext);
 }

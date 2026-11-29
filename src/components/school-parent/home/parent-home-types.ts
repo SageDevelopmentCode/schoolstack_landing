@@ -64,4 +64,9 @@ export type ParentHomePageProps = {
   fridayBranchSettings?: OrganizationFridayBranchSettings | null;
   /** Live portal only: unread bulletin posts and newsletters ("New for you"). */
   newForYou?: ParentNewForYou;
+  /**
+   * Signed-in parent. Session read marks are scoped to this id. Omit in preview and demos so
+   * another account's marks in this tab cannot hide items.
+   */
+  userId?: string;
 };

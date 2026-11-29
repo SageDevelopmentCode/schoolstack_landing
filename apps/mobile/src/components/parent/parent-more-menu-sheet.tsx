@@ -23,6 +23,7 @@ import { portalTypeToAccountPortalId } from '@/lib/auth/school-portal-options-ty
 import { useMoreMenuAccountPortalTab } from '@/lib/more-menu-account-portal-tab';
 import { prefetchSchoolPortalOptions } from '@/lib/auth/use-school-portal-options';
 import { useParentHome } from '@/contexts/parent-home-context';
+import { useOptionalParentProgramHome } from '@/contexts/parent-program-home-context';
 import { useParentPortalContext } from '@/contexts/parent-portal-context';
 import {
   isParentHomeFridayBranchEnabled,
@@ -35,6 +36,7 @@ import {
   parentMoreMenuItemIdForFeatureKey,
 } from '@/lib/parent/parent-more-menu-meta';
 import { isParentMoreMenuItemActive, type ParentMoreMenuItemId } from '@/lib/parent/parent-nav';
+import { useActivePortalNewForYou } from '@/lib/parent/use-active-portal-new-for-you';
 import {
   buildMoreMenuTabs,
   shouldShowMoreMenuSectionTabs,
@@ -71,6 +73,7 @@ export function ParentMoreMenuSheet({
   const { user, portalType, previewSession } = useAuth();
   const { data: homeData, ensureLoaded, hasLoaded: homeHasLoaded, isLoading: homeIsLoading } =
     useParentHome();
+  const programHome = useOptionalParentProgramHome();
   const [activeTab, setActiveTab] = useState<MoreMenuTabId>('menu');
   const {
     contexts,
@@ -144,9 +147,9 @@ export function ParentMoreMenuSheet({
 
   const schoolGalleryEnabled = homeData?.schoolGalleryEnabled ?? false;
 
-  const parentNewslettersEnabled =
-    (homeData?.parentNewslettersEnabled ?? false) &&
-    portalFeatureRecord?.newsletters !== false;
+  const parentNewslettersEnabled = activeProgramSlug
+    ? Boolean(activePortalFeatures?.parent?.newsletters)
+    : (homeData?.parentNewslettersEnabled ?? false) && portalFeatureRecord?.newsletters !== false;
 
   const mainPortalFeaturesPending =
     !activeProgramSlug && !portalFeatureRecord && (homeIsLoading || !homeHasLoaded);
@@ -224,7 +227,8 @@ export function ParentMoreMenuSheet({
     schoolGalleryEnabled,
   ]);
 
-  const unreadNewForYou = useUnreadNewForYou(homeData?.newForYou);
+  const newForYou = useActivePortalNewForYou();
+  const unreadNewForYou = useUnreadNewForYou(newForYou);
   const unreadNewsletterCount = unreadNewForYou.filter((item) => item.kind === 'newsletter').length;
 
   const visibleMenuItems = useMemo(
@@ -243,11 +247,16 @@ export function ParentMoreMenuSheet({
     activePortalFeatures?.coopMode && visibleMenuItems.some((item) => item.id === 'curriculum'),
   );
 
+  const ensureProgramHomeLoaded = programHome?.ensureLoaded;
+
   useEffect(() => {
-    if (visible) {
-      ensureLoaded();
+    if (!visible) return;
+    if (activeProgramSlug) {
+      ensureProgramHomeLoaded?.();
+      return;
     }
-  }, [visible, ensureLoaded]);
+    ensureLoaded();
+  }, [activeProgramSlug, ensureLoaded, ensureProgramHomeLoaded, visible]);
 
   const showMenuPanel = !useSectionTabs || activeTab === 'menu';
   const showAccountPortalPanel = useSectionTabs && activeTab === 'account_portal';

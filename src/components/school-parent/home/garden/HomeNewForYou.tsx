@@ -107,7 +107,12 @@ export default function HomeNewForYou({
 
   const markRead = (item: NewForYouItem) => {
     if (props.previewMode) return;
-    markParentContentRead(props.organizationId, contentTypeForKind(item.kind), item.id);
+    markParentContentRead(
+      props.organizationId,
+      contentTypeForKind(item.kind),
+      item.id,
+      props.userId,
+    );
   };
 
   return (
