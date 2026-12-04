@@ -101,15 +101,18 @@ export function ParentEmbeddedPdfWebView({
   const webViewRef = useRef<WebView>(null);
   const [viewerReady, setViewerReady] = useState(false);
 
-  const source = useMemo(() => {
-    if (!pdfJs) {
-      return getMobilePdfWebViewSource(url);
-    }
-    if (!sources) {
-      return null;
-    }
-    return getPdfJsWebViewSource(sources);
-  }, [pdfJs, sources, url]);
+  // The pdf.js page does not include the document URL, and it reports ready only once.
+  // A re-signed URL must keep that source identity: iOS skips an equal HTML load, and Android
+  // reloads whenever the source prop is replaced.
+  const nativeSource = useMemo(
+    () => (pdfJs ? null : getMobilePdfWebViewSource(url)),
+    [pdfJs, url],
+  );
+  const pdfJsSource = useMemo(
+    () => (pdfJs && sources ? getPdfJsWebViewSource(sources) : null),
+    [pdfJs, sources],
+  );
+  const source = pdfJs ? pdfJsSource : nativeSource;
 
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading');
 
@@ -127,9 +130,7 @@ export function ParentEmbeddedPdfWebView({
 
   useEffect(() => {
     setPhase('loading');
-    setViewerReady(false);
     loadStartedAtRef.current = Date.now();
-    viewerReadyRef.current = false;
     firstPageShownRef.current = false;
     reportedKeysRef.current = new Set();
   }, [url, reloadKey, nativeFallback]);
@@ -226,13 +227,21 @@ export function ParentEmbeddedPdfWebView({
     );
   }, [imageDecodersError, reportViewerFailure]);
 
+  // The shell posts `pdf-viewer-ready` only at startup. A new document URL reuses that page,
+  // so readiness stays until the WebView is replaced. Declared before the send below so a
+  // remount clears the ref before a same-commit post.
+  useEffect(() => {
+    setViewerReady(false);
+    viewerReadyRef.current = false;
+  }, [reloadKey, nativeFallback]);
+
   const postLoadDocument = useCallback(() => {
     if (!pdfJs || !documentUrl) return;
     webViewRef.current?.postMessage(buildPdfViewerLoadMessage(documentUrl, { firstPageOnly }));
   }, [documentUrl, firstPageOnly, pdfJs]);
 
   useEffect(() => {
-    if (!pdfJs || !viewerReady) return;
+    if (!pdfJs || !viewerReady || !viewerReadyRef.current) return;
     postLoadDocument();
   }, [documentUrl, pdfJs, postLoadDocument, viewerReady, reloadKey]);
 

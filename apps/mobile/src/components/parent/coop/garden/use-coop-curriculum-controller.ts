@@ -21,8 +21,9 @@ import { usePortalReadOnly } from '@/lib/portal-preview-gating';
 import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
 
 /**
- * A URL storage rejects again within this long of being re-signed is a real failure (policy,
- * bucket, deleted file), not an expired token, so the viewer reports it instead of looping.
+ * The same guide's storage rejects again within this long of being re-signed is a real failure
+ * (policy, bucket, deleted file), not an expired token, so the viewer reports it instead of
+ * looping. The window is per guide: another guide opened in that span still gets its own refresh.
  */
 const REJECTION_REFRESH_COOLDOWN_MS = 60_000;
 
@@ -84,7 +85,7 @@ export function useCoopCurriculumController({
   const pdfUrlExpiresAtRef = useRef<number | null>(null);
   const pdfUrlRef = useRef<string | null>(null);
   pdfUrlRef.current = pdfUrl;
-  const lastRejectionRefreshAtRef = useRef<number | null>(null);
+  const lastRejectionRefreshRef = useRef<{ curriculumId: string; at: number } | null>(null);
 
   // Read the ~1.7 MB pdf.js bundle while the page data loads, not after the URL arrives.
   useEffect(() => {
@@ -210,13 +211,18 @@ export function useCoopCurriculumController({
   }, [loadPdfUrl, programId]);
 
   const handlePdfUrlRejected = useCallback((): boolean => {
-    if (!activeCurriculumIdRef.current) return false;
+    const curriculumId = activeCurriculumIdRef.current;
+    if (!curriculumId) return false;
     const now = Date.now();
-    const lastRefreshAt = lastRejectionRefreshAtRef.current;
-    if (lastRefreshAt !== null && now - lastRefreshAt < REJECTION_REFRESH_COOLDOWN_MS) {
+    const lastRefresh = lastRejectionRefreshRef.current;
+    if (
+      lastRefresh !== null &&
+      lastRefresh.curriculumId === curriculumId &&
+      now - lastRefresh.at < REJECTION_REFRESH_COOLDOWN_MS
+    ) {
       return false;
     }
-    lastRejectionRefreshAtRef.current = now;
+    lastRejectionRefreshRef.current = { curriculumId, at: now };
     refreshPdfUrl();
     return true;
   }, [refreshPdfUrl]);
