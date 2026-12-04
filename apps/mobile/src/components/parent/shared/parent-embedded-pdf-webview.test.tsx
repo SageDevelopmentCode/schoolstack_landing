@@ -118,6 +118,13 @@ jest.mock('@/lib/pdf/use-pdf-viewer-assets', () => {
   };
 });
 
+jest.mock('@/components/parent/garden/ui', () => {
+  const React = require('react') as typeof import('react');
+  const { Text } = require('react-native') as typeof import('react-native');
+  const Button = ({ label }: { label: string }) => React.createElement(Text, null, label);
+  return { GToyButton: Button, GOutlineButton: Button };
+});
+
 jest.mock('@/lib/use-mobile-error-reporter', () => ({
   useMobileErrorReporter: () => ({
     reportError: jest.fn(),
@@ -215,6 +222,32 @@ describe('ParentEmbeddedPdfWebView', () => {
     emitReady();
     expect(pdfWebViewHarness().postMessage.mock.calls).toEqual([
       [buildPdfViewerLoadMessage(urlA)],
+    ]);
+  });
+
+  it('sends a fresh url to the new shell after the error state removed the old one', () => {
+    renderViewer(urlA);
+    emitReady();
+
+    const onMessage = pdfWebViewHarness().props?.onMessage;
+    if (!onMessage) {
+      throw new Error('PDF WebView is not mounted.');
+    }
+    act(() => {
+      onMessage({ nativeEvent: { data: 'pdf-error' } });
+    });
+    expect(renderer?.root.findAllByProps({ testID: 'pdf-webview' })).toHaveLength(0);
+
+    pdfWebViewHarness().postMessage.mockClear();
+    act(() => {
+      renderer?.update(<ParentEmbeddedPdfWebView url={urlB} />);
+    });
+    expect(pdfWebViewHarness().mountCount).toBe(2);
+    expect(pdfWebViewHarness().postMessage).not.toHaveBeenCalled();
+
+    emitReady();
+    expect(pdfWebViewHarness().postMessage.mock.calls).toEqual([
+      [buildPdfViewerLoadMessage(urlB)],
     ]);
   });
 });

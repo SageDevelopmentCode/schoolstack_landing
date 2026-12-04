@@ -227,13 +227,18 @@ export function ParentEmbeddedPdfWebView({
     );
   }, [imageDecodersError, reportViewerFailure]);
 
+  // On iOS an asset failure switches to the native viewer (effect above) instead of erroring.
+  const showErrorState = phase === 'error' || (pdfJs && assetsFailed && !canFallBackToNative);
+  const shellMounted = !showErrorState && source !== null;
+
   // The shell posts `pdf-viewer-ready` only at startup. A new document URL reuses that page,
-  // so readiness stays until the WebView is replaced. Declared before the send below so a
-  // remount clears the ref before a same-commit post.
+  // so readiness lasts only while that same WebView stays mounted: a remount, or the error
+  // state / placeholder removing it, waits for the next shell's ready. Declared before the
+  // send below so the ref is cleared before a same-commit post.
   useEffect(() => {
     setViewerReady(false);
     viewerReadyRef.current = false;
-  }, [reloadKey, nativeFallback]);
+  }, [reloadKey, nativeFallback, shellMounted]);
 
   const postLoadDocument = useCallback(() => {
     if (!pdfJs || !documentUrl) return;
@@ -396,8 +401,7 @@ export function ParentEmbeddedPdfWebView({
     [pdfJs],
   );
 
-  // On iOS an asset failure switches to the native viewer (effect above) instead of erroring.
-  if (phase === 'error' || (pdfJs && assetsFailed && !canFallBackToNative)) {
+  if (showErrorState) {
     return (
       <View style={[styles.fallback, style]}>
         <Text style={styles.fallbackTitle}>This document could not be shown in the app.</Text>
