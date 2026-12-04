@@ -24,6 +24,8 @@ type ParentMessagesInboxContextValue = {
   hasLoaded: boolean;
   /** `silent` (realtime) refetches without showing the pull-to-refresh state. */
   refresh: (options?: { silent?: boolean }) => Promise<void>;
+  /** True when the copy on screen is older than the cache TTL (or missing). */
+  isStale: () => boolean;
 };
 
 const ParentMessagesInboxContext = createContext<ParentMessagesInboxContextValue | null>(null);
@@ -88,9 +90,10 @@ export function ParentMessagesInboxProvider({
     [organizationId],
   );
 
+  const key = cacheKey(organizationId, schoolName, programId);
   const resource = usePortalResource({
     cache: messagesInboxCache,
-    key: cacheKey(organizationId, schoolName, programId),
+    key,
     fetcher: () => fetchParentMessagesInboxData(organizationId, schoolName, programId),
     ready: authReady,
     onError: (loadError) => {
@@ -106,6 +109,7 @@ export function ParentMessagesInboxProvider({
     },
     [refreshResource],
   );
+  const isStale = useCallback(() => messagesInboxCache.isStale(key), [key]);
 
   const value = useMemo(
     () => ({
@@ -117,8 +121,10 @@ export function ParentMessagesInboxProvider({
       error: resource.error,
       hasLoaded: resource.hasLoaded,
       refresh,
+      isStale,
     }),
     [
+      isStale,
       refresh,
       resource.data,
       resource.error,

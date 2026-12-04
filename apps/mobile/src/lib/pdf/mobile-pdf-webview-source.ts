@@ -609,6 +609,25 @@ export function usesPdfJsViewer(pdfUrl: string): boolean {
   return (Platform.OS === 'ios' || Platform.OS === 'android') && Boolean(pdfUrl);
 }
 
+const SIGNED_STORAGE_URL_PATH = '/storage/v1/object/sign/';
+/** pdf.js `ResponseException` text, e.g. `Unexpected server response (400) while retrieving PDF "…"`. */
+const PDFJS_REJECTED_RESPONSE = /Unexpected server response \((400|403)\)/;
+
+/**
+ * Whether a viewer failure means storage refused the signed URL itself (Supabase answers an
+ * expired or invalid token with 400, a revoked one with 403). The file may be fine: a newly
+ * signed URL usually loads.
+ */
+export function isRejectedSignedStorageUrl(failure: {
+  url: string;
+  statusCode?: number | null;
+  errorMessage?: string | null;
+}): boolean {
+  if (!stripViewerFragment(failure.url).includes(SIGNED_STORAGE_URL_PATH)) return false;
+  if (failure.statusCode === 400 || failure.statusCode === 403) return true;
+  return Boolean(failure.errorMessage && PDFJS_REJECTED_RESPONSE.test(failure.errorMessage));
+}
+
 /** pdf.js shell stages whose failure means the engine itself cannot run pdf.js. */
 const PDFJS_ENGINE_STAGES = new Set(['module_load', 'script']);
 

@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 
 import {
   getCachedCurriculumPdfUrl,
+  getCachedCurriculumPdfUrlExpiry,
+  invalidateCachedCurriculumPdfUrl,
+  isCurriculumPdfUrlStale,
   setCachedCurriculumPdfUrl,
 } from '@/lib/parent/coop/curriculum-pdf-url-cache';
 import {
@@ -16,6 +20,13 @@ import { prewarmPdfViewerSources } from '@/lib/pdf/use-pdf-viewer-assets';
 import { usePortalReadOnly } from '@/lib/portal-preview-gating';
 import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
 
+/**
+ * The same guide's storage rejects again within this long of being re-signed is a real failure
+ * (policy, bucket, deleted file), not an expired token, so the viewer reports it instead of
+ * looping. The window is per guide: another guide opened in that span still gets its own refresh.
+ */
+const REJECTION_REFRESH_COOLDOWN_MS = 60_000;
+
 export type CoopCurriculumController = {
   status: 'loading' | 'error' | 'ready';
   error: string | null;
@@ -29,6 +40,10 @@ export type CoopCurriculumController = {
     fileSizeBytes: number | null;
   };
   retryPdf: () => void;
+  /** Signs a new URL for the open guide and keeps the viewer mounted while it arrives. */
+  refreshPdfUrl: () => void;
+  /** For the viewer's `onSignedUrlRejected`: true when a new URL is on its way. */
+  handlePdfUrlRejected: () => boolean;
   discussionOpen: boolean;
   setDiscussionOpen: (open: boolean) => void;
   messages: ParentCoopCurriculumDiscussionMessage[];
@@ -66,6 +81,11 @@ export function useCoopCurriculumController({
   const [messages, setMessages] = useState<ParentCoopCurriculumDiscussionMessage[]>([]);
   const [messagesLoading, setMessagesLoading] = useState(false);
   const hasLoadedRef = useRef(false);
+  /** Expiry (ms epoch) of the URL in `pdfUrl`: the screen can stay open longer than the URL lives. */
+  const pdfUrlExpiresAtRef = useRef<number | null>(null);
+  const pdfUrlRef = useRef<string | null>(null);
+  pdfUrlRef.current = pdfUrl;
+  const lastRejectionRefreshRef = useRef<{ curriculumId: string; at: number } | null>(null);
 
   // Read the ~1.7 MB pdf.js bundle while the page data loads, not after the URL arrives.
   useEffect(() => {
@@ -111,10 +131,13 @@ export function useCoopCurriculumController({
 
   // Curriculum books can be 60+ MB. Resolve a short-lived signed URL and let the viewer stream
   // it (HTTP range requests) instead of downloading the whole file to cache first.
+  // `keepCurrent` (refreshing an expired URL) leaves the viewer mounted on the old URL until the
+  // new one arrives, so an open full-screen reader is not closed.
   const loadPdfUrl = useCallback(
-    (curriculumId: string, isCancelled: () => boolean) => {
+    (curriculumId: string, isCancelled: () => boolean, options: { keepCurrent?: boolean } = {}) => {
       const cached = getCachedCurriculumPdfUrl(programId, curriculumId);
       if (cached) {
+        pdfUrlExpiresAtRef.current = getCachedCurriculumPdfUrlExpiry(programId, curriculumId);
         setPdfUrl(cached.url);
         setPdfSize(cached.fileSizeBytes);
         setPdfFailed(false);
@@ -123,13 +146,19 @@ export function useCoopCurriculumController({
       }
       setPdfLoading(true);
       setPdfFailed(false);
-      setPdfUrl(null);
-      setPdfSize(null);
+      if (!options.keepCurrent) {
+        pdfUrlExpiresAtRef.current = null;
+        setPdfUrl(null);
+        setPdfSize(null);
+      }
 
+      const requestedAt = Date.now();
       void fetchParentCoopCurriculumPdfUrl(organizationId, programId, curriculumId)
         .then((payload) => {
-          setCachedCurriculumPdfUrl(programId, curriculumId, payload);
+          setCachedCurriculumPdfUrl(programId, curriculumId, payload, requestedAt);
           if (!isCancelled()) {
+            pdfUrlExpiresAtRef.current =
+              requestedAt + Math.max(0, (payload.expiresInSeconds ?? 0) * 1000);
             setPdfUrl(payload.url);
             setPdfSize(payload.fileSizeBytes);
           }
@@ -139,8 +168,11 @@ export function useCoopCurriculumController({
             reportError('parent_coop_curriculum_pdf_url', urlError, {
               entityType: 'curriculum',
               entityId: curriculumId,
-              metadata: { programId },
+              metadata: { programId, refresh: Boolean(options.keepCurrent) },
             });
+            // The old URL is dead too, so show the screen's own "Try again" card.
+            pdfUrlExpiresAtRef.current = null;
+            setPdfUrl(null);
             setPdfFailed(true);
           }
         })
@@ -168,6 +200,42 @@ export function useCoopCurriculumController({
     if (!activeCurriculumId) return;
     loadPdfUrl(activeCurriculumId, () => false);
   }, [activeCurriculumId, loadPdfUrl]);
+
+  const refreshPdfUrl = useCallback(() => {
+    const curriculumId = activeCurriculumIdRef.current;
+    if (!curriculumId) return;
+    invalidateCachedCurriculumPdfUrl(programId, curriculumId);
+    loadPdfUrl(curriculumId, () => activeCurriculumIdRef.current !== curriculumId, {
+      keepCurrent: true,
+    });
+  }, [loadPdfUrl, programId]);
+
+  const handlePdfUrlRejected = useCallback((): boolean => {
+    const curriculumId = activeCurriculumIdRef.current;
+    if (!curriculumId) return false;
+    const now = Date.now();
+    const lastRefresh = lastRejectionRefreshRef.current;
+    if (
+      lastRefresh !== null &&
+      lastRefresh.curriculumId === curriculumId &&
+      now - lastRefresh.at < REJECTION_REFRESH_COOLDOWN_MS
+    ) {
+      return false;
+    }
+    lastRejectionRefreshRef.current = { curriculumId, at: now };
+    refreshPdfUrl();
+    return true;
+  }, [refreshPdfUrl]);
+
+  // Signed URLs live an hour. A parent who leaves the guide open and comes back later (iOS
+  // reloads the viewer after killing its web process) needs a new one before the viewer asks.
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'active' || !pdfUrlRef.current) return;
+      if (isCurriculumPdfUrlStale(pdfUrlExpiresAtRef.current)) refreshPdfUrl();
+    });
+    return () => subscription.remove();
+  }, [refreshPdfUrl]);
 
   // The guide's thread loads when Discussion is open (as before), and again on guide change.
   useEffect(() => {
@@ -242,6 +310,8 @@ export function useCoopCurriculumController({
     selectCurriculum: setActiveId,
     pdf: { url: pdfUrl, loading: pdfLoading, failed: pdfFailed, fileSizeBytes: pdfSize },
     retryPdf,
+    refreshPdfUrl,
+    handlePdfUrlRejected,
     discussionOpen,
     setDiscussionOpen,
     messages,

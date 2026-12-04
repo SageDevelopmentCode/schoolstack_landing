@@ -44,6 +44,7 @@ function createMessageThreadCache(
     threadId: string,
     organizationId: string,
     schoolName: string,
+    options?: { preload?: boolean },
   ) => Promise<MessageThreadDetail>,
 ): MessageThreadCacheApi {
   const cache: PortalCache<MessageThreadDetail> = createPortalCache<MessageThreadDetail>(diskPrefix);
@@ -66,7 +67,10 @@ function createMessageThreadCache(
         return Promise.resolve();
       }
       const key = threadCacheKey(organizationId, schoolName, threadId);
-      return cache.prefetch(key, () => loadThread(threadId, organizationId, schoolName));
+      // `preload`: warming the cache must not mark the thread read on the server (parent API).
+      return cache.prefetch(key, () =>
+        loadThread(threadId, organizationId, schoolName, { preload: true }),
+      );
     },
 
     fetchAndCache(organizationId, schoolName, threadId, options) {

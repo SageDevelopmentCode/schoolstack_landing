@@ -11,6 +11,25 @@ export function countUnreadThreads(threads: MessageThreadSummary[]): number {
   return threads.filter((thread) => thread.unreadCount > 0).length;
 }
 
+/**
+ * Whether opening the Messages tab should re-fetch the inbox. The home badge is re-fetched on
+ * every route change, but the inbox shows its saved copy and only refreshes on mount, foreground
+ * and realtime events. When the one startup refresh fails (cold start, flaky network), the list
+ * stays on an old copy while the badge says there are new messages. Refresh when the copy is
+ * stale or when the badge counts more unread messages than the list shows.
+ */
+export function shouldRefreshParentInboxOnFocus(input: {
+  isStale: boolean;
+  badgeUnread: number | null | undefined;
+  threads: MessageThreadSummary[];
+}): boolean {
+  if (input.isStale) return true;
+  const badgeUnread = input.badgeUnread ?? 0;
+  if (badgeUnread <= 0) return false;
+  const listUnread = input.threads.reduce((sum, thread) => sum + Math.max(0, thread.unreadCount), 0);
+  return badgeUnread > listUnread;
+}
+
 /** All / Unread tab filter (web `GardenConversationList`). Keeps the incoming order. */
 export function filterThreadsByTab(
   threads: MessageThreadSummary[],

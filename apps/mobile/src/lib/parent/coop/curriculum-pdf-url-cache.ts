@@ -44,3 +44,21 @@ export function setCachedCurriculumPdfUrl(
 export function clearCurriculumPdfUrlCache(): void {
   cache.clear();
 }
+
+/** When the cached URL for this guide expires (ms epoch), or null when none is cached. */
+export function getCachedCurriculumPdfUrlExpiry(
+  programId: string,
+  curriculumId: string,
+): number | null {
+  return cache.get(keyFor(programId, curriculumId))?.expiresAt ?? null;
+}
+
+/** Whether a URL expiring at `expiresAt` should be replaced before it is loaded again. */
+export function isCurriculumPdfUrlStale(expiresAt: number | null, now: number = Date.now()): boolean {
+  return expiresAt !== null && expiresAt - EXPIRY_MARGIN_MS <= now;
+}
+
+/** Drops the cached URL for one guide (storage rejected it, so the next load signs a new one). */
+export function invalidateCachedCurriculumPdfUrl(programId: string, curriculumId: string): void {
+  cache.delete(keyFor(programId, curriculumId));
+}

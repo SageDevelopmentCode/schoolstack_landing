@@ -3,6 +3,7 @@ import {
   countUnreadThreads,
   filterThreadsByTab,
   groupContactsByKind,
+  shouldRefreshParentInboxOnFocus,
 } from '@/lib/messages/parent-inbox-filters';
 import type { MessageContact, MessageThreadSummary } from '@/lib/messages/types';
 
@@ -83,5 +84,32 @@ describe('contactKeysWithThreads', () => {
       'g1',
     );
     expect(keys.size).toBe(1);
+  });
+});
+
+describe('shouldRefreshParentInboxOnFocus', () => {
+  const threads = [thread('office', 1), thread('teacher', 0)];
+
+  it('refreshes a stale copy', () => {
+    expect(shouldRefreshParentInboxOnFocus({ isStale: true, badgeUnread: 0, threads })).toBe(true);
+  });
+
+  it('keeps a fresh copy that matches the badge', () => {
+    expect(shouldRefreshParentInboxOnFocus({ isStale: false, badgeUnread: 1, threads })).toBe(false);
+    expect(shouldRefreshParentInboxOnFocus({ isStale: false, badgeUnread: null, threads })).toBe(false);
+  });
+
+  it('refreshes when the badge counts more unread messages than the list shows', () => {
+    expect(
+      shouldRefreshParentInboxOnFocus({
+        isStale: false,
+        badgeUnread: 3,
+        threads: [thread('office', 0)],
+      }),
+    ).toBe(true);
+  });
+
+  it('keeps the list when it shows more unread than the badge (badge catches up on its own)', () => {
+    expect(shouldRefreshParentInboxOnFocus({ isStale: false, badgeUnread: 0, threads })).toBe(false);
   });
 });

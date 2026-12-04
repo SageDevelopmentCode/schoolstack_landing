@@ -1,5 +1,16 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isUuid } from "@/lib/school-events/event-payload";
+
+const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * True for any value Postgres's `uuid` type accepts (8-4-4-4-12 hex). Deliberately not the strict
+ * RFC 4122 check: some imported rows (e.g. guardians and families at one school) have hand-made
+ * ids with a non-RFC version or variant, and rejecting them here reported real records as
+ * "not part of this school".
+ */
+export function isUuidShaped(value: string): boolean {
+  return UUID_SHAPE.test(value);
+}
 
 /**
  * Tables whose rows carry `organization_id`. School admin routes authorize the caller for one
@@ -22,7 +33,7 @@ export async function recordBelongsToOrganization(
   organizationId: string,
 ): Promise<boolean> {
   const trimmed = id?.trim() ?? "";
-  if (!trimmed || !isUuid(trimmed) || !isUuid(organizationId)) return false;
+  if (!trimmed || !isUuidShaped(trimmed) || !isUuidShaped(organizationId)) return false;
 
   const { data, error } = await admin
     .from(table)

@@ -14,6 +14,7 @@ import {
   stripViewerFragment,
   usesPdfJsViewer,
   type PdfViewerMessage,
+  isRejectedSignedStorageUrl,
 } from '@/lib/pdf/mobile-pdf-webview-source';
 
 const signedUrl = 'https://example.supabase.co/storage/v1/object/sign/forms/doc.pdf?token=abc';
@@ -337,5 +338,41 @@ describe('getPdfJsWebViewSource', () => {
     });
     expect('html' in source && source.html).not.toContain(signedUrl);
     expect('html' in source && source.html).toContain('isEvalSupported: false');
+  });
+});
+
+describe('isRejectedSignedStorageUrl', () => {
+  const signedUrl =
+    'https://abc.supabase.co/storage/v1/object/sign/program-coop-curriculum-files/a/b.pdf?token=t';
+
+  it('matches a signed storage URL refused with 400 or 403', () => {
+    expect(isRejectedSignedStorageUrl({ url: signedUrl, statusCode: 400 })).toBe(true);
+    expect(isRejectedSignedStorageUrl({ url: `${signedUrl}#page=1`, statusCode: 403 })).toBe(true);
+  });
+
+  it('ignores other statuses and non-storage URLs', () => {
+    expect(isRejectedSignedStorageUrl({ url: signedUrl, statusCode: 404 })).toBe(false);
+    expect(isRejectedSignedStorageUrl({ url: signedUrl, statusCode: 500 })).toBe(false);
+    expect(
+      isRejectedSignedStorageUrl({ url: 'https://trymudkitchen.com/api/x.pdf', statusCode: 400 }),
+    ).toBe(false);
+  });
+
+  it('matches the pdf.js response error for a refused URL', () => {
+    expect(
+      isRejectedSignedStorageUrl({
+        url: signedUrl,
+        errorMessage: `Unexpected server response (400) while retrieving PDF "${signedUrl}".`,
+      }),
+    ).toBe(true);
+    expect(
+      isRejectedSignedStorageUrl({
+        url: signedUrl,
+        errorMessage: 'Unexpected server response (500) while retrieving PDF.',
+      }),
+    ).toBe(false);
+    expect(isRejectedSignedStorageUrl({ url: signedUrl, errorMessage: 'Invalid PDF structure.' })).toBe(
+      false,
+    );
   });
 });

@@ -19,6 +19,7 @@ import {
   getMobilePdfExternalOpenUrl,
   getMobilePdfWebViewSource,
   getPdfJsWebViewSource,
+  isRejectedSignedStorageUrl,
   parsePdfViewerMessage,
   shouldFallBackToNativePdfViewer,
   stripViewerFragment,
@@ -45,6 +46,13 @@ type ParentEmbeddedPdfWebViewProps = {
   /** Included in operational error reports (for example `curriculum` + its id). */
   reportEntityType?: string;
   reportEntityId?: string;
+  /**
+   * Storage refused the signed URL (expired or revoked token). Return true when a new `url` is on
+   * its way: the viewer keeps loading and does not report. Return false to fail as usual.
+   */
+  onSignedUrlRejected?: () => boolean;
+  /** Called by the error state's "Try again" so the owner can fetch a fresh URL. */
+  onRetry?: () => void;
 };
 
 function describeUrlTarget(url: string): string {
@@ -67,6 +75,8 @@ export function ParentEmbeddedPdfWebView({
   title,
   reportEntityType,
   reportEntityId,
+  onSignedUrlRejected,
+  onRetry,
 }: ParentEmbeddedPdfWebViewProps) {
   /**
    * iOS only: pdf.js could not run in this WebKit (old iOS), so this document uses the native
@@ -91,15 +101,18 @@ export function ParentEmbeddedPdfWebView({
   const webViewRef = useRef<WebView>(null);
   const [viewerReady, setViewerReady] = useState(false);
 
-  const source = useMemo(() => {
-    if (!pdfJs) {
-      return getMobilePdfWebViewSource(url);
-    }
-    if (!sources) {
-      return null;
-    }
-    return getPdfJsWebViewSource(sources);
-  }, [pdfJs, sources, url]);
+  // The pdf.js page does not include the document URL, and it reports ready only once.
+  // A re-signed URL must keep that source identity: iOS skips an equal HTML load, and Android
+  // reloads whenever the source prop is replaced.
+  const nativeSource = useMemo(
+    () => (pdfJs ? null : getMobilePdfWebViewSource(url)),
+    [pdfJs, url],
+  );
+  const pdfJsSource = useMemo(
+    () => (pdfJs && sources ? getPdfJsWebViewSource(sources) : null),
+    [pdfJs, sources],
+  );
+  const source = pdfJs ? pdfJsSource : nativeSource;
 
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading');
 
@@ -117,9 +130,7 @@ export function ParentEmbeddedPdfWebView({
 
   useEffect(() => {
     setPhase('loading');
-    setViewerReady(false);
     loadStartedAtRef.current = Date.now();
-    viewerReadyRef.current = false;
     firstPageShownRef.current = false;
     reportedKeysRef.current = new Set();
   }, [url, reloadKey, nativeFallback]);
@@ -216,13 +227,26 @@ export function ParentEmbeddedPdfWebView({
     );
   }, [imageDecodersError, reportViewerFailure]);
 
+  // On iOS an asset failure switches to the native viewer (effect above) instead of erroring.
+  const showErrorState = phase === 'error' || (pdfJs && assetsFailed && !canFallBackToNative);
+  const shellMounted = !showErrorState && source !== null;
+
+  // The shell posts `pdf-viewer-ready` only at startup. A new document URL reuses that page,
+  // so readiness lasts only while that same WebView stays mounted: a remount, or the error
+  // state / placeholder removing it, waits for the next shell's ready. Declared before the
+  // send below so the ref is cleared before a same-commit post.
+  useEffect(() => {
+    setViewerReady(false);
+    viewerReadyRef.current = false;
+  }, [reloadKey, nativeFallback, shellMounted]);
+
   const postLoadDocument = useCallback(() => {
     if (!pdfJs || !documentUrl) return;
     webViewRef.current?.postMessage(buildPdfViewerLoadMessage(documentUrl, { firstPageOnly }));
   }, [documentUrl, firstPageOnly, pdfJs]);
 
   useEffect(() => {
-    if (!pdfJs || !viewerReady) return;
+    if (!pdfJs || !viewerReady || !viewerReadyRef.current) return;
     postLoadDocument();
   }, [documentUrl, pdfJs, postLoadDocument, viewerReady, reloadKey]);
 
@@ -252,6 +276,15 @@ export function ParentEmbeddedPdfWebView({
           return;
         case 'error': {
           const error = new Error(`${message.name}: ${message.message}`);
+          // Only a failed open is retried with a new URL; swapping the URL mid-read would restart
+          // the reader at page 1, so a later page failure is reported as before.
+          if (
+            message.fatal &&
+            isRejectedSignedStorageUrl({ url, errorMessage: message.message }) &&
+            onSignedUrlRejected?.()
+          ) {
+            return;
+          }
           if (
             canFallBackToNative &&
             shouldFallBackToNativePdfViewer(message, {
@@ -276,7 +309,15 @@ export function ParentEmbeddedPdfWebView({
           return;
       }
     },
-    [canFallBackToNative, fallBackToNative, markError, markReady, reportViewerFailure],
+    [
+      canFallBackToNative,
+      fallBackToNative,
+      markError,
+      markReady,
+      onSignedUrlRejected,
+      reportViewerFailure,
+      url,
+    ],
   );
 
   const handleWebViewError = useCallback(
@@ -295,6 +336,9 @@ export function ParentEmbeddedPdfWebView({
   const handleHttpError = useCallback(
     (event: { nativeEvent: { statusCode?: number; description?: string; url?: string } }) => {
       const { statusCode, description } = event.nativeEvent;
+      if (isRejectedSignedStorageUrl({ url, statusCode }) && onSignedUrlRejected?.()) {
+        return;
+      }
       reportViewerFailure(
         'parent_pdf_viewer_http_error',
         new Error(`PDF request failed with HTTP ${statusCode ?? 'unknown'}`),
@@ -302,7 +346,7 @@ export function ParentEmbeddedPdfWebView({
       );
       markError();
     },
-    [markError, reportViewerFailure],
+    [markError, onSignedUrlRejected, reportViewerFailure, url],
   );
 
   /**
@@ -344,7 +388,8 @@ export function ParentEmbeddedPdfWebView({
   const retry = useCallback(() => {
     lastTerminationReloadAtRef.current = null;
     setReloadKey((key) => key + 1);
-  }, []);
+    onRetry?.();
+  }, [onRetry]);
 
   const handleShouldStartLoadWithRequest = useCallback(
     (request: { url: string }) => {
@@ -356,8 +401,7 @@ export function ParentEmbeddedPdfWebView({
     [pdfJs],
   );
 
-  // On iOS an asset failure switches to the native viewer (effect above) instead of erroring.
-  if (phase === 'error' || (pdfJs && assetsFailed && !canFallBackToNative)) {
+  if (showErrorState) {
     return (
       <View style={[styles.fallback, style]}>
         <Text style={styles.fallbackTitle}>This document could not be shown in the app.</Text>
