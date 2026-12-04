@@ -4,7 +4,10 @@ import {
 } from '@/lib/messages/message-mutations';
 import { fetchParentApi, fetchParentApiFormData } from '@/lib/parent/parent-portal-api';
 import { appendLocalFileToFormData } from '@/lib/upload/append-local-file-to-form-data';
-import { buildParentMessagesInboxQuery } from '@/lib/messages/parent-messages-inbox-query';
+import {
+  buildParentMessageThreadQuery,
+  buildParentMessagesInboxQuery,
+} from '@/lib/messages/parent-messages-inbox-query';
 import { mudKitchenSupportContact } from '@/lib/messages/platform-support';
 import type {
   MessageContact,
@@ -29,8 +32,12 @@ export async function loadParentMessageThread(
   threadId: string,
   organizationId: string,
   schoolName: string,
+  options?: { preload?: boolean },
 ): Promise<MessageThreadDetail> {
-  const query = buildParentMessagesInboxQuery(organizationId, schoolName);
+  // A pre-load must not mark the thread read: the parent hasn't opened it yet.
+  const query = buildParentMessageThreadQuery(organizationId, schoolName, {
+    markRead: !options?.preload,
+  });
   const payload = await fetchParentApi<{ thread: MessageThreadDetail }>(
     `${BASE_PATH}/threads/${threadId}?${query}`,
   );

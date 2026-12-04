@@ -13,7 +13,6 @@ import {
   fetchAndCacheParentMessageThread,
   getCachedParentMessageThread,
   hydrateParentMessageThreadFromDisk,
-  isParentMessageThreadStale,
 } from '@/lib/messages/message-thread-cache';
 import {
   buildOptimisticPortalMessage,
@@ -143,10 +142,6 @@ export function useParentMessageThreadController({
         (await hydrateParentMessageThreadFromDisk(organizationId, schoolName, threadId));
 
       const hasCached = Boolean(cached);
-      const isStale = hasCached
-        ? isParentMessageThreadStale(organizationId, schoolName, threadId)
-        : false;
-      const needsNetwork = options?.refresh || !hasCached || isStale;
 
       if (hasCached && !options?.refresh) {
         applyThreadDetail(cached!);
@@ -155,13 +150,10 @@ export function useParentMessageThreadController({
         setLoading(true);
       }
 
-      if (!needsNetwork) {
-        if (!options?.silent) {
-          await refreshUnreadCount();
-        }
-        return;
-      }
-
+      // Always fetch, even with a fresh cached copy: the inbox pre-loads threads without marking
+      // them read, so this request (which marks the thread read on the server) is what records
+      // that the parent opened it. `refresh` starts a new request rather than joining a pre-load
+      // that is still in flight. The cached copy above keeps the open instant.
       setLoadError(null);
       const generation = loadGenerationRef.current.bump();
       try {
@@ -169,7 +161,7 @@ export function useParentMessageThreadController({
           organizationId,
           schoolName,
           threadId,
-          options?.refresh || isStale ? { refresh: true } : undefined,
+          { refresh: true },
         );
         if (!loadGenerationRef.current.isLatest(generation)) return;
         applyThreadDetail(detail);

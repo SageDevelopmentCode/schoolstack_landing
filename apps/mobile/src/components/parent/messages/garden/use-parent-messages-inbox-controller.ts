@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { useMessagesRealtime } from '@/contexts/messages-realtime-context';
+import { useOptionalMessagesUnread } from '@/contexts/messages-unread-context';
 import { useParentMessagesInbox } from '@/contexts/parent-messages-inbox-context';
 import { useParentPortalContext } from '@/contexts/parent-portal-context';
 import {
@@ -13,6 +14,7 @@ import {
   contactKeysWithThreads,
   countUnreadThreads,
   filterThreadsByTab,
+  shouldRefreshParentInboxOnFocus,
   type ParentInboxTab,
 } from '@/lib/messages/parent-inbox-filters';
 import { contactKeyForThread } from '@/lib/messages/participants-from-contact';
@@ -49,8 +51,20 @@ export function useParentMessagesInboxController({
   const { activeProgramSlug } = useParentPortalContext();
   const programId = useParentPortalProgramId();
   const { reportError } = useMobileErrorReporter(organizationId);
-  const { threads, contacts, guardianId, isLoading, isRefreshing, error, refresh } =
-    useParentMessagesInbox();
+  const {
+    threads,
+    contacts,
+    guardianId,
+    isLoading,
+    isRefreshing,
+    error,
+    hasLoaded,
+    refresh,
+    isStale,
+  } = useParentMessagesInbox();
+  const messagesUnread = useOptionalMessagesUnread();
+  const badgeUnread = messagesUnread?.unreadCount ?? null;
+  const refreshBadge = messagesUnread?.refreshUnreadCount;
 
   const [searchQuery, setSearchQuery] = useState('');
   const [tab, setTab] = useState<ParentInboxTab>('all');
@@ -92,6 +106,29 @@ export function useParentMessagesInboxController({
         onThreadMessage: () => {},
       });
     }, [registerInboxConsumer]),
+  );
+
+  // Opening the tab re-fetches an out-of-date inbox. The badge is re-fetched on every route
+  // change, but the inbox only refreshes on mount, foreground and realtime events, so a failed
+  // startup refresh left parents with "3 new messages" on Home and an old list here.
+  // At most once per visit: the badge also counts program threads the main inbox hides, so a
+  // lasting mismatch must not loop.
+  const focusRefreshDoneRef = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        focusRefreshDoneRef.current = false;
+      };
+    }, []),
+  );
+  useFocusEffect(
+    useCallback(() => {
+      // The provider's own first load is still running; re-check once it lands.
+      if (!hasLoaded || focusRefreshDoneRef.current) return;
+      if (!shouldRefreshParentInboxOnFocus({ isStale: isStale(), badgeUnread, threads })) return;
+      focusRefreshDoneRef.current = true;
+      void refresh({ silent: true }).then(() => refreshBadge?.({ force: true }));
+    }, [badgeUnread, hasLoaded, isStale, refresh, refreshBadge, threads]),
   );
 
   const prefetchedThreadIdsRef = useRef<string>('');

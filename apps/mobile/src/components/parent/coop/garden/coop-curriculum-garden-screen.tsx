@@ -128,13 +128,17 @@ export function CoopCurriculumGardenScreen({ controller }: { controller: CoopCur
               testID="parent-coop-curriculum-guide">
               <View style={styles.preview}>
                 {pdf.url ? (
+                  // Keyed by guide, not URL: a re-signed URL reloads in place and keeps an
+                  // open full-screen reader open.
                   <ParentEmbeddedPdfPreview
-                    key={pdf.url}
+                    key={active?.id}
                     url={pdf.url}
                     title={guideName}
                     minHeight={PREVIEW_HEIGHT}
                     reportEntityType="curriculum"
                     reportEntityId={active?.id}
+                    onSignedUrlRejected={controller.handlePdfUrlRejected}
+                    onRetry={controller.refreshPdfUrl}
                   />
                 ) : pdf.failed ? (
                   <View style={styles.failed}>

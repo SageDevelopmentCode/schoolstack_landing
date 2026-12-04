@@ -13,6 +13,10 @@ type ParentEmbeddedPdfViewerModalProps = {
   onClose: () => void;
   reportEntityType?: string;
   reportEntityId?: string;
+  /** Passed to the viewer: storage refused the signed URL; return true when a new one is coming. */
+  onSignedUrlRejected?: () => boolean;
+  /** Passed to the viewer: its "Try again" also asks the owner for a fresh URL. */
+  onRetry?: () => void;
 };
 
 export function ParentEmbeddedPdfViewerModal({
@@ -22,6 +26,8 @@ export function ParentEmbeddedPdfViewerModal({
   onClose,
   reportEntityType,
   reportEntityId,
+  onSignedUrlRejected,
+  onRetry,
 }: ParentEmbeddedPdfViewerModalProps) {
   const insets = useSafeAreaInsets();
 
@@ -69,6 +75,8 @@ export function ParentEmbeddedPdfViewerModal({
               title={title}
               reportEntityType={reportEntityType}
               reportEntityId={reportEntityId}
+              onSignedUrlRejected={onSignedUrlRejected}
+              onRetry={onRetry}
             />
           </View>
         </View>

@@ -14,6 +14,10 @@ type ParentEmbeddedPdfPreviewProps = {
   /** Included in operational error reports (for example `curriculum` + its id). */
   reportEntityType?: string;
   reportEntityId?: string;
+  /** Passed to the viewer: storage refused the signed URL; return true when a new one is coming. */
+  onSignedUrlRejected?: () => boolean;
+  /** Passed to the viewer: its "Try again" also asks the owner for a fresh URL. */
+  onRetry?: () => void;
 };
 
 export function ParentEmbeddedPdfPreview({
@@ -22,6 +26,8 @@ export function ParentEmbeddedPdfPreview({
   minHeight = 360,
   reportEntityType,
   reportEntityId,
+  onSignedUrlRejected,
+  onRetry,
 }: ParentEmbeddedPdfPreviewProps) {
   const [expanded, setExpanded] = useState(false);
   const trimmedTitle = title?.trim();
@@ -45,6 +51,8 @@ export function ParentEmbeddedPdfPreview({
             title={trimmedTitle}
             reportEntityType={reportEntityType}
             reportEntityId={reportEntityId}
+            onSignedUrlRejected={onSignedUrlRejected}
+            onRetry={onRetry}
           />
         )}
         <View style={styles.expandHint} pointerEvents="none">
@@ -60,6 +68,8 @@ export function ParentEmbeddedPdfPreview({
         onClose={() => setExpanded(false)}
         reportEntityType={reportEntityType}
         reportEntityId={reportEntityId}
+        onSignedUrlRejected={onSignedUrlRejected}
+        onRetry={onRetry}
       />
     </>
   );

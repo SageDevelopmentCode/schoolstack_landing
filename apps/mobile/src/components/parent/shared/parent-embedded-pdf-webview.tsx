@@ -19,6 +19,7 @@ import {
   getMobilePdfExternalOpenUrl,
   getMobilePdfWebViewSource,
   getPdfJsWebViewSource,
+  isRejectedSignedStorageUrl,
   parsePdfViewerMessage,
   shouldFallBackToNativePdfViewer,
   stripViewerFragment,
@@ -45,6 +46,13 @@ type ParentEmbeddedPdfWebViewProps = {
   /** Included in operational error reports (for example `curriculum` + its id). */
   reportEntityType?: string;
   reportEntityId?: string;
+  /**
+   * Storage refused the signed URL (expired or revoked token). Return true when a new `url` is on
+   * its way: the viewer keeps loading and does not report. Return false to fail as usual.
+   */
+  onSignedUrlRejected?: () => boolean;
+  /** Called by the error state's "Try again" so the owner can fetch a fresh URL. */
+  onRetry?: () => void;
 };
 
 function describeUrlTarget(url: string): string {
@@ -67,6 +75,8 @@ export function ParentEmbeddedPdfWebView({
   title,
   reportEntityType,
   reportEntityId,
+  onSignedUrlRejected,
+  onRetry,
 }: ParentEmbeddedPdfWebViewProps) {
   /**
    * iOS only: pdf.js could not run in this WebKit (old iOS), so this document uses the native
@@ -252,6 +262,15 @@ export function ParentEmbeddedPdfWebView({
           return;
         case 'error': {
           const error = new Error(`${message.name}: ${message.message}`);
+          // Only a failed open is retried with a new URL; swapping the URL mid-read would restart
+          // the reader at page 1, so a later page failure is reported as before.
+          if (
+            message.fatal &&
+            isRejectedSignedStorageUrl({ url, errorMessage: message.message }) &&
+            onSignedUrlRejected?.()
+          ) {
+            return;
+          }
           if (
             canFallBackToNative &&
             shouldFallBackToNativePdfViewer(message, {
@@ -276,7 +295,15 @@ export function ParentEmbeddedPdfWebView({
           return;
       }
     },
-    [canFallBackToNative, fallBackToNative, markError, markReady, reportViewerFailure],
+    [
+      canFallBackToNative,
+      fallBackToNative,
+      markError,
+      markReady,
+      onSignedUrlRejected,
+      reportViewerFailure,
+      url,
+    ],
   );
 
   const handleWebViewError = useCallback(
@@ -295,6 +322,9 @@ export function ParentEmbeddedPdfWebView({
   const handleHttpError = useCallback(
     (event: { nativeEvent: { statusCode?: number; description?: string; url?: string } }) => {
       const { statusCode, description } = event.nativeEvent;
+      if (isRejectedSignedStorageUrl({ url, statusCode }) && onSignedUrlRejected?.()) {
+        return;
+      }
       reportViewerFailure(
         'parent_pdf_viewer_http_error',
         new Error(`PDF request failed with HTTP ${statusCode ?? 'unknown'}`),
@@ -302,7 +332,7 @@ export function ParentEmbeddedPdfWebView({
       );
       markError();
     },
-    [markError, reportViewerFailure],
+    [markError, onSignedUrlRejected, reportViewerFailure, url],
   );
 
   /**
@@ -344,7 +374,8 @@ export function ParentEmbeddedPdfWebView({
   const retry = useCallback(() => {
     lastTerminationReloadAtRef.current = null;
     setReloadKey((key) => key + 1);
-  }, []);
+    onRetry?.();
+  }, [onRetry]);
 
   const handleShouldStartLoadWithRequest = useCallback(
     (request: { url: string }) => {
