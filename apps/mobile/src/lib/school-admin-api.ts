@@ -32,6 +32,18 @@ type FetchSchoolAdminApiOptions = {
   body?: unknown;
 };
 
+/** A failed school admin API call; same message as before, plus the HTTP status and API code. */
+export class SchoolAdminApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly code: string | null,
+  ) {
+    super(message);
+    this.name = 'SchoolAdminApiError';
+  }
+}
+
 export async function fetchSchoolAdminApi<T>(
   path: string,
   options: FetchSchoolAdminApiOptions = {},
@@ -62,10 +74,14 @@ export async function fetchSchoolAdminApi<T>(
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
   });
 
-  const payload = (await response.json().catch(() => ({}))) as T & { error?: string };
+  const payload = (await response.json().catch(() => ({}))) as T & { error?: string; code?: string };
   await assertApiAuthenticated(response);
   if (!response.ok) {
-    throw new Error(typeof payload.error === 'string' ? payload.error : 'Request failed.');
+    throw new SchoolAdminApiError(
+      typeof payload.error === 'string' ? payload.error : 'Request failed.',
+      response.status,
+      typeof payload.code === 'string' ? payload.code : null,
+    );
   }
 
   return payload;

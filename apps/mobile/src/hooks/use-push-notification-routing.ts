@@ -22,6 +22,7 @@ import {
   parentMessageThreadRoute,
 } from '@/lib/parent/parent-nav';
 import {
+  schoolAdminBulletinRoute,
   schoolAdminCommitteesRoute,
   schoolAdminCommitteeWorkspaceRoute,
   schoolAdminMessageThreadRoute,
@@ -79,6 +80,15 @@ function bulletinRoute(data: BulletinPushNotificationData): Href | null {
 
   if (data.portal === 'teacher') {
     return teacherBulletinDetailRoute(data.organizationSlug, data.postId);
+  }
+
+  if (data.portal === 'admin') {
+    // A new community post: land on its review. Anything else: the Pending list.
+    return (
+      data.intent === 'review'
+        ? schoolAdminBulletinRoute(data.organizationSlug, { tab: 'pending', postId: data.postId })
+        : schoolAdminBulletinRoute(data.organizationSlug, { tab: 'pending' })
+    ) as Href;
   }
 
   return null;

@@ -66,3 +66,38 @@ export type StagedBulletinFile = {
   mimeType: string | null;
   size: number | null;
 };
+
+/** When a community post was sent and reviewed (admin views). */
+export type BulletinSubmissionMeta = {
+  submittedAt: string;
+  reviewedAt?: string;
+  declineReason?: string;
+};
+
+export type AdminBulletinPost = BulletinPost & {
+  submission?: BulletinSubmissionMeta;
+};
+
+/** Community posts for review: waiting now, and reviewed in the last 30 days. */
+export type BulletinSubmissionsSnapshot = {
+  pending: AdminBulletinPost[];
+  recent: AdminBulletinPost[];
+};
+
+/** Who can send bulletin posts for review. */
+export type BulletinSubmissionSettings = {
+  familySubmissions: boolean;
+  staffSubmissions: boolean;
+};
+
+export type BulletinSubmissionSettingKey = keyof BulletinSubmissionSettings;
+
+/** Changes an admin makes while approving (only the fields that changed). */
+export type BulletinReviewEdits = Partial<{
+  title: string;
+  body: string;
+  audiences: BulletinAudience[];
+  programIds: string[];
+  publishedAt: string | null;
+  expiresAt: string | null;
+}>;
