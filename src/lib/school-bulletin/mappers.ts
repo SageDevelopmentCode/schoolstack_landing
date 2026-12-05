@@ -1,9 +1,40 @@
 import type {
+  AdminBulletinPost,
   BulletinAttachment,
   BulletinAudience,
+  BulletinAuthorKind,
   BulletinPost,
+  BulletinPostAuthor,
   BulletinPostStatus,
+  BulletinSubmissionMeta,
 } from "./types";
+
+/** One select for every bulletin post read (admin, home feeds, notifications). */
+export const BULLETIN_POST_SELECT = `
+  id,
+  organization_id,
+  title,
+  body,
+  status,
+  audiences,
+  program_ids,
+  published_at,
+  expires_at,
+  created_by,
+  created_at,
+  updated_at,
+  author_kind,
+  author_user_id,
+  author_guardian_id,
+  author_family_id,
+  author_staff_member_id,
+  author_display_name,
+  author_role_label,
+  submitted_at,
+  reviewed_at,
+  reviewed_by_user_id,
+  decline_reason
+`;
 
 export type BulletinPostRow = {
   id: string;
@@ -18,6 +49,18 @@ export type BulletinPostRow = {
   created_by: string | null;
   created_at: string;
   updated_at: string;
+  /** Optional so rows from older selects / fixtures still map (treated as admin). */
+  author_kind?: BulletinAuthorKind | null;
+  author_user_id?: string | null;
+  author_guardian_id?: string | null;
+  author_family_id?: string | null;
+  author_staff_member_id?: string | null;
+  author_display_name?: string | null;
+  author_role_label?: string | null;
+  submitted_at?: string | null;
+  reviewed_at?: string | null;
+  reviewed_by_user_id?: string | null;
+  decline_reason?: string | null;
 };
 
 export type BulletinAttachmentRow = {
@@ -82,8 +125,48 @@ export function mapBulletinPostRow(
     publishedAt: row.published_at ?? undefined,
     expiresAt: row.expires_at ?? undefined,
     createdBy: row.created_by ? String(row.created_by) : undefined,
+    author: mapBulletinPostAuthor(row),
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
     attachments,
   };
+}
+
+export function isCommunityBulletinRow(
+  row: Pick<BulletinPostRow, "author_kind">,
+): boolean {
+  return row.author_kind === "family" || row.author_kind === "staff";
+}
+
+/** Public byline only: ids (user, guardian, family, staff) never leave the server. */
+export function mapBulletinPostAuthor(
+  row: Pick<BulletinPostRow, "author_kind" | "author_display_name" | "author_role_label">,
+): BulletinPostAuthor | undefined {
+  if (row.author_kind !== "family" && row.author_kind !== "staff") return undefined;
+  const name = row.author_display_name?.trim();
+  if (!name) return undefined;
+  const roleLabel =
+    row.author_role_label?.trim() || (row.author_kind === "family" ? "Parent" : "Staff");
+  return { kind: row.author_kind, name, roleLabel };
+}
+
+export function mapBulletinSubmissionMeta(
+  row: Pick<BulletinPostRow, "author_kind" | "submitted_at" | "reviewed_at" | "decline_reason" | "created_at">,
+): BulletinSubmissionMeta | undefined {
+  if (!isCommunityBulletinRow(row)) return undefined;
+  return {
+    submittedAt: String(row.submitted_at ?? row.created_at),
+    reviewedAt: row.reviewed_at ?? undefined,
+    declineReason: row.decline_reason?.trim() || undefined,
+  };
+}
+
+export function mapAdminBulletinPostRow(
+  row: BulletinPostRow,
+  attachments: BulletinAttachment[] = [],
+  programNames: string[] = [],
+): AdminBulletinPost {
+  const post = mapBulletinPostRow(row, attachments, programNames);
+  const submission = mapBulletinSubmissionMeta(row);
+  return submission ? { ...post, submission } : post;
 }

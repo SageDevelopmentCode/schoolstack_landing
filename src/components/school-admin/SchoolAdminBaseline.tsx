@@ -125,6 +125,11 @@ const NAV_COUNT_TOAST_COPY: Record<
     many: (n) => `${n} new committee join requests.`,
     description: (total) => `${total} waiting for you in Committees.`,
   },
+  bulletinPending: {
+    one: "New bulletin post to review.",
+    many: (n) => `${n} new bulletin posts to review.`,
+    description: (total) => `${total} waiting for approval in Bulletin.`,
+  },
 };
 
 /** Where each "needs you" count lives in this school's nav (null when hidden or locked). */
@@ -137,12 +142,17 @@ function findAdminNavCountTargets(
     staffHoursPending: null,
     applicationsToReview: null,
     committeeJoinRequests: null,
+    bulletinPending: null,
   };
   for (const item of navGroups.flatMap((group) => group.items)) {
     if (!item.children?.length) {
       if (item.key === "committees" && !isAdminNavItemLocked(item, lockedMode)) {
         const href = schoolAdminPath(slug, "committees");
         targets.committeeJoinRequests ??= { href, reviewHref: href };
+      }
+      if (item.key === "bulletin" && !isAdminNavItemLocked(item, lockedMode)) {
+        const href = schoolAdminPath(slug, "bulletin");
+        targets.bulletinPending ??= { href, reviewHref: `${href}?view=pending` };
       }
       continue;
     }
@@ -264,7 +274,7 @@ function SchoolAdminBaselineInner({
     },
   );
 
-  /* "Needs you" badges: Staff hours requests, applications, committee join requests. */
+  /* "Needs you" badges: Staff hours requests, applications, committee join requests, bulletin posts to review. */
   const lockedMode = plan === "free";
   const navTargets = useMemo(
     () => findAdminNavCountTargets(slug, navGroups, lockedMode),
@@ -275,6 +285,7 @@ function SchoolAdminBaselineInner({
       staffHoursPending: !previewMode && navTargets.staffHoursPending != null,
       applicationsToReview: !previewMode && navTargets.applicationsToReview != null,
       committeeJoinRequests: !previewMode && navTargets.committeeJoinRequests != null,
+      bulletinPending: !previewMode && navTargets.bulletinPending != null,
     }),
     [navTargets, previewMode],
   );

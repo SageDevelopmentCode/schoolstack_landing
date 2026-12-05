@@ -74,6 +74,8 @@ export default function ParentBillingPageShell({
         initialData={staticPreview ? initialPreviewData : (billingData ?? undefined)}
         billingDeferred={staticPreview ? false : !billingHydrated}
         pageMeta={staticPreview ? (initialPreviewMeta ?? null) : pageMeta}
+        // Fixture previews sit inside another page; switching tabs must not rewrite its URL.
+        syncTabToUrl={!staticPreview}
       />
       {children}
     </ParentBillingPageContext.Provider>

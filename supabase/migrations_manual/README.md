@@ -27,5 +27,7 @@ Files here are **not** applied by `supabase db reset`. Run them manually in the 
 | `remove_ritchie_olson_from_rooted_meadows_demo_2026_07_23.sql` | Removes Ritchie + Olson demo duplicates and links parents to `rooted-meadows` production |
 | `remove_zach_fredrickson_arrow_calvert_2026_07_27.sql` | Removes Zach Fredrickson Parent 2 fields from Arrow Calvert application; updates Hayley marital status to divorced; keeps Zach portal membership disabled |
 | `outreach_touch_mail_channel_2026_11_22.sql` | Adds `mail` to `crm_outreach_touches.channel` so /admin/research can log a handwritten founder letter as mailed (same as migration `20261175`) |
+| `bulletin_community_submissions_2026_12_05.sql` | Adds `pending`/`declined` bulletin statuses, author snapshot + review columns so families and staff can submit bulletin posts for admin approval (same as migration `20261181`). Apply before deploying the community-posts code |
+| `expand_push_bulletin_submission_kinds_2026_12_05.sql` | Adds `bulletin.submission_admin` + `bulletin.submission_reviewed` push kinds (same as migration `20261182`) |
 
 Client-specific seeds live in [`migrations/rooted-meadows/`](../migrations/rooted-meadows/).

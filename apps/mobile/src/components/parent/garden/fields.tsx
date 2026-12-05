@@ -424,6 +424,120 @@ export function GDateField({
 }
 
 /* ------------------------------------------------------------------ */
+/* Date + time field                                                   */
+/* ------------------------------------------------------------------ */
+
+/** `YYYY-MM-DDTHH:mm` (local) ↔ Date, the value format of `StoryDateTimeField`. */
+function localDateTimeToDate(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value.trim());
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function dateToLocalDateTime(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/**
+ * Date and time in one field (value `YYYY-MM-DDTHH:mm`, local). Same picker
+ * behaviour as `StoryDateTimeField` (iOS spinner inline, Android dialog), Garden
+ * styled, with helper / inline error. `fallbackDate` seeds the picker when empty.
+ */
+export function GDateTimeField({
+  label,
+  value,
+  onChange,
+  placeholder = 'Select date and time',
+  disabled = false,
+  helper,
+  error,
+  minimumDate,
+  fallbackDate,
+  testID,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  helper?: string;
+  error?: string | null;
+  minimumDate?: Date;
+  fallbackDate?: Date | null;
+  testID?: string;
+}) {
+  const accent = useGardenAccent();
+  const [iosOpen, setIosOpen] = useState(false);
+  const [androidOpen, setAndroidOpen] = useState(false);
+  const parsed = localDateTimeToDate(value);
+  const pickerDate = useMemo(
+    () => localDateTimeToDate(value) ?? fallbackDate ?? minimumDate ?? new Date(),
+    [fallbackDate, minimumDate, value],
+  );
+  const display = parsed
+    ? parsed.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })
+    : placeholder;
+
+  const onPickerChange = (event: DateTimePickerEvent, selected?: Date) => {
+    if (Platform.OS === 'android') {
+      setAndroidOpen(false);
+      if (event.type === 'dismissed') return;
+    }
+    if (selected) onChange(dateToLocalDateTime(selected));
+  };
+
+  return (
+    <View style={styles.field}>
+      <FieldLabel label={label} />
+      <GPressable
+        testID={testID}
+        accessibilityLabel={`${label}, ${display}`}
+        accessibilityHint="Opens date and time picker"
+        accessibilityState={{ disabled, expanded: iosOpen }}
+        disabled={disabled}
+        haptic="select"
+        pressedScale={0.99}
+        onPress={() => (Platform.OS === 'android' ? setAndroidOpen(true) : setIosOpen((open) => !open))}
+        style={[
+          styles.input,
+          styles.dateInput,
+          {
+            borderColor: error ? '#C2714F' : iosOpen ? accent.clay : Garden.ink15,
+            borderWidth: iosOpen || error ? 2 : 1.5,
+          },
+          disabled && styles.inputDisabled,
+        ]}>
+        <Ionicons name="time-outline" size={17} color={accent.clayDeep} />
+        <Text style={[styles.dateText, !parsed && styles.placeholder]} numberOfLines={1}>
+          {display}
+        </Text>
+      </GPressable>
+      {Platform.OS === 'ios' && iosOpen && !disabled ? (
+        <DateTimePicker
+          value={pickerDate}
+          mode="datetime"
+          display="spinner"
+          minimumDate={minimumDate}
+          onChange={onPickerChange}
+        />
+      ) : null}
+      {Platform.OS === 'android' && androidOpen && !disabled ? (
+        <DateTimePicker
+          value={pickerDate}
+          mode="datetime"
+          display="default"
+          minimumDate={minimumDate}
+          onChange={onPickerChange}
+        />
+      ) : null}
+      <FieldFoot helper={helper} error={error} />
+    </View>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Time field                                                          */
 /* ------------------------------------------------------------------ */
 

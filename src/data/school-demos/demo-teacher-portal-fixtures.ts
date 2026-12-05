@@ -1,3 +1,4 @@
+import { buildDemoTeacherCommunityBulletinPost } from "@/data/school-demos/demo-communication-fixtures";
 import type { MessagesInboxData, PortalMessage } from "@/lib/messages/types";
 import type { StaffClassroomOption } from "@/lib/school-admin/classrooms";
 import type {
@@ -1079,7 +1080,8 @@ export function buildDemoTeacherDashboardSummary(
     upcomingEvents: events,
     messagesUnreadCount: 3,
     bulletinEnabled: true,
-    bulletinPosts: buildDemoBulletinPosts(),
+    bulletinPosts: [buildDemoTeacherCommunityBulletinPost(), ...buildDemoBulletinPosts()],
+    bulletinSubmissions: { enabled: true },
     staffClassrooms: DEMO_CLASSROOMS,
     staffMemberId: DEMO_TEACHER_STAFF_ID,
     attendanceToday: {

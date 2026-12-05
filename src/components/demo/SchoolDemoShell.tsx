@@ -1,8 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import GardenRoot from "@/components/garden/GardenRoot";
@@ -384,18 +382,8 @@ function SchoolDemoShellInner({
             onDiscoveryCallClick={handleDiscoveryCallClick}
           />
         )}
-        {/* Back to their snapshot (phones; the side panel has it on desktop). */}
-        {snapshotHref ? (
-          <Link
-            href={snapshotHref}
-            className="absolute bottom-8 left-5 z-10 inline-flex h-9 items-center gap-1 rounded-full border-2 border-[var(--sf-ink)] bg-white px-3 font-[family-name:var(--font-sf-body)] text-[12px] font-extrabold text-[var(--sf-ink)] shadow-[0_2px_0_0_var(--sf-ink)] transition active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/30 sm:bottom-10 sm:left-8 lg:hidden"
-            data-testid="demo-snapshot-link-mobile"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden />
-            Snapshot
-          </Link>
-        ) : null}
-        {stepGuide ? (
+        {/* Only steps with something to try get the lightbulb. */}
+        {stepGuide?.tryThis ? (
           <DemoStepGuide
             key={`guide-${steps[activeStep].id}`}
             guide={stepGuide}

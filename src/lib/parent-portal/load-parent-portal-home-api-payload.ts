@@ -9,6 +9,7 @@ import type { OrganizationFeatures } from "@/lib/organization-settings/types";
 import type { OrganizationBranding } from "@/lib/organization-settings/types";
 import type { ParentQuickAction } from "@/lib/organization-settings/parent-home";
 import type { OrganizationEvent } from "@/lib/school-events/types";
+import { bulletinSubmissionsEnabledInFeatures } from "@/lib/school-bulletin/bulletin-audience";
 import type { BulletinPost } from "@/lib/school-bulletin/types";
 import type { FamilyUserProfile } from "@/lib/admissions/parent-portal-access";
 import { loadHomeBulletinPosts } from "@/lib/school-bulletin/posts-home";
@@ -79,6 +80,8 @@ export type ParentPortalHomeApiPayload = {
   schoolGalleryEnabled: boolean;
   parentNewslettersEnabled: boolean;
   bulletinPosts: BulletinPost[];
+  /** Whether this family can send bulletin posts for admin review ("Write a post"). */
+  bulletinSubmissions: { enabled: boolean };
   fridayBranchHome: ParentFridayBranchPageBundle | null;
   fridayBranchParentPortalPaused: boolean;
   programId?: string;
@@ -412,6 +415,9 @@ export async function loadParentPortalHomeApiPayload(input: {
       schoolGalleryEnabled,
       parentNewslettersEnabled,
       bulletinPosts,
+      bulletinSubmissions: {
+        enabled: bulletinSubmissionsEnabledInFeatures(org.features, "family"),
+      },
       fridayBranchHome: contentData?.fridayBranchHome ?? null,
       fridayBranchParentPortalPaused: org.fridayBranchSettings.parent_portal_paused,
       featureAnnouncements,
@@ -505,6 +511,9 @@ export async function loadParentPortalHomeApiPayload(input: {
     schoolGalleryEnabled,
     parentNewslettersEnabled: isParentFeatureEnabled(features, "newsletters"),
     bulletinPosts,
+    bulletinSubmissions: {
+      enabled: bulletinSubmissionsEnabledInFeatures(org.features, "family"),
+    },
     fridayBranchHome: contentData?.fridayBranchHome ?? null,
     fridayBranchParentPortalPaused: org.fridayBranchSettings.parent_portal_paused,
     programId,

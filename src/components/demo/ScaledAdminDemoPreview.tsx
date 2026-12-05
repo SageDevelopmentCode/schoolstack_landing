@@ -206,6 +206,8 @@ export default function ScaledAdminDemoPreview({
             autoSendEnrollmentLink={autoSendEnrollmentLink}
             autoSendEnrollmentLinkDelayMs={autoSendEnrollmentLinkDelayMs}
             scrollable
+            // Step 3 is theirs to click through; step 4 plays the accept script.
+            interactive={!autoSendEnrollmentLink}
           />
         ) : null}
         {loadedDemo?.kind === "shared" && !useGardenAdmissions && SharedAdmin ? (

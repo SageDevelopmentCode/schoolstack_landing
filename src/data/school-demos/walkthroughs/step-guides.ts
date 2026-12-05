@@ -38,7 +38,8 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
   }),
   "parent-pays-tuition": () => ({
     what: "Parents see what’s due and pay, or turn on autopay.",
-    tryThis: "Switch between children at the top.",
+    // The walkthrough family has one child, so point at the schedule, not child tabs.
+    tryThis: "Tap “View full schedule” to see every payment.",
   }),
   "teacher-attendance": () => ({
     what: "Teachers mark attendance from the class roster.",

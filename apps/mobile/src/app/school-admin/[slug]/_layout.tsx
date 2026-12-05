@@ -47,7 +47,7 @@ import { useMobileFeatureVisitTracking } from '@/hooks/use-mobile-feature-visit-
 
 /** Routes on the Garden kit: the shell paints cream behind the status bar. */
 const GARDEN_SURFACE_PATH =
-  /\/(dashboard|admissions|students|messages|more\/(staff|classrooms|staff-hours|schedule|transactions|photos|attendance|committees))(\/|$)/;
+  /\/(dashboard|admissions|students|messages|more\/(staff|classrooms|staff-hours|schedule|transactions|photos|attendance|committees|bulletin))(\/|$)/;
 
 function getActiveTab(pathname: string): SchoolAdminTab | null {
   if (/\/submissions\/[^/]+$/.test(pathname)) return null;

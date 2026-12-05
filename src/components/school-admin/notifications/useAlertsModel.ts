@@ -28,6 +28,7 @@ export const NOTIFICATION_CHANNELS = [
   "committees",
   "program_signups",
   "staff_hours",
+  "bulletin_submissions",
 ] as const satisfies readonly NotificationChannel[];
 
 export const CHANNEL_COPY: Record<
@@ -64,6 +65,12 @@ export const CHANNEL_COPY: Record<
     description: "Weekly summary every Sunday morning when staff logged time that week.",
     toggleLabel: "Email admins the weekly staff hours summary",
   },
+  bulletin_submissions: {
+    title: "Bulletin posts to review",
+    description:
+      "Email and app notification when a family or staff member sends a bulletin post for approval.",
+    toggleLabel: "Notify admins when bulletin posts are sent for review",
+  },
 };
 
 export function emptyRecipients(): OrganizationNotificationRecipients {
@@ -80,6 +87,7 @@ export function emptyRecipients(): OrganizationNotificationRecipients {
     committees: { ...empty },
     program_signups: { ...empty },
     staff_hours: { ...empty },
+    bulletin_submissions: { ...empty },
   };
 }
 

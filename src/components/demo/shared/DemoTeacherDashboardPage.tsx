@@ -11,6 +11,7 @@ import {
   DEMO_TEACHER_USER_PROFILE,
   resolveDemoSchoolName,
 } from "@/data/school-demos/demo-portal-shared";
+import { buildDemoTeacherMyBulletinPosts } from "@/data/school-demos/demo-communication-fixtures";
 import { buildDemoTeacherDashboardSummary } from "@/data/school-demos/demo-teacher-portal-fixtures";
 
 export default function DemoTeacherDashboardPage() {
@@ -20,6 +21,7 @@ export default function DemoTeacherDashboardPage() {
     () => buildDemoTeacherDashboardSummary(schoolName),
     [schoolName],
   );
+  const myBulletinPosts = useMemo(() => buildDemoTeacherMyBulletinPosts(), []);
 
   return (
     <DemoSchoolTeacherStoryProvider className="flex min-h-0 flex-1 flex-col">
@@ -36,6 +38,7 @@ export default function DemoTeacherDashboardPage() {
           initialSummary={summary}
           previewMode
           teacherBasePath="#"
+          bulletinInitialMine={myBulletinPosts}
         />
       </div>
     </DemoSchoolTeacherStoryProvider>

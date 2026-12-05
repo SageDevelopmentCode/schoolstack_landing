@@ -58,6 +58,7 @@ type EditionContentJson = {
   layout?: NewsletterEdition["layout"];
   sections?: NewsletterEdition["sections"];
   storyBlocks?: NewsletterEdition["storyBlocks"];
+  sectionOrder?: NewsletterEdition["sectionOrder"];
   teacherUpdates?: NewsletterEdition["teacherUpdates"];
   events?: NewsletterEdition["events"];
   reminders?: NewsletterEdition["reminders"];
@@ -104,6 +105,7 @@ function contentFromEdition(edition: NewsletterEdition): EditionContentJson {
     layout: edition.layout === "storybook" ? edition.layout : "storybook",
     sections: edition.sections,
     storyBlocks: edition.storyBlocks,
+    sectionOrder: edition.sectionOrder,
     teacherUpdates: edition.teacherUpdates,
     events: edition.events,
     reminders: edition.reminders,
@@ -345,6 +347,7 @@ async function rowToEdition(admin: SupabaseClient, row: EditionRow): Promise<New
     publishedAt: row.published_at ?? undefined,
     sections: { ...DEFAULT_NEWSLETTER_SECTIONS, ...content.sections },
     storyBlocks: content.storyBlocks ?? [],
+    sectionOrder: content.sectionOrder,
     teacherUpdates: content.teacherUpdates ?? {},
     events: content.events ?? [],
     reminders: content.reminders ?? [],
@@ -433,6 +436,7 @@ export async function createNewsletterEdition(
         title: input.title ?? (sourceRow as EditionRow).title,
         sections: { ...DEFAULT_NEWSLETTER_SECTIONS, ...sourceContent.sections },
         storyBlocks: sourceContent.storyBlocks ?? draft.storyBlocks,
+        sectionOrder: sourceContent.sectionOrder ?? draft.sectionOrder,
         teacherUpdates: sourceContent.teacherUpdates ?? {},
         events: sourceContent.events ?? [],
         reminders: sourceContent.reminders ?? [],
@@ -800,6 +804,7 @@ function snapshotFromEditionRow(row: EditionRow): NewsletterEditionSnapshot {
       layout: content.layout,
       sections: content.sections,
       storyBlocks: content.storyBlocks,
+      sectionOrder: content.sectionOrder,
       teacherUpdates: content.teacherUpdates,
       events: content.events,
       reminders: content.reminders,

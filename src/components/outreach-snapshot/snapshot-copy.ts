@@ -5,7 +5,6 @@ export const SNAPSHOT_COPY = {
   title: (schoolName: string) => schoolName,
   intro: (schoolName: string) =>
     `A close look at what a family runs into on ${schoolName}'s website today, from finding tuition to staying in the loop, and what we'd do about each one.`,
-  preparedBy: "Prepared by Julius at Sage Field",
 
   previewKicker: "Already set up for you",
   previewCaption: (schoolName: string) => `${schoolName}, running in MudKitchen`,
@@ -14,9 +13,10 @@ export const SNAPSHOT_COPY = {
   strengthsKicker: "What families will love",
   strengthsTitle: "What you're already doing well",
 
-  quickWinsKicker: "At a glance",
-  quickWinsTitle: (n: number) => (n === 1 ? "The quick win" : `${n} quick wins`),
-  quickWinsAll: (n: number) => `See all ${n}`,
+  noticedKicker: "What we noticed",
+  noticedTitle: (n: number) =>
+    n === 1 ? "One thing we'd make easier for families" : `${n} things we'd make easier for families`,
+  sendSubject: (schoolName: string) => `${schoolName} in MudKitchen`,
 
   todayLabel: "What a family sees today",
   impactLabel: "Why it matters",
@@ -63,7 +63,7 @@ export const SNAPSHOT_COPY = {
   stickyDemo: "Open your demo",
   stickyText: "Text Julius",
   footnote:
-    "Everything above came from public pages on your site, read on the dates shown. If anything has changed, just tell me. \"In your demo\" means you can click through it today; \"We can set this up for you\" means it's part of what we'd set up or build with you.",
+    "Everything above came from public pages on your site, read on the dates shown. If anything has changed, just tell me. \"In your MudKitchen demo\" means you can click through it today; \"How MudKitchen helps\" is what we'd set up or build with you.",
 } as const;
 
 /** Founder photos for the proof panel (also used on /about). */

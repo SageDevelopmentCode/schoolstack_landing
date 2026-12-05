@@ -36,6 +36,8 @@ export const TEACHER_NOTIFICATION_ACTIONS = [
   ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_CREATED,
   ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_UPDATED,
   ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_DELETED,
+  ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED,
+  ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED,
 ] as const;
 
 export const SYNTHETIC_BULLETIN_ACTION = "bulletin.post_published";
@@ -114,6 +116,8 @@ const NOTIFICATION_TITLE_BY_ACTION: Partial<Record<string, string>> = {
   [ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_DELETED]: "Student health update",
   [SYNTHETIC_BULLETIN_ACTION]: "New announcement",
   [SYNTHETIC_EVENT_ACTION]: "New calendar event",
+  [ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED]: "Your bulletin post was approved",
+  [ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED]: "Your bulletin post wasn't approved",
 };
 
 function metadataString(
@@ -265,6 +269,12 @@ export function getTeacherActivityNotificationCategory(
     return "health";
   }
   if (action === SYNTHETIC_BULLETIN_ACTION) return "announcements";
+  if (
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED ||
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED
+  ) {
+    return "announcements";
+  }
   if (action === SYNTHETIC_EVENT_ACTION) return "events";
   return "other";
 }
@@ -281,9 +291,18 @@ function formatTeacherNotificationDetail(
     signupTitle?: string | null;
     formTitle?: string | null;
     familyName?: string | null;
+    bulletinTitle?: string | null;
   },
 ): string {
   switch (action) {
+    case ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED:
+      return context?.bulletinTitle
+        ? `"${context.bulletinTitle}" is on the bulletin`
+        : "Your post is on the bulletin";
+    case ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED:
+      return context?.bulletinTitle
+        ? `"${context.bulletinTitle}" won't be shared on the bulletin`
+        : "Your post won't be shared on the bulletin";
     case ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_RESPONSE_SUBMITTED:
       return context?.signupTitle
         ? `Response for "${context.signupTitle}"`
@@ -378,6 +397,16 @@ function resolveTeacherNotificationLink(
     };
   }
 
+  if (
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED ||
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED
+  ) {
+    return {
+      href: `${teacherBase}/dashboard?bulletin=mine`,
+      ctaLabel: "See your posts",
+    };
+  }
+
   if (action === SYNTHETIC_EVENT_ACTION) {
     const organizationEventId =
       options?.eventId ??
@@ -422,6 +451,7 @@ function mapActivityEventToTeacherNotification(
       studentName,
       formTitle,
       familyName,
+      bulletinTitle: metadataString(event.metadata, "title"),
     }),
     createdAt: event.created_at,
     href: link.href,
@@ -478,6 +508,14 @@ export function isTeacherActivityEventVisible(
 
     const studentId = metadataString(event.metadata, "studentId");
     return Boolean(studentId && context.enrolledStudentIds.has(studentId));
+  }
+
+  if (
+    event.action === ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED ||
+    event.action === ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED
+  ) {
+    // Only the staff member who wrote the post.
+    return metadataString(event.metadata, "staffMemberId") === context.staffMemberId;
   }
 
   return false;

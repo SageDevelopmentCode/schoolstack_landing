@@ -94,12 +94,12 @@ export const SNAPSHOT_AREA_LABEL: Record<SnapshotArea, string> = {
   website: "The website itself",
 };
 
-/** "In your demo" (shown in their demo) or "We can set this up for you" (in MudKitchen, or we'd build it). */
+/** "In your MudKitchen demo" (shown in their demo) or "How MudKitchen helps" (in MudKitchen, or we'd build it). */
 export type SnapshotFixLabel = "in_demo" | "set_up";
 
 export const SNAPSHOT_FIX_LABEL: Record<SnapshotFixLabel, string> = {
-  in_demo: "In your demo",
-  set_up: "We can set this up for you",
+  in_demo: "In your MudKitchen demo",
+  set_up: "How MudKitchen helps",
 };
 
 /** One sourced gap on the school's current site, and what MudKitchen would do about it. */

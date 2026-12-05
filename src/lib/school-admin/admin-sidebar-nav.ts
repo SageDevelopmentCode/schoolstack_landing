@@ -27,6 +27,8 @@ export type AdminSidebarCounts = {
   applicationsToReview: number;
   /** Committee join requests waiting for approve / decline. */
   committeeJoinRequests: number;
+  /** Community bulletin posts waiting for approve / decline. Optional for older callers. */
+  bulletinPending?: number;
 };
 
 export type AdminNavCountBadge = {
@@ -148,6 +150,10 @@ function committeesBadge(count: number): AdminNavCountBadge | null {
   return countBadge(count, `${plural(count, "join request")} waiting`);
 }
 
+function bulletinBadge(count: number | undefined): AdminNavCountBadge | null {
+  return countBadge(count ?? 0, `${plural(count ?? 0, "bulletin post")} to review`);
+}
+
 function messagesBadge(count: number): AdminNavCountBadge | null {
   if (count <= 0) return null;
   return { count, label: `${plural(count, "unread message")}` };
@@ -175,6 +181,9 @@ export function adminNavChildBadge(
     return applicationsBadge(counts.applicationsToReview);
   }
   if (isCommitteesNavChild(child)) return committeesBadge(counts.committeeJoinRequests);
+  if (child.routeFeature === "bulletin" || (!child.routeFeature && child.key === "bulletin")) {
+    return bulletinBadge(counts.bulletinPending);
+  }
   return null;
 }
 
@@ -188,6 +197,7 @@ export function adminNavLeafItemBadge(
   if (isAdminNavItemLocked(item, lockedMode)) return null;
   if (item.key === "messages") return messagesBadge(counts.messagesUnread);
   if (item.key === "committees") return committeesBadge(counts.committeeJoinRequests);
+  if (item.key === "bulletin") return bulletinBadge(counts.bulletinPending);
   return null;
 }
 

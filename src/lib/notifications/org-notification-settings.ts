@@ -15,7 +15,8 @@ export type NotificationChannel =
   | "visits"
   | "committees"
   | "program_signups"
-  | "staff_hours";
+  | "staff_hours"
+  | "bulletin_submissions";
 
 export type NotificationChannelSettings = {
   enabled: boolean;
@@ -61,6 +62,8 @@ export type OrganizationNotificationSettings = {
   committees: NotificationChannelSettings;
   program_signups: NotificationChannelSettings;
   staff_hours: NotificationChannelSettings;
+  /** Families or staff sent a bulletin post for review. */
+  bulletin_submissions: NotificationChannelSettings;
   parent_reminders: ParentReminderSettings;
   scheduled_visit_reminders: ScheduledVisitReminderState;
   staff_hours_reminders: StaffHoursReminderState;
@@ -121,6 +124,11 @@ export function getDefaultNotificationSettings(): OrganizationNotificationSettin
       additional_emails: [],
     },
     staff_hours: {
+      enabled: true,
+      include_org_admins: true,
+      additional_emails: [],
+    },
+    bulletin_submissions: {
       enabled: true,
       include_org_admins: true,
       additional_emails: [],
@@ -340,6 +348,10 @@ export function parseOrganizationNotificationSettings(
     stored.staff_hours && typeof stored.staff_hours === "object"
       ? (stored.staff_hours as Record<string, unknown>)
       : undefined;
+  const bulletinSubmissionsRaw =
+    stored.bulletin_submissions && typeof stored.bulletin_submissions === "object"
+      ? (stored.bulletin_submissions as Record<string, unknown>)
+      : undefined;
   const parentRemindersRaw =
     stored.parent_reminders && typeof stored.parent_reminders === "object"
       ? (stored.parent_reminders as Record<string, unknown>)
@@ -352,6 +364,10 @@ export function parseOrganizationNotificationSettings(
     committees: parseChannelSettings(committeesRaw, defaults.committees),
     program_signups: parseChannelSettings(programSignupsRaw, defaults.program_signups),
     staff_hours: parseChannelSettings(staffHoursRaw, defaults.staff_hours),
+    bulletin_submissions: parseChannelSettings(
+      bulletinSubmissionsRaw,
+      defaults.bulletin_submissions,
+    ),
     parent_reminders: parseParentReminderSettings(
       parentRemindersRaw,
       defaults.parent_reminders,
@@ -434,7 +450,11 @@ export function validateOrganizationNotificationSettings(
     validateChannelEmails(settings.visits.additional_emails, "visit") ??
     validateChannelEmails(settings.committees.additional_emails, "committee") ??
     validateChannelEmails(settings.program_signups.additional_emails, "program sign-up") ??
-    validateChannelEmails(settings.staff_hours.additional_emails, "staff hours")
+    validateChannelEmails(settings.staff_hours.additional_emails, "staff hours") ??
+    validateChannelEmails(
+      settings.bulletin_submissions.additional_emails,
+      "bulletin submission",
+    )
   );
 }
 
@@ -483,6 +503,10 @@ export function buildOrganizationNotificationRecipients(
       orgAdminEmails,
     ),
     staff_hours: computeNotificationRecipients(settings.staff_hours, orgAdminEmails),
+    bulletin_submissions: computeNotificationRecipients(
+      settings.bulletin_submissions,
+      orgAdminEmails,
+    ),
   };
 }
 
@@ -785,4 +809,11 @@ export async function resolveStaffHoursNotificationEmails(
   organizationId: string,
 ): Promise<string[]> {
   return resolveChannelNotificationEmails(admin, organizationId, "staff_hours");
+}
+
+export async function resolveBulletinSubmissionNotificationEmails(
+  admin: SupabaseClient,
+  organizationId: string,
+): Promise<string[]> {
+  return resolveChannelNotificationEmails(admin, organizationId, "bulletin_submissions");
 }

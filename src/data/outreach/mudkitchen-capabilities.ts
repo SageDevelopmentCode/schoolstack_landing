@@ -3,7 +3,7 @@
  *
  * - `shipped`: in the product today (evidence paths in the comments).
  * - `custom`: work we'd build or set up for a school (CUSTOM_COPY in src/components/home/home-copy.ts).
- *   Snapshots label these "We can set this up for you", and the plan must list them in
+ *   Snapshots label these "How MudKitchen helps", and the plan must list them in
  *   `checkBeforeSending` so Julius confirms we'll build it before the email goes out.
  *
  * Inventory taken 2026-11-22. Update it when a module ships or is retired.

@@ -28,11 +28,16 @@ import {
   buildNewsletterArticleHtml,
   type NewsletterRegion,
 } from "@/lib/school-admin/newsletter/newsletter-render";
+import {
+  moveVisibleSection,
+  reorderVisibleSections,
+} from "@/lib/school-admin/newsletter/newsletter-section-order";
 import { templateFromEdition } from "@/lib/school-admin/newsletter/newsletter-template";
 import {
   createNewsletterId,
   type NewsletterEdition,
   type NewsletterSchoolTemplate,
+  type NewsletterSectionKey,
   type NewsletterStoryBlock,
   type NewsletterWorkspaceState,
 } from "@/lib/school-admin/newsletter/newsletter-types";
@@ -254,6 +259,7 @@ export function useNewsletterEditorModel(props: NewsletterEditorModelProps) {
                   return { ...block, value: existing?.value ?? "" };
                 }),
                 sections: { ...template.sections },
+                sectionOrder: template.sectionOrder ?? e.sectionOrder,
               }
             : e,
         ),
@@ -377,6 +383,37 @@ export function useNewsletterEditorModel(props: NewsletterEditorModelProps) {
   const outline = useMemo(
     () => newsletterOutline(activeEdition, workspace.template, staffMembers),
     [activeEdition, workspace.template, staffMembers],
+  );
+
+  /** Body sections shown in the outline (cover excluded), in reading order. */
+  const visibleSectionKeys = useMemo(
+    () => outline.filter((row) => row.region !== "cover").map((row) => row.region as NewsletterSectionKey),
+    [outline],
+  );
+
+  /** Drag in the outline: the visible sections in their new order. */
+  const reorderSections = useCallback(
+    (nextVisible: NewsletterSectionKey[]) => {
+      if (locked) return;
+      const edition = workspaceRef.current.editions.find((e) => e.id === editionId);
+      if (!edition) return;
+      updateActiveEdition({ ...edition, sectionOrder: reorderVisibleSections(edition, nextVisible) });
+    },
+    [editionId, locked, updateActiveEdition],
+  );
+
+  /** Keyboard move from the outline grip. Returns false at the top/bottom edge. */
+  const moveSection = useCallback(
+    (key: NewsletterSectionKey, direction: "up" | "down"): boolean => {
+      if (locked) return false;
+      const edition = workspaceRef.current.editions.find((e) => e.id === editionId);
+      if (!edition) return false;
+      const sectionOrder = moveVisibleSection(edition, visibleSectionKeys, key, direction);
+      if (!sectionOrder) return false;
+      updateActiveEdition({ ...edition, sectionOrder });
+      return true;
+    },
+    [editionId, locked, updateActiveEdition, visibleSectionKeys],
   );
 
   // If the focused story block was hidden or removed, fall back to the cover.
@@ -506,6 +543,8 @@ export function useNewsletterEditorModel(props: NewsletterEditorModelProps) {
     focusReadinessItem,
     readiness,
     outline,
+    reorderSections,
+    moveSection,
     modal,
     setModal,
     galleryPickerOpen,

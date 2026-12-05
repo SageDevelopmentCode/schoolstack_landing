@@ -76,7 +76,12 @@ export function resolveSchoolAdminNativeRoute(slug: string, href: string): strin
 
   const bulletinBase = `/school/${slug}/admin/bulletin`;
   if (pathname === bulletinBase || pathname.startsWith(`${bulletinBase}/`)) {
-    return `/school-admin/${slug}/more/bulletin`;
+    // Activity "Review post" links carry `?view=pending&post=<id>`.
+    const view = query.get('view');
+    const postId = query.get('post');
+    if (postId) return schoolAdminBulletinRoute(slug, { tab: 'pending', postId });
+    if (view === 'pending' || view === 'settings') return schoolAdminBulletinRoute(slug, { tab: view });
+    return schoolAdminBulletinRoute(slug);
   }
 
   const photosBase = `/school/${slug}/admin/photos`;
@@ -154,6 +159,18 @@ export function resolveSchoolAdminNativeRoute(slug: string, href: string): strin
 
 export function schoolAdminCommitteesRoute(slug: string): string {
   return `/school-admin/${slug}/more/committees`;
+}
+
+/** More › Bulletin; `postId` opens that community post's review once loaded. */
+export function schoolAdminBulletinRoute(
+  slug: string,
+  options: { tab?: 'posts' | 'pending' | 'settings'; postId?: string } = {},
+): string {
+  const params = new URLSearchParams();
+  if (options.tab && options.tab !== 'posts') params.set('tab', options.tab);
+  if (options.postId) params.set('post', options.postId);
+  const query = params.toString();
+  return `/school-admin/${slug}/more/bulletin${query ? `?${query}` : ''}`;
 }
 
 export function schoolAdminFridayBranchRoute(slug: string): string {

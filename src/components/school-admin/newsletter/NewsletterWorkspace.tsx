@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, Reorder, motion, useDragControls, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   Check,
   Download,
+  GripVertical,
   History,
   ListChecks,
   Monitor,
@@ -15,6 +16,7 @@ import {
   Smartphone,
   Undo2,
 } from "lucide-react";
+import { useState, type KeyboardEvent } from "react";
 import { BuilderViewToggle } from "@/components/school-admin/admissions/builder-view-mode";
 import { FlowReadinessRail, FlowReadinessSummary, FlowStatusPill } from "@/components/school-admin/admissions/flows/FlowReadinessRail";
 import GardenFlowActions, { type FlowMenuItem } from "@/components/school-admin/admissions/flows/GardenFlowActions";
@@ -36,6 +38,7 @@ import { newsletterEditionDateRange } from "@/lib/school-admin/newsletter/newsle
 import { MAX_NEWSLETTER_PHOTOS } from "@/lib/school-admin/newsletter/newsletter-limits";
 import { newsletterRegionTitle, type NewsletterOutlineRow } from "@/lib/school-admin/newsletter/newsletter-readiness";
 import type { NewsletterRegion } from "@/lib/school-admin/newsletter/newsletter-render";
+import type { NewsletterSectionKey } from "@/lib/school-admin/newsletter/newsletter-types";
 import NewsletterEditorPageSkeleton from "./NewsletterEditorPageSkeleton";
 import NewsletterGalleryPickerSheet from "./NewsletterGalleryPickerSheet";
 import NewsletterModals from "./NewsletterModals";
@@ -232,7 +235,7 @@ function BuilderHeader({ model }: { model: NewsletterEditorModel }) {
     {
       key: "sections",
       label: "Edit sections",
-      hint: "Turn sections on or off and reorder them",
+      hint: "Turn sections on or off",
       icon: <Settings2 className="h-4 w-4" />,
       onSelect: () => model.setModal({ type: "sections" }),
       disabled: locked,
@@ -328,6 +331,11 @@ function Outline({ model }: { model: NewsletterEditorModel }) {
   const { outline, focus, locked, readiness } = model;
   const reviewActive = focus === "review";
   const select = (target: NewsletterBuilderFocus) => model.selectOutline(target);
+  const reduce = useReducedMotion() === true;
+  const [announcement, setAnnouncement] = useState("");
+  const coverRow = outline.find((row) => row.region === "cover");
+  const sectionRows = outline.filter((row) => row.region !== "cover");
+  const sectionKeys = sectionRows.map((row) => row.region as NewsletterSectionKey);
 
   return (
     <>
@@ -367,34 +375,56 @@ function Outline({ model }: { model: NewsletterEditorModel }) {
       >
         <GKicker className="px-2 pb-1 pt-1">In this edition</GKicker>
         <ol className="m-0 flex list-none flex-col gap-0.5 p-0">
-          {outline.map((row) => {
-            const active = focus === row.region;
-            return (
-              <li key={row.region}>
-                <button
-                  type="button"
-                  onClick={() => select(row.region)}
-                  aria-current={active ? "true" : undefined}
-                  className={`flex w-full items-center gap-2.5 rounded-[14px] px-2.5 py-2 text-left transition-colors ${
-                    active ? "bg-[var(--sf-accent-wash)] ring-[1.5px] ring-[var(--sf-clay)]/40" : "hover:bg-[var(--sf-accent-wash)]"
-                  } ${G_FOCUS} focus-visible:ring-inset`}
-                  data-flows-outline-row={active ? "active" : "idle"}
-                >
-                  <StatusDot status={row.status} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px] font-extrabold text-[var(--sf-ink)]">{row.label}</span>
-                    <span className="block truncate text-[12px] font-semibold text-[var(--sf-soft)]">
-                      {row.meta}
-                      <span className="sr-only">, {STATUS_TEXT[row.status]}</span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+          {coverRow ? (
+            <li>
+              <OutlineRowButton row={coverRow} active={focus === coverRow.region} onSelect={() => select(coverRow.region)} />
+            </li>
+          ) : null}
         </ol>
+        {locked ? (
+          <ol className="m-0 flex list-none flex-col gap-0.5 p-0">
+            {sectionRows.map((row) => (
+              <li key={row.region}>
+                <OutlineRowButton row={row} active={focus === row.region} onSelect={() => select(row.region)} />
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <Reorder.Group
+            as="ol"
+            axis="y"
+            values={sectionKeys}
+            onReorder={model.reorderSections}
+            className="m-0 flex list-none flex-col gap-0.5 p-0"
+            data-testid="newsletter-outline-sections"
+          >
+            {sectionRows.map((row, index) => (
+              <DraggableOutlineRow
+                key={row.region}
+                row={row}
+                active={focus === row.region}
+                reduce={reduce}
+                onSelect={() => select(row.region)}
+                onKeyboardMove={(direction) => {
+                  const key = row.region as NewsletterSectionKey;
+                  if (!model.moveSection(key, direction)) return;
+                  const position = direction === "up" ? index : index + 2;
+                  setAnnouncement(`${row.label} moved to position ${position} of ${sectionRows.length}.`);
+                }}
+              />
+            ))}
+          </Reorder.Group>
+        )}
+        <span className="sr-only" aria-live="polite">
+          {announcement}
+        </span>
         {!locked ? (
           <div className="mt-1 flex flex-col items-start gap-1 px-2.5">
+            {sectionRows.length > 1 ? (
+              <p className="m-0 pb-1 text-[12px] font-semibold text-[var(--sf-soft)]">
+                Drag <GripVertical className="inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> to change the order.
+              </p>
+            ) : null}
             <button type="button" className={`${gLinkSm} !text-[13px]`} onClick={model.addCustomSection}>
               <Plus className="h-4 w-4" aria-hidden />
               Add section
@@ -433,6 +463,101 @@ function Outline({ model }: { model: NewsletterEditorModel }) {
         </div>
       </aside>
     </>
+  );
+}
+
+function OutlineRowButton({
+  row,
+  active,
+  onSelect,
+  className = "",
+}: {
+  row: NewsletterOutlineRow;
+  active: boolean;
+  onSelect: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-current={active ? "true" : undefined}
+      className={`flex w-full items-center gap-2.5 rounded-[14px] px-2.5 py-2 text-left transition-colors ${
+        active ? "bg-[var(--sf-accent-wash)] ring-[1.5px] ring-[var(--sf-clay)]/40" : "hover:bg-[var(--sf-accent-wash)]"
+      } ${G_FOCUS} focus-visible:ring-inset ${className}`}
+      data-flows-outline-row={active ? "active" : "idle"}
+    >
+      <StatusDot status={row.status} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[14px] font-extrabold text-[var(--sf-ink)]">{row.label}</span>
+        <span className="block truncate text-[12px] font-semibold text-[var(--sf-soft)]">
+          {row.meta}
+          <span className="sr-only">, {STATUS_TEXT[row.status]}</span>
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/**
+ * A section row that can be dragged by its grip (pointer) or moved with the
+ * arrow keys while the grip has focus. Clicking the row still opens its editor.
+ */
+function DraggableOutlineRow({
+  row,
+  active,
+  reduce,
+  onSelect,
+  onKeyboardMove,
+}: {
+  row: NewsletterOutlineRow;
+  active: boolean;
+  reduce: boolean;
+  onSelect: () => void;
+  onKeyboardMove: (direction: "up" | "down") => void;
+}) {
+  const controls = useDragControls();
+  const [dragging, setDragging] = useState(false);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    onKeyboardMove(event.key === "ArrowUp" ? "up" : "down");
+  };
+
+  return (
+    <Reorder.Item
+      as="li"
+      value={row.region}
+      dragListener={false}
+      dragControls={controls}
+      layout="position"
+      transition={reduce ? { duration: 0 } : undefined}
+      onDragStart={() => setDragging(true)}
+      onDragEnd={() => setDragging(false)}
+      className={`group relative flex items-center rounded-[14px] ${
+        dragging ? "z-10 bg-[#fffdf8] shadow-[3px_3px_0_rgba(43,36,29,0.18)] ring-[1.5px] ring-[var(--sf-ink)]/20" : ""
+      }`}
+      data-newsletter-outline-section={row.region}
+    >
+      <OutlineRowButton row={row} active={active} onSelect={onSelect} className="pr-8" />
+      <button
+        type="button"
+        aria-label={`Reorder ${row.label}. Use the up and down arrow keys to move it.`}
+        title="Drag to reorder"
+        onPointerDown={(event) => {
+          event.preventDefault();
+          controls.start(event);
+        }}
+        onKeyDown={onKeyDown}
+        className={`absolute right-1 top-1/2 flex h-8 w-6 -translate-y-1/2 touch-none items-center justify-center rounded-[8px] text-[var(--sf-soft)] opacity-45 transition-opacity hover:bg-white hover:text-[var(--sf-ink)] hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100 ${
+          dragging ? "cursor-grabbing opacity-100" : "cursor-grab"
+        } ${G_FOCUS}`}
+        data-testid="newsletter-outline-drag-handle"
+      >
+        <GripVertical className="h-4 w-4" aria-hidden />
+      </button>
+    </Reorder.Item>
   );
 }
 

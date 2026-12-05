@@ -525,3 +525,24 @@ describe("isUnreadActivityNotificationEvent", () => {
     );
   });
 });
+
+describe("bulletin submission notifications", () => {
+  it("links a submitted post straight to its review", async () => {
+    const link = await resolveActivityNotificationLink(
+      {} as never,
+      "rooted-meadows",
+      {
+        id: "event-b1",
+        action: ACTIVITY_ACTIONS.BULLETIN_POST_SUBMITTED,
+        entity_type: "school_bulletin_post",
+        entity_id: "post-1",
+        summary: 'Sarah M. sent "Bake sale" for the bulletin',
+        metadata: { postId: "post-1", title: "Bake sale", authorName: "Sarah M." },
+        created_at: "2026-12-05T15:00:00.000Z",
+      },
+      null,
+    );
+    assert.equal(link.href, "/school/rooted-meadows/admin/bulletin?view=pending&post=post-1");
+    assert.equal(link.ctaLabel, "Review post");
+  });
+});
