@@ -1,8 +1,13 @@
 "use client";
 
-import { CalendarClock, Megaphone, PenLine, Plus } from "lucide-react";
+import { CalendarClock, Inbox, Megaphone, PenLine, Plus, Settings2 } from "lucide-react";
 import BulletinPostEditorSheet from "@/components/school-admin/bulletin/BulletinPostEditorSheet";
 import BulletinPostList from "@/components/school-admin/bulletin/BulletinPostList";
+import BulletinReviewSheet from "@/components/school-admin/bulletin/BulletinReviewSheet";
+import {
+  BulletinPendingPanel,
+  BulletinSettingsPanel,
+} from "@/components/school-admin/bulletin/BulletinCommunityPanels";
 import { formatBulletinDate } from "@/components/school-admin/bulletin/BulletinPostEditor";
 import { useSchoolAdminStoryTheme } from "@/components/school-admin/SchoolAdminStoryShell";
 import {
@@ -17,13 +22,19 @@ import {
 } from "@/components/school-admin/garden/kit";
 import { GardenLeadStrip } from "@/components/school-admin/garden/blocks";
 import { GCard, GChip, gBtnOutlineSm, gBtnPopSm, gLinkSm } from "@/components/school-parent/garden/ui";
-import type { BulletinPost, ProgramOption } from "@/lib/school-bulletin/types";
+import type {
+  BulletinPost,
+  BulletinSubmissionSettings,
+  BulletinSubmissionsSnapshot,
+  ProgramOption,
+} from "@/lib/school-bulletin/types";
 import type { OrganizationBranding } from "@/lib/organization-settings/types";
 import {
   BULLETIN_FILTER_LABELS,
   useBulletinModel,
   type BulletinFilter,
   type BulletinModel,
+  type BulletinView,
 } from "./useBulletinModel";
 
 type BulletinPageProps = {
@@ -35,6 +46,9 @@ type BulletinPageProps = {
   initialPosts?: BulletinPost[];
   initialPrograms?: ProgramOption[];
   initialEditorPostId?: string | null;
+  initialSubmissions?: BulletinSubmissionsSnapshot;
+  initialSettings?: BulletinSubmissionSettings;
+  initialView?: BulletinView;
 };
 
 const FILTER_ORDER: BulletinFilter[] = ["all", "active", "scheduled", "draft", "expired", "archived"];
@@ -48,6 +62,9 @@ export default function BulletinPage({
   initialPosts = [],
   initialPrograms = [],
   initialEditorPostId = null,
+  initialSubmissions,
+  initialSettings,
+  initialView,
 }: BulletinPageProps) {
   const { theme, C } = useSchoolAdminStoryTheme();
   const model = useBulletinModel({
@@ -57,16 +74,22 @@ export default function BulletinPage({
     initialPosts,
     initialPrograms,
     initialEditorPostId,
+    initialSubmissions,
+    initialSettings,
+    initialView,
   });
   const { counts } = model;
   const ready = !model.loading && !model.error;
-  const showLead = ready && model.latestDraft != null && !model.editorOpen;
+  const onPosts = model.view === "posts";
+  const showLead = ready && onPosts && model.latestDraft != null && !model.editorOpen;
   const empty = ready && model.posts.length === 0;
+  const waiting = model.pendingCount;
+  const waitingLabel = waiting > 0 ? ` · ${waiting} waiting for review` : "";
 
   const subtitle = ready
     ? model.posts.length === 0
-      ? `Announcements for ${schoolName} · nothing posted yet`
-      : `${counts.active} active · ${counts.scheduled} scheduled · ${counts.draft} ${counts.draft === 1 ? "draft" : "drafts"}`
+      ? `Announcements for ${schoolName} · nothing posted yet${waitingLabel}`
+      : `${counts.active} active · ${counts.scheduled} scheduled · ${counts.draft} ${counts.draft === 1 ? "draft" : "drafts"}${waitingLabel}`
     : `Announcements for ${schoolName}`;
 
   const editor = (
@@ -86,6 +109,19 @@ export default function BulletinPage({
     />
   );
 
+  const reviewSheet = (
+    <BulletinReviewSheet
+      post={model.reviewPost}
+      programs={model.programs}
+      onClose={model.closeReview}
+      onReview={model.review}
+      pendingKey={model.reviewPendingKey}
+      previewMode={previewMode}
+      theme={theme}
+      C={C}
+    />
+  );
+
   let content;
   if (model.loading) {
     content = <AdminGardenPageSkeleton label="Loading bulletin" layout="table" />;
@@ -99,6 +135,10 @@ export default function BulletinPage({
         />
       </GCard>
     );
+  } else if (model.view === "pending") {
+    content = <BulletinPendingPanel model={model} />;
+  } else if (model.view === "settings") {
+    content = <BulletinSettingsPanel model={model} slug={slug} />;
   } else if (empty) {
     content = (
       <div className="grid items-start gap-5 lg:grid-cols-[1.55fr_1fr]">
@@ -157,7 +197,14 @@ export default function BulletinPage({
       theme={theme}
       skinOverlays
       data-testid="admin-bulletin-page"
-      overlays={previewMode ? null : editor}
+      overlays={
+        previewMode ? null : (
+          <>
+            {editor}
+            {reviewSheet}
+          </>
+        )
+      }
     >
       <AdminGardenPageHeader
         kicker="Communication"
@@ -173,8 +220,34 @@ export default function BulletinPage({
                 label: "Refresh bulletin",
               }
         }
+        tabs={{
+          items: [
+            { key: "posts", label: "Posts", icon: <Megaphone className="h-3.5 w-3.5" aria-hidden />, testId: "bulletin-tab-posts" },
+            {
+              key: "pending",
+              label: "Pending",
+              icon: <Inbox className="h-3.5 w-3.5" aria-hidden />,
+              testId: "bulletin-tab-pending",
+              suffix:
+                waiting > 0 ? (
+                  <span
+                    className="inline-flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--sf-butter)] px-1 text-[11px] font-extrabold leading-none tabular-nums text-[var(--sf-ink)]"
+                    data-testid="bulletin-pending-count"
+                  >
+                    {waiting}
+                    <span className="sr-only"> waiting</span>
+                  </span>
+                ) : null,
+            },
+            { key: "settings", label: "Settings", icon: <Settings2 className="h-3.5 w-3.5" aria-hidden />, testId: "bulletin-tab-settings" },
+          ],
+          activeKey: model.view,
+          onChange: (key) => model.selectView(key as BulletinView),
+          ariaLabel: "Bulletin sections",
+          "data-testid": "bulletin-tabs",
+        }}
         actions={
-          model.error || model.loading ? null : (
+          model.error || model.loading || !onPosts ? null : (
             <button
               type="button"
               className={showLead || empty ? gBtnOutlineSm : gBtnPopSm}
@@ -188,6 +261,7 @@ export default function BulletinPage({
         }
       />
       {content}
+      {previewMode ? reviewSheet : null}
     </AdminGardenPage>
   );
 }

@@ -12,25 +12,13 @@ import {
   mapBulletinAttachmentRow,
   mapBulletinPostRow,
   type BulletinAttachmentRow,
+  BULLETIN_POST_SELECT,
   type BulletinPostRow,
 } from "./mappers";
 import type { BulletinPost } from "./types";
 import { BulletinError } from "./bulletin-errors";
 
-const POST_SELECT = `
-  id,
-  organization_id,
-  title,
-  body,
-  status,
-  audiences,
-  program_ids,
-  published_at,
-  expires_at,
-  created_by,
-  created_at,
-  updated_at
-`;
+const POST_SELECT = BULLETIN_POST_SELECT;
 
 /** Legacy export: home feeds paginate until the limit is met or posts are exhausted. */
 export const BULLETIN_VIEWER_SCAN_CAP = 100;

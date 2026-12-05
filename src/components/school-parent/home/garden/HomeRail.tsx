@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Megaphone, MessageSquare } from "lucide-react";
 import PortalHomeSchoolBulletinLauncher from "@/components/portal-home/PortalHomeSchoolBulletinLauncher";
+import { bulletinSubmissionsEnabledInFeatures } from "@/lib/school-bulletin/bulletin-audience";
 import { DateStamp, GCard, GIcon, QuickLinks, SPRINGY, G_FOCUS, eventWhen, gBtnButterSm } from "@/components/school-parent/garden/ui";
 import type { ParentHomePageProps } from "../parent-home-types";
 import type { ParentHomeModel } from "../useParentHomeModel";
@@ -71,6 +72,15 @@ export function HomeBulletinTile({
       openPostId={openPostId}
       onOpenPostIdChange={onOpenPostIdChange}
       onPostOpened={onPostOpened ? (post) => onPostOpened(post.id) : undefined}
+      viewer={props.organizationId ? { kind: "family", organizationId: props.organizationId, programId: props.programId ?? null } : null}
+      previewMode={props.previewMode ?? false}
+      submissionsEnabled={
+        props.bulletinSubmissionsEnabled ?? (props.features ? bulletinSubmissionsEnabledInFeatures(props.features, "family") : false)
+      }
+      schoolName={props.schoolName}
+      programLabel={props.programId ? (props.programPortalLabel ?? null) : null}
+      initialMine={props.bulletinInitialMine}
+      readDeepLink={!props.previewMode}
       renderTrigger={(open) => (
         <button type="button" onClick={open} className={`${NOTE_ROW} bg-[var(--sf-butter)]`}>
           <span aria-hidden="true" className="absolute left-1/2 top-0 h-3.5 w-12 -translate-x-1/2 -translate-y-1/2 -rotate-2 rounded-sm bg-white/75" />

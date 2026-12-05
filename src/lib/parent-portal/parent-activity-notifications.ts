@@ -92,6 +92,8 @@ export const PARENT_NOTIFICATION_ACTIONS = [
   ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_CLOSED,
   ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_PUBLISHED,
   ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED,
+  ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED,
+  ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED,
 ] as const;
 
 export type ParentActivityNotificationCategory =
@@ -328,6 +330,8 @@ const NOTIFICATION_TITLE_BY_ACTION: Partial<Record<string, string>> = {
   [ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_CLOSED]: "Classroom signup closed",
   [ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_PUBLISHED]: "Form to sign",
   [ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED]: "New school photos",
+  [ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED]: "Your bulletin post was approved",
+  [ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED]: "Your bulletin post wasn't approved",
   [SYNTHETIC_BULLETIN_ACTION]: "New announcement",
   [SYNTHETIC_EVENT_ACTION]: "New calendar event",
   [COOP_SUPPLY_ITEM_ADDED_ACTION]: "New supply list item",
@@ -422,6 +426,12 @@ export function getParentActivityNotificationCategory(
 ): ParentActivityNotificationCategory {
   if (action.startsWith("coop.")) return "coop";
   if (action === SYNTHETIC_BULLETIN_ACTION) return "announcements";
+  if (
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED ||
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED
+  ) {
+    return "announcements";
+  }
   if (action === SYNTHETIC_EVENT_ACTION) return "events";
   if (action.startsWith("school_gallery.")) return "announcements";
   if (action === ACTIVITY_ACTIONS.MESSAGES_RECEIVED) return "messages";
@@ -487,6 +497,14 @@ function formatParentNotificationDetail(
 ): string {
   const student = context?.studentLabel;
   switch (action) {
+    case ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED:
+      return context?.bulletinTitle
+        ? `"${context.bulletinTitle}" is on the bulletin`
+        : "Your post is on the bulletin";
+    case ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED:
+      return context?.bulletinTitle
+        ? `"${context.bulletinTitle}" won't be shared on the bulletin`
+        : "Your post won't be shared on the bulletin";
     case ACTIVITY_ACTIONS.APPLICATION_ACCEPTED:
       return student
         ? `${student}'s application was accepted`
@@ -1265,6 +1283,16 @@ function resolveParentNotificationLink(
     };
   }
 
+  if (
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED ||
+    action === ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED
+  ) {
+    return {
+      href: `${parentBase}/portal?bulletin=mine`,
+      ctaLabel: "See your posts",
+    };
+  }
+
   if (action === SYNTHETIC_EVENT_ACTION) {
     const organizationEventId =
       options?.eventId ??
@@ -1482,6 +1510,7 @@ function mapActivityEventToParentNotification(
       amountLabel,
       uploaderName,
       photoCount,
+      bulletinTitle: metadataString(event.metadata, "title"),
     }),
     createdAt: event.created_at,
     href: link.href,

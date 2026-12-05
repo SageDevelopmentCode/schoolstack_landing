@@ -4,8 +4,10 @@ import {
   BulletinError,
   createBulletinPost,
   listBulletinPostsForAdmin,
+  listBulletinSubmissionsForAdmin,
   listProgramsForBulletinPicker,
 } from "@/lib/school-bulletin/posts";
+import { loadBulletinSubmissionGate } from "@/lib/school-bulletin/submission-settings";
 import type { BulletinAudience, BulletinPostStatus } from "@/lib/school-bulletin/types";
 import {
   requireSchoolAdminUser,
@@ -53,12 +55,24 @@ export async function GET(request: Request, context: RouteContext) {
 
     await requireSchoolAdminUser(supabase, organizationId, request);
 
-    const [posts, programs] = await Promise.all([
-      listBulletinPostsForAdmin(admin, organizationId),
-      listProgramsForBulletinPicker(admin, organizationId),
+    const programs = await listProgramsForBulletinPicker(admin, organizationId);
+    const programNameById = new Map(programs.map((program) => [program.id, program.name]));
+    const [posts, submissions, gate] = await Promise.all([
+      listBulletinPostsForAdmin(admin, organizationId, programNameById),
+      listBulletinSubmissionsForAdmin(admin, organizationId, programNameById),
+      loadBulletinSubmissionGate(admin, organizationId),
     ]);
 
-    return NextResponse.json({ posts, programs });
+    // `posts` keeps its old shape (no pending/declined) for older mobile builds.
+    return NextResponse.json({
+      posts,
+      programs,
+      submissions,
+      settings: {
+        familySubmissions: gate.familySubmissions,
+        staffSubmissions: gate.staffSubmissions,
+      },
+    });
   } catch (error) {
     if (error instanceof SchoolAdminAuthError) {
       return apiError(ROUTE, {
@@ -127,6 +141,7 @@ export async function POST(request: Request, context: RouteContext) {
       publishedAt: body.publishedAt ?? null,
       expiresAt: body.expiresAt ?? null,
       createdBy,
+      actorUserId: user.id,
     });
 
     return NextResponse.json({ post });

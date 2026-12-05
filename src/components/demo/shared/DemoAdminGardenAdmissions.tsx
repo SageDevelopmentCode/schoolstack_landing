@@ -54,6 +54,12 @@ type DemoAdminGardenAdmissionsProps = {
   autoSendEnrollmentLinkDelayMs?: number;
   /** Let the visitor scroll the page and drawer (clicks still do nothing). */
   scrollable?: boolean;
+  /**
+   * Let the visitor click through it too: open an application, switch tabs. Links and the
+   * admin chrome stay dead (the shell's click guard), and the page makes no requests in
+   * preview mode. Off for scripted steps.
+   */
+  interactive?: boolean;
 };
 
 /**
@@ -90,6 +96,7 @@ export default function DemoAdminGardenAdmissions({
   autoSendEnrollmentLink = false,
   autoSendEnrollmentLinkDelayMs,
   scrollable = false,
+  interactive = false,
 }: DemoAdminGardenAdmissionsProps) {
   const reduce = useReducedMotion() === true;
   const config = configProp ?? (demoSlug ? schoolAdminDemoConfigs[demoSlug] : undefined);
@@ -166,7 +173,7 @@ export default function DemoAdminGardenAdmissions({
     <DemoAdminGardenShell
       config={config}
       previewPathname={previewPathname}
-      inert
+      inert={!interactive}
       scrollable={scrollable}
       data-testid="demo-admin-garden-admissions"
     >

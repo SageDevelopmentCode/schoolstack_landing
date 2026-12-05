@@ -159,7 +159,7 @@ Why the re-contact sequence looks the way it does:
   4–8 real gaps found by auditing the whole site, each sourced, direct but kind, with what it costs a
   family and what we'd do. Judge it by replies after 30 schools.
 - **Fixes can go beyond the demo.** If MudKitchen could solve a gap (shipped but not in their demo, or
-  custom work we'd build), include it as "We can set this up for you", and list custom work in
+  custom work we'd build), include it as "How MudKitchen helps", and list custom work in
   `checkBeforeSending`. Never present unbuilt work as existing.
 - **Proof:** Sage Field 0 → 35 students in under 3 months (always fine). Rooted Meadows opened on
   MudKitchen in August 2026 (keep in `checkBeforeSending` until confirmed).

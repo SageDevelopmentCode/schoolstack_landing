@@ -33,6 +33,11 @@ describe("parseOrganizationNotificationSettings", () => {
         include_org_admins: true,
         additional_emails: [],
       },
+      bulletin_submissions: {
+        enabled: true,
+        include_org_admins: true,
+        additional_emails: [],
+      },
       program_signups: {
         enabled: true,
         include_org_admins: true,
@@ -88,6 +93,10 @@ describe("parseOrganizationNotificationSettings", () => {
           enabled: false,
           additional_emails: ["volunteer@school.com"],
         },
+        bulletin_submissions: {
+          enabled: false,
+          additional_emails: ["office@school.com"],
+        },
         program_signups: {
           enabled: true,
           additional_emails: ["programs@school.com"],
@@ -113,6 +122,11 @@ describe("parseOrganizationNotificationSettings", () => {
           enabled: false,
           include_org_admins: true,
           additional_emails: ["volunteer@school.com"],
+        },
+        bulletin_submissions: {
+          enabled: false,
+          include_org_admins: true,
+          additional_emails: ["office@school.com"],
         },
         program_signups: {
           enabled: true,

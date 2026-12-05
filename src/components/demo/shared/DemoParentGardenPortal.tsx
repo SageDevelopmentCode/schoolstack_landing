@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type MouseEvent } from "react";
 import SchoolParentBaseline from "@/components/school-parent/SchoolParentBaseline";
 import ParentBillingPageShell from "@/components/school-parent/billing/ParentBillingPageShell";
 import ParentHomePage from "@/components/school-parent/ParentHomePage";
+import { GardenOverlayHostProvider } from "@/components/school-parent/garden/overlay-host";
 import { applyParentDemoRuntime } from "@/components/demo/shared/parent-demo-runtime";
 import type { DemoParentChildId } from "@/components/demo/shared/demo-parent-types";
 import type { SchoolParentDemoConfig } from "@/data/school-demos/demo-dashboard-types";
@@ -19,6 +20,11 @@ import {
   DEMO_PARENT_FAMILY_ID,
 } from "@/data/school-demos/demo-parent-portal-fixtures";
 import { buildDemoRequiredEnrollmentChecklist } from "@/data/school-demos/demo-admin-admissions-fixtures";
+import {
+  buildDemoParentBulletinPosts,
+  buildDemoParentMyBulletinPosts,
+  buildDemoTeacherCommunityBulletinPost,
+} from "@/data/school-demos/demo-communication-fixtures";
 import type {
   DemoWalkthroughFamily,
   DemoWalkthroughTuition,
@@ -69,7 +75,8 @@ function tabForPath(pathname: string): DemoParentGardenPortalTab | null {
  * embedded virtual pathname) around the real Garden pages, fed by demo
  * fixtures. Mirrors `ProgramParentPortalPreviewFrame`. Nav links switch the
  * body only for tabs the demo has (Home, Billing); others are ignored. Page
- * bodies stay non-interactive. With `family` and `tuition` it is the walkthrough family's
+ * bodies scroll and take taps (child tabs, details), but links inside them never
+ * navigate, and the pages make no requests in preview mode. With `family` and `tuition` it is the walkthrough family's
  * portal: their one child, the school's tuition, and their name in the header.
  */
 export default function DemoParentGardenPortal({
@@ -93,6 +100,10 @@ export default function DemoParentGardenPortal({
 
   const onNavigate = useCallback((href: string) => {
     if (tabForPath(href)) setPathname(href);
+  }, []);
+  // Links in the page body (and its portaled drawers) stay put; buttons still work.
+  const guardBodyLinks = useCallback((event: MouseEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest("a[href]")) event.preventDefault();
   }, []);
   const embeddedPreview = useMemo(
     () => ({ pathname, onNavigate }),
@@ -141,9 +152,15 @@ export default function DemoParentGardenPortal({
     () => buildParentQuickActions(DEMO_PORTAL_SLUG, DEMO_PARENT_FEATURES, "#"),
     [],
   );
+  const bulletinPosts = useMemo(
+    () => [buildDemoTeacherCommunityBulletinPost(), ...buildDemoParentBulletinPosts()],
+    [],
+  );
+  const myBulletinPosts = useMemo(() => buildDemoParentMyBulletinPosts(), []);
+  const [portalHost, setPortalHost] = useState<HTMLDivElement | null>(null);
 
   return (
-    <div className={`flex h-full min-h-0 flex-col overflow-hidden ${DEMO_HEADER_CLICK_GATE}`}>
+    <div className={`relative flex h-full min-h-0 flex-col overflow-hidden ${DEMO_HEADER_CLICK_GATE}`}>
       <SchoolParentBaseline
         slug={DEMO_PORTAL_SLUG}
         organizationId={DEMO_PORTAL_ORG_ID}
@@ -158,37 +175,49 @@ export default function DemoParentGardenPortal({
         initialActivityUnreadCount={DEMO_ACTIVITY_UNREAD}
         embeddedPreview={embeddedPreview}
       >
-        <div className="pointer-events-none flex min-h-0 flex-1 select-none flex-col">
-          {activeTab === "billing" ? (
-            <ParentBillingPageShell
-              organizationId={DEMO_PORTAL_ORG_ID}
-              familyId={DEMO_PARENT_FAMILY_ID}
-              branding={branding}
-              slug={DEMO_PORTAL_SLUG}
-              previewMode
-              initialPreviewData={billingData}
-              initialPreviewMeta={billingMeta}
-            />
-          ) : (
-            <ParentHomePage
-              branding={branding}
-              schoolSlug={DEMO_PORTAL_SLUG}
-              organizationId={DEMO_PORTAL_ORG_ID}
-              familyId={DEMO_PARENT_FAMILY_ID}
-              userProfile={userProfile}
-              familyChildren={familyChildren}
-              quickActions={quickActions}
-              upcomingEvents={upcomingEvents}
-              onboardingItems={[]}
-              previewMode
-              previewBasePath="#"
-              schoolName={schoolName}
-              features={DEMO_PARENT_FEATURES}
-              parentNavBasePath="#"
-            />
-          )}
-        </div>
+        <GardenOverlayHostProvider container={portalHost}>
+          <div className="flex min-h-0 flex-1 select-none flex-col" onClickCapture={guardBodyLinks}>
+            {activeTab === "billing" ? (
+              <ParentBillingPageShell
+                organizationId={DEMO_PORTAL_ORG_ID}
+                familyId={DEMO_PARENT_FAMILY_ID}
+                branding={branding}
+                slug={DEMO_PORTAL_SLUG}
+                previewMode
+                initialPreviewData={billingData}
+                initialPreviewMeta={billingMeta}
+              />
+            ) : (
+              <ParentHomePage
+                branding={branding}
+                schoolSlug={DEMO_PORTAL_SLUG}
+                organizationId={DEMO_PORTAL_ORG_ID}
+                familyId={DEMO_PARENT_FAMILY_ID}
+                userProfile={userProfile}
+                familyChildren={familyChildren}
+                quickActions={quickActions}
+                upcomingEvents={upcomingEvents}
+                onboardingItems={[]}
+                previewMode
+                previewBasePath="#"
+                schoolName={schoolName}
+                features={DEMO_PARENT_FEATURES}
+                parentNavBasePath="#"
+                bulletinEnabled
+                bulletinPosts={bulletinPosts}
+                bulletinSubmissionsEnabled
+                bulletinInitialMine={myBulletinPosts}
+              />
+            )}
+          </div>
+        </GardenOverlayHostProvider>
       </SchoolParentBaseline>
+      {/* Garden dialogs (bulletin post, composer) portal here so they stay inside the demo frame. */}
+      <div
+        ref={setPortalHost}
+        onClickCapture={guardBodyLinks}
+        className="pointer-events-none absolute inset-0 z-[130] select-none [&>*]:pointer-events-auto"
+      />
     </div>
   );
 }

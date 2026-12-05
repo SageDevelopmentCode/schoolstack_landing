@@ -32,10 +32,20 @@ export type NewsletterStoryBlock = {
 
 export type NewsletterStoryBlockTemplate = Omit<NewsletterStoryBlock, "value">;
 
+/** One reorderable part of the newsletter body (everything below the cover). */
+export type NewsletterSectionKey =
+  | `story:${string}`
+  | "teachers"
+  | "events"
+  | "reminders"
+  | "photos";
+
 export type NewsletterSchoolTemplate = {
   storyBlocks: NewsletterStoryBlockTemplate[];
   sections: NewsletterSections;
   teacherUpdatesHeading: string;
+  /** Reading order chosen by the school; absent = default order. */
+  sectionOrder?: NewsletterSectionKey[];
 };
 
 export type NewsletterEvent = {
@@ -72,6 +82,8 @@ export type NewsletterEdition = {
   publishedAt?: string;
   sections: NewsletterSections;
   storyBlocks: NewsletterStoryBlock[];
+  /** Reading order of the body sections; absent = default order (see newsletter-section-order). */
+  sectionOrder?: NewsletterSectionKey[];
   teacherUpdates: Record<string, string>;
   events: NewsletterEvent[];
   reminders: NewsletterReminder[];

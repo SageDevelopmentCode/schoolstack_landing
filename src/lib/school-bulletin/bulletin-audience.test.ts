@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  bulletinSubmissionsEnabledInFeatures,
   bulletinViewerAudienceOrFilter,
+  formatBulletinByline,
+  resolveBulletinSubmissionAudiences,
   filterBulletinPostsForViewer,
   formatBulletinAudiencesLabel,
   isBulletinPostActive,
@@ -185,6 +188,72 @@ describe("bulletin audience helpers", () => {
     assert.equal(
       resolveBulletinDisplayStatus(samplePost({ status: "archived" }), now),
       "archived",
+    );
+  });
+});
+
+describe("community bulletin posts", () => {
+  const now = new Date("2026-12-05T15:00:00.000Z");
+
+  it("shows pending and declined before any date logic", () => {
+    assert.equal(
+      resolveBulletinDisplayStatus(
+        { status: "pending", publishedAt: "2026-12-01T00:00:00.000Z" } as BulletinPost,
+        now,
+      ),
+      "pending",
+    );
+    assert.equal(
+      resolveBulletinDisplayStatus({ status: "declined" } as BulletinPost, now),
+      "declined",
+    );
+  });
+
+  it("formats the byline only when there is an author", () => {
+    assert.equal(
+      formatBulletinByline({ kind: "family", name: "Sarah M.", roleLabel: "Parent" }),
+      "By Sarah M. · Parent",
+    );
+    assert.equal(formatBulletinByline(undefined), "");
+  });
+
+  it("maps what submitters choose onto stored audiences", () => {
+    assert.deepEqual(resolveBulletinSubmissionAudiences({ kind: "staff", audience: "staff" }), {
+      audiences: ["teachers"],
+      programIds: [],
+    });
+    assert.deepEqual(resolveBulletinSubmissionAudiences({ kind: "staff", audience: "everyone" }), {
+      audiences: ["school_wide"],
+      programIds: [],
+    });
+    assert.deepEqual(resolveBulletinSubmissionAudiences({ kind: "family", audience: "families" }), {
+      audiences: ["parents"],
+      programIds: [],
+    });
+    assert.deepEqual(
+      resolveBulletinSubmissionAudiences({ kind: "family", audience: "families", programId: "p-1" }),
+      { audiences: ["parents"], programIds: ["p-1"] },
+    );
+    const everyoneFromProgram = resolveBulletinSubmissionAudiences({
+      kind: "family",
+      audience: "everyone",
+      programId: "p-1",
+    });
+    assert.deepEqual(everyoneFromProgram.programIds, ["p-1"]);
+    assert.ok(everyoneFromProgram.audiences.includes("teachers"));
+  });
+
+  it("only opens submissions when the bulletin itself is on", () => {
+    const on = { admin: { bulletin: true }, bulletin_family_submissions: true };
+    assert.equal(bulletinSubmissionsEnabledInFeatures(on, "family"), true);
+    assert.equal(bulletinSubmissionsEnabledInFeatures(on, "staff"), false);
+    assert.equal(
+      bulletinSubmissionsEnabledInFeatures({ ...on, admin: { bulletin: false } }, "family"),
+      false,
+    );
+    assert.equal(
+      bulletinSubmissionsEnabledInFeatures({ ...on, bulletin_family_submissions: "true" }, "family"),
+      false,
     );
   });
 });

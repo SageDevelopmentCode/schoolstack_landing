@@ -1899,6 +1899,130 @@ export async function sendStaffHoursAdjustmentReviewedEmail(payload: {
   }
 }
 
+export async function sendBulletinSubmissionAdminEmail(payload: {
+  email: string;
+  schoolName: string;
+  authorName: string;
+  authorRole: string;
+  postTitle: string;
+  excerpt: string;
+  attachmentCount: number;
+  reviewUrl: string;
+  notificationContext?: OutboundEmailNotificationContext;
+}): Promise<{ ok: boolean }> {
+  const who = `${payload.authorName} (${payload.authorRole})`;
+  const files =
+    payload.attachmentCount > 0
+      ? emailParagraph(
+          `${payload.attachmentCount} attachment${payload.attachmentCount === 1 ? "" : "s"} included.`,
+        )
+      : "";
+  const content = composeEmail({
+    preheader: `${who} sent "${payload.postTitle}" for the bulletin. It goes live once you approve it.`,
+    contentHtml: `
+      ${emailBadge("Bulletin")}
+      ${emailHeading(`${escapeHtml(who)} sent a bulletin post for review.`)}
+      ${emailParagraph(`<strong>${escapeHtml(payload.postTitle)}</strong>`)}
+      ${payload.excerpt ? emailParagraph(escapeHtml(payload.excerpt)) : ""}
+      ${files}
+      ${emailParagraph(
+        `Nothing is shared with families or staff at ${escapeHtml(payload.schoolName)} until you approve it.`,
+      )}
+      ${emailCta({ label: "Review post", href: payload.reviewUrl })}
+      ${emailSignOff()}
+    `,
+  });
+  try {
+    await deliverZohoEmail({
+      channel: "Bulletin submission",
+      toAddress: payload.email,
+      subject: `Bulletin post to review from ${payload.authorName} — ${payload.schoolName}`,
+      content,
+      discord: schoolOutboundDiscord(
+        "bulletin_submission_received",
+        "school_admin",
+        payload.schoolName,
+        payload.notificationContext,
+      ),
+    });
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export async function sendBulletinSubmissionReviewedEmail(payload: {
+  email: string;
+  schoolName: string;
+  postTitle: string;
+  outcome: "published" | "scheduled" | "declined";
+  /** "Tuesday, Dec 9" when scheduled. */
+  publishLabel?: string | null;
+  declineReason?: string | null;
+  portalUrl: string;
+  audience: "parent" | "teacher";
+  notificationContext?: OutboundEmailNotificationContext;
+}): Promise<{ ok: boolean }> {
+  const title = escapeHtml(payload.postTitle);
+  const school = escapeHtml(payload.schoolName);
+  let heading: string;
+  let detail: string;
+  let subject: string;
+  let cta: string;
+  if (payload.outcome === "declined") {
+    heading = "Your bulletin post wasn't approved.";
+    detail = `${school} decided not to share "${title}" on the bulletin.`;
+    subject = `Bulletin post not approved — ${payload.schoolName}`;
+    cta = "See your posts";
+  } else if (payload.outcome === "scheduled") {
+    heading = "Your bulletin post was approved.";
+    detail = `"${title}" goes on the ${school} bulletin${
+      payload.publishLabel ? ` on ${escapeHtml(payload.publishLabel)}` : " soon"
+    }.`;
+    subject = `Bulletin post approved — ${payload.schoolName}`;
+    cta = "See your posts";
+  } else {
+    heading = "Your bulletin post is live.";
+    detail = `${school} approved "${title}" and it's on the bulletin now.`;
+    subject = `Your bulletin post is live — ${payload.schoolName}`;
+    cta = "View the bulletin";
+  }
+  const reason =
+    payload.outcome === "declined" && payload.declineReason?.trim()
+      ? emailParagraph(`Note from the school: ${escapeHtml(payload.declineReason.trim())}`)
+      : "";
+  const content = composeEmail({
+    preheader: heading,
+    contentHtml: `
+      ${emailBadge("Bulletin")}
+      ${emailHeading(escapeHtml(heading))}
+      ${emailParagraph(detail)}
+      ${reason}
+      ${emailCta({ label: cta, href: payload.portalUrl })}
+      ${emailSignOff()}
+    `,
+  });
+  try {
+    await deliverZohoEmail({
+      channel: "Bulletin submission",
+      toAddress: payload.email,
+      subject,
+      content,
+      discord: schoolOutboundDiscord(
+        payload.outcome === "declined"
+          ? "bulletin_submission_declined"
+          : "bulletin_submission_approved",
+        payload.audience,
+        payload.schoolName,
+        payload.notificationContext,
+      ),
+    });
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
 export async function sendStaffHoursWeeklyAdminDigestEmail(payload: {
   email: string;
   schoolName: string;

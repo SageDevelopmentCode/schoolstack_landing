@@ -78,6 +78,12 @@ function TeacherDashboardView(props: TeacherDashboardPageProps) {
                 theme={theme}
                 bulletinEnabled={summary.bulletinEnabled}
                 bulletinPosts={summary.bulletinPosts}
+                viewer={{ kind: "staff", organizationId }}
+                previewMode={previewMode}
+                submissionsEnabled={summary.bulletinSubmissions?.enabled ?? false}
+                schoolName={schoolName}
+                initialMine={props.bulletinInitialMine}
+                readDeepLink={!previewMode}
                 renderTrigger={(open) => (
                   <button type="button" onClick={open} className={gBtnOutlineSm}>
                     <Megaphone className="h-4 w-4" aria-hidden />

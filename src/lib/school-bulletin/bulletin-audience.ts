@@ -1,4 +1,10 @@
-import type { BulletinAudience, BulletinPost } from "./types";
+import type {
+  BulletinAudience,
+  BulletinPost,
+  BulletinPostAuthor,
+  BulletinSubmissionAudience,
+  BulletinSubmitterKind,
+} from "./types";
 import { normalizeBulletinAudiences, normalizeBulletinProgramIds } from "./mappers";
 
 export type BulletinViewerScope =
@@ -178,6 +184,8 @@ export function resolveBulletinDisplayStatus(
   post: Pick<BulletinPost, "status" | "publishedAt" | "expiresAt">,
   now = new Date(),
 ) {
+  if (post.status === "pending") return "pending" as const;
+  if (post.status === "declined") return "declined" as const;
   if (post.status === "archived") return "archived" as const;
   if (post.status === "draft") return "draft" as const;
 
@@ -247,4 +255,80 @@ export function bulletinParentProgramFilter(
   }
 
   return [];
+}
+
+export function isCommunityBulletinPost(post: Pick<BulletinPost, "author">): boolean {
+  return Boolean(post.author);
+}
+
+/** "By Sarah M. · Parent". Empty for admin posts (no byline). */
+export function formatBulletinByline(author: BulletinPostAuthor | undefined | null): string {
+  if (!author?.name.trim()) return "";
+  const role = author.roleLabel.trim();
+  return role ? `By ${author.name.trim()} · ${role}` : `By ${author.name.trim()}`;
+}
+
+export const BULLETIN_SUBMISSION_AUDIENCE_OPTIONS: Record<
+  BulletinSubmitterKind,
+  { value: BulletinSubmissionAudience; label: string; description: string }[]
+> = {
+  family: [
+    { value: "families", label: "Families", description: "Other families at the school" },
+    { value: "everyone", label: "Families and staff", description: "Families, teachers and staff" },
+  ],
+  staff: [
+    { value: "everyone", label: "Everyone", description: "Families, teachers and staff" },
+    { value: "families", label: "Families", description: "Families only" },
+    { value: "staff", label: "Staff only", description: "Teachers and staff" },
+  ],
+};
+
+export function defaultBulletinSubmissionAudience(
+  kind: BulletinSubmitterKind,
+): BulletinSubmissionAudience {
+  return kind === "family" ? "families" : "everyone";
+}
+
+/**
+ * Maps what a submitter picked to stored audiences. A family posting from a
+ * program portal targets that program's families (the post is only visible in
+ * that portal, same as admin program posts).
+ */
+export function resolveBulletinSubmissionAudiences(input: {
+  kind: BulletinSubmitterKind;
+  audience: BulletinSubmissionAudience;
+  programId?: string | null;
+}): { audiences: BulletinAudience[]; programIds: string[] } {
+  const allowed = BULLETIN_SUBMISSION_AUDIENCE_OPTIONS[input.kind].map((o) => o.value);
+  const audience = allowed.includes(input.audience)
+    ? input.audience
+    : defaultBulletinSubmissionAudience(input.kind);
+  const programId = input.programId?.trim() || null;
+
+  if (audience === "staff") return { audiences: ["teachers"], programIds: [] };
+  if (audience === "everyone") {
+    if (input.kind === "family" && programId) {
+      return { audiences: ["parents", "teachers"], programIds: [programId] };
+    }
+    return { audiences: ["school_wide"], programIds: [] };
+  }
+  if (input.kind === "family" && programId) {
+    return { audiences: ["parents"], programIds: [programId] };
+  }
+  return { audiences: ["parents"], programIds: [] };
+}
+
+/** From already plan-applied features (e.g. `fetchOrganizationWithSettings`). */
+export function bulletinSubmissionsEnabledInFeatures(
+  features: {
+    admin?: { bulletin?: boolean } | null;
+    bulletin_family_submissions?: unknown;
+    bulletin_staff_submissions?: unknown;
+  },
+  kind: BulletinSubmitterKind,
+): boolean {
+  if (!features.admin?.bulletin) return false;
+  return kind === "family"
+    ? features.bulletin_family_submissions === true
+    : features.bulletin_staff_submissions === true;
 }

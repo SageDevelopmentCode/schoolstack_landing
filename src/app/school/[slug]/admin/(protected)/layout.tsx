@@ -58,6 +58,7 @@ export default async function SchoolAdminProtectedLayout({
     staffHoursPending: Boolean(org.features.admin.my_school),
     applicationsToReview: Boolean(org.features.admin.admissions),
     committeeJoinRequests: Boolean(org.features.admin.committees),
+    bulletinPending: Boolean(org.features.admin.bulletin),
   };
   const [
     initialMessagesUnreadCount,

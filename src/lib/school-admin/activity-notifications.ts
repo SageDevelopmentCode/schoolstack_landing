@@ -71,6 +71,8 @@ export const SCHOOL_ADMIN_NOTIFICATION_ACTIONS = [
   ACTIVITY_ACTIONS.FRIDAY_BRANCH_CLASS_WITHDRAWN,
   ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED,
   ACTIVITY_ACTIONS.STAFF_HOURS_ADJUSTMENT_REQUESTED,
+  ACTIVITY_ACTIONS.BULLETIN_POST_SUBMITTED,
+  ACTIVITY_ACTIONS.BULLETIN_POST_WITHDRAWN,
 ] as const;
 
 export type ActivityNotificationCategory =
@@ -169,6 +171,8 @@ const NOTIFICATION_TITLE_BY_ACTION: Partial<Record<string, string>> = {
   [ACTIVITY_ACTIONS.FRIDAY_BRANCH_CLASS_WITHDRAWN]: "Program withdrawal",
   [ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED]: "Photos uploaded",
   [ACTIVITY_ACTIONS.STAFF_HOURS_ADJUSTMENT_REQUESTED]: "Hours adjustment requested",
+  [ACTIVITY_ACTIONS.BULLETIN_POST_SUBMITTED]: "Bulletin post to review",
+  [ACTIVITY_ACTIONS.BULLETIN_POST_WITHDRAWN]: "Bulletin post withdrawn",
 };
 
 const DEFAULT_NOTIFICATION_DAYS = 30;
@@ -1396,6 +1400,23 @@ export async function resolveActivityNotificationLink(
     return {
       href: schoolAdminPath(slug, "photos"),
       ctaLabel: "View photos",
+    };
+  }
+
+  if (event.action === ACTIVITY_ACTIONS.BULLETIN_POST_SUBMITTED) {
+    const postId = metadataString(event.metadata, "postId") ?? event.entity_id;
+    const params = new URLSearchParams({ view: "pending" });
+    if (postId) params.set("post", postId);
+    return {
+      href: `${schoolAdminPath(slug, "bulletin")}?${params.toString()}`,
+      ctaLabel: "Review post",
+    };
+  }
+
+  if (event.action === ACTIVITY_ACTIONS.BULLETIN_POST_WITHDRAWN) {
+    return {
+      href: `${schoolAdminPath(slug, "bulletin")}?view=pending`,
+      ctaLabel: "Open bulletin",
     };
   }
 

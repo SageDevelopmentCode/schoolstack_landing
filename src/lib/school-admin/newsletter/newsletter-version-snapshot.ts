@@ -9,6 +9,7 @@ export type NewsletterEditionSnapshotContent = {
   layout?: NewsletterEdition["layout"];
   sections?: NewsletterEdition["sections"];
   storyBlocks?: NewsletterEdition["storyBlocks"];
+  sectionOrder?: NewsletterEdition["sectionOrder"];
   teacherUpdates?: NewsletterEdition["teacherUpdates"];
   events?: NewsletterEdition["events"];
   reminders?: NewsletterEdition["reminders"];
@@ -66,6 +67,7 @@ export function editionFromVersionSnapshot(
     publishedAt,
     sections: { ...DEFAULT_NEWSLETTER_SECTIONS, ...content.sections },
     storyBlocks: content.storyBlocks ?? [],
+    sectionOrder: content.sectionOrder,
     teacherUpdates: content.teacherUpdates ?? {},
     events: content.events ?? [],
     reminders: content.reminders ?? [],

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { bulletinSubmissionsEnabledInFeatures } from "@/lib/school-bulletin/bulletin-audience";
 import {
   listStaffClassroomsForTeacher,
   type StaffClassroomOption,
@@ -54,6 +55,8 @@ export type TeacherDashboardSummary = {
   messagesUnreadCount: number;
   bulletinEnabled: boolean;
   bulletinPosts: BulletinPost[];
+  /** Whether this staff member can send bulletin posts for admin review. */
+  bulletinSubmissions?: { enabled: boolean };
   staffClassrooms: StaffClassroomOption[];
   staffMemberId: string | null;
   attendanceToday: {
@@ -299,6 +302,9 @@ export async function fetchTeacherDashboardSummary(
     messagesUnreadCount,
     bulletinEnabled,
     bulletinPosts,
+    bulletinSubmissions: {
+      enabled: Boolean(staffMemberId) && bulletinSubmissionsEnabledInFeatures(features, "staff"),
+    },
     staffClassrooms,
     staffMemberId,
     attendanceToday,

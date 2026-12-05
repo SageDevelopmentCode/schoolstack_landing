@@ -7,6 +7,7 @@ import { reportOperationalError } from "@/lib/operational-errors";
  * - staffHoursPending: Staff hours → Requests (every `pending` adjustment)
  * - applicationsToReview: Admissions → Submissions "Ready to review" (`submitted`)
  * - committeeJoinRequests: Committees "Needs attention" (`pending` join requests)
+ * - bulletinPending: Bulletin → Pending (community posts waiting for review)
  * A count that fails comes back `null`, so the badge keeps its last value, and
  * the failure is reported for ops visibility.
  */
@@ -19,7 +20,8 @@ export type AdminNavCountsLoadContext = {
 export type AdminNavCountKey =
   | "staffHoursPending"
   | "applicationsToReview"
-  | "committeeJoinRequests";
+  | "committeeJoinRequests"
+  | "bulletinPending";
 
 export type AdminNavCountValues = Record<AdminNavCountKey, number>;
 export type AdminNavCountsResult = Record<AdminNavCountKey, number | null>;
@@ -29,18 +31,21 @@ export const ADMIN_NAV_COUNT_KEYS: AdminNavCountKey[] = [
   "staffHoursPending",
   "applicationsToReview",
   "committeeJoinRequests",
+  "bulletinPending",
 ];
 
 export const EMPTY_ADMIN_NAV_COUNTS: AdminNavCountValues = {
   staffHoursPending: 0,
   applicationsToReview: 0,
   committeeJoinRequests: 0,
+  bulletinPending: 0,
 };
 
 const COUNT_QUERIES: Record<AdminNavCountKey, { table: string; status: string }> = {
   staffHoursPending: { table: "staff_hours_adjustment_requests", status: "pending" },
   applicationsToReview: { table: "applications", status: "submitted" },
   committeeJoinRequests: { table: "committee_join_requests", status: "pending" },
+  bulletinPending: { table: "school_bulletin_posts", status: "pending" },
 };
 
 async function countByStatus(

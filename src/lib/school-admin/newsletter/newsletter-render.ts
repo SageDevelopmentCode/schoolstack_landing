@@ -13,10 +13,12 @@ import {
 } from "./newsletter-branding";
 import { newsletterAccentInlineStyle, newsletterAccentPalette } from "./newsletter-colors";
 import { getWelcomeValue } from "./newsletter-template";
+import { orderedSectionKeys } from "./newsletter-section-order";
 import type {
   NewsletterEdition,
   NewsletterSchoolMeta,
   NewsletterSchoolTemplate,
+  NewsletterSectionKey,
   NewsletterStoryBlock,
 } from "./newsletter-types";
 import { weekLabel } from "./newsletter-dates";
@@ -102,13 +104,7 @@ function blockContentHtml(block: NewsletterStoryBlock): string {
 }
 
 /** A builder region id: what the admin clicks in the newsletter to edit it. */
-export type NewsletterRegion =
-  | "cover"
-  | `story:${string}`
-  | "teachers"
-  | "events"
-  | "reminders"
-  | "photos";
+export type NewsletterRegion = "cover" | NewsletterSectionKey;
 
 export type BuildContentOptions = {
   staff?: Array<
@@ -180,11 +176,23 @@ export function buildNewsletterContentHtml(
   edition: NewsletterEdition,
   options: BuildContentOptions = {},
 ): string {
+  return orderedSectionKeys(edition)
+    .map((key) => sectionHtmlForKey(edition, key, options))
+    .join("");
+}
+
+/** One body section's HTML ("" when it's off, or empty outside the builder). */
+function sectionHtmlForKey(
+  edition: NewsletterEdition,
+  key: NewsletterSectionKey,
+  options: BuildContentOptions,
+): string {
   const editable = Boolean(options.editable);
   let out = "";
 
-  for (const block of edition.storyBlocks) {
-    if (!block.enabled || block.kind === "welcome") continue;
+  if (key.startsWith("story:")) {
+    const block = edition.storyBlocks.find((b) => `story:${b.id}` === key);
+    if (!block || !block.enabled || block.kind === "welcome") return "";
     const content = blockContentHtml(block);
     const title = storyBlockTitle(block);
     const region = `story:${block.id}` as NewsletterRegion;
@@ -198,9 +206,10 @@ export function buildNewsletterContentHtml(
         `Edit “${title}”`,
       );
     }
+    return out;
   }
 
-  if (edition.sections.teacherUpdates && (options.staff?.length || editable)) {
+  if (key === "teachers" && edition.sections.teacherUpdates && (options.staff?.length || editable)) {
     const heading = teacherUpdatesHeading(options.template);
     const cards = (options.staff ?? [])
       .map((member) => {
@@ -222,7 +231,7 @@ export function buildNewsletterContentHtml(
     }
   }
 
-  if (edition.sections.events) {
+  if (key === "events" && edition.sections.events) {
     if (edition.events.length) {
       const eventsHtml = edition.events
         .map((event) => {
@@ -245,7 +254,7 @@ export function buildNewsletterContentHtml(
     }
   }
 
-  if (edition.sections.reminders) {
+  if (key === "reminders" && edition.sections.reminders) {
     const reminders = edition.reminders.filter((r) => r.text.trim());
     if (reminders.length) {
       const list = reminders.map((r) => `<li>${TICK_SVG}<span>${linkifyText(r.text.trim())}</span></li>`).join("");
@@ -263,7 +272,7 @@ export function buildNewsletterContentHtml(
     }
   }
 
-  if (edition.sections.photos) {
+  if (key === "photos" && edition.sections.photos) {
     if (edition.photos.length) {
       const photos = edition.photos
         .map(

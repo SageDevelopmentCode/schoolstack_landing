@@ -1,5 +1,8 @@
 import {
+  displayStatusLabel,
   formatBulletinAudiencesLabel,
+  formatBulletinByline,
+  isCommunityBulletinPost,
   resolveBulletinDisplayStatus,
 } from '@/lib/school-bulletin/bulletin-audience';
 import type { BulletinPost } from '@/lib/school-bulletin/types';
@@ -69,5 +72,31 @@ describe('formatBulletinAudiencesLabel', () => {
     expect(
       formatBulletinAudiencesLabel(['school_wide', 'teachers'], programNameById),
     ).toBe('School-wide · Teachers only');
+  });
+});
+
+describe('community submissions', () => {
+  const now = new Date('2026-09-14T12:00:00.000Z');
+
+  it('returns pending and declined before date checks', () => {
+    expect(
+      resolveBulletinDisplayStatus(
+        makePost({ status: 'pending', publishedAt: '2026-09-01T12:00:00.000Z' }),
+        now,
+      ),
+    ).toBe('pending');
+    expect(resolveBulletinDisplayStatus(makePost({ status: 'declined' }), now)).toBe('declined');
+    expect(displayStatusLabel('pending')).toBe('Waiting for review');
+  });
+
+  it('formats the byline only for community posts', () => {
+    expect(formatBulletinByline({ kind: 'family', name: 'Sarah M.', roleLabel: 'Parent' })).toBe(
+      'By Sarah M. · Parent',
+    );
+    expect(formatBulletinByline(undefined)).toBe('');
+    expect(isCommunityBulletinPost({})).toBe(false);
+    expect(
+      isCommunityBulletinPost({ author: { kind: 'staff', name: 'Maria R.', roleLabel: 'Teacher' } }),
+    ).toBe(true);
   });
 });

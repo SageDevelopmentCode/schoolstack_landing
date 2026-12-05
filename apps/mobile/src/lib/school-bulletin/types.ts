@@ -1,4 +1,11 @@
-export type BulletinPostStatus = 'draft' | 'published' | 'archived';
+export type BulletinPostStatus = 'draft' | 'pending' | 'published' | 'declined' | 'archived';
+
+/** Community byline; only on posts a family or staff member wrote. */
+export type BulletinPostAuthor = {
+  kind: 'family' | 'staff';
+  name: string;
+  roleLabel: string;
+};
 
 export type BulletinAudience = 'school_wide' | 'parents' | 'teachers' | 'program';
 
@@ -26,10 +33,13 @@ export type BulletinPost = {
   createdAt: string;
   updatedAt: string;
   attachments: BulletinAttachment[];
+  author?: BulletinPostAuthor;
 };
 
 export type BulletinPostDisplayStatus =
   | 'draft'
+  | 'pending'
+  | 'declined'
   | 'scheduled'
   | 'active'
   | 'expired'

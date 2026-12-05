@@ -89,6 +89,10 @@ export type AdditionalFeatures = {
   observation_booking: boolean;
   homeschool_drop_in: boolean;
   staff_hours_adjustments_require_approval: boolean;
+  /** Families (parents with an enrolled child) can submit bulletin posts for admin approval. */
+  bulletin_family_submissions: boolean;
+  /** Teachers and staff can submit bulletin posts for admin approval. */
+  bulletin_staff_submissions: boolean;
 };
 
 export type ParentHomeFeatures = {

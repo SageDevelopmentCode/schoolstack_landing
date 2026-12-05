@@ -106,6 +106,11 @@ type ParentBillingPageProps = {
   initialData?: ParentBillingInitialData;
   billingDeferred?: boolean;
   pageMeta?: ParentBillingPageMeta | null;
+  /**
+   * Mirror the child/summary tab into `?child=` / `?tab=` (default). Off for fixture previews
+   * embedded in another page (marketing demos), whose URL isn't the portal's.
+   */
+  syncTabToUrl?: boolean;
 };
 
 function ParentBillingPageFallback() {
@@ -150,6 +155,7 @@ function ParentBillingPageContent({
   initialData,
   billingDeferred = false,
   pageMeta: _pageMeta = null,
+  syncTabToUrl = true,
 }: ParentBillingPageProps) {
   const { theme } = useParentTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
@@ -586,6 +592,7 @@ function ParentBillingPageContent({
     if (tabKey === resolvedActiveTabKey) return;
     setPendingTabKey(tabKey);
     setActiveTabKey(tabKey);
+    if (!syncTabToUrl) return;
     const params = new URLSearchParams(searchParams.toString());
     if (tabKey === PARENT_BILLING_SUMMARY_TAB) {
       params.set("tab", PARENT_BILLING_SUMMARY_TAB);

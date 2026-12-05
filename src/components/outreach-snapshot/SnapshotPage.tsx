@@ -23,6 +23,7 @@ import {
   Truck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import SendToDesktop from "@/components/demo/SendToDesktop";
 import { rememberSnapshotPath } from "@/components/demo/useSnapshotLink";
 import { useViewBeacon } from "@/lib/outreach/view-beacon";
 import { MUDKITCHEN_LOGO, SAGEFIELD_PHOTOS } from "@/components/home-garden/assets";
@@ -188,12 +189,6 @@ export default function SnapshotPage({
   const observations = [...snapshot.observations].sort(
     (a, b) => SNAPSHOT_AREAS.indexOf(a.area) - SNAPSHOT_AREAS.indexOf(b.area),
   );
-  // Three to lead with: ones they can click through in their demo first, then journey order.
-  const quickWins = observations
-    .map((o, i) => ({ o, i }))
-    .sort((a, b) => Number(b.o.fix.label === "in_demo") - Number(a.o.fix.label === "in_demo") || a.i - b.i)
-    .slice(0, 3)
-    .sort((a, b) => a.i - b.i);
   const greeted = fromLetter && Boolean(letterFirstName);
   // The phone bar waits until they scroll past the first screen, which already has the demo button.
   const [showStickyBar, setShowStickyBar] = useState(false);
@@ -212,7 +207,6 @@ export default function SnapshotPage({
           <Image src={MUDKITCHEN_LOGO} alt="" width={36} height={36} className="h-9 w-9" />
           <span className="text-lg font-extrabold">MudKitchen</span>
         </Link>
-        <p className="text-right text-[12px] font-extrabold leading-tight text-[var(--sf-soft)] sm:text-sm">{COPY.preparedBy}</p>
       </header>
 
       {greeted && letterFirstName ? <LetterGreeting firstName={letterFirstName} demoHref={demoLink()} /> : null}
@@ -225,22 +219,25 @@ export default function SnapshotPage({
             {COPY.title(schoolName)}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--sf-soft)]">{COPY.intro(schoolName)}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {/* Phones: both buttons full width, stacked. Wider: side by side. */}
+          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
             {/* The letter greeting above already has this button. */}
             {greeted ? null : (
-              <Link href={demoLink()} target="_blank" rel="noopener noreferrer" className={btnPop}>
+              <Link href={demoLink()} target="_blank" rel="noopener noreferrer" className={`${btnPop} w-full sm:w-auto`}>
                 {COPY.ctaDemo}
                 <ArrowUpRight className="h-5 w-5" strokeWidth={2.4} aria-hidden />
               </Link>
             )}
             <a
               href="#snapshot-noticed"
-              className={`inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-extrabold tabular-nums ring-2 ring-[var(--sf-ink)] transition-colors hover:bg-[var(--sf-butter)] ${focusRing}`}
+              className={`inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-3 text-[15px] font-extrabold tabular-nums ring-2 ring-[var(--sf-ink)] transition-colors hover:bg-[var(--sf-butter)] sm:w-auto sm:py-1.5 sm:text-sm ${focusRing}`}
             >
               {COPY.countLabel(observations.length)}
               <ArrowDown className="h-4 w-4 motion-safe:animate-bounce" strokeWidth={2.6} aria-hidden />
             </a>
           </div>
+          {/* Phones: the demo is easier on a laptop, so let them send it there. */}
+          <SendToDesktop path={demoLink()} subject={COPY.sendSubject(schoolName)} className="mt-6 max-w-md lg:hidden" />
           </div>
 
           {demoPreview ? (
@@ -274,9 +271,13 @@ export default function SnapshotPage({
             <h2 id="snapshot-strengths" className="sf-display mt-1 text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">
               {COPY.strengthsTitle}
             </h2>
-            <ul className="m-0 mt-5 grid list-none gap-4 p-0 md:grid-cols-3">
+            {/* Phones: a sideways row with the next card peeking in. Wider screens: a grid. */}
+            <ul className="-mx-6 mt-5 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 pt-0.5 [scrollbar-width:none] sm:-mx-10 sm:scroll-px-10 sm:px-10 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:p-0 [&::-webkit-scrollbar]:hidden">
               {snapshot.strengths.map((s) => (
-                <li key={s.title} className="flex flex-col rounded-2xl bg-[var(--sf-mint)] p-4 ring-2 ring-[var(--sf-ink)]">
+                <li
+                  key={s.title}
+                  className="flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-[var(--sf-mint)] p-4 ring-2 ring-[var(--sf-ink)] sm:w-[60%] md:w-auto"
+                >
                   <Heart className="h-5 w-5 text-[var(--sf-forest)]" strokeWidth={2.4} aria-hidden />
                   <p className="mt-2 text-[16px] font-extrabold leading-snug">{s.title}</p>
                   <p className="mt-1 text-[14.5px] leading-relaxed text-[var(--sf-ink)]/80">{s.body}</p>
@@ -291,42 +292,6 @@ export default function SnapshotPage({
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      ) : null}
-
-      {/* The three to read first */}
-      {observations.length > 3 ? (
-        <section className="pb-12 lg:pb-16" aria-labelledby="snapshot-quick-wins">
-          <div className="mx-auto max-w-6xl px-6 sm:px-10">
-            <div className="rounded-[28px] border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] p-5 shadow-[0_6px_0_0_var(--sf-ink)] sm:p-7">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#6b4f00]">{COPY.quickWinsKicker}</p>
-              <h2 id="snapshot-quick-wins" className="sf-display mt-1 text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">
-                {COPY.quickWinsTitle(quickWins.length)}
-              </h2>
-              <ol className="m-0 mt-4 grid list-none gap-2.5 p-0 md:grid-cols-3">
-                {quickWins.map(({ o, i }) => (
-                  <li key={i}>
-                    <a
-                      href={`#snapshot-obs-${i + 1}`}
-                      className={`flex h-full items-start gap-3 rounded-2xl bg-white px-4 py-3 ring-2 ring-[var(--sf-ink)] transition-colors hover:bg-[var(--sf-cream)] ${focusRing}`}
-                    >
-                      <span className="sf-display text-xl leading-none tabular-nums text-[var(--sf-clay-deep)]">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="min-w-0">
-                        <span className="block text-[15px] font-extrabold leading-snug">{o.gap}</span>
-                        <span className="mt-0.5 block text-[13px] font-bold text-[var(--sf-forest)]">
-                          {SNAPSHOT_FIX_LABEL[o.fix.label]}
-                        </span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              <a href="#snapshot-noticed" className={`mt-4 inline-flex items-center gap-1 rounded-full text-sm font-extrabold hover:underline ${focusRing}`}>
-                {COPY.quickWinsAll(observations.length)}
-                <ArrowDown className="h-4 w-4" strokeWidth={2.6} aria-hidden />
-              </a>
-            </div>
           </div>
         </section>
       ) : null}
@@ -380,10 +345,12 @@ export default function SnapshotPage({
       {/* Observations */}
       <section id="snapshot-noticed" className="scroll-mt-8 pb-16 lg:pb-24" aria-labelledby="snapshot-observations">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 sm:px-10 lg:grid-cols-[1fr_260px] lg:items-start">
-          <h2 id="snapshot-observations" className="sr-only">
-            What we noticed
+          <div className="min-w-0">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--sf-clay-deep)]">{COPY.noticedKicker}</p>
+          <h2 id="snapshot-observations" className="sf-display mt-1 text-[1.9rem] leading-[1.05] sm:text-[2.2rem]">
+            {COPY.noticedTitle(observations.length)}
           </h2>
-          <ol className="m-0 grid list-none gap-7 p-0">
+          <ol className="m-0 mt-7 grid list-none gap-7 p-0">
             {observations.map((o, i) => {
               const style = AREA_STYLE[o.area];
               const Icon = style.icon;
@@ -454,6 +421,7 @@ export default function SnapshotPage({
               );
             })}
           </ol>
+          </div>
 
           {/* Rail: speed sticker + CTA */}
           <aside className="grid gap-6 lg:sticky lg:top-8">

@@ -27,11 +27,17 @@ export type CommitteePushNotificationData = {
   intent?: 'join_request';
 };
 
+export type BulletinPushIntent = 'review' | 'mine';
+export type BulletinPushOutcome = 'published' | 'scheduled' | 'declined';
+
 export type BulletinPushNotificationData = {
   kind: 'bulletin';
   portal: PushPortal;
   organizationSlug: string;
   postId: string;
+  /** `review`: admin opens the request. `mine`: the author sees how it went. */
+  intent?: BulletinPushIntent;
+  outcome?: BulletinPushOutcome;
 };
 
 export type GalleryPushNotificationData = {
@@ -143,11 +149,20 @@ export function parsePushNotificationData(
     const portal = parsePushPortal(data.portal);
     const postId = data.postId;
     if (!portal || typeof postId !== 'string' || !postId.trim()) return null;
+    const intent: BulletinPushIntent | undefined =
+      data.intent === 'review' || data.intent === 'mine' ? data.intent : undefined;
+    const outcome: BulletinPushOutcome | undefined =
+      intent === 'mine' &&
+      (data.outcome === 'published' || data.outcome === 'scheduled' || data.outcome === 'declined')
+        ? data.outcome
+        : undefined;
     return {
       kind: 'bulletin',
       portal,
       organizationSlug,
       postId: postId.trim(),
+      ...(intent ? { intent } : {}),
+      ...(outcome ? { outcome } : {}),
     };
   }
 

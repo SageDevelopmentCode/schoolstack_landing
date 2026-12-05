@@ -10,6 +10,7 @@ import {
   CreditCard,
   FileText,
   Loader2,
+  Megaphone,
   Plus,
   Sparkles,
   Trash2,
@@ -62,6 +63,7 @@ const CHANNEL_ICONS: Record<NotificationChannel, { icon: LucideIcon; tint: strin
   committees: { icon: Users, tint: "bg-[var(--sf-lav)]" },
   program_signups: { icon: Sparkles, tint: "bg-[var(--sf-peach)]" },
   staff_hours: { icon: Clock3, tint: "bg-[var(--sf-sky)]" },
+  bulletin_submissions: { icon: Megaphone, tint: "bg-[var(--sf-butter)]" },
 };
 
 /** Alerts (admin Garden): who gets an email when something happens at school. */

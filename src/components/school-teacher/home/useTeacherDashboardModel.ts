@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParentTheme } from "@/components/school-parent/ParentThemeContext";
 import { useDashboardAttendanceModel } from "@/components/school-admin/attendance/useDashboardAttendanceModel";
 import type { AttendanceFilterKey } from "@/components/school-admin/dashboard/garden/GardenAttendanceBoard";
+import type { MyBulletinSubmission } from "@/lib/school-bulletin/types";
 import type { StaffClassroomOption } from "@/lib/school-admin/classrooms";
 import type { AdminEnrolledStudentSummary } from "@/lib/school-admin/enrolled-students";
 import type {
@@ -51,6 +52,8 @@ export type TeacherDashboardPageProps = {
   initialSummary: TeacherDashboardSummary;
   previewMode?: boolean;
   teacherBasePath?: string;
+  /** Demos only: this staff member's own bulletin posts ("Your posts"). */
+  bulletinInitialMine?: MyBulletinSubmission[];
 };
 
 export const MAX_STUDENT_CARDS = 6;
