@@ -186,7 +186,8 @@ export function useParentProgramHomeScreenController(
       router.push(parentEnrollmentItemRoute(slug, applicationId)),
     onOpenForm: (formId) => router.push(programFormDetailRoute(formId)),
     onViewAllForms: () => router.push(parentProgramMoreRoute(slug, programSlug, 'forms-documents')),
-    onOpenBulletinPost: (postId) => router.push(parentBulletinDetailRoute(slug, postId)),
+    onOpenBulletinPost: (postId) =>
+      router.push(parentBulletinDetailRoute(slug, postId, data.programId)),
     onOpenNewsletter: (editionId) =>
       router.push(
         `${parentProgramMoreRoute(slug, programSlug, 'newsletters')}/${encodeURIComponent(editionId)}` as Href,

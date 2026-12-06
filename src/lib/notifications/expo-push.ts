@@ -38,6 +38,14 @@ export type BulletinExpoPushData = {
   portal: ExpoPushPortal;
   organizationSlug: string;
   postId: string;
+  /**
+   * `review`: admin opens the post's review sheet (Pending tab).
+   * `mine`: the author opens their post (or "Your posts" when it isn't live).
+   * Optional so older app builds that don't know it fall back to the post route.
+   */
+  intent?: "review" | "mine";
+  /** With `mine`: whether the post is live, so the app knows where to land. */
+  outcome?: "published" | "scheduled" | "declined";
 };
 
 export type GalleryExpoPushData = {

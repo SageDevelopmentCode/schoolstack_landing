@@ -1,6 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
-  attachSignedUrlsToBulletinPosts,
   deleteBulletinAttachmentFiles,
   getBulletinAttachmentSignedUrl,
   MAX_BULLETIN_ATTACHMENTS,
@@ -10,17 +9,20 @@ import {
   shouldLogBulletinPostPublished,
 } from "./bulletin-activity";
 import {
+  mapAdminBulletinPostRow,
   mapBulletinAttachmentRow,
-  mapBulletinPostRow,
   normalizeBulletinAudiences,
   normalizeBulletinProgramIds,
   type BulletinAttachmentRow,
+  BULLETIN_POST_SELECT,
   type BulletinPostRow,
 } from "./mappers";
 import type {
+  AdminBulletinPost,
   BulletinAudience,
   BulletinPost,
   BulletinPostStatus,
+  BulletinSubmissionsSnapshot,
   CreateBulletinPostInput,
   ProgramOption,
   UpdateBulletinPostInput,
@@ -29,22 +31,9 @@ import { BulletinError } from "./bulletin-errors";
 
 export { BulletinError } from "./bulletin-errors";
 
-const POST_SELECT = `
-  id,
-  organization_id,
-  title,
-  body,
-  status,
-  audiences,
-  program_ids,
-  published_at,
-  expires_at,
-  created_by,
-  created_at,
-  updated_at
-`;
+const POST_SELECT = BULLETIN_POST_SELECT;
 
-async function validateAudiencesPrograms(
+export async function validateAudiencesPrograms(
   supabase: SupabaseClient,
   organizationId: string,
   audiences: BulletinAudience[],
@@ -97,7 +86,7 @@ async function validateAudiencesPrograms(
   };
 }
 
-function validatePublishableContent(title: string, body: string, attachmentCount: number): void {
+export function validatePublishableContent(title: string, body: string, attachmentCount: number): void {
   if (!title.trim()) {
     throw new BulletinError("Title is required.", "invalid_title", 400);
   }
@@ -156,7 +145,7 @@ async function mapPostsWithAttachments(
   supabase: SupabaseClient,
   rows: BulletinPostRow[],
   programNameById?: ReadonlyMap<string, string>,
-): Promise<BulletinPost[]> {
+): Promise<AdminBulletinPost[]> {
   const attachmentsByPostId = await loadAttachmentsByPostIds(
     supabase,
     rows.map((row) => String(row.id)),
@@ -168,7 +157,7 @@ async function mapPostsWithAttachments(
       ? resolveProgramNames(programIds, programNameById)
       : [];
 
-    return mapBulletinPostRow(
+    return mapAdminBulletinPostRow(
       row,
       attachmentsByPostId.get(String(row.id)) ?? [],
       programNames,
@@ -194,25 +183,10 @@ export async function listProgramsForBulletinPicker(
   }));
 }
 
-export async function listBulletinPostsForAdmin(
+async function withSignedUrls(
   supabase: SupabaseClient,
-  organizationId: string,
-): Promise<BulletinPost[]> {
-  const { data, error } = await supabase
-    .from("school_bulletin_posts")
-    .select(POST_SELECT)
-    .eq("organization_id", organizationId)
-    .order("created_at", { ascending: false });
-
-  if (error) throw new BulletinError(error.message, "load_failed", 500);
-
-  const programNameById = await loadProgramNameMap(supabase, organizationId);
-  const posts = await mapPostsWithAttachments(
-    supabase,
-    (data ?? []) as BulletinPostRow[],
-    programNameById,
-  );
-
+  posts: AdminBulletinPost[],
+): Promise<AdminBulletinPost[]> {
   return Promise.all(
     posts.map(async (post) => ({
       ...post,
@@ -229,11 +203,96 @@ export async function listBulletinPostsForAdmin(
   );
 }
 
+/** Statuses that only exist while a community post is in (or was turned down in) review. */
+export const BULLETIN_REVIEW_STATUSES: readonly BulletinPostStatus[] = ["pending", "declined"];
+
+export function isBulletinReviewStatus(status: BulletinPostStatus): boolean {
+  return BULLETIN_REVIEW_STATUSES.includes(status);
+}
+
+/**
+ * Every post the admin manages on the Posts tab. Pending and declined community
+ * posts are left out (they live in `listBulletinSubmissionsForAdmin`), which also
+ * keeps older mobile admin builds from showing them as drafts.
+ */
+export async function listBulletinPostsForAdmin(
+  supabase: SupabaseClient,
+  organizationId: string,
+  programNameById?: ReadonlyMap<string, string>,
+): Promise<AdminBulletinPost[]> {
+  const { data, error } = await supabase
+    .from("school_bulletin_posts")
+    .select(POST_SELECT)
+    .eq("organization_id", organizationId)
+    .not("status", "in", "(pending,declined)")
+    .order("created_at", { ascending: false });
+
+  if (error) throw new BulletinError(error.message, "load_failed", 500);
+
+  const names = programNameById ?? (await loadProgramNameMap(supabase, organizationId));
+  const posts = await mapPostsWithAttachments(
+    supabase,
+    (data ?? []) as BulletinPostRow[],
+    names,
+  );
+  return withSignedUrls(supabase, posts);
+}
+
+export const BULLETIN_RECENTLY_REVIEWED_DAYS = 30;
+
+/** Pending queue (oldest first) + community posts reviewed in the last 30 days. */
+export async function listBulletinSubmissionsForAdmin(
+  supabase: SupabaseClient,
+  organizationId: string,
+  programNameById?: ReadonlyMap<string, string>,
+  now = new Date(),
+): Promise<BulletinSubmissionsSnapshot> {
+  const since = new Date(
+    now.getTime() - BULLETIN_RECENTLY_REVIEWED_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+
+  const [pendingResult, recentResult] = await Promise.all([
+    supabase
+      .from("school_bulletin_posts")
+      .select(POST_SELECT)
+      .eq("organization_id", organizationId)
+      .eq("status", "pending")
+      .order("submitted_at", { ascending: true }),
+    supabase
+      .from("school_bulletin_posts")
+      .select(POST_SELECT)
+      .eq("organization_id", organizationId)
+      .in("author_kind", ["family", "staff"])
+      .in("status", ["published", "declined", "archived"])
+      .gte("reviewed_at", since)
+      .order("reviewed_at", { ascending: false })
+      .limit(25),
+  ]);
+
+  if (pendingResult.error) {
+    throw new BulletinError(pendingResult.error.message, "load_failed", 500);
+  }
+  if (recentResult.error) {
+    throw new BulletinError(recentResult.error.message, "load_failed", 500);
+  }
+
+  const names = programNameById ?? (await loadProgramNameMap(supabase, organizationId));
+  const [pending, recent] = await Promise.all([
+    mapPostsWithAttachments(supabase, (pendingResult.data ?? []) as BulletinPostRow[], names),
+    mapPostsWithAttachments(supabase, (recentResult.data ?? []) as BulletinPostRow[], names),
+  ]);
+
+  return {
+    pending: await withSignedUrls(supabase, pending),
+    recent: await withSignedUrls(supabase, recent),
+  };
+}
+
 export async function getBulletinPostForAdmin(
   supabase: SupabaseClient,
   organizationId: string,
   postId: string,
-): Promise<BulletinPost | null> {
+): Promise<AdminBulletinPost | null> {
   const { data, error } = await supabase
     .from("school_bulletin_posts")
     .select(POST_SELECT)
@@ -250,18 +309,61 @@ export async function getBulletinPostForAdmin(
     [data as BulletinPostRow],
     programNameById,
   );
-  return {
-    ...post,
-    attachments: await Promise.all(
-      post.attachments.map(async (attachment) => ({
-        ...attachment,
-        downloadUrl: await getBulletinAttachmentSignedUrl(
-          supabase,
-          attachment.storagePath,
-        ).catch(() => undefined),
-      })),
-    ),
-  };
+  const [signed] = await withSignedUrls(supabase, [post]);
+  return signed;
+}
+
+/**
+ * Everything that happens when a post goes live (or is scheduled): the activity
+ * event and the family/staff email + push fan-out (which waits for `published_at`
+ * when scheduled; the tuition cron sends it later). Used by create, update and
+ * community review so the paths can't drift.
+ */
+export async function afterBulletinPublished(
+  supabase: SupabaseClient,
+  input: {
+    organizationId: string;
+    post: BulletinPost;
+    previousStatus: BulletinPostStatus | undefined;
+    actorUserId?: string | null;
+    actorName?: string | null;
+    publisherStaffId?: string | null;
+  },
+): Promise<void> {
+  if (!shouldLogBulletinPostPublished(input.previousStatus, input.post.status)) return;
+
+  void logBulletinPostPublished(supabase, {
+    organizationId: input.organizationId,
+    postId: input.post.id,
+    title: input.post.title,
+    audiences: input.post.audiences,
+    programIds: input.post.programIds,
+    actorUserId: input.actorUserId ?? null,
+    actorName: input.actorName ?? null,
+  });
+  const {
+    fireBulletinPublishedEmailNotifications,
+    maybeSendBulletinEmailsOnPublish,
+  } = await import("./bulletin-notifications");
+  fireBulletinPublishedEmailNotifications(
+    supabase,
+    maybeSendBulletinEmailsOnPublish(supabase, {
+      organizationId: input.organizationId,
+      post: input.post,
+      publisherStaffId: input.publisherStaffId ?? input.post.createdBy,
+    }),
+    { organizationId: input.organizationId, postId: input.post.id },
+  );
+}
+
+function assertAdminWritableStatus(status: BulletinPostStatus | undefined): void {
+  if (status && isBulletinReviewStatus(status)) {
+    throw new BulletinError(
+      "Only families and staff can send posts for review.",
+      "invalid_status",
+      400,
+    );
+  }
 }
 
 export async function createBulletinPost(
@@ -275,6 +377,7 @@ export async function createBulletinPost(
     input.programIds ?? [],
   );
 
+  assertAdminWritableStatus(input.status);
   const status: BulletinPostStatus = input.status ?? "draft";
   if (status === "published") {
     validatePublishableContent(input.title, input.body ?? "", 0);
@@ -308,29 +411,14 @@ export async function createBulletinPost(
     programNameById,
   );
 
-  if (shouldLogBulletinPostPublished(undefined, post.status)) {
-    void logBulletinPostPublished(supabase, {
-      organizationId: input.organizationId,
-      postId: post.id,
-      title: post.title,
-      audiences: post.audiences,
-      programIds: post.programIds,
-      actorUserId: input.createdBy ?? null,
-    });
-    const {
-      fireBulletinPublishedEmailNotifications,
-      maybeSendBulletinEmailsOnPublish,
-    } = await import("./bulletin-notifications");
-    fireBulletinPublishedEmailNotifications(
-      supabase,
-      maybeSendBulletinEmailsOnPublish(supabase, {
-        organizationId: input.organizationId,
-        post,
-        publisherStaffId: input.createdBy ?? post.createdBy,
-      }),
-      { organizationId: input.organizationId, postId: post.id },
-    );
-  }
+  await afterBulletinPublished(supabase, {
+    organizationId: input.organizationId,
+    post,
+    previousStatus: undefined,
+    // Was `input.createdBy` (a staff_members id), which never matched an auth user.
+    actorUserId: input.actorUserId ?? null,
+    publisherStaffId: input.createdBy ?? post.createdBy,
+  });
 
   return post;
 }
@@ -338,7 +426,7 @@ export async function createBulletinPost(
 export async function updateBulletinPost(
   supabase: SupabaseClient,
   input: UpdateBulletinPostInput,
-): Promise<BulletinPost> {
+): Promise<AdminBulletinPost> {
   const existing = await getBulletinPostForAdmin(
     supabase,
     input.organizationId,
@@ -354,6 +442,23 @@ export async function updateBulletinPost(
     input.audiences ?? existing.audiences,
     input.programIds ?? existing.programIds,
   );
+
+  if (
+    isBulletinReviewStatus(existing.status) &&
+    input.status !== undefined &&
+    input.status !== existing.status
+  ) {
+    // Publishing or archiving a community post goes through review so the
+    // author is told and the review is recorded.
+    throw new BulletinError(
+      "Approve or decline this post from the Pending tab.",
+      "use_review",
+      409,
+    );
+  }
+  if (!isBulletinReviewStatus(existing.status)) {
+    assertAdminWritableStatus(input.status);
+  }
 
   const nextStatus = input.status ?? existing.status;
   const nextTitle = input.title?.trim() ?? existing.title;
@@ -381,15 +486,40 @@ export async function updateBulletinPost(
     patch.expires_at = input.expiresAt;
   }
 
+  // Guarded on the status read above: the patch writes `status` back, so without
+  // this an edit that raced a review (or another status change) would undo it.
   const { data, error } = await supabase
     .from("school_bulletin_posts")
     .update(patch)
     .eq("organization_id", input.organizationId)
     .eq("id", input.postId)
+    .eq("status", existing.status)
     .select(POST_SELECT)
-    .single();
+    .maybeSingle();
 
   if (error) throw new BulletinError(error.message, "update_failed", 500);
+  if (!data) {
+    const current = await getBulletinPostForAdmin(
+      supabase,
+      input.organizationId,
+      input.postId,
+    );
+    if (!current) {
+      throw new BulletinError("Bulletin post not found.", "not_found", 404);
+    }
+    if (existing.status === "pending") {
+      throw new BulletinError(
+        "Someone already reviewed this post, so your edits weren't saved.",
+        "already_reviewed",
+        409,
+      );
+    }
+    throw new BulletinError(
+      "This post changed while you were editing. Reload it and try again.",
+      "post_changed",
+      409,
+    );
+  }
 
   const programNameById = await loadProgramNameMap(supabase, input.organizationId);
   const [post] = await mapPostsWithAttachments(
@@ -398,28 +528,13 @@ export async function updateBulletinPost(
     programNameById,
   );
 
-  if (shouldLogBulletinPostPublished(existing.status, post.status)) {
-    void logBulletinPostPublished(supabase, {
-      organizationId: input.organizationId,
-      postId: post.id,
-      title: post.title,
-      audiences: post.audiences,
-      programIds: post.programIds,
-    });
-    const {
-      fireBulletinPublishedEmailNotifications,
-      maybeSendBulletinEmailsOnPublish,
-    } = await import("./bulletin-notifications");
-    fireBulletinPublishedEmailNotifications(
-      supabase,
-      maybeSendBulletinEmailsOnPublish(supabase, {
-        organizationId: input.organizationId,
-        post,
-        publisherStaffId: post.createdBy,
-      }),
-      { organizationId: input.organizationId, postId: post.id },
-    );
-  }
+  await afterBulletinPublished(supabase, {
+    organizationId: input.organizationId,
+    post,
+    previousStatus: existing.status,
+    actorUserId: input.actorUserId ?? null,
+    publisherStaffId: post.createdBy,
+  });
 
   return post;
 }
@@ -455,7 +570,7 @@ export async function deleteBulletinAttachment(
   organizationId: string,
   postId: string,
   attachmentId: string,
-): Promise<BulletinPost> {
+): Promise<AdminBulletinPost> {
   const { data, error } = await supabase
     .from("school_bulletin_attachments")
     .select("*")

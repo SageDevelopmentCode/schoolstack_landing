@@ -15,7 +15,7 @@ import type { OrganizationEvent } from "@/lib/school-events/types";
 import type { EnrollmentAgreementAmendmentBannerItem } from "@/lib/admissions/enrollment-agreement-amendment-banner";
 import type { EnrollmentAgreementIncompleteBannerItem } from "@/lib/admissions/enrollment-agreement-incomplete-banner";
 import type { ProgramCoopFamily } from "@/lib/admissions/program-coop-directory";
-import type { BulletinPost } from "@/lib/school-bulletin/types";
+import type { BulletinPost, MyBulletinSubmission } from "@/lib/school-bulletin/types";
 import type { ParentFridayBranchPageBundle } from "@/lib/parent-portal/friday-branch/types";
 import type { ResolvedParentFeatureAnnouncement } from "@/lib/parent-portal/parent-feature-announcements";
 import type { ParentFormAttentionItem } from "@/lib/school-parent/forms-documents/load-parent-form-attention-items";
@@ -50,6 +50,10 @@ export type ParentHomePageProps = {
   coopFamilies?: ProgramCoopFamily[];
   bulletinEnabled?: boolean;
   bulletinPosts?: BulletinPost[];
+  /** Demos: show "Write a post" (disabled) whatever `features` says. Live pages read `features`. */
+  bulletinSubmissionsEnabled?: boolean;
+  /** Demos and family preview: the family's own bulletin posts ("Your posts"). */
+  bulletinInitialMine?: MyBulletinSubmission[];
   /** Marketing preview only. Renders bulletin posts and a messages row together. */
   previewShowCommunicationCards?: boolean;
   previewMessagesPromo?: {

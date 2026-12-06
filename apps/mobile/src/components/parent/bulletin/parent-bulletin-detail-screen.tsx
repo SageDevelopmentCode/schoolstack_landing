@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BulletinAttachmentList } from '@/components/bulletin/bulletin-attachment-list';
+import { useBulletinDetailPost } from '@/components/bulletin/garden/use-bulletin-detail-post';
 import { LinkifiedText } from '@/components/text/linkified-text';
 import {
   BulletinAttachmentViewerModal,
@@ -13,36 +14,79 @@ import {
 import { StoryDisplayHeading } from '@/components/story/story-display-heading';
 import { StorySectionKicker } from '@/components/story/story-section-kicker';
 import { useParentHome } from '@/contexts/parent-home-context';
+import { useParentPortalContext } from '@/contexts/parent-portal-context';
+import { peekParentProgramHomeBulletinPosts } from '@/contexts/parent-program-home-context';
 import { useParentTheme } from '@/contexts/parent-theme-context';
 import { Story, StoryFonts } from '@/constants/story-theme';
 import { SCREEN_HORIZONTAL_PADDING } from '@/constants/screen-layout';
 import { Spacing } from '@/constants/theme';
 import { buildBulletinImageViewerState } from '@/lib/school-bulletin/attachment-preview';
+import { formatBulletinByline } from '@/lib/school-bulletin/bulletin-audience';
 import { formatBulletinDetailDate } from '@/lib/school-bulletin/bulletin-format';
+import { parentBulletinDetailLoadedPosts } from '@/lib/school-bulletin/find-bulletin-post';
 import { markParentContentRead } from '@/lib/parent/parent-content-reads';
 import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
 import { usePortalPreview } from '@/lib/portal-preview-gating';
 
 type ParentBulletinDetailScreenProps = {
   postId: string;
+  /** Opened from a program (co-op) portal: load the post in that program's scope. */
+  programId?: string | null;
 };
 
-export function ParentBulletinDetailScreen({ postId }: ParentBulletinDetailScreenProps) {
+export function ParentBulletinDetailScreen({ postId, programId = null }: ParentBulletinDetailScreenProps) {
   const theme = useParentTheme();
   const router = useRouter();
   const { data } = useParentHome();
+  const {
+    organizationId: portalOrganizationId,
+    slug,
+    programsByPortalSlug,
+    isLoading: portalContextsLoading,
+  } = useParentPortalContext();
   const [viewerState, setViewerState] = useState<BulletinAttachmentViewerState | null>(null);
 
-  const post = useMemo(
-    () => (data?.bulletinPosts ?? []).find((item) => item.id === postId) ?? null,
-    [data?.bulletinPosts, postId],
-  );
-
-  const dateLabel = post ? formatBulletinDetailDate(post.publishedAt, post.createdAt) : '';
-
-  const organizationId = data?.organizationId;
+  // The main Home may never load in a program-only session.
+  const organizationId = data?.organizationId ?? portalOrganizationId;
   const { reportError } = useMobileErrorReporter(organizationId);
   const { isPreview } = usePortalPreview();
+  // Opened from a program Home: that Home's posts are still in memory, though
+  // its provider has no data on this route (it sits outside the program's routes).
+  const programPortalSlug = programId
+    ? Object.entries(programsByPortalSlug).find(([, program]) => program.programId === programId)?.[0]
+    : undefined;
+  const mainHomeBulletinPosts = data?.bulletinPosts;
+  const mainHomeLoaded = data != null;
+  const homePosts = useMemo(
+    () =>
+      parentBulletinDetailLoadedPosts({
+        programId,
+        mainHomePosts: mainHomeLoaded ? mainHomeBulletinPosts ?? [] : null,
+        programHomePosts:
+          programPortalSlug && organizationId
+            ? peekParentProgramHomeBulletinPosts(organizationId, slug, programPortalSlug)
+            : null,
+      }),
+    [mainHomeBulletinPosts, mainHomeLoaded, organizationId, programId, programPortalSlug, slug],
+  );
+  const { post, status, retry } = useBulletinDetailPost({
+    postId,
+    // Posts either Home already showed open at once (preview never fetches);
+    // anything else is fetched, in the program's scope when there is one.
+    homePosts,
+    kind: 'family',
+    organizationId,
+    programId,
+    // A push or link doesn't say which program: try the family's programs too.
+    fallbackProgramIds: programId
+      ? []
+      : portalContextsLoading
+        ? null
+        : Object.values(programsByPortalSlug).map((program) => program.programId),
+    previewMode: isPreview,
+  });
+  const dateLabel = post ? formatBulletinDetailDate(post.publishedAt, post.createdAt) : '';
+  const byline = formatBulletinByline(post?.author);
   const postFound = post != null;
   // Opening the post clears it from the Home "New for you" strip (never in staff preview).
   useEffect(() => {
@@ -70,11 +114,20 @@ export function ParentBulletinDetailScreen({ postId }: ParentBulletinDetailScree
             <View style={styles.heroCopy}>
               <StorySectionKicker style={styles.kicker}>School bulletin</StorySectionKicker>
               <StoryDisplayHeading size="section">{post.title}</StoryDisplayHeading>
+              {byline ? (
+                <Text style={[styles.byline, { color: theme.ink }]} testID="bulletin-detail-byline">
+                  {byline}
+                </Text>
+              ) : null}
               {dateLabel ? (
                 <Text style={[styles.date, { color: theme.muted }]}>{dateLabel}</Text>
               ) : null}
             </View>
           </View>
+        ) : status === 'loading' ? (
+          <StoryDisplayHeading size="section">School bulletin</StoryDisplayHeading>
+        ) : status === 'error' ? (
+          <StoryDisplayHeading size="section">Couldn’t load this post</StoryDisplayHeading>
         ) : (
           <StoryDisplayHeading size="section">Announcement not found</StoryDisplayHeading>
         )}
@@ -98,10 +151,27 @@ export function ParentBulletinDetailScreen({ postId }: ParentBulletinDetailScree
             </View>
           ) : null}
         </ScrollView>
+      ) : status === 'loading' ? (
+        <View style={styles.notFound} accessibilityLabel="Loading post">
+          <ActivityIndicator color={theme.muted} />
+        </View>
+      ) : status === 'error' ? (
+        <View style={styles.notFound}>
+          <Text style={[styles.notFoundCopy, { color: theme.muted }]}>
+            Check your connection and try again.
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Try again"
+            onPress={retry}
+            style={({ pressed }) => [styles.retryButton, pressed && { opacity: 0.7 }]}>
+            <Text style={[styles.backLabel, { color: theme.primary }]}>Try again</Text>
+          </Pressable>
+        </View>
       ) : (
         <View style={styles.notFound}>
           <Text style={[styles.notFoundCopy, { color: theme.muted }]}>
-            This announcement may have been removed or is no longer available.
+            This post is no longer on the bulletin. It may have ended or been taken down.
           </Text>
         </View>
       )}
@@ -160,6 +230,18 @@ const styles = StyleSheet.create({
   },
   kicker: {
     marginBottom: 0,
+  },
+  byline: {
+    fontFamily: StoryFonts.bodySemiBold,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
+  },
+  retryButton: {
+    alignSelf: 'flex-start',
+    marginTop: Spacing.three,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   date: {
     fontFamily: StoryFonts.body,

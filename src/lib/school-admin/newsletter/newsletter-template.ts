@@ -99,6 +99,7 @@ export function applyTemplateToEdition(
     ...edition,
     sections: { ...template.sections },
     storyBlocks,
+    sectionOrder: template.sectionOrder ? [...template.sectionOrder] : edition.sectionOrder,
   };
 }
 
@@ -116,6 +117,7 @@ export function createEditionFromTemplate(
     status: "draft",
     sections: { ...template.sections },
     storyBlocks: storyBlocksFromTemplate(template),
+    sectionOrder: template.sectionOrder ? [...template.sectionOrder] : undefined,
     teacherUpdates: {},
     events: [],
     reminders: [],
@@ -151,6 +153,7 @@ export function templateFromEdition(
     ...base,
     sections: { ...edition.sections },
     storyBlocks: [...mergedFixed, ...custom],
+    sectionOrder: edition.sectionOrder ? [...edition.sectionOrder] : base.sectionOrder,
   };
 }
 

@@ -60,7 +60,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       });
     }
 
-    await requireSchoolAdminUser(supabase, organizationId, request);
+    const user = await requireSchoolAdminUser(supabase, organizationId, request);
     const body = (await request.json()) as UpdateBulletinBody;
 
     const post = await updateBulletinPost(admin, {
@@ -73,6 +73,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       status: body.status,
       publishedAt: body.publishedAt,
       expiresAt: body.expiresAt,
+      actorUserId: user.id,
     });
 
     return NextResponse.json({ post });

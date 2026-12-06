@@ -1,5 +1,11 @@
 import type { TeacherClassroomOption } from "@/lib/classroom-signups/types";
-import type { BulletinPost } from "@/lib/school-bulletin/types";
+import type {
+  AdminBulletinPost,
+  BulletinPost,
+  BulletinSubmissionSettings,
+  BulletinSubmissionsSnapshot,
+  MyBulletinSubmission,
+} from "@/lib/school-bulletin/types";
 import type {
   TeacherFormSignatureRow,
   TeacherParentForm,
@@ -8,6 +14,8 @@ import { DEMO_PORTAL_ORG_ID } from "@/data/school-demos/demo-portal-shared";
 
 export const DEMO_PARENT_NIGHT_BULLETIN_ID = "bulletin-parent-night";
 export const DEMO_BULLETIN_DRAFT_ID = "bulletin-picture-day";
+export const DEMO_BULLETIN_PENDING_ID = "bulletin-community-bake-sale";
+export const DEMO_BULLETIN_TEACHER_POST_ID = "bulletin-community-garden-day";
 export const DEMO_FIELD_TRIP_FORM_ID = "form-field-trip-permission";
 
 const PARENT_NIGHT_BODY =
@@ -66,8 +74,66 @@ export function buildDemoAdminBulletinPosts(): BulletinPost[] {
       createdAt: "2026-10-08T16:00:00.000Z",
       updatedAt: "2026-10-08T16:20:00.000Z",
     }),
+    buildDemoTeacherCommunityBulletinPost(),
   ];
 }
+
+/** A teacher's community post an admin approved (shows the byline). */
+export function buildDemoTeacherCommunityBulletinPost(): AdminBulletinPost {
+  return {
+    ...bulletinPost({
+      id: DEMO_BULLETIN_TEACHER_POST_ID,
+      title: "Garden day: bring gloves!",
+      body: "Oak Room is planting the fall beds next Wednesday morning. Send gloves and a water bottle if you can — families are welcome to join from 9 to 10.",
+      status: "published",
+      audiences: ["school_wide"],
+      publishedAt: "2026-10-07T15:00:00.000Z",
+      createdAt: "2026-10-07T13:40:00.000Z",
+      updatedAt: "2026-10-07T15:00:00.000Z",
+    }),
+    author: { kind: "staff", name: "Maria R.", roleLabel: "Lead teacher" },
+    submission: { submittedAt: "2026-10-07T13:40:00.000Z", reviewedAt: "2026-10-07T15:00:00.000Z" },
+  };
+}
+
+/** Community posts for the admin demo: one parent post waiting, one teacher post approved. */
+export function buildDemoAdminBulletinSubmissions(): BulletinSubmissionsSnapshot {
+  return {
+    pending: [
+      {
+        ...bulletinPost({
+          id: DEMO_BULLETIN_PENDING_ID,
+          title: "Bake sale for the field trip fund",
+          body: "We're selling cookies and banana bread at Friday pickup to help cover the pumpkin patch trip. Drop off treats in the front office by 2 PM — labels with ingredients, please!",
+          status: "pending",
+          audiences: ["parents"],
+          createdAt: "2026-10-09T17:05:00.000Z",
+          updatedAt: "2026-10-09T17:05:00.000Z",
+        }),
+        author: { kind: "family", name: "Sarah M.", roleLabel: "Parent" },
+        submission: { submittedAt: "2026-10-09T17:05:00.000Z" },
+      },
+    ],
+    recent: [buildDemoTeacherCommunityBulletinPost()],
+  };
+}
+
+/** Parent demo "Your posts": the bake sale waiting for review. */
+export function buildDemoParentMyBulletinPosts(): MyBulletinSubmission[] {
+  const [pending] = buildDemoAdminBulletinSubmissions().pending;
+  return pending ? [{ ...pending, submission: pending.submission ?? { submittedAt: pending.createdAt } }] : [];
+}
+
+/** Teacher demo "Your posts": the approved garden day post. */
+export function buildDemoTeacherMyBulletinPosts(): MyBulletinSubmission[] {
+  const post = buildDemoTeacherCommunityBulletinPost();
+  return [{ ...post, submission: post.submission ?? { submittedAt: post.createdAt } }];
+}
+
+export const DEMO_BULLETIN_SUBMISSION_SETTINGS: BulletinSubmissionSettings = {
+  familySubmissions: true,
+  staffSubmissions: true,
+};
 
 export function buildDemoTeacherFormClassrooms(): TeacherClassroomOption[] {
   return [

@@ -2477,6 +2477,36 @@ export async function notifyCommitteeJoinRequested(payload: {
   });
 }
 
+/**
+ * A family or staff member sent a bulletin post for admin review. Title, author
+ * name and role only: the message body and attachments stay out of Discord.
+ */
+export async function notifyBulletinPostSubmitted(payload: {
+  schoolName: string;
+  schoolSlug: string;
+  authorName: string;
+  authorRole: string;
+  authorKind: "family" | "staff";
+  postTitle: string;
+  attachmentCount: number;
+  postId: string;
+}) {
+  const reviewUrl = `${SITE_URL}${schoolAdminPath(payload.schoolSlug, "bulletin")}?view=pending&post=${encodeURIComponent(payload.postId)}`;
+
+  await sendWebsiteNotificationDiscordEmbed({
+    title: "📣 Bulletin post sent for review",
+    description: `**${truncate(payload.authorName, 120)}** (${truncate(payload.authorRole, 60)}) sent **${truncate(payload.postTitle, 200)}**`,
+    color: DISCORD_EMBED_COLORS.feedback,
+    fields: [
+      embedField("School", truncate(payload.schoolName), true),
+      embedField("From", payload.authorKind === "family" ? "Family" : "Staff", true),
+      embedField("Attachments", String(payload.attachmentCount), true),
+      embedField("Post ID", formatId(payload.postId), true),
+      embedField("Review", reviewUrl),
+    ],
+  });
+}
+
 export async function notifyCustomerBillingInvoicePaid(payload: {
   invoiceId: string;
   organizationId: string;

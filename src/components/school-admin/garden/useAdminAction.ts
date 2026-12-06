@@ -30,6 +30,11 @@ export type AdminActionOptions<T> = {
   error: AdminActionCopy & { fallback?: string };
   /** Show "Retry" on the error toast (defaults to re-running the action). */
   retry?: boolean;
+  /**
+   * What Retry does instead of re-running `fn`. Use it when the caller updates
+   * state after `run` resolves, so a retried success updates the page too.
+   */
+  onRetry?: () => void;
   /** Extra toast action on success (e.g. "Copy link"). */
   successAction?: { label: string; onClick: () => void };
   /** Row/item key to flash mint after success. */
@@ -90,7 +95,10 @@ export function useAdminAction() {
             .filter(Boolean)
             .join(" "),
           action: retry
-            ? { label: "Retry", onClick: () => void runAction(fn, options) }
+            ? {
+                label: "Retry",
+                onClick: () => (options.onRetry ? options.onRetry() : void runAction(fn, options)),
+              }
             : undefined,
         });
         return { ok: false, error };

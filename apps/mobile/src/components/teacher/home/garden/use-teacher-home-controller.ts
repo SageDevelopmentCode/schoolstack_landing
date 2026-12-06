@@ -1,4 +1,4 @@
-import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import type { TeacherHomeSubTabId } from '@/components/teacher/home/teacher-home-sub-tabs';
@@ -37,7 +37,26 @@ export function useTeacherHomeController(slug: string) {
 
   const [heroProfilePhotoUrl, setHeroProfilePhotoUrl] = useState<string | null>(null);
   const [homeTab, setHomeTab] = useState<TeacherHomeTab>('overview');
-  const [bulletinOpen, setBulletinOpen] = useState(false);
+  const [bulletinOpen, setBulletinOpenState] = useState(false);
+  const [bulletinTab, setBulletinTab] = useState<'posts' | 'mine'>('posts');
+  const setBulletinOpen = useCallback((open: boolean) => {
+    if (!open) setBulletinTab('posts');
+    setBulletinOpenState(open);
+  }, []);
+
+  // `?bulletin=mine` (a reviewed-post push or email link): open on "Your posts".
+  const { bulletin: bulletinParam } = useLocalSearchParams<{ bulletin?: string }>();
+  const [prevBulletinParam, setPrevBulletinParam] = useState<string | undefined>(undefined);
+  if (prevBulletinParam !== bulletinParam) {
+    setPrevBulletinParam(bulletinParam);
+    if (bulletinParam === 'mine' || bulletinParam === 'posts') {
+      setBulletinTab(bulletinParam);
+      setBulletinOpenState(true);
+    }
+  }
+  useEffect(() => {
+    if (bulletinParam) router.setParams({ bulletin: undefined });
+  }, [bulletinParam, router]);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
   const [supportSheetOpen, setSupportSheetOpen] = useState(false);
@@ -176,6 +195,7 @@ export function useTeacherHomeController(slug: string) {
     setHomeTab,
     bulletinOpen,
     setBulletinOpen,
+    bulletinTab,
     notificationsOpen,
     setNotificationsOpen,
     notificationUnreadCount,

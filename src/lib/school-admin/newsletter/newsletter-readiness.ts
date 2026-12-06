@@ -8,7 +8,8 @@ import {
   teacherUpdatesHeading,
   type NewsletterRegion,
 } from "./newsletter-render";
-import type { NewsletterEdition, NewsletterSchoolTemplate } from "./newsletter-types";
+import { orderedSectionKeys } from "./newsletter-section-order";
+import type { NewsletterEdition, NewsletterSchoolTemplate, NewsletterSectionKey } from "./newsletter-types";
 
 /*
  * "Before you publish" for the newsletter builder. Built ONLY from the checks
@@ -76,55 +77,69 @@ export function newsletterOutline(
     status: coverDone ? "filled" : "todo",
   });
 
-  for (const block of edition.storyBlocks) {
-    if (!block.enabled || block.kind === "welcome") continue;
+  for (const key of orderedSectionKeys(edition)) {
+    const row = outlineRowForKey(edition, template, staff, key);
+    if (row) rows.push(row);
+  }
+  return rows;
+}
+
+function outlineRowForKey(
+  edition: NewsletterEdition,
+  template: NewsletterSchoolTemplate,
+  staff: Pick<StaffMemberRecord, "id" | "firstName" | "lastName" | "employmentStatus">[],
+  key: NewsletterSectionKey,
+): NewsletterOutlineRow | null {
+  if (key.startsWith("story:")) {
+    const block = edition.storyBlocks.find((b) => `story:${b.id}` === key);
+    if (!block || !block.enabled || block.kind === "welcome") return null;
     const filled = Boolean(block.value.trim());
-    rows.push({
-      region: `story:${block.id}`,
+    return {
+      region: key,
       label: storyBlockTitle(block),
       meta: filled ? "Written" : block.optional ? "Optional" : "Not written yet",
       status: filled ? "filled" : "empty",
-    });
+    };
   }
 
-  if (edition.sections.teacherUpdates) {
+  if (key === "teachers" && edition.sections.teacherUpdates) {
     const active = staff.filter((m) => m.employmentStatus === "active");
     const written = active.filter((m) => edition.teacherUpdates[m.id]?.trim()).length;
-    rows.push({
+    return {
       region: "teachers",
       label: teacherUpdatesHeading(template),
       meta: active.length ? `${written} of ${active.length} written` : "No active staff",
       status: written ? "filled" : "empty",
-    });
+    };
   }
-  if (edition.sections.events) {
+  if (key === "events" && edition.sections.events) {
     const n = edition.events.length;
-    rows.push({
+    return {
       region: "events",
       label: NEWSLETTER_SECTION_TITLES.events,
       meta: n ? `${n} ${n === 1 ? "date" : "dates"}` : "None yet",
       status: n ? "filled" : "empty",
-    });
+    };
   }
-  if (edition.sections.reminders) {
+  if (key === "reminders" && edition.sections.reminders) {
     const n = edition.reminders.filter((r) => r.text.trim()).length;
-    rows.push({
+    return {
       region: "reminders",
       label: NEWSLETTER_SECTION_TITLES.reminders,
       meta: n ? `${n} ${n === 1 ? "reminder" : "reminders"}` : "None yet",
       status: n ? "filled" : "empty",
-    });
+    };
   }
-  if (edition.sections.photos) {
+  if (key === "photos" && edition.sections.photos) {
     const n = edition.photos.length;
-    rows.push({
+    return {
       region: "photos",
       label: NEWSLETTER_SECTION_TITLES.photos,
       meta: n ? `${n} ${n === 1 ? "photo" : "photos"}` : "None yet",
       status: n ? "filled" : "empty",
-    });
+    };
   }
-  return rows;
+  return null;
 }
 
 /** Title for the side panel / compact card of a region. */

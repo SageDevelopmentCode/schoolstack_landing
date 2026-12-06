@@ -12,7 +12,7 @@ import type {
 } from "@/lib/organization-settings/types";
 import type { ParentSignupAttentionItem } from "@/lib/classroom-signups/types";
 import type { OrganizationEvent } from "@/lib/school-events/types";
-import type { BulletinPost } from "@/lib/school-bulletin/types";
+import type { BulletinPost, MyBulletinSubmission } from "@/lib/school-bulletin/types";
 import type { ResolvedParentFeatureAnnouncement } from "@/lib/parent-portal/parent-feature-announcements";
 import ParentHomePage from "@/components/school-parent/ParentHomePage";
 import type { ParentNewForYou } from "@/lib/parent-portal/parent-new-for-you";
@@ -36,6 +36,8 @@ type ParentHomePageShellProps = {
   coopModeEnabled?: boolean;
   bulletinEnabled?: boolean;
   bulletinPosts?: BulletinPost[];
+  /** Demos and family preview: the family's own bulletin posts ("Your posts"). */
+  bulletinInitialMine?: MyBulletinSubmission[];
   features?: OrganizationFeatures;
   programSlug?: string;
   parentNavBasePath?: string;
@@ -64,6 +66,7 @@ export default function ParentHomePageShell({
   coopModeEnabled = false,
   bulletinEnabled = false,
   bulletinPosts = [],
+  bulletinInitialMine,
   features,
   programSlug,
   parentNavBasePath,
@@ -129,6 +132,7 @@ export default function ParentHomePageShell({
         fridayBranchHome={homeContent?.fridayBranchHome ?? null}
         bulletinEnabled={bulletinEnabled}
         bulletinPosts={streamedBulletinPosts ?? bulletinPosts}
+        bulletinInitialMine={bulletinInitialMine}
         features={features}
         programSlug={programSlug}
         parentNavBasePath={parentNavBasePath}

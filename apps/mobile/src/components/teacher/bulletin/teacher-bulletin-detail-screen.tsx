@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   BulletinAttachmentList,
 } from '@/components/bulletin/bulletin-attachment-list';
+import { useBulletinDetailPost } from '@/components/bulletin/garden/use-bulletin-detail-post';
 import { LinkifiedText } from '@/components/text/linkified-text';
 import {
   BulletinAttachmentViewerModal,
@@ -20,7 +21,9 @@ import { Story, StoryFonts } from '@/constants/story-theme';
 import { SCREEN_HORIZONTAL_PADDING } from '@/constants/screen-layout';
 import { Spacing } from '@/constants/theme';
 import { buildBulletinImageViewerState } from '@/lib/school-bulletin/attachment-preview';
+import { formatBulletinByline } from '@/lib/school-bulletin/bulletin-audience';
 import { formatBulletinDetailDate } from '@/lib/school-bulletin/bulletin-format';
+import { usePortalPreview } from '@/lib/portal-preview-gating';
 
 type TeacherBulletinDetailScreenProps = {
   postId: string;
@@ -32,12 +35,17 @@ export function TeacherBulletinDetailScreen({ postId }: TeacherBulletinDetailScr
   const { data } = useTeacherHome();
   const [viewerState, setViewerState] = useState<BulletinAttachmentViewerState | null>(null);
 
-  const post = useMemo(
-    () => data?.summary.bulletinPosts.find((item) => item.id === postId) ?? null,
-    [data?.summary.bulletinPosts, postId],
-  );
+  const { isPreview } = usePortalPreview();
+  const { post, status, retry } = useBulletinDetailPost({
+    postId,
+    homePosts: data ? data.summary.bulletinPosts : null,
+    kind: 'staff',
+    organizationId: data?.organizationId,
+    previewMode: isPreview,
+  });
 
   const dateLabel = post ? formatBulletinDetailDate(post.publishedAt, post.createdAt) : '';
+  const byline = formatBulletinByline(post?.author);
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: Story.paper }]} edges={['top', 'bottom']}>
@@ -59,11 +67,20 @@ export function TeacherBulletinDetailScreen({ postId }: TeacherBulletinDetailScr
             <View style={styles.heroCopy}>
               <StorySectionKicker style={styles.kicker}>School bulletin</StorySectionKicker>
               <StoryDisplayHeading size="section">{post.title}</StoryDisplayHeading>
+              {byline ? (
+                <Text style={[styles.byline, { color: theme.ink }]} testID="bulletin-detail-byline">
+                  {byline}
+                </Text>
+              ) : null}
               {dateLabel ? (
                 <Text style={[styles.date, { color: theme.muted }]}>{dateLabel}</Text>
               ) : null}
             </View>
           </View>
+        ) : status === 'loading' ? (
+          <StoryDisplayHeading size="section">School bulletin</StoryDisplayHeading>
+        ) : status === 'error' ? (
+          <StoryDisplayHeading size="section">Couldn’t load this post</StoryDisplayHeading>
         ) : (
           <StoryDisplayHeading size="section">Announcement not found</StoryDisplayHeading>
         )}
@@ -87,10 +104,27 @@ export function TeacherBulletinDetailScreen({ postId }: TeacherBulletinDetailScr
             </View>
           ) : null}
         </ScrollView>
+      ) : status === 'loading' ? (
+        <View style={styles.notFound} accessibilityLabel="Loading post">
+          <ActivityIndicator color={theme.muted} />
+        </View>
+      ) : status === 'error' ? (
+        <View style={styles.notFound}>
+          <Text style={[styles.notFoundCopy, { color: theme.muted }]}>
+            Check your connection and try again.
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Try again"
+            onPress={retry}
+            style={({ pressed }) => [styles.retryButton, pressed && { opacity: 0.7 }]}>
+            <Text style={[styles.backLabel, { color: theme.primary }]}>Try again</Text>
+          </Pressable>
+        </View>
       ) : (
         <View style={styles.notFound}>
           <Text style={[styles.notFoundCopy, { color: theme.muted }]}>
-            This announcement may have been removed or is no longer available.
+            This post is no longer on the bulletin. It may have ended or been taken down.
           </Text>
         </View>
       )}
@@ -149,6 +183,18 @@ const styles = StyleSheet.create({
   },
   kicker: {
     marginBottom: 0,
+  },
+  byline: {
+    fontFamily: StoryFonts.bodySemiBold,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
+  },
+  retryButton: {
+    alignSelf: 'flex-start',
+    marginTop: Spacing.three,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   date: {
     fontFamily: StoryFonts.body,

@@ -10,6 +10,7 @@ const COUNT_TABLES: Record<AdminNavCountKey, string> = {
   staffHoursPending: "staff_hours_adjustment_requests",
   applicationsToReview: "applications",
   committeeJoinRequests: "committee_join_requests",
+  bulletinPending: "school_bulletin_posts",
 };
 
 function createNavCountsSupabase(failKey: AdminNavCountKey): {

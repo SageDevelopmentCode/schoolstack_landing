@@ -10,7 +10,7 @@ import {
   useBulletinPostEditor,
 } from "@/components/school-admin/bulletin/BulletinPostEditor";
 import { BulletinStatusChip } from "@/components/school-admin/bulletin/bulletin-status";
-import { resolveBulletinDisplayStatus } from "@/lib/school-bulletin/bulletin-audience";
+import { formatBulletinByline, resolveBulletinDisplayStatus } from "@/lib/school-bulletin/bulletin-audience";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
 import type { AdminThemeTokens } from "@/lib/organization-settings/theme";
 import type { BulletinPost, ProgramOption } from "@/lib/school-bulletin/types";
@@ -60,7 +60,11 @@ export default function BulletinPostEditorSheet({
   });
 
   const title = bulletinEditorSheetTitle(isNew && !editor.activePost, editor.activePost ?? post);
-  const subtitle = bulletinEditorSheetSubtitle(isNew && !editor.activePost);
+  const author = (editor.activePost ?? post)?.author;
+  // Community posts keep their author's byline; say so where admins edit them.
+  const subtitle = author
+    ? `${formatBulletinByline(author)} · community post you approved`
+    : bulletinEditorSheetSubtitle(isNew && !editor.activePost);
   const status = editor.activePost ? <BulletinStatusChip status={resolveBulletinDisplayStatus(editor.activePost)} /> : null;
   const footer = <BulletinPostEditorFooter theme={theme} editor={editor} onDeleted={onDeleted} />;
   const form = <BulletinPostEditorForm theme={theme} C={C} programs={programs} editor={editor} />;

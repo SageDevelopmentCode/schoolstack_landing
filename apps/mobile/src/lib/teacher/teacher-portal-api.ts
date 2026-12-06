@@ -207,6 +207,8 @@ export type TeacherDashboardSummary = {
   messagesUnreadCount: number;
   bulletinEnabled: boolean;
   bulletinPosts: BulletinPost[];
+  /** Whether this staff member can send community posts for review. */
+  bulletinSubmissions?: { enabled: boolean };
   staffClassrooms: StaffClassroomOption[];
   staffMemberId: string | null;
 };

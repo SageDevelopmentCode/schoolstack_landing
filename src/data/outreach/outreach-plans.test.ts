@@ -190,7 +190,7 @@ describe("outreach plans", () => {
             if (o.fix.label === "in_demo") {
               assert.ok(steps, `no demo walkthrough found for ${plan.slug}`);
               const missing = o.fix.capabilities.filter((id) => !inDemo.has(id));
-              assert.deepEqual(missing, [], `"${o.gap}" is labelled In your demo, but the demo doesn't show ${missing.join(", ")}`);
+              assert.deepEqual(missing, [], `"${o.gap}" is labelled In your MudKitchen demo, but the demo doesn't show ${missing.join(", ")}`);
             } else {
               assert.equal(o.fix.demoPath, undefined, "demoPath only applies to in_demo fixes");
             }

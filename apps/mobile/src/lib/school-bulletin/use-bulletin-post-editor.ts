@@ -1,7 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Alert } from 'react-native';
-
-import { showStoryToast } from '@/components/story/story-toast';
 
 import {
   audiencesIncludeProgramTargeting,
@@ -30,6 +27,17 @@ import type {
 } from '@/lib/school-bulletin/types';
 import { isBulletinEditorDirty } from '@/lib/school-bulletin/bulletin-form-dirty';
 import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
+
+/** Shown inside the editor sheet (toasts render behind native modals). */
+export type BulletinEditorNotice = {
+  tone: 'error' | 'info' | 'success' | 'warning';
+  title: string;
+  description?: string | null;
+};
+
+function messageOf(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message.trim() ? error.message : fallback;
+}
 
 type UseBulletinPostEditorOptions = {
   slug: string;
@@ -86,6 +94,7 @@ export function useBulletinPostEditor({
   const [uploading, setUploading] = useState(false);
   const [removingAttachmentId, setRemovingAttachmentId] = useState<string | null>(null);
   const [draftPost, setDraftPost] = useState<BulletinPost | null>(post);
+  const [notice, setNotice] = useState<BulletinEditorNotice | null>(null);
   const postSyncKey = post ? `${post.id}:${post.updatedAt ?? ''}` : 'new';
   const [prevPostSyncKey, setPrevPostSyncKey] = useState(postSyncKey);
 
@@ -102,6 +111,7 @@ export function useBulletinPostEditor({
     setPublishScheduleEnabled(Boolean(nextPublishedAt));
     setExpiryEnabled(Boolean(nextExpiresAt));
     setDraftPost(post);
+    setNotice(null);
   }
 
   const activePost = draftPost ?? post;
@@ -164,7 +174,11 @@ export function useBulletinPostEditor({
 
   const validateBeforeSave = useCallback((): boolean => {
     if (programRequired && programIds.length === 0) {
-      Alert.alert('Missing program', 'Choose at least one program for program-targeted bulletins.');
+      setNotice({
+        tone: 'warning',
+        title: 'Choose a program',
+        description: 'Pick at least one program for program-targeted bulletins.',
+      });
       return false;
     }
     return true;
@@ -215,20 +229,21 @@ export function useBulletinPostEditor({
     ],
   );
 
+  /** Resolves the saved post, or `null` when it didn't save (the sheet shows why). */
   const savePost = useCallback(
-    async (status: BulletinPostStatus) => {
+    async (status: BulletinPostStatus): Promise<BulletinPost | null> => {
       setSaving(true);
+      setNotice(null);
       try {
-        const saved = await persistPost(status);
-        if (saved) {
-          showStoryToast({
-            message: status === 'published' ? 'Bulletin published' : 'Draft saved',
-            variant: 'success',
-          });
-        }
+        return await persistPost(status);
       } catch (error) {
         reportError('school_admin_bulletin_save', error);
-        Alert.alert('Save failed', error instanceof Error ? error.message : 'Could not save bulletin post.');
+        setNotice({
+          tone: 'error',
+          title: status === 'published' ? 'Couldn’t publish' : 'Couldn’t save the draft',
+          description: `${messageOf(error, 'Could not save bulletin post.')} Your changes are still here.`,
+        });
+        return null;
       } finally {
         setSaving(false);
       }
@@ -236,55 +251,48 @@ export function useBulletinPostEditor({
     [persistPost, reportError],
   );
 
-  const handleArchive = useCallback(async () => {
-    if (!activePost) return;
+  const handleArchive = useCallback(async (): Promise<BulletinPost | null> => {
+    if (!activePost) return null;
     setSaving(true);
+    setNotice(null);
     try {
       const saved = await updateBulletinPost(slug, activePost.id, { status: 'archived' });
       setDraftPost(saved);
       onSaved(saved);
+      return saved;
     } catch (error) {
       reportError('school_admin_bulletin_archive', error);
-      Alert.alert(
-        'Archive failed',
-        error instanceof Error ? error.message : 'Could not archive bulletin post.',
-      );
+      setNotice({
+        tone: 'error',
+        title: 'Couldn’t archive',
+        description: `${messageOf(error, 'Could not archive bulletin post.')} It’s still on the bulletin.`,
+      });
+      return null;
     } finally {
       setSaving(false);
     }
   }, [activePost, onSaved, reportError, slug]);
 
-  const handleDelete = useCallback(() => {
-    if (!activePost || !onDeleted) return;
-
-    Alert.alert(
-      'Delete bulletin post?',
-      'This permanently deletes the post and its attachments.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            void (async () => {
-              setSaving(true);
-              try {
-                await deleteBulletinPost(slug, activePost.id);
-                onDeleted();
-              } catch (error) {
-                reportError('school_admin_bulletin_delete', error);
-                Alert.alert(
-                  'Delete failed',
-                  error instanceof Error ? error.message : 'Could not delete bulletin post.',
-                );
-              } finally {
-                setSaving(false);
-              }
-            })();
-          },
-        },
-      ],
-    );
+  /** Deletes after the caller confirmed. Resolves `true` when it's gone. */
+  const handleDelete = useCallback(async (): Promise<boolean> => {
+    if (!activePost || !onDeleted) return false;
+    setSaving(true);
+    setNotice(null);
+    try {
+      await deleteBulletinPost(slug, activePost.id);
+      onDeleted();
+      return true;
+    } catch (error) {
+      reportError('school_admin_bulletin_delete', error);
+      setNotice({
+        tone: 'error',
+        title: 'Couldn’t delete',
+        description: `${messageOf(error, 'Could not delete bulletin post.')} Nothing was removed.`,
+      });
+      return false;
+    } finally {
+      setSaving(false);
+    }
   }, [activePost, onDeleted, reportError, slug]);
 
   const uploadFiles = useCallback(
@@ -292,11 +300,12 @@ export function useBulletinPostEditor({
       if (files.length === 0) return;
 
       if (!title.trim()) {
-        Alert.alert('Title required', 'Add a title before uploading files.');
+        setNotice({ tone: 'warning', title: 'Add a title first', description: 'Files are saved with a draft, which needs a title.' });
         return;
       }
 
       setUploading(true);
+      setNotice(null);
       try {
         let postForUpload = activePost;
         if (!postForUpload) {
@@ -309,10 +318,11 @@ export function useBulletinPostEditor({
         onSaved(saved);
       } catch (error) {
         reportError('school_admin_bulletin_upload_attachments', error);
-        Alert.alert(
-          'Upload failed',
-          error instanceof Error ? error.message : 'Could not upload attachments.',
-        );
+        setNotice({
+          tone: 'error',
+          title: 'Upload failed',
+          description: `${messageOf(error, 'Could not upload attachments.')} Try attaching them again.`,
+        });
       } finally {
         setUploading(false);
       }
@@ -324,16 +334,18 @@ export function useBulletinPostEditor({
     async (attachmentId: string) => {
       if (!activePost) return;
       setRemovingAttachmentId(attachmentId);
+      setNotice(null);
       try {
         const saved = await removeBulletinAttachment(slug, activePost.id, attachmentId);
         setDraftPost(saved);
         onSaved(saved);
       } catch (error) {
         reportError('school_admin_bulletin_remove_attachment', error);
-        Alert.alert(
-          'Remove failed',
-          error instanceof Error ? error.message : 'Could not remove attachment.',
-        );
+        setNotice({
+          tone: 'error',
+          title: 'Couldn’t remove the file',
+          description: `${messageOf(error, 'Could not remove attachment.')} It’s still attached.`,
+        });
       } finally {
         setRemovingAttachmentId(null);
       }
@@ -342,6 +354,8 @@ export function useBulletinPostEditor({
   );
 
   return {
+    notice,
+    setNotice,
     title,
     setTitle,
     body,

@@ -16,6 +16,8 @@ export const MOBILE_PUSH_NOTIFICATION_KINDS = [
   "attendance.pickup",
   "staff_hours.adjustment_reviewed",
   "classroom_signup.reminder",
+  "bulletin.submission_admin",
+  "bulletin.submission_reviewed",
 ] as const;
 
 export type MobilePushNotificationKind =
@@ -150,6 +152,22 @@ export const MOBILE_PUSH_CATALOG: MobilePushCatalogEntry[] = [
       "Sent to a staff member when a school admin approves or denies an hour adjustment. Opens My Hours in the teacher mobile app (payload kind: staff_hours).",
     channel: "staff_hours",
     recipientPortals: ["teacher"],
+  },
+  {
+    kind: "bulletin.submission_admin",
+    label: "Bulletin post to review",
+    description:
+      "Sent to school admins on the bulletin submissions notification channel when a family or staff member sends a bulletin post for approval. Opens that post's review sheet on the admin Bulletin Pending tab (payload kind: bulletin, portal: admin, intent: review).",
+    channel: "bulletin",
+    recipientPortals: ["admin"],
+  },
+  {
+    kind: "bulletin.submission_reviewed",
+    label: "Bulletin post reviewed",
+    description:
+      "Sent to the family or staff member who wrote a community bulletin post when an admin approves or declines it. Opens the post when it's live, otherwise the bulletin on Your posts (payload kind: bulletin, intent: mine).",
+    channel: "bulletin",
+    recipientPortals: ["parent", "teacher"],
   },
 ];
 

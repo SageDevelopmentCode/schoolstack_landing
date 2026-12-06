@@ -12,6 +12,24 @@ import {
   DemoStepProgress,
 } from "@/components/demo/DemoWalkthroughPanel";
 import { Pill } from "@/components/garden/ui";
+import SendToDesktop from "@/components/demo/SendToDesktop";
+
+/**
+ * This demo's path to send to a laptop: no `step` (start at the top), but keep `via`
+ * (the Discord alert says where they came from) and `preview` (admin checks stay silent).
+ * Only called while the sheet is open, so always in the browser.
+ */
+function currentDemoPath() {
+  const { pathname, search } = window.location;
+  const current = new URLSearchParams(search);
+  const keep = new URLSearchParams();
+  for (const key of ["via", "preview"]) {
+    const value = current.get(key);
+    if (value) keep.set(key, value);
+  }
+  const query = keep.toString();
+  return query ? `${pathname}?${query}` : pathname;
+}
 
 type Props = {
   open: boolean;
@@ -111,6 +129,7 @@ export default function DemoWalkthroughMobileSheet({
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-5">
+              {snapshotHref ? <DemoSnapshotLink href={snapshotHref} className="mb-5" /> : null}
               <DemoCoBrandCard schoolLogo={schoolLogo} className="mb-5" />
               <div className="mb-6">
                 <DemoStepProgress activeStep={activeStep} total={steps.length} />
@@ -121,7 +140,7 @@ export default function DemoWalkthroughMobileSheet({
                 onStepSelect={handleStepSelect}
                 compact
               />
-              {snapshotHref ? <DemoSnapshotLink href={snapshotHref} className="mt-6" /> : null}
+              <SendToDesktop path={currentDemoPath()} subject={`${schoolName} in MudKitchen`} className="mt-6" />
             </div>
           </motion.aside>
         </motion.div>

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import {
   buildAttentionItems,
@@ -75,7 +76,27 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [supportSheetOpen, setSupportSheetOpen] = useState(false);
   const [accountSheetOpen, setAccountSheetOpen] = useState(false);
-  const [bulletinOpen, setBulletinOpen] = useState(false);
+  const [bulletinOpen, setBulletinOpenState] = useState(false);
+  const [bulletinTab, setBulletinTab] = useState<'posts' | 'mine'>('posts');
+  const setBulletinOpen = useCallback((open: boolean) => {
+    if (!open) setBulletinTab('posts');
+    setBulletinOpenState(open);
+  }, []);
+
+  // `?bulletin=mine` (a reviewed-post push or email link): open on "Your posts".
+  const router = useRouter();
+  const { bulletin: bulletinParam } = useLocalSearchParams<{ bulletin?: string }>();
+  const [prevBulletinParam, setPrevBulletinParam] = useState<string | undefined>(undefined);
+  if (prevBulletinParam !== bulletinParam) {
+    setPrevBulletinParam(bulletinParam);
+    if (bulletinParam === 'mine' || bulletinParam === 'posts') {
+      setBulletinTab(bulletinParam);
+      setBulletinOpenState(true);
+    }
+  }
+  useEffect(() => {
+    if (bulletinParam) router.setParams({ bulletin: undefined });
+  }, [bulletinParam, router]);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [heroProfilePhotoUrl, setHeroProfilePhotoUrl] = useState<string | null>(
     data.userProfile.profilePhotoUrl,
@@ -181,6 +202,7 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
     setAccountSheetOpen,
     bulletinOpen,
     setBulletinOpen,
+    bulletinTab,
     notificationsOpen,
     setNotificationsOpen,
     heroProfilePhotoUrl,

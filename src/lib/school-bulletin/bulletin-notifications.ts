@@ -22,24 +22,12 @@ import {
   mapBulletinAttachmentRow,
   mapBulletinPostRow,
   type BulletinAttachmentRow,
+  BULLETIN_POST_SELECT,
   type BulletinPostRow,
 } from "./mappers";
 import type { BulletinPost } from "./types";
 
-const POST_SELECT = `
-  id,
-  organization_id,
-  title,
-  body,
-  status,
-  audiences,
-  program_ids,
-  published_at,
-  expires_at,
-  created_by,
-  created_at,
-  updated_at
-`;
+const POST_SELECT = BULLETIN_POST_SELECT;
 
 async function listProgramNameById(
   admin: SupabaseClient,
@@ -189,6 +177,71 @@ async function clearBulletinPublishedEmailSent(
   if (error) throw error;
 }
 
+export type BulletinAuthorExclusions = {
+  userIds: string[];
+  emails: string[];
+};
+
+/**
+ * The author of a community post hears "your post is live" instead of the
+ * generic "new bulletin" email/push, so leave them out of the fan-out.
+ */
+async function loadBulletinAuthorExclusions(
+  admin: SupabaseClient,
+  organizationId: string,
+  postId: string,
+): Promise<BulletinAuthorExclusions> {
+  const { data, error } = await admin
+    .from("school_bulletin_posts")
+    .select("author_kind, author_user_id, author_guardian_id, author_staff_member_id")
+    .eq("organization_id", organizationId)
+    .eq("id", postId)
+    .maybeSingle();
+  if (error) throw error;
+  const row = data as {
+    author_kind?: string | null;
+    author_user_id?: string | null;
+    author_guardian_id?: string | null;
+    author_staff_member_id?: string | null;
+  } | null;
+  if (!row || (row.author_kind !== "family" && row.author_kind !== "staff")) {
+    return { userIds: [], emails: [] };
+  }
+
+  const emails = new Set<string>();
+  const addEmail = (value: unknown) => {
+    if (typeof value === "string" && value.trim()) emails.add(value.trim().toLowerCase());
+  };
+
+  if (row.author_guardian_id) {
+    const { data: guardian } = await admin
+      .from("guardians")
+      .select("email")
+      .eq("id", row.author_guardian_id)
+      .maybeSingle();
+    addEmail(guardian?.email);
+  }
+  if (row.author_staff_member_id) {
+    const { data: staff } = await admin
+      .from("staff_members")
+      .select("email")
+      .eq("id", row.author_staff_member_id)
+      .maybeSingle();
+    addEmail(staff?.email);
+  }
+  if (row.author_user_id) {
+    const { data: authUser } = await admin.auth.admin
+      .getUserById(row.author_user_id)
+      .catch(() => ({ data: null }));
+    addEmail(authUser?.user?.email);
+  }
+
+  return {
+    userIds: row.author_user_id ? [row.author_user_id] : [],
+    emails: [...emails],
+  };
+}
+
 export type SendBulletinPublishedEmailNotificationsInput = {
   organizationId: string;
   post: BulletinPost;
@@ -204,6 +257,7 @@ export type BulletinNotificationDeps = {
   tryClaimSent?: typeof tryClaimBulletinPublishedEmailSend;
   clearSent?: typeof clearBulletinPublishedEmailSent;
   logSettledNotificationFailures?: typeof logSettledNotificationFailures;
+  loadAuthorExclusions?: typeof loadBulletinAuthorExclusions;
 };
 
 export async function sendBulletinPublishedEmailNotifications(
@@ -234,14 +288,27 @@ export async function sendBulletinPublishedEmailNotifications(
     input.post.programIds,
   );
   const excerpt = truncateBulletinBodyExcerpt(input.post.body);
-  const publisherName = await resolvePublisherName(admin, input.publisherStaffId);
+  // Community posts are "from" their author, not the admin who approved them.
+  const publisherName =
+    input.post.author?.name ?? (await resolvePublisherName(admin, input.publisherStaffId));
 
-  const recipients = await resolveRecipients(
-    admin,
-    input.organizationId,
-    input.post.audiences,
-    input.post.programIds,
-  );
+  const exclusions: BulletinAuthorExclusions = input.post.author
+    ? await (deps.loadAuthorExclusions ?? loadBulletinAuthorExclusions)(
+        admin,
+        input.organizationId,
+        input.post.id,
+      ).catch(() => ({ userIds: [], emails: [] }))
+    : { userIds: [], emails: [] };
+  const excludedEmails = new Set(exclusions.emails);
+
+  const recipients = (
+    await resolveRecipients(
+      admin,
+      input.organizationId,
+      input.post.audiences,
+      input.post.programIds,
+    )
+  ).filter((recipient) => !excludedEmails.has(recipient.email.trim().toLowerCase()));
 
   const claimed = await tryClaimSent(
     admin,
@@ -257,6 +324,7 @@ export async function sendBulletinPublishedEmailNotifications(
     organizationName: org.schoolName,
     organizationSlug: org.schoolSlug,
     post: input.post,
+    excludeUserIds: exclusions.userIds,
   }).catch((err) => {
     const parsed = parseOperationalError(err);
     void reportOperationalError({

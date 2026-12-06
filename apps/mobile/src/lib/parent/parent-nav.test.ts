@@ -1,6 +1,7 @@
 import type { MobileParentTabDefinition } from '@/lib/parent/mobile-parent-portal-nav';
 import {
   getParentActiveTabFromPathname,
+  parentBulletinDetailRoute,
   resolveParentWebParentHrefToMobileRoute,
   shouldHoldParentMainPortal,
 } from '@/lib/parent/parent-nav';
@@ -130,5 +131,20 @@ describe('shouldHoldParentMainPortal', () => {
         pathname: '/parent/rooted-meadows/bulletin/post-1',
       }),
     ).toBe(false);
+  });
+});
+
+describe('parentBulletinDetailRoute', () => {
+  it('opens a main-portal post with no program scope', () => {
+    expect(parentBulletinDetailRoute('rooted-meadows', 'p1')).toBe('/parent/rooted-meadows/bulletin/p1');
+    expect(parentBulletinDetailRoute('rooted-meadows', 'p1', null)).toBe(
+      '/parent/rooted-meadows/bulletin/p1',
+    );
+  });
+
+  it('carries the program scope so program-only posts can load', () => {
+    expect(parentBulletinDetailRoute('rooted-meadows', 'p1', 'prog 1')).toBe(
+      '/parent/rooted-meadows/bulletin/p1?programId=prog%201',
+    );
   });
 });

@@ -1,4 +1,11 @@
-export type BulletinPostStatus = 'draft' | 'published' | 'archived';
+export type BulletinPostStatus = 'draft' | 'pending' | 'published' | 'declined' | 'archived';
+
+/** Community byline; only on posts a family or staff member wrote. */
+export type BulletinPostAuthor = {
+  kind: 'family' | 'staff';
+  name: string;
+  roleLabel: string;
+};
 
 export type BulletinAudience = 'school_wide' | 'parents' | 'teachers' | 'program';
 
@@ -26,10 +33,13 @@ export type BulletinPost = {
   createdAt: string;
   updatedAt: string;
   attachments: BulletinAttachment[];
+  author?: BulletinPostAuthor;
 };
 
 export type BulletinPostDisplayStatus =
   | 'draft'
+  | 'pending'
+  | 'declined'
   | 'scheduled'
   | 'active'
   | 'expired'
@@ -55,4 +65,68 @@ export type StagedBulletinFile = {
   name: string;
   mimeType: string | null;
   size: number | null;
+};
+
+/** When a community post was sent and reviewed (admin views). */
+export type BulletinSubmissionMeta = {
+  submittedAt: string;
+  reviewedAt?: string;
+  declineReason?: string;
+};
+
+export type AdminBulletinPost = BulletinPost & {
+  submission?: BulletinSubmissionMeta;
+};
+
+/** Community posts for review: waiting now, and reviewed in the last 30 days. */
+export type BulletinSubmissionsSnapshot = {
+  pending: AdminBulletinPost[];
+  recent: AdminBulletinPost[];
+};
+
+/** Who can send bulletin posts for review. */
+export type BulletinSubmissionSettings = {
+  familySubmissions: boolean;
+  staffSubmissions: boolean;
+};
+
+export type BulletinSubmissionSettingKey = keyof BulletinSubmissionSettings;
+
+/** Changes an admin makes while approving (only the fields that changed). */
+export type BulletinReviewEdits = Partial<{
+  title: string;
+  body: string;
+  audiences: BulletinAudience[];
+  programIds: string[];
+  publishedAt: string | null;
+  expiresAt: string | null;
+}>;
+
+/** Who is sending a community post. */
+export type BulletinSubmitterKind = 'family' | 'staff';
+
+/**
+ * What a submitter picks. Families: `families` | `everyone`.
+ * Staff: `everyone` | `families` | `staff`.
+ */
+export type BulletinSubmissionAudience = 'families' | 'everyone' | 'staff';
+
+/** A post as its own author sees it in "Your posts". */
+export type MyBulletinSubmission = BulletinPost & {
+  submission: BulletinSubmissionMeta;
+};
+
+/** GET …/bulletin-submissions: "Your posts" plus whether this person can send one. */
+export type BulletinSubmissionsPayload = {
+  enabled: boolean;
+  canSubmit: boolean;
+  posts: MyBulletinSubmission[];
+  limits: {
+    maxPending: number;
+    pending: number;
+    maxAttachments: number;
+    maxBytes: number;
+    titleMax: number;
+    bodyMax: number;
+  };
 };

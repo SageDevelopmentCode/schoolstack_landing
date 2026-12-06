@@ -277,12 +277,14 @@ export async function markParentContentRead(
       ? "school_bulletin_posts"
       : "school_newsletter_editions";
 
-  const { data: existing, error: lookupError } = await admin
+  let lookup = admin
     .from(table)
     .select("id")
     .eq("id", input.contentId)
-    .eq("organization_id", input.organizationId)
-    .maybeSingle();
+    .eq("organization_id", input.organizationId);
+  // Pending / declined community posts were never shown to families.
+  if (input.contentType === "bulletin_post") lookup = lookup.eq("status", "published");
+  const { data: existing, error: lookupError } = await lookup.maybeSingle();
 
   if (lookupError) throw lookupError;
   if (!existing) return false;

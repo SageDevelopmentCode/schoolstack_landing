@@ -1,4 +1,4 @@
-import type { BulletinAudience } from '@/lib/school-bulletin/types';
+import type { BulletinAudience, BulletinPostAuthor } from '@/lib/school-bulletin/types';
 
 const VALID_AUDIENCES: BulletinAudience[] = ['school_wide', 'parents', 'teachers', 'program'];
 
@@ -60,6 +60,8 @@ export function resolveBulletinDisplayStatus(
   post: { status: string; publishedAt?: string; expiresAt?: string },
   now = new Date(),
 ) {
+  if (post.status === 'pending') return 'pending' as const;
+  if (post.status === 'declined') return 'declined' as const;
   if (post.status === 'archived') return 'archived' as const;
   if (post.status === 'draft') return 'draft' as const;
 
@@ -197,6 +199,10 @@ export function displayStatusLabel(
       return 'Expired';
     case 'archived':
       return 'Archived';
+    case 'pending':
+      return 'Waiting for review';
+    case 'declined':
+      return 'Declined';
     default:
       return 'Draft';
   }
@@ -213,8 +219,24 @@ export function displayStatusTone(
     case 'expired':
       return 'warning';
     case 'archived':
+    case 'declined':
       return 'alert';
+    case 'pending':
+      return 'warning';
     default:
       return 'info';
   }
+}
+
+/** True for posts a family or staff member wrote (they carry a byline). */
+export function isCommunityBulletinPost(post: { author?: BulletinPostAuthor | null }): boolean {
+  return Boolean(post.author?.name);
+}
+
+/** "By Sarah M. · Parent". Empty for admin posts. */
+export function formatBulletinByline(author: BulletinPostAuthor | null | undefined): string {
+  const name = author?.name?.trim();
+  if (!name) return '';
+  const role = author?.roleLabel?.trim();
+  return role ? `By ${name} · ${role}` : `By ${name}`;
 }

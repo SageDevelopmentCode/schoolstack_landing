@@ -6,6 +6,7 @@ import { BulletinStatusChip } from "@/components/school-admin/bulletin/bulletin-
 import { formatBulletinDate } from "@/components/school-admin/bulletin/BulletinPostEditor";
 import {
   formatBulletinAudiencesLabel,
+  formatBulletinByline,
   resolveBulletinDisplayStatus,
 } from "@/lib/school-bulletin/bulletin-audience";
 import type { BulletinPost, BulletinPostDisplayStatus, ProgramOption } from "@/lib/school-bulletin/types";
@@ -24,6 +25,8 @@ const ICON_TINTS: Record<BulletinPostDisplayStatus, string> = {
   draft: "bg-[var(--sf-butter)]",
   expired: "bg-[var(--sf-peach)]",
   archived: "bg-[var(--sf-ink)]/[0.06]",
+  pending: "bg-[var(--sf-butter)]",
+  declined: "bg-[var(--sf-ink)]/[0.06]",
 };
 
 function whenLabel(post: BulletinPost, status: BulletinPostDisplayStatus): string {
@@ -75,6 +78,14 @@ export default function BulletinPostList({
                 <span className="block truncate text-[15px] font-extrabold text-[var(--sf-ink)]">
                   {post.title || "Untitled post"}
                 </span>
+                {post.author ? (
+                  <span
+                    className="block truncate text-[12.5px] font-bold text-[var(--sf-ink)]/75"
+                    data-testid={`bulletin-row-byline-${post.id}`}
+                  >
+                    {formatBulletinByline(post.author)}
+                  </span>
+                ) : null}
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12.5px] font-semibold text-[var(--sf-soft)]">
                   <span className="truncate">{audience}</span>
                   <span aria-hidden>·</span>

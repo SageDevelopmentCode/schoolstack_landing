@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { bulletinSubmissionsEnabledInFeatures } from "@/lib/school-bulletin/bulletin-audience";
 import { messageFromCause } from "@/lib/api/error-serialization";
 import { reportOperationalError } from "@/lib/operational-errors";
 import {
@@ -232,6 +233,9 @@ export async function loadParentPortalHomePreviewApiPayload(input: {
       schoolGalleryEnabled,
       parentNewslettersEnabled,
       bulletinPosts,
+      bulletinSubmissions: {
+        enabled: bulletinSubmissionsEnabledInFeatures(org.features, "family"),
+      },
       fridayBranchHome: homeContent.fridayBranchHome ?? null,
       fridayBranchParentPortalPaused: org.fridayBranchSettings.parent_portal_paused,
       featureAnnouncements,
@@ -348,6 +352,9 @@ export async function loadParentPortalHomePreviewApiPayload(input: {
     schoolGalleryEnabled,
     parentNewslettersEnabled: isParentFeatureEnabled(features, "newsletters"),
     bulletinPosts,
+    bulletinSubmissions: {
+      enabled: bulletinSubmissionsEnabledInFeatures(org.features, "family"),
+    },
     fridayBranchHome: homeContent.fridayBranchHome ?? null,
     fridayBranchParentPortalPaused: org.fridayBranchSettings.parent_portal_paused,
     programId,

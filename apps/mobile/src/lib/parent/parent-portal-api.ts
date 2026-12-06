@@ -312,6 +312,8 @@ export type ParentHomeData = {
   schoolGalleryEnabled?: boolean;
   parentNewslettersEnabled?: boolean;
   bulletinPosts: BulletinPost[];
+  /** Whether this family can send community posts for review. */
+  bulletinSubmissions?: { enabled: boolean };
   fridayBranchHome?: ParentFridayBranchPageBundle | null;
   fridayBranchParentPortalPaused?: boolean;
   featureAnnouncements?: ResolvedParentFeatureAnnouncement[];

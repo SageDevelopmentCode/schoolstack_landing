@@ -246,8 +246,22 @@ export function isParentChildDetailPath(pathname: string): boolean {
   return /\/more\/children\/[^/]+$/.test(pathname);
 }
 
-export function parentBulletinDetailRoute(slug: string, postId: string): Href {
-  return `/parent/${slug}/bulletin/${encodeURIComponent(postId)}` as Href;
+/**
+ * A bulletin post. Program (co-op) portals pass `programId` so the detail screen
+ * loads the post in that program's scope (program-only posts aren't in the main list).
+ */
+export function parentBulletinDetailRoute(
+  slug: string,
+  postId: string,
+  programId?: string | null,
+): Href {
+  const path = `/parent/${slug}/bulletin/${encodeURIComponent(postId)}`;
+  return (programId ? `${path}?programId=${encodeURIComponent(programId)}` : path) as Href;
+}
+
+/** Home with the bulletin sheet open on "Your posts". */
+export function parentBulletinMineRoute(slug: string): Href {
+  return `/parent/${slug}/home?bulletin=mine` as Href;
 }
 
 export function parentMessageThreadRoute(slug: string, threadId: string): Href {
@@ -463,6 +477,13 @@ export function resolveParentWebParentHrefToMobileRoute(
       }
       return parentChildDetailRoute(slug, applicationId, section);
     }
+  }
+
+  // Reviewed community post (activity item / email): Home on "Your posts".
+  if ((featureKey === 'portal' || featureKey === 'home') && /(?:^|&)bulletin=mine(?:&|$)/.test(query ?? '')) {
+    return programSlug
+      ? (`${parentProgramTabRoute(slug, programSlug, 'home')}?bulletin=mine` as Href)
+      : parentBulletinMineRoute(slug);
   }
 
   return getParentFeatureRoute(slug, featureKey, programSlug);

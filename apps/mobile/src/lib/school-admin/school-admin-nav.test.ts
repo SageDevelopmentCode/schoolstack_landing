@@ -1,5 +1,6 @@
 import {
   resolveSchoolAdminNativeRoute,
+  schoolAdminBulletinRoute,
   schoolAdminFridayBranchRoute,
   schoolAdminMessageThreadRoute,
   schoolAdminMessagesRoute,
@@ -53,6 +54,15 @@ describe('resolveSchoolAdminNativeRoute', () => {
       `/school-admin/${slug}/more/bulletin`,
     );
     expect(
+      resolveSchoolAdminNativeRoute(slug, `/school/${slug}/admin/bulletin?view=pending&post=post-1`),
+    ).toBe(`/school-admin/${slug}/more/bulletin?tab=pending&post=post-1`);
+    expect(resolveSchoolAdminNativeRoute(slug, `/school/${slug}/admin/bulletin?view=settings`)).toBe(
+      `/school-admin/${slug}/more/bulletin?tab=settings`,
+    );
+    expect(resolveSchoolAdminNativeRoute(slug, `/school/${slug}/admin/bulletin?view=nope`)).toBe(
+      `/school-admin/${slug}/more/bulletin`,
+    );
+    expect(
       resolveSchoolAdminNativeRoute(slug, `/school/${slug}/admin/my_school/attendance`),
     ).toBe(`/school-admin/${slug}/more/attendance`);
   });
@@ -85,5 +95,16 @@ describe('resolveSchoolAdminNativeRoute', () => {
 describe('schoolAdminSubmissionsRoute', () => {
   it('builds the native submissions route', () => {
     expect(schoolAdminSubmissionsRoute(slug)).toBe(`/school-admin/${slug}/admissions/submissions`);
+  });
+});
+
+describe('schoolAdminBulletinRoute', () => {
+  it('builds the Bulletin route with an optional tab and review deep link', () => {
+    expect(schoolAdminBulletinRoute(slug)).toBe(`/school-admin/${slug}/more/bulletin`);
+    expect(schoolAdminBulletinRoute(slug, { tab: 'posts' })).toBe(`/school-admin/${slug}/more/bulletin`);
+    expect(schoolAdminBulletinRoute(slug, { tab: 'pending' })).toBe(`/school-admin/${slug}/more/bulletin?tab=pending`);
+    expect(schoolAdminBulletinRoute(slug, { tab: 'pending', postId: 'post 1' })).toBe(
+      `/school-admin/${slug}/more/bulletin?tab=pending&post=post+1`,
+    );
   });
 });
