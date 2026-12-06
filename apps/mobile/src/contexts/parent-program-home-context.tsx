@@ -9,6 +9,7 @@ import {
 } from '@/lib/parent/parent-portal-api';
 import { createParentPortalCache } from '@/lib/parent/parent-portal-cache';
 import { createParentPortalErrorReporter } from '@/lib/mobile-error-reporter';
+import type { BulletinPost } from '@/lib/school-bulletin/types';
 import { usePortalResource } from '@/lib/use-portal-resource';
 
 type ParentProgramHomeContextValue = {
@@ -28,6 +29,19 @@ const programHomeCache = createParentPortalCache<ParentProgramHomeData>('parent_
 
 function cacheKey(organizationId: string, slug: string, programSlug: string): string {
   return `${organizationId}:${slug}:p:${programSlug}`;
+}
+
+/**
+ * A program Home's bulletin posts if that Home is already in memory, else null.
+ * The bulletin detail route sits outside the program's routes, so the provider
+ * has no program data there; this lets it open a post the program Home showed.
+ */
+export function peekParentProgramHomeBulletinPosts(
+  organizationId: string,
+  slug: string,
+  programSlug: string,
+): BulletinPost[] | null {
+  return programHomeCache.get(cacheKey(organizationId, slug, programSlug))?.bulletinPosts ?? null;
 }
 
 type ParentProgramHomeProviderProps = {

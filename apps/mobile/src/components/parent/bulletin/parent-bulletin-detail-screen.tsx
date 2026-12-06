@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -15,6 +15,7 @@ import { StoryDisplayHeading } from '@/components/story/story-display-heading';
 import { StorySectionKicker } from '@/components/story/story-section-kicker';
 import { useParentHome } from '@/contexts/parent-home-context';
 import { useParentPortalContext } from '@/contexts/parent-portal-context';
+import { peekParentProgramHomeBulletinPosts } from '@/contexts/parent-program-home-context';
 import { useParentTheme } from '@/contexts/parent-theme-context';
 import { Story, StoryFonts } from '@/constants/story-theme';
 import { SCREEN_HORIZONTAL_PADDING } from '@/constants/screen-layout';
@@ -22,6 +23,7 @@ import { Spacing } from '@/constants/theme';
 import { buildBulletinImageViewerState } from '@/lib/school-bulletin/attachment-preview';
 import { formatBulletinByline } from '@/lib/school-bulletin/bulletin-audience';
 import { formatBulletinDetailDate } from '@/lib/school-bulletin/bulletin-format';
+import { parentBulletinDetailLoadedPosts } from '@/lib/school-bulletin/find-bulletin-post';
 import { markParentContentRead } from '@/lib/parent/parent-content-reads';
 import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
 import { usePortalPreview } from '@/lib/portal-preview-gating';
@@ -38,6 +40,7 @@ export function ParentBulletinDetailScreen({ postId, programId = null }: ParentB
   const { data } = useParentHome();
   const {
     organizationId: portalOrganizationId,
+    slug,
     programsByPortalSlug,
     isLoading: portalContextsLoading,
   } = useParentPortalContext();
@@ -47,10 +50,30 @@ export function ParentBulletinDetailScreen({ postId, programId = null }: ParentB
   const organizationId = data?.organizationId ?? portalOrganizationId;
   const { reportError } = useMobileErrorReporter(organizationId);
   const { isPreview } = usePortalPreview();
+  // Opened from a program Home: that Home's posts are still in memory, though
+  // its provider has no data on this route (it sits outside the program's routes).
+  const programPortalSlug = programId
+    ? Object.entries(programsByPortalSlug).find(([, program]) => program.programId === programId)?.[0]
+    : undefined;
+  const mainHomeBulletinPosts = data?.bulletinPosts;
+  const mainHomeLoaded = data != null;
+  const homePosts = useMemo(
+    () =>
+      parentBulletinDetailLoadedPosts({
+        programId,
+        mainHomePosts: mainHomeLoaded ? mainHomeBulletinPosts ?? [] : null,
+        programHomePosts:
+          programPortalSlug && organizationId
+            ? peekParentProgramHomeBulletinPosts(organizationId, slug, programPortalSlug)
+            : null,
+      }),
+    [mainHomeBulletinPosts, mainHomeLoaded, organizationId, programId, programPortalSlug, slug],
+  );
   const { post, status, retry } = useBulletinDetailPost({
     postId,
-    // Main Home posts are main-portal scope; a program post is always fetched.
-    homePosts: programId ? [] : data ? data.bulletinPosts ?? [] : null,
+    // Posts either Home already showed open at once (preview never fetches);
+    // anything else is fetched, in the program's scope when there is one.
+    homePosts,
     kind: 'family',
     organizationId,
     programId,

@@ -177,8 +177,8 @@ function toMySubmission(post: AdminBulletinPost): MyBulletinSubmission {
 /**
  * Creates a pending community post. Files are validated before anything is
  * written, then stored before the post row exists, so the post reaches the admin
- * queue with its files already saved. If saving fails, the uploaded files are
- * removed, and the row too while it is still pending (a reviewed post is kept).
+ * queue with its files already saved. If saving fails, the row and its files are
+ * removed while it is still pending; a post an admin already reviewed keeps both.
  */
 export async function submitBulletinPost(
   admin: SupabaseClient,
@@ -279,22 +279,27 @@ export async function submitBulletinPost(
 
   const row = data as BulletinPostRow;
 
-  // Only a post nobody reviewed yet is removed. The files go either way: with no
-  // attachment rows they are never shown, even on a post that was just approved.
-  const removePendingPost = () =>
-    admin
+  // Only a post nobody reviewed yet is removed, and its files go only with it. An
+  // admin can approve the post as soon as the row exists; that post keeps its
+  // files, since its attachment rows may already point at them. Returns whether
+  // the post was removed.
+  const rollbackPendingPost = async (): Promise<boolean> => {
+    const { data: deleted, error: deleteError } = await admin
       .from("school_bulletin_posts")
       .delete()
       .eq("organization_id", input.organizationId)
       .eq("id", postId)
       .eq("status", "pending")
       .select("id");
+    if (deleteError || (deleted?.length ?? 0) === 0) return false;
+    await removeUploaded();
+    return true;
+  };
 
   try {
     await insertAttachments(admin, input.organizationId, postId, uploaded);
   } catch (err) {
-    await removePendingPost();
-    await removeUploaded();
+    await rollbackPendingPost();
     throw uploadFailed(err);
   }
 
@@ -308,9 +313,9 @@ export async function submitBulletinPost(
       post_id: postId,
       submitted_at: now.toISOString(),
     });
-  if (attemptError) {
-    await removePendingPost();
-    await removeUploaded();
+  // If an admin reviewed the post first, it is already out with its files, so the
+  // author gets success; only this one submit goes uncounted toward the daily cap.
+  if (attemptError && (await rollbackPendingPost())) {
     throw new BulletinError(attemptError.message, "create_failed", 500);
   }
 

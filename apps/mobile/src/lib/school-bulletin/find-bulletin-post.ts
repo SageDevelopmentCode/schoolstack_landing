@@ -54,3 +54,22 @@ export async function findBulletinPostAcrossScopes({
   if (failure) throw failure;
   return null;
 }
+
+/**
+ * Posts a parent bulletin detail screen can show without fetching. On the main
+ * portal that's the main Home's posts (null while Home loads). From a program
+ * Home it's that program Home's posts plus the main Home's, so a post either
+ * Home showed opens at once, including in preview, which never fetches.
+ */
+export function parentBulletinDetailLoadedPosts({
+  programId,
+  mainHomePosts,
+  programHomePosts,
+}: {
+  programId: string | null;
+  mainHomePosts: BulletinPost[] | null;
+  programHomePosts: BulletinPost[] | null;
+}): BulletinPost[] | null {
+  if (!programId) return mainHomePosts;
+  return [...(programHomePosts ?? []), ...(mainHomePosts ?? [])];
+}

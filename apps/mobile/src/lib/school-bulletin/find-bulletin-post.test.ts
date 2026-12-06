@@ -1,4 +1,7 @@
-import { findBulletinPostAcrossScopes } from '@/lib/school-bulletin/find-bulletin-post';
+import {
+  findBulletinPostAcrossScopes,
+  parentBulletinDetailLoadedPosts,
+} from '@/lib/school-bulletin/find-bulletin-post';
 import type { BulletinPortalViewer } from '@/lib/school-bulletin/bulletin-submissions-api';
 import type { BulletinPost } from '@/lib/school-bulletin/types';
 
@@ -85,5 +88,32 @@ describe('findBulletinPostAcrossScopes', () => {
     await expect(
       findBulletinPostAcrossScopes({ postId: 'p1', viewer: family, fallbackProgramIds: ['a'], fetchPosts }),
     ).resolves.toBeNull();
+  });
+});
+
+describe('parentBulletinDetailLoadedPosts', () => {
+  it('uses the main Home posts on the main portal, null while Home loads', () => {
+    expect(
+      parentBulletinDetailLoadedPosts({ programId: null, mainHomePosts: null, programHomePosts: [post('a')] }),
+    ).toBeNull();
+    expect(
+      parentBulletinDetailLoadedPosts({ programId: null, mainHomePosts: [post('m')], programHomePosts: [post('a')] }),
+    ).toEqual([post('m')]);
+  });
+
+  it('keeps the program Home’s posts and the main Home’s when opened from a program', () => {
+    expect(
+      parentBulletinDetailLoadedPosts({
+        programId: 'prog',
+        mainHomePosts: [post('m')],
+        programHomePosts: [post('p')],
+      }),
+    ).toEqual([post('p'), post('m')]);
+  });
+
+  it('never waits on a Home a program-only session may not load', () => {
+    expect(
+      parentBulletinDetailLoadedPosts({ programId: 'prog', mainHomePosts: null, programHomePosts: null }),
+    ).toEqual([]);
   });
 });

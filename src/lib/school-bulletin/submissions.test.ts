@@ -72,8 +72,13 @@ function submitHandler(options: {
   onInsert?: (query: FakeQuery) => void;
   insertError?: string;
   attemptError?: string;
+  /** An admin reviewed the post first, so the guarded rollback delete matches nothing. */
+  reviewedFirst?: boolean;
 }) {
   return (query: FakeQuery) => {
+    if (query.table === "school_bulletin_posts" && query.op === "delete") {
+      return { data: options.reviewedFirst ? [] : [{ id: "post-new" }] };
+    }
     if (query.table === "school_bulletin_submission_attempts" && query.head) {
       return { count: options.daily ?? 0 };
     }
@@ -415,6 +420,55 @@ describe("submitBulletinPost", () => {
     );
     assert.equal(filterValue(deleted!, "status"), "pending");
     assert.equal(removed.length, 1);
+  });
+
+  it("keeps the files when the post was approved before the daily-cap record failed", async () => {
+    const { client } = createFakeSupabase(
+      submitHandler({ attemptError: "attempts down", reviewedFirst: true }),
+    );
+    let removeCalled = false;
+
+    const post = await submitBulletinPost(
+      client,
+      { ...baseInput, files: [textFile("a.pdf")] },
+      {
+        now: () => NOW,
+        upload: fakeUpload([]),
+        removeFiles: async () => {
+          removeCalled = true;
+        },
+        insertAttachments: async () => undefined,
+      },
+    );
+
+    assert.equal(removeCalled, false, "a reviewed post's attachment rows point at these files");
+    assert.equal(post.attachments.length, 1);
+  });
+
+  it("keeps the files when the post was approved before its attachment rows failed", async () => {
+    const { client } = createFakeSupabase(submitHandler({ reviewedFirst: true }));
+    let removeCalled = false;
+
+    await rejectsWith(
+      submitBulletinPost(
+        client,
+        { ...baseInput, files: [textFile("a.pdf")] },
+        {
+          now: () => NOW,
+          upload: fakeUpload([]),
+          removeFiles: async () => {
+            removeCalled = true;
+          },
+          insertAttachments: async () => {
+            throw new Error("attachments down");
+          },
+        },
+      ),
+      "upload_failed",
+      500,
+    );
+
+    assert.equal(removeCalled, false);
   });
 
   it("rejects a file type it can't attach before writing anything", async () => {
