@@ -225,18 +225,19 @@ function MyPostsList({
   onOpenPost: (postId: string) => void;
 }) {
   if (community.mineLoading) return <LoadingRow label="Loading your posts…" />;
-  if (community.mineError) {
-    return (
-      <GInlineBanner
-        tone="error"
-        title="Couldn’t load your posts"
-        description={community.mineError}
-        action={<GLink label="Try again" icon="refresh" onPress={() => void community.retryMine()} />}
-      />
-    );
-  }
-  const posts = community.mine ?? [];
-  if (posts.length === 0) {
+  const posts = community.mine;
+  const loadFailed = (
+    <GInlineBanner
+      tone="error"
+      title="Couldn’t load your posts"
+      description={community.mineError}
+      action={<GLink label="Try again" icon="refresh" onPress={() => void community.retryMine()} />}
+    />
+  );
+  // No saved list yet, or the last successful load was empty: a failure is the
+  // whole panel. Don't present the empty state as current.
+  if (posts === null || posts.length === 0) {
+    if (community.mineError) return loadFailed;
     return (
       <EmptyPanel
         title="You haven’t sent any posts yet."
@@ -247,6 +248,14 @@ function MyPostsList({
   }
   return (
     <>
+      {community.mineError ? (
+        <GInlineBanner
+          tone="warning"
+          title="Showing your saved posts"
+          description={community.mineError}
+          action={<GLink label="Try again" icon="refresh" onPress={() => void community.retryMine()} />}
+        />
+      ) : null}
       {posts.map((post) => (
         <MyPostRow key={post.id} post={post} community={community} onOpenPost={onOpenPost} />
       ))}

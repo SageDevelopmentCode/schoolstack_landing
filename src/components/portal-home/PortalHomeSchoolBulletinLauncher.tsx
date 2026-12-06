@@ -44,7 +44,7 @@ type PortalHomeSchoolBulletinLauncherProps = {
   schoolName?: string;
   /** Family program portal: posts go to this program's families. */
   programLabel?: string | null;
-  /** Demos only: the viewer's own posts. */
+  /** Demos and family preview: the viewer's own posts, loaded on the server. */
   initialMine?: MyBulletinSubmission[];
   /**
    * Live home pages: `?bulletin=mine` (outcome emails, activity items) opens the
@@ -94,9 +94,12 @@ export default function PortalHomeSchoolBulletinLauncher({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [internalPost, setInternalPost] = useState<BulletinPost | null>(null);
   const controlled = onOpenPostIdChange !== undefined;
+  // "Your posts" can sit outside the public feed (a program post on the main
+  // portal, or anything past the latest 50). Those still need to open.
   const selectedPost = controlled
     ? (model.posts.find((post) => post.id === openPostId) ??
       bulletinPosts.find((post) => post.id === openPostId) ??
+      model.mine?.find((post) => post.id === openPostId) ??
       null)
     : internalPost;
   const setSelectedPost = useCallback(

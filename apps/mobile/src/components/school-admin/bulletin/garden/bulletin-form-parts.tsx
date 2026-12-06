@@ -110,15 +110,20 @@ function formatSize(bytes: number | null): string | null {
     : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-/** Attached files as paper rows; `onRemove` adds a 44pt remove button. */
+/**
+ * Attached files as paper rows. `onOpen` makes rows with a download link
+ * tappable (whole row, trailing open icon); `onRemove` adds a 44pt remove button.
+ */
 export function BulletinAttachmentRows({
   attachments,
   removingId = null,
   onRemove,
+  onOpen,
 }: {
   attachments: BulletinAttachment[];
   removingId?: string | null;
   onRemove?: (attachmentId: string) => void;
+  onOpen?: (attachment: BulletinAttachment) => void;
 }) {
   if (attachments.length === 0) return null;
   return (
@@ -127,8 +132,13 @@ export function BulletinAttachmentRows({
         const image = attachment.mimeType?.startsWith("image/");
         const removing = removingId === attachment.id;
         const size = formatSize(attachment.sizeBytes);
-        return (
-          <View key={attachment.id} style={styles.file}>
+        const openable = Boolean(onOpen && attachment.downloadUrl);
+        const unavailable = Boolean(onOpen && !attachment.downloadUrl);
+        const meta = unavailable
+          ? `${size ? `${size} · ` : ""}Can’t open this file right now`
+          : size;
+        const content = (
+          <>
             <Ionicons
               name={image ? "image-outline" : "document-text-outline"}
               size={18}
@@ -138,8 +148,32 @@ export function BulletinAttachmentRows({
               <Text style={styles.fileName} numberOfLines={1}>
                 {attachment.fileName}
               </Text>
-              {size ? <Text style={styles.fileMeta}>{size}</Text> : null}
+              {meta ? <Text style={styles.fileMeta}>{meta}</Text> : null}
             </View>
+          </>
+        );
+        return (
+          <View key={attachment.id} style={styles.file}>
+            {openable && onOpen ? (
+              <GPressable
+                accessibilityLabel={`Open ${attachment.fileName}`}
+                accessibilityHint="Opens the file in the browser"
+                onPress={() => onOpen(attachment)}
+                style={styles.fileOpen}
+                testID={`bulletin-attachment-open-${attachment.id}`}
+              >
+                {content}
+                <View style={styles.fileAction}>
+                  <Ionicons
+                    name="open-outline"
+                    size={18}
+                    color={Garden.ink65}
+                  />
+                </View>
+              </GPressable>
+            ) : (
+              <View style={styles.fileStatic}>{content}</View>
+            )}
             {onRemove ? (
               <GPressable
                 accessibilityLabel={
@@ -153,7 +187,7 @@ export function BulletinAttachmentRows({
                 }}
                 disabled={removingId != null}
                 onPress={() => onRemove(attachment.id)}
-                style={styles.remove}
+                style={styles.fileAction}
               >
                 {removing ? (
                   <ActivityIndicator size="small" color={Garden.ink65} />
@@ -199,6 +233,20 @@ const styles = StyleSheet.create({
     borderColor: Garden.ink10,
     backgroundColor: Garden.paper,
   },
+  fileOpen: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    alignSelf: "stretch",
+  },
+  fileStatic: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 44,
+  },
   fileCopy: { flex: 1, minWidth: 0 },
   fileName: {
     fontFamily: GardenFonts.bodyBold,
@@ -211,7 +259,7 @@ const styles = StyleSheet.create({
     color: Garden.soft,
     fontVariant: ["tabular-nums"],
   },
-  remove: {
+  fileAction: {
     width: 44,
     height: 44,
     alignItems: "center",

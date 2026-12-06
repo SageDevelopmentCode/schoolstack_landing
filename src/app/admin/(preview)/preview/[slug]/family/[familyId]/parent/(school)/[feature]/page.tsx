@@ -50,6 +50,7 @@ import { isParentFeatureEnabled } from "@/lib/organization-settings/parent-route
 import { fetchParentPortalHomeMetaFromRpc } from "@/lib/parent-portal/parent-portal-home-meta";
 import { loadParentBillingPreviewData } from "@/lib/tuition/load-parent-billing-preview-data";
 import { listUpcomingEventsForOrg } from "@/lib/school-events/events";
+import { loadFamilyPreviewBulletinSubmissions } from "@/lib/school-bulletin/load-family-preview-bulletin-submissions";
 import { loadHomeBulletinPosts } from "@/lib/school-bulletin/posts-home";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
 import { resolveMainParentOrganizationFeatures } from "@/lib/organization-settings/resolve-program-parent-features";
@@ -163,6 +164,7 @@ export default async function FamilyPreviewParentFeaturePage({
       homeMeta,
       classroomSignupAttentionItems,
       bulletinPosts,
+      bulletinInitialMine,
       featureAnnouncements,
     ] = await Promise.all([
       listUpcomingEventsForOrg(admin, org.id, 3),
@@ -177,6 +179,11 @@ export default async function FamilyPreviewParentFeaturePage({
         bulletinEnabled,
         viewer: "parent",
         limit: 25,
+      }),
+      loadFamilyPreviewBulletinSubmissions({
+        admin,
+        organizationId: org.id,
+        familyId,
       }),
       fetchParentFeatureAnnouncements(admin, org.id, {
         slug,
@@ -209,6 +216,7 @@ export default async function FamilyPreviewParentFeaturePage({
           previewBasePath={previewBasePath}
           bulletinEnabled={bulletinEnabled}
           bulletinPosts={bulletinPosts}
+          bulletinInitialMine={bulletinInitialMine}
           features={features}
           parentNavBasePath={previewParentBasePath}
           featureAnnouncements={featureAnnouncements}

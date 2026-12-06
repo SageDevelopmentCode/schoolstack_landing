@@ -209,6 +209,7 @@ export function BulletinContent({
       />
       <BulletinReviewSheet
         post={controller.reviewPost}
+        organizationId={controller.organizationId}
         programs={controller.programs}
         readOnly={feedback.readOnly}
         onClose={controller.closeReview}

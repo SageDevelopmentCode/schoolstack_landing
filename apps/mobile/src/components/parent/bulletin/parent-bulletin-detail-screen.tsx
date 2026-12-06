@@ -14,6 +14,7 @@ import {
 import { StoryDisplayHeading } from '@/components/story/story-display-heading';
 import { StorySectionKicker } from '@/components/story/story-section-kicker';
 import { useParentHome } from '@/contexts/parent-home-context';
+import { useParentPortalContext } from '@/contexts/parent-portal-context';
 import { useParentTheme } from '@/contexts/parent-theme-context';
 import { Story, StoryFonts } from '@/constants/story-theme';
 import { SCREEN_HORIZONTAL_PADDING } from '@/constants/screen-layout';
@@ -27,23 +28,38 @@ import { usePortalPreview } from '@/lib/portal-preview-gating';
 
 type ParentBulletinDetailScreenProps = {
   postId: string;
+  /** Opened from a program (co-op) portal: load the post in that program's scope. */
+  programId?: string | null;
 };
 
-export function ParentBulletinDetailScreen({ postId }: ParentBulletinDetailScreenProps) {
+export function ParentBulletinDetailScreen({ postId, programId = null }: ParentBulletinDetailScreenProps) {
   const theme = useParentTheme();
   const router = useRouter();
   const { data } = useParentHome();
+  const {
+    organizationId: portalOrganizationId,
+    programsByPortalSlug,
+    isLoading: portalContextsLoading,
+  } = useParentPortalContext();
   const [viewerState, setViewerState] = useState<BulletinAttachmentViewerState | null>(null);
 
-
-  const organizationId = data?.organizationId;
+  // The main Home may never load in a program-only session.
+  const organizationId = data?.organizationId ?? portalOrganizationId;
   const { reportError } = useMobileErrorReporter(organizationId);
   const { isPreview } = usePortalPreview();
   const { post, status, retry } = useBulletinDetailPost({
     postId,
-    homePosts: data ? data.bulletinPosts ?? [] : null,
+    // Main Home posts are main-portal scope; a program post is always fetched.
+    homePosts: programId ? [] : data ? data.bulletinPosts ?? [] : null,
     kind: 'family',
     organizationId,
+    programId,
+    // A push or link doesn't say which program: try the family's programs too.
+    fallbackProgramIds: programId
+      ? []
+      : portalContextsLoading
+        ? null
+        : Object.values(programsByPortalSlug).map((program) => program.programId),
     previewMode: isPreview,
   });
   const dateLabel = post ? formatBulletinDetailDate(post.publishedAt, post.createdAt) : '';

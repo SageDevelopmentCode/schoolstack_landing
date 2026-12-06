@@ -45,7 +45,7 @@ export function useBulletinPanelModel({
   previewMode: boolean;
   /** From the home payload, so "Write a post" shows before "Your posts" loads. */
   submissionsEnabled: boolean;
-  /** Demos only: the viewer's own posts. */
+  /** Demos and family preview: the viewer's own posts, loaded on the server. */
   initialMine?: MyBulletinSubmission[];
 }) {
   const live = Boolean(viewer) && !previewMode;
@@ -132,7 +132,9 @@ export function useBulletinPanelModel({
   );
 
   const enabled = mine?.enabled ?? submissionsEnabled;
-  const pendingCount = mine?.posts.filter((post) => post.status === "pending").length ?? 0;
+  // Shared across parent and staff portals. This portal's list can be empty
+  // while posts waiting in the other portal still fill the queue.
+  const pendingCount = mine?.limits.pending ?? 0;
   const maxPending = mine?.limits.maxPending ?? 3;
   const atPendingLimit = pendingCount >= maxPending;
 
@@ -173,19 +175,24 @@ export function useBulletinPanelModel({
       try {
         const outcome = await withdrawMyBulletinPost(viewer, post.id);
         parentToast.dismiss(errorId);
-        setMine((current) =>
-          current
-            ? {
-                ...current,
-                posts:
-                  outcome === "withdrawn"
-                    ? current.posts.filter((entry) => entry.id !== post.id)
-                    : current.posts.map((entry) =>
-                        entry.id === post.id ? { ...entry, status: "archived" as const } : entry,
-                      ),
-              }
-            : current,
-        );
+        setMine((current) => {
+          if (!current) return current;
+          const releasedPending = outcome === "withdrawn" && post.status === "pending";
+          const pending = releasedPending
+            ? Math.max(0, current.limits.pending - 1)
+            : current.limits.pending;
+          return {
+            ...current,
+            posts:
+              outcome === "withdrawn"
+                ? current.posts.filter((entry) => entry.id !== post.id)
+                : current.posts.map((entry) =>
+                    entry.id === post.id ? { ...entry, status: "archived" as const } : entry,
+                  ),
+            limits: { ...current.limits, pending },
+            canSubmit: current.enabled && pending < current.limits.maxPending,
+          };
+        });
         if (outcome === "taken_down") {
           setAllPosts((current) => current?.filter((entry) => entry.id !== post.id) ?? current);
         }

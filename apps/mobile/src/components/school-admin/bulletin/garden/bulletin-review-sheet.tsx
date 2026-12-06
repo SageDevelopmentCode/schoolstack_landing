@@ -34,8 +34,11 @@ import {
 } from "@/lib/school-bulletin/bulletin-review-draft";
 import type {
   AdminBulletinPost,
+  BulletinAttachment,
   ProgramOption,
 } from "@/lib/school-bulletin/types";
+import { openExternalUrlSafely } from "@/lib/open-external-url";
+import { useMobileErrorReporter } from "@/lib/use-mobile-error-reporter";
 
 import {
   BulletinAttachmentRows,
@@ -50,10 +53,12 @@ import type { BulletinReviewResult } from "./use-bulletin-feedback";
  * Review a community post (Garden form sheet; mirror of web `BulletinReviewSheet`).
  * Preview as readers will see it, optional edits, then Approve (toy button) or
  * Decline with an optional note. Failures show inside the sheet; success closes
- * it and toasts (see `useBulletinFeedback.decide`).
+ * it and toasts (see `useBulletinFeedback.decide`). Attachments open in the
+ * in-app browser so the admin can check them before approving.
  */
 export function BulletinReviewSheet({
   post: livePost,
+  organizationId,
   programs,
   readOnly,
   onClose,
@@ -61,6 +66,7 @@ export function BulletinReviewSheet({
   onBlocked,
 }: {
   post: AdminBulletinPost | null;
+  organizationId: string;
   programs: ProgramOption[];
   readOnly: boolean;
   onClose: () => void;
@@ -83,6 +89,7 @@ export function BulletinReviewSheet({
   );
   const [notice, setNotice] = useState<AdminSheetNotice | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const { reportError } = useMobileErrorReporter(organizationId);
 
   // Fresh draft each time a review opens (previous-value pattern, no reset effect).
   const liveId = livePost?.id ?? null;
@@ -176,6 +183,24 @@ export function BulletinReviewSheet({
       }
     },
     [draft, onBlocked, onDecide, post, readOnly, reason, submitting],
+  );
+
+  const postId = post?.id ?? null;
+  const openAttachment = useCallback(
+    (attachment: BulletinAttachment) => {
+      if (!attachment.downloadUrl) return;
+      void openExternalUrlSafely(attachment.downloadUrl, reportError, {
+        operation: "bulletin_review_attachment_open",
+        entityType: "bulletin_post",
+        entityId: postId ?? undefined,
+        metadata: {
+          attachmentId: attachment.id,
+          mimeType: attachment.mimeType,
+        },
+        errorTitle: "Couldn’t open this file",
+      });
+    },
+    [postId, reportError],
   );
 
   if (!post || !draft || !evaluation) {
@@ -301,7 +326,10 @@ export function BulletinReviewSheet({
               {draft.body.trim()}
             </Text>
           ) : null}
-          <BulletinAttachmentRows attachments={post.attachments} />
+          <BulletinAttachmentRows
+            attachments={post.attachments}
+            onOpen={openAttachment}
+          />
         </View>
       </View>
 

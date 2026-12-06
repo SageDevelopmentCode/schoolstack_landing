@@ -9,7 +9,11 @@ import type {
   BulletinSubmissionMeta,
 } from "./types";
 
-/** One select for every bulletin post read (admin, home feeds, notifications). */
+/**
+ * Full post select for service-role reads only (admin, submissions, notifications).
+ * Reader sessions (parents, staff) are not granted the author id / review columns:
+ * use BULLETIN_VIEWER_POST_SELECT with a user-scoped client.
+ */
 export const BULLETIN_POST_SELECT = `
   id,
   organization_id,
@@ -34,6 +38,29 @@ export const BULLETIN_POST_SELECT = `
   reviewed_at,
   reviewed_by_user_id,
   decline_reason
+`;
+
+/**
+ * Public columns parents and staff may read with their own session. Must match the
+ * column grant in supabase/migrations/20261183_bulletin_private_author_columns.sql:
+ * selecting any other column (or `*`) as a reader fails with "permission denied".
+ */
+export const BULLETIN_VIEWER_POST_SELECT = `
+  id,
+  organization_id,
+  title,
+  body,
+  status,
+  audiences,
+  program_ids,
+  published_at,
+  expires_at,
+  created_by,
+  created_at,
+  updated_at,
+  author_kind,
+  author_display_name,
+  author_role_label
 `;
 
 export type BulletinPostRow = {

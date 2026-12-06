@@ -12,13 +12,14 @@ import {
   mapBulletinAttachmentRow,
   mapBulletinPostRow,
   type BulletinAttachmentRow,
-  BULLETIN_POST_SELECT,
+  BULLETIN_VIEWER_POST_SELECT,
   type BulletinPostRow,
 } from "./mappers";
 import type { BulletinPost } from "./types";
 import { BulletinError } from "./bulletin-errors";
 
-const POST_SELECT = BULLETIN_POST_SELECT;
+/** Home feeds read with the viewer's session: public columns only. */
+const POST_SELECT = BULLETIN_VIEWER_POST_SELECT;
 
 /** Legacy export: home feeds paginate until the limit is met or posts are exhausted. */
 export const BULLETIN_VIEWER_SCAN_CAP = 100;

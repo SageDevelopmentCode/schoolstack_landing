@@ -5,6 +5,7 @@ import {
   teacherBulletinScope,
 } from "@/lib/school-bulletin/bulletin-audience";
 import {
+  BULLETIN_VIEWER_POST_SELECT,
   mapBulletinPostRow,
   type BulletinPostRow,
 } from "@/lib/school-bulletin/mappers";
@@ -619,7 +620,7 @@ async function fetchBulletinNotifications(
 ): Promise<TeacherActivityNotification[]> {
   let query = supabase
     .from("school_bulletin_posts")
-    .select("*")
+    .select(BULLETIN_VIEWER_POST_SELECT)
     .eq("organization_id", organizationId)
     .eq("status", "published")
     .gte("published_at", rangeStart.toISOString())

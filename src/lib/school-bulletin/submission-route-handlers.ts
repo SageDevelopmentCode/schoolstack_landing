@@ -18,6 +18,7 @@ import {
 } from "./submission-settings";
 import {
   BULLETIN_SUBMISSION_LIMITS,
+  countPendingBulletinSubmissions,
   listMyBulletinSubmissions,
   submitBulletinPost,
   withdrawBulletinSubmission,
@@ -42,12 +43,17 @@ export async function buildBulletinSubmissionsPayload(
   },
 ): Promise<BulletinSubmissionsPayload> {
   const enabled = bulletinSubmissionsOpenFor(input.gate, input.kind);
-  const posts = await listMyBulletinSubmissions(admin, {
-    organizationId: input.organizationId,
-    authorKind: input.kind,
-    linkedUserIds: input.linkedUserIds,
-  });
-  const pending = posts.filter((post) => post.status === "pending").length;
+  const [posts, pending] = await Promise.all([
+    listMyBulletinSubmissions(admin, {
+      organizationId: input.organizationId,
+      authorKind: input.kind,
+      linkedUserIds: input.linkedUserIds,
+    }),
+    countPendingBulletinSubmissions(admin, {
+      organizationId: input.organizationId,
+      linkedUserIds: input.linkedUserIds,
+    }),
+  ]);
   return {
     enabled,
     canSubmit: enabled && pending < BULLETIN_SUBMISSION_LIMITS.maxPendingPerAuthor,

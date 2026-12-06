@@ -52,7 +52,7 @@ export type ParentHomePageProps = {
   bulletinPosts?: BulletinPost[];
   /** Demos: show "Write a post" (disabled) whatever `features` says. Live pages read `features`. */
   bulletinSubmissionsEnabled?: boolean;
-  /** Demos only: the family's own bulletin posts ("Your posts"). */
+  /** Demos and family preview: the family's own bulletin posts ("Your posts"). */
   bulletinInitialMine?: MyBulletinSubmission[];
   /** Marketing preview only. Renders bulletin posts and a messages row together. */
   previewShowCommunicationCards?: boolean;

@@ -38,6 +38,7 @@ import {
   programPortalAudienceScope,
 } from "@/lib/school-events/event-audience";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
+import { loadFamilyPreviewBulletinSubmissions } from "@/lib/school-bulletin/load-family-preview-bulletin-submissions";
 import { loadHomeBulletinPosts } from "@/lib/school-bulletin/posts-home";
 import { filterFamilyChildrenForProgramPortal } from "@/components/school-parent/children/parent-children-utils";
 import { loadStudentHealthProfilesForStudents } from "@/lib/student-health/load-student-health-profile";
@@ -159,7 +160,7 @@ export default async function FamilyPreviewProgramParentFeaturePage({
 
   if (feature === "portal") {
     const bulletinEnabled = Boolean(org.features.admin?.bulletin);
-    const [upcomingEvents, homeMeta, bulletinPosts, featureAnnouncements] =
+    const [upcomingEvents, homeMeta, bulletinPosts, bulletinInitialMine, featureAnnouncements] =
       await Promise.all([
       listUpcomingEventsForOrg(
         admin,
@@ -176,6 +177,11 @@ export default async function FamilyPreviewProgramParentFeaturePage({
         viewer: "parent",
         programId: programContext.programId,
         limit: programContext.coopMode ? 3 : 25,
+      }),
+      loadFamilyPreviewBulletinSubmissions({
+        admin,
+        organizationId: org.id,
+        familyId,
       }),
       fetchParentFeatureAnnouncements(admin, org.id, {
         slug,
@@ -212,6 +218,7 @@ export default async function FamilyPreviewProgramParentFeaturePage({
           coopModeEnabled={programContext.coopMode}
           bulletinEnabled={bulletinEnabled}
           bulletinPosts={bulletinPosts}
+          bulletinInitialMine={bulletinInitialMine}
           features={features}
           programSlug={programSlug}
           parentNavBasePath={programContext.parentNavBasePath}

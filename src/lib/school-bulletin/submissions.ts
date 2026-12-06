@@ -20,7 +20,8 @@ import {
 import {
   afterBulletinPublished,
   getBulletinPostForAdmin,
-  updateBulletinPost,
+  validateAudiencesPrograms,
+  validatePublishableContent,
 } from "./posts";
 import {
   bulletinSubmissionsOpenFor,
@@ -111,6 +112,25 @@ export function validateSubmissionContent(input: {
   return { title, body };
 }
 
+/**
+ * Pending posts waiting for review, across both portals. The "Your posts" list
+ * is per portal, but this cap is per person: parent and staff posts share it.
+ */
+export async function countPendingBulletinSubmissions(
+  admin: SupabaseClient,
+  input: { organizationId: string; linkedUserIds: string[] },
+): Promise<number> {
+  if (input.linkedUserIds.length === 0) return 0;
+  const { count, error } = await admin
+    .from("school_bulletin_posts")
+    .select("id", { count: "exact", head: true })
+    .eq("organization_id", input.organizationId)
+    .eq("status", "pending")
+    .in("author_user_id", input.linkedUserIds);
+  if (error) throw new BulletinError(error.message, "load_failed", 500);
+  return count ?? 0;
+}
+
 async function assertWithinRateLimits(
   admin: SupabaseClient,
   organizationId: string,
@@ -118,28 +138,20 @@ async function assertWithinRateLimits(
   now: Date,
 ): Promise<void> {
   const since = new Date(now.getTime() - DAY_MS).toISOString();
-  const [pendingResult, dailyResult] = await Promise.all([
+  const [pending, dailyResult] = await Promise.all([
+    countPendingBulletinSubmissions(admin, { organizationId, linkedUserIds }),
     admin
-      .from("school_bulletin_posts")
-      .select("id", { count: "exact", head: true })
-      .eq("organization_id", organizationId)
-      .eq("status", "pending")
-      .in("author_user_id", linkedUserIds),
-    admin
-      .from("school_bulletin_posts")
+      .from("school_bulletin_submission_attempts")
       .select("id", { count: "exact", head: true })
       .eq("organization_id", organizationId)
       .in("author_user_id", linkedUserIds)
       .gte("submitted_at", since),
   ]);
-  if (pendingResult.error) {
-    throw new BulletinError(pendingResult.error.message, "load_failed", 500);
-  }
   if (dailyResult.error) {
     throw new BulletinError(dailyResult.error.message, "load_failed", 500);
   }
 
-  if ((pendingResult.count ?? 0) >= BULLETIN_SUBMISSION_LIMITS.maxPendingPerAuthor) {
+  if (pending >= BULLETIN_SUBMISSION_LIMITS.maxPendingPerAuthor) {
     throw new BulletinError(
       `You already have ${BULLETIN_SUBMISSION_LIMITS.maxPendingPerAuthor} posts waiting for review. You can send another once the school reviews one.`,
       "too_many_pending",
@@ -164,8 +176,9 @@ function toMySubmission(post: AdminBulletinPost): MyBulletinSubmission {
 
 /**
  * Creates a pending community post. Files are validated before anything is
- * written; if an upload fails, the row and any uploaded files are removed so a
- * half-made post never reaches the admin queue.
+ * written, then stored before the post row exists, so the post reaches the admin
+ * queue with its files already saved. If saving fails, the uploaded files are
+ * removed, and the row too while it is still pending (a reviewed post is kept).
  */
 export async function submitBulletinPost(
   admin: SupabaseClient,
@@ -210,9 +223,37 @@ export async function submitBulletinPost(
     programId: input.author.kind === "family" ? input.programId : null,
   });
 
+  // Every file is stored before the post row exists, so the post only enters the
+  // pending queue once its files are saved and no admin can review it half-made.
+  const postId = crypto.randomUUID();
+  const uploaded: BulletinAttachmentMeta[] = [];
+  const removeUploaded = () =>
+    removeFiles(
+      admin,
+      uploaded.map((file) => file.storagePath),
+    ).catch(() => undefined);
+  const uploadFailed = (err: unknown) =>
+    new BulletinError(
+      err instanceof Error
+        ? `Your post wasn't sent: ${err.message}`
+        : "Your post wasn't sent because an attachment didn't upload.",
+      "upload_failed",
+      500,
+    );
+
+  try {
+    for (const file of files) {
+      uploaded.push(await upload(admin, input.organizationId, postId, file));
+    }
+  } catch (err) {
+    await removeUploaded();
+    throw uploadFailed(err);
+  }
+
   const { data, error } = await admin
     .from("school_bulletin_posts")
     .insert({
+      id: postId,
       organization_id: input.organizationId,
       title,
       body,
@@ -232,35 +273,45 @@ export async function submitBulletinPost(
     .single();
 
   if (error || !data) {
+    await removeUploaded();
     throw new BulletinError(error?.message ?? "Could not save your post.", "create_failed", 500);
   }
 
   const row = data as BulletinPostRow;
-  const postId = String(row.id);
-  const uploaded: BulletinAttachmentMeta[] = [];
 
-  try {
-    for (const file of files) {
-      uploaded.push(await upload(admin, input.organizationId, postId, file));
-    }
-    await insertAttachments(admin, input.organizationId, postId, uploaded);
-  } catch (err) {
-    await removeFiles(
-      admin,
-      uploaded.map((file) => file.storagePath),
-    ).catch(() => undefined);
-    await admin
+  // Only a post nobody reviewed yet is removed. The files go either way: with no
+  // attachment rows they are never shown, even on a post that was just approved.
+  const removePendingPost = () =>
+    admin
       .from("school_bulletin_posts")
       .delete()
       .eq("organization_id", input.organizationId)
-      .eq("id", postId);
-    throw new BulletinError(
-      err instanceof Error
-        ? `Your post wasn't sent: ${err.message}`
-        : "Your post wasn't sent because an attachment didn't upload.",
-      "upload_failed",
-      500,
-    );
+      .eq("id", postId)
+      .eq("status", "pending")
+      .select("id");
+
+  try {
+    await insertAttachments(admin, input.organizationId, postId, uploaded);
+  } catch (err) {
+    await removePendingPost();
+    await removeUploaded();
+    throw uploadFailed(err);
+  }
+
+  // After the post is fully saved, so a failed upload does not use a daily slot.
+  // Withdraw deletes the post and sets post_id null; this row stays and keeps the cap.
+  const { error: attemptError } = await admin
+    .from("school_bulletin_submission_attempts")
+    .insert({
+      organization_id: input.organizationId,
+      author_user_id: input.author.userId,
+      post_id: postId,
+      submitted_at: now.toISOString(),
+    });
+  if (attemptError) {
+    await removePendingPost();
+    await removeUploaded();
+    throw new BulletinError(attemptError.message, "create_failed", 500);
   }
 
   const attachments = uploaded.map((file) =>
@@ -354,7 +405,9 @@ export type WithdrawBulletinSubmissionResult = {
 };
 
 /**
- * Pending: the post (never public) is deleted with its files.
+ * Pending: the post (never public) is deleted with its files. The daily cap
+ * counts school_bulletin_submission_attempts, which keeps its row (post_id set
+ * null) so withdrawing does not reset the limit.
  * Published: it is archived ("taken down") so it leaves every feed.
  * Ownership: the post's author login must be one of the caller's linked logins.
  */
@@ -467,10 +520,10 @@ export function defaultCommunityExpiry(publishAt: Date): string {
 }
 
 /**
- * Approve (publish or schedule) or decline a pending community post. The status
- * flip is one conditional update (`… and status = 'pending'`), so when two admins
- * review at once, or the author withdraws first, exactly one wins and the other
- * gets 409.
+ * Approve (publish or schedule) or decline a pending community post. Any edits
+ * and the status flip are one conditional update (`… and status = 'pending'`), so
+ * when two admins review at once, or the author withdraws first, exactly one wins
+ * and the other gets 409 without changing the post.
  */
 export async function reviewBulletinSubmission(
   admin: SupabaseClient,
@@ -512,22 +565,22 @@ export async function reviewBulletinSubmission(
   }
 
   const edits = input.edits ?? {};
-  // Content/audience edits go through the normal update path (validation of
-  // programs + audiences); the post stays pending until the flip below.
-  if (
-    edits.title !== undefined ||
-    edits.body !== undefined ||
-    edits.audiences !== undefined ||
-    edits.programIds !== undefined
-  ) {
-    await updateBulletinPost(admin, {
-      organizationId: input.organizationId,
-      postId: input.postId,
-      title: edits.title,
-      body: edits.body,
-      audiences: edits.audiences,
-      programIds: edits.programIds,
-    });
+  // Validate every edit before writing anything: the edits are saved in the same
+  // guarded update as the decision, so a losing reviewer changes nothing.
+  const nextTitle = edits.title?.trim() ?? existing.title;
+  const nextBody = edits.body !== undefined ? edits.body.trim() : existing.body;
+  validatePublishableContent(nextTitle, nextBody, existing.attachments.length);
+
+  const contentPatch: Record<string, unknown> = { title: nextTitle, body: nextBody };
+  if (edits.audiences !== undefined || edits.programIds !== undefined) {
+    const { audiences, programIds } = await validateAudiencesPrograms(
+      admin,
+      input.organizationId,
+      edits.audiences ?? existing.audiences,
+      edits.programIds ?? existing.programIds,
+    );
+    contentPatch.audiences = audiences;
+    contentPatch.program_ids = programIds;
   }
 
   const publishAt = edits.publishedAt ? new Date(edits.publishedAt) : now;
@@ -545,6 +598,7 @@ export async function reviewBulletinSubmission(
   }
 
   const post = await flipPendingStatus(admin, input, {
+    ...contentPatch,
     status: "published",
     published_at: publishAt.toISOString(),
     expires_at: expiresAt,

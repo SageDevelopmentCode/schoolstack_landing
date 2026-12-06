@@ -33,7 +33,7 @@ export { BulletinError } from "./bulletin-errors";
 
 const POST_SELECT = BULLETIN_POST_SELECT;
 
-async function validateAudiencesPrograms(
+export async function validateAudiencesPrograms(
   supabase: SupabaseClient,
   organizationId: string,
   audiences: BulletinAudience[],
@@ -86,7 +86,7 @@ async function validateAudiencesPrograms(
   };
 }
 
-function validatePublishableContent(title: string, body: string, attachmentCount: number): void {
+export function validatePublishableContent(title: string, body: string, attachmentCount: number): void {
   if (!title.trim()) {
     throw new BulletinError("Title is required.", "invalid_title", 400);
   }
@@ -486,15 +486,40 @@ export async function updateBulletinPost(
     patch.expires_at = input.expiresAt;
   }
 
+  // Guarded on the status read above: the patch writes `status` back, so without
+  // this an edit that raced a review (or another status change) would undo it.
   const { data, error } = await supabase
     .from("school_bulletin_posts")
     .update(patch)
     .eq("organization_id", input.organizationId)
     .eq("id", input.postId)
+    .eq("status", existing.status)
     .select(POST_SELECT)
-    .single();
+    .maybeSingle();
 
   if (error) throw new BulletinError(error.message, "update_failed", 500);
+  if (!data) {
+    const current = await getBulletinPostForAdmin(
+      supabase,
+      input.organizationId,
+      input.postId,
+    );
+    if (!current) {
+      throw new BulletinError("Bulletin post not found.", "not_found", 404);
+    }
+    if (existing.status === "pending") {
+      throw new BulletinError(
+        "Someone already reviewed this post, so your edits weren't saved.",
+        "already_reviewed",
+        409,
+      );
+    }
+    throw new BulletinError(
+      "This post changed while you were editing. Reload it and try again.",
+      "post_changed",
+      409,
+    );
+  }
 
   const programNameById = await loadProgramNameMap(supabase, input.organizationId);
   const [post] = await mapPostsWithAttachments(

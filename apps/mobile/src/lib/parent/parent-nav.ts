@@ -246,8 +246,17 @@ export function isParentChildDetailPath(pathname: string): boolean {
   return /\/more\/children\/[^/]+$/.test(pathname);
 }
 
-export function parentBulletinDetailRoute(slug: string, postId: string): Href {
-  return `/parent/${slug}/bulletin/${encodeURIComponent(postId)}` as Href;
+/**
+ * A bulletin post. Program (co-op) portals pass `programId` so the detail screen
+ * loads the post in that program's scope (program-only posts aren't in the main list).
+ */
+export function parentBulletinDetailRoute(
+  slug: string,
+  postId: string,
+  programId?: string | null,
+): Href {
+  const path = `/parent/${slug}/bulletin/${encodeURIComponent(postId)}`;
+  return (programId ? `${path}?programId=${encodeURIComponent(programId)}` : path) as Href;
 }
 
 /** Home with the bulletin sheet open on "Your posts". */

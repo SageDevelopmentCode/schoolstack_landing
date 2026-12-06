@@ -43,6 +43,7 @@ import {
   resolveParentNotificationContexts,
 } from "@/lib/parent-portal/parent-notification-context";
 import {
+  BULLETIN_VIEWER_POST_SELECT,
   mapBulletinPostRow,
   type BulletinPostRow,
 } from "@/lib/school-bulletin/mappers";
@@ -1340,7 +1341,7 @@ async function fetchBulletinNotifications(
 ): Promise<ParentActivityNotification[]> {
   let query = supabase
     .from("school_bulletin_posts")
-    .select("*")
+    .select(BULLETIN_VIEWER_POST_SELECT)
     .eq("organization_id", organizationId)
     .eq("status", "published")
     .gte("published_at", rangeStart.toISOString())

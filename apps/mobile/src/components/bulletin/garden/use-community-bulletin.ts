@@ -218,12 +218,14 @@ export function useCommunityBulletin({
     /** Next time the sheet opens, start on this tab (e.g. after sending a post). */
     openOnTab: setNextTab,
     posts: allPosts ?? homePosts,
+    // A refresh keeps the last lists on screen (no spinner over them) but still
+    // reports a failure so the sheet can warn and offer Try again.
     postsLoading: postsLoading && allPosts === null,
-    postsError: allPosts === null ? postsError : null,
+    postsError,
     retryPosts: loadPosts,
     mine: mine?.posts ?? null,
     mineLoading: mineLoading && mine === null,
-    mineError: mine === null ? mineError : null,
+    mineError,
     retryMine: loadMine,
     mineCount,
     enabled,

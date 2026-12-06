@@ -7,6 +7,7 @@ import { mapAdminBulletinPostRow, mapBulletinPostRow, type BulletinPostRow } fro
 import {
   BULLETIN_SUBMISSION_LIMITS,
   defaultCommunityExpiry,
+  countPendingBulletinSubmissions,
   reviewBulletinSubmission,
   submitBulletinPost,
   validateSubmissionContent,
@@ -69,16 +70,25 @@ function submitHandler(options: {
   pending?: number;
   daily?: number;
   onInsert?: (query: FakeQuery) => void;
+  insertError?: string;
+  attemptError?: string;
 }) {
   return (query: FakeQuery) => {
+    if (query.table === "school_bulletin_submission_attempts" && query.head) {
+      return { count: options.daily ?? 0 };
+    }
     if (query.table === "school_bulletin_posts" && query.head) {
-      const isPending = filterValue(query, "status") === "pending";
-      return { count: isPending ? (options.pending ?? 0) : (options.daily ?? 0) };
+      return { count: options.pending ?? 0 };
     }
     if (query.table === "school_bulletin_posts" && query.op === "insert") {
       options.onInsert?.(query);
+      if (options.insertError) return { data: null, error: { message: options.insertError } };
       const payload = query.payload as Partial<BulletinPostRow>;
-      return { data: pendingRow({ ...payload, id: "post-new" }) };
+      return { data: pendingRow({ ...payload, id: payload.id ?? "post-new" }) };
+    }
+    if (query.table === "school_bulletin_submission_attempts" && query.op === "insert") {
+      if (options.attemptError) return { data: null, error: { message: options.attemptError } };
+      return { data: [{ id: "attempt-1" }] };
     }
     return { data: [] };
   };
@@ -165,16 +175,25 @@ describe("submitBulletinPost", () => {
   it("limits pending posts and posts per day across linked logins", async () => {
     const pending = createFakeSupabase(submitHandler({ pending: 3 }));
     await rejectsWith(submitBulletinPost(pending.client, baseInput), "too_many_pending", 429);
-    const linked = pending.calls.find((call) => call.head);
-    assert.deepEqual(filterValue(linked!, "author_user_id", "in"), ["user-1", "user-1b"]);
+    const pendingCount = pending.calls.find(
+      (call) => call.head && call.table === "school_bulletin_posts",
+    );
+    assert.equal(filterValue(pendingCount!, "status"), "pending");
+    assert.deepEqual(filterValue(pendingCount!, "author_user_id", "in"), ["user-1", "user-1b"]);
 
     const daily = createFakeSupabase(submitHandler({ daily: 5 }));
     await rejectsWith(submitBulletinPost(daily.client, baseInput), "daily_limit", 429);
+    const dailyCount = daily.calls.find(
+      (call) => call.head && call.table === "school_bulletin_submission_attempts",
+    );
+    assert.ok(dailyCount, "daily cap counts submission attempts, not posts that still exist");
+    assert.deepEqual(filterValue(dailyCount!, "author_user_id", "in"), ["user-1", "user-1b"]);
+    assert.ok(filterValue(dailyCount!, "submitted_at", "gte"));
   });
 
   it("saves a pending post with the author snapshot and program audience", async () => {
     let insertPayload: Record<string, unknown> | null = null;
-    const { client } = createFakeSupabase(
+    const { client, calls } = createFakeSupabase(
       submitHandler({ onInsert: (query) => (insertPayload = query.payload as Record<string, unknown>) }),
     );
 
@@ -197,6 +216,16 @@ describe("submitBulletinPost", () => {
     assert.equal(post.status, "pending");
     assert.deepEqual(post.author, { kind: "family", name: "Sarah M.", roleLabel: "Parent" });
     assert.equal(post.submission.submittedAt, NOW.toISOString());
+
+    const attempt = calls.find(
+      (call) => call.op === "insert" && call.table === "school_bulletin_submission_attempts",
+    );
+    assert.deepEqual(attempt?.payload, {
+      organization_id: "org-1",
+      author_user_id: "user-1",
+      post_id: post.id,
+      submitted_at: NOW.toISOString(),
+    });
   });
 
   it("ignores a program id for staff authors", async () => {
@@ -218,10 +247,61 @@ describe("submitBulletinPost", () => {
     assert.deepEqual(insertPayload!.program_ids, []);
   });
 
-  it("removes uploaded files and the row when an upload fails", async () => {
-    const { client, calls } = createFakeSupabase(submitHandler({}));
-    let removed: string[] = [];
+  function fakeUpload(log: string[], failOn?: number) {
     let uploads = 0;
+    return async (_admin: unknown, _org: string, postId: string, file: File) => {
+      uploads += 1;
+      log.push(`upload:${postId}`);
+      if (uploads === failOn) throw new Error("storage down");
+      return {
+        id: `att-${uploads}`,
+        fileName: file.name,
+        storagePath: `org-1/${postId}/${file.name}`,
+        mimeType: file.type,
+        sizeBytes: file.size,
+      };
+    };
+  }
+
+  it("stores every file before the post enters the pending queue", async () => {
+    const log: string[] = [];
+    let insertedId: unknown;
+    const { client } = createFakeSupabase(
+      submitHandler({
+        onInsert: (query) => {
+          insertedId = (query.payload as Record<string, unknown>).id;
+          log.push("insert-post");
+        },
+      }),
+    );
+
+    const post = await submitBulletinPost(
+      client,
+      { ...baseInput, files: [textFile("a.pdf"), textFile("b.pdf")] },
+      {
+        now: () => NOW,
+        upload: fakeUpload(log),
+        insertAttachments: async (_admin, _org, postId) => {
+          log.push(`insert-attachments:${postId}`);
+        },
+      },
+    );
+
+    assert.equal(typeof insertedId, "string");
+    assert.deepEqual(log, [
+      `upload:${insertedId}`,
+      `upload:${insertedId}`,
+      "insert-post",
+      `insert-attachments:${insertedId}`,
+    ]);
+    assert.equal(post.id, insertedId);
+    assert.equal(post.attachments.length, 2);
+  });
+
+  it("writes no post when a file upload fails, and removes the files already stored", async () => {
+    const { client, calls } = createFakeSupabase(submitHandler({}));
+    const log: string[] = [];
+    let removed: string[] = [];
 
     await rejectsWith(
       submitBulletinPost(
@@ -229,17 +309,7 @@ describe("submitBulletinPost", () => {
         { ...baseInput, files: [textFile("a.pdf"), textFile("b.pdf")] },
         {
           now: () => NOW,
-          upload: async (_admin, _org, _post, file) => {
-            uploads += 1;
-            if (uploads === 2) throw new Error("storage down");
-            return {
-              id: "att-1",
-              fileName: file.name,
-              storagePath: `org-1/post-new/${file.name}`,
-              mimeType: file.type,
-              sizeBytes: file.size,
-            };
-          },
+          upload: fakeUpload(log, 2),
           removeFiles: async (_admin, paths) => {
             removed = paths;
           },
@@ -250,10 +320,101 @@ describe("submitBulletinPost", () => {
       500,
     );
 
-    assert.deepEqual(removed, ["org-1/post-new/a.pdf"]);
+    assert.equal(removed.length, 1);
+    assert.match(removed[0], /\/a\.pdf$/);
+    assert.ok(!calls.some((call) => call.op === "insert"), "no post row should be written");
+    assert.ok(!calls.some((call) => call.op === "delete"));
+  });
+
+  it("removes the stored files when the post can't be saved", async () => {
+    const { client } = createFakeSupabase(submitHandler({ insertError: "db down" }));
+    let removed: string[] = [];
+
+    await rejectsWith(
+      submitBulletinPost(
+        client,
+        { ...baseInput, files: [textFile("a.pdf")] },
+        {
+          now: () => NOW,
+          upload: fakeUpload([]),
+          removeFiles: async (_admin, paths) => {
+            removed = paths;
+          },
+          insertAttachments: async () => undefined,
+        },
+      ),
+      "create_failed",
+      500,
+    );
+
+    assert.equal(removed.length, 1);
+  });
+
+  it("only deletes a still-pending post when its attachment rows can't be saved", async () => {
+    const { client, calls } = createFakeSupabase(submitHandler({}));
+    let removed: string[] = [];
+
+    await rejectsWith(
+      submitBulletinPost(
+        client,
+        { ...baseInput, files: [textFile("a.pdf")] },
+        {
+          now: () => NOW,
+          upload: fakeUpload([]),
+          removeFiles: async (_admin, paths) => {
+            removed = paths;
+          },
+          insertAttachments: async () => {
+            throw new Error("attachments down");
+          },
+        },
+      ),
+      "upload_failed",
+      500,
+    );
+
+    const inserted = calls.find(
+      (call) => call.op === "insert" && call.table === "school_bulletin_posts",
+    );
     const deleted = calls.find((call) => call.op === "delete");
-    assert.ok(deleted, "row should be deleted");
-    assert.equal(filterValue(deleted, "id"), "post-new");
+    assert.ok(deleted, "pending row should be deleted");
+    assert.equal(filterValue(deleted, "id"), (inserted!.payload as Record<string, unknown>).id);
+    assert.equal(filterValue(deleted, "status"), "pending");
+    assert.equal(removed.length, 1);
+    assert.equal(
+      calls.some(
+        (call) => call.op === "insert" && call.table === "school_bulletin_submission_attempts",
+      ),
+      false,
+    );
+  });
+
+  it("removes the pending post when the daily-cap record can't be saved", async () => {
+    const { client, calls } = createFakeSupabase(submitHandler({ attemptError: "attempts down" }));
+    let removed: string[] = [];
+
+    await rejectsWith(
+      submitBulletinPost(
+        client,
+        { ...baseInput, files: [textFile("a.pdf")] },
+        {
+          now: () => NOW,
+          upload: fakeUpload([]),
+          removeFiles: async (_admin, paths) => {
+            removed = paths;
+          },
+          insertAttachments: async () => undefined,
+        },
+      ),
+      "create_failed",
+      500,
+    );
+
+    const deleted = calls.find(
+      (call) => call.op === "delete" && call.table === "school_bulletin_posts",
+    );
+    assert.equal(filterValue(deleted!, "status"), "pending");
+    assert.equal(removed.length, 1);
   });
 
   it("rejects a file type it can't attach before writing anything", async () => {
@@ -267,6 +428,26 @@ describe("submitBulletinPost", () => {
       400,
     );
     assert.equal(calls.length, 0);
+  });
+});
+
+describe("countPendingBulletinSubmissions", () => {
+  it("counts pending posts for every linked login, in both portals", async () => {
+    const { client, calls } = createFakeSupabase((query) => {
+      assert.equal(query.head, true);
+      return { count: 3 };
+    });
+    const pending = await countPendingBulletinSubmissions(client, {
+      organizationId: "org-1",
+      linkedUserIds: ["user-1", "user-1b"],
+    });
+    assert.equal(pending, 3);
+    const select = calls.find((call) => call.table === "school_bulletin_posts");
+    assert.ok(select);
+    assert.equal(filterValue(select, "organization_id"), "org-1");
+    assert.equal(filterValue(select, "status"), "pending");
+    assert.deepEqual(filterValue(select, "author_user_id", "in"), ["user-1", "user-1b"]);
+    assert.equal(filterValue(select, "author_kind"), undefined);
   });
 });
 
@@ -343,8 +524,12 @@ describe("withdrawBulletinSubmission", () => {
     );
     assert.equal(result.outcome, "withdrawn");
     assert.deepEqual(removed, ["org-1/post-1/a.pdf"]);
-    const deleted = calls.find((call) => call.op === "delete");
-    assert.equal(filterValue(deleted!, "status"), "pending");
+    const deleted = calls.filter((call) => call.op === "delete");
+    assert.deepEqual(
+      deleted.map((call) => call.table),
+      ["school_bulletin_posts"],
+    );
+    assert.equal(filterValue(deleted[0]!, "status"), "pending");
   });
 
   it("returns 409 when the school reviewed it first", async () => {
@@ -496,6 +681,81 @@ describe("reviewBulletinSubmission", () => {
       "invalid_date",
       400,
     );
+  });
+
+  it("saves approve edits in the same guarded update as the decision", async () => {
+    const published = pendingRow({ status: "published", title: "Bake sale moved" });
+    const { client, calls } = createFakeSupabase(
+      reviewHandler([pendingRow(), published], [{ id: "post-1" }]),
+    );
+    await reviewBulletinSubmission(
+      client,
+      {
+        ...reviewInput,
+        decision: "approve",
+        edits: { title: "  Bake sale moved ", body: "Now Saturday.", audiences: ["school_wide"] },
+      },
+      { now: () => NOW },
+    );
+    const updates = calls.filter((call) => call.op === "update");
+    assert.equal(updates.length, 1);
+    assert.equal(filterValue(updates[0], "status"), "pending");
+    const payload = updates[0].payload as Record<string, unknown>;
+    assert.equal(payload.status, "published");
+    assert.equal(payload.title, "Bake sale moved");
+    assert.equal(payload.body, "Now Saturday.");
+    assert.deepEqual(payload.audiences, ["school_wide"]);
+    assert.deepEqual(payload.program_ids, []);
+  });
+
+  it("changes nothing when another admin reviews first while it edits", async () => {
+    const { client, calls } = createFakeSupabase(
+      reviewHandler([pendingRow(), pendingRow({ status: "declined" })], []),
+    );
+    await rejectsWith(
+      reviewBulletinSubmission(client, {
+        ...reviewInput,
+        decision: "approve",
+        edits: { title: "Edited", audiences: ["school_wide"] },
+      }),
+      "already_reviewed",
+      409,
+    );
+    const updates = calls.filter((call) => call.op === "update");
+    assert.equal(updates.length, 1);
+    assert.equal(filterValue(updates[0], "status"), "pending");
+  });
+
+  it("writes nothing when an approve with edits has a bad date", async () => {
+    const { client, calls } = createFakeSupabase(reviewHandler([pendingRow()], [{ id: "post-1" }]));
+    await rejectsWith(
+      reviewBulletinSubmission(
+        client,
+        {
+          ...reviewInput,
+          decision: "approve",
+          edits: {
+            title: "Edited",
+            publishedAt: "2026-12-10T12:00:00.000Z",
+            expiresAt: "2026-12-09T12:00:00.000Z",
+          },
+        },
+        { now: () => NOW },
+      ),
+      "invalid_date",
+      400,
+    );
+    assert.equal(calls.filter((call) => call.op === "update").length, 0);
+  });
+
+  it("rejects an empty title edit without writing", async () => {
+    const { client, calls } = createFakeSupabase(reviewHandler([pendingRow()], [{ id: "post-1" }]));
+    await rejectsWith(
+      reviewBulletinSubmission(client, { ...reviewInput, decision: "approve", edits: { title: "   " } }),
+      "invalid_title",
+      400,
+    );
+    assert.equal(calls.filter((call) => call.op === "update").length, 0);
   });
 
   it("defaults community posts to expire 14 days after publishing", () => {
