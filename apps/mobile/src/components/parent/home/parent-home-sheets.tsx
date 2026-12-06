@@ -1,6 +1,6 @@
+import { CommunityBulletinSheets } from '@/components/bulletin/garden/community-bulletin-sheets';
 import type { ParentHomeDashboardProps } from '@/components/parent/home/parent-home-types';
 import type { ParentHomeDashboardModel } from '@/components/parent/home/use-parent-home-dashboard-model';
-import { ParentBulletinSheet } from '@/components/parent/home/sheets/parent-bulletin-sheet';
 import { ParentNotificationsSheet } from '@/components/parent/home/sheets/parent-notifications-sheet';
 import { ParentOnboardingSheet } from '@/components/parent/parent-onboarding-sheet';
 import { PortalAccountSheet } from '@/components/portal-account-sheet';
@@ -38,11 +38,19 @@ export function ParentHomeSheets({
 
   return (
     <>
-      <ParentBulletinSheet
-        visible={model.bulletinOpen}
-        posts={model.bulletinPosts}
+      <CommunityBulletinSheets
+        open={model.bulletinOpen}
+        onOpenChange={model.setBulletinOpen}
+        initialTab={model.bulletinTab}
+        kind="family"
+        organizationId={data.organizationId}
+        programId={props.programId ?? null}
+        programLabel={props.programPortalLabel ?? null}
+        schoolName={data.schoolName}
+        homePosts={model.bulletinPosts}
         unreadPostIds={model.unreadBulletinIds}
-        onClose={() => model.setBulletinOpen(false)}
+        submissionsEnabled={data.bulletinSubmissions?.enabled ?? false}
+        previewMode={props.isPreview}
         onOpenPost={(postId) => {
           model.setBulletinOpen(false);
           props.onOpenBulletinPost(postId);

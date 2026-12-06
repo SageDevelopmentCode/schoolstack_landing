@@ -3,13 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { CommunityBulletinSheets } from '@/components/bulletin/garden/community-bulletin-sheets';
 import { AttendanceRosterPanel } from '@/components/attendance/attendance-roster-panel';
 import { GCelebrate } from '@/components/parent/garden/celebrate';
 import { closeThen } from '@/components/parent/garden/feedback';
 import { GSegmented } from '@/components/parent/garden/segmented';
 import { Garden, GardenFonts } from '@/components/parent/garden/tokens';
 import { GErrorCard, GSkeleton } from '@/components/parent/garden/ui';
-import { ParentBulletinSheet } from '@/components/parent/home/sheets/parent-bulletin-sheet';
 import { PortalSupportRequestSheet } from '@/components/portal/portal-support-request-sheet';
 import { PortalAccountSheet } from '@/components/portal-account-sheet';
 import { ClassroomSnapshotCard } from '@/components/teacher/home/garden/sections/classroom-snapshot-card';
@@ -231,10 +231,16 @@ function HomeContent({ controller }: { controller: TeacherHomeController }) {
         celebrationKey={`teacher-home-caught-up-${slug}`}
       />
 
-      <ParentBulletinSheet
-        visible={controller.bulletinOpen}
-        posts={summary.bulletinPosts}
-        onClose={() => controller.setBulletinOpen(false)}
+      <CommunityBulletinSheets
+        open={controller.bulletinOpen}
+        onOpenChange={controller.setBulletinOpen}
+        initialTab={controller.bulletinTab}
+        kind="staff"
+        organizationId={data.organizationId}
+        schoolName={data.schoolName}
+        homePosts={summary.bulletinPosts}
+        submissionsEnabled={summary.bulletinSubmissions?.enabled ?? false}
+        previewMode={controller.isPreview}
         onOpenPost={(postId) =>
           closeThen(() => controller.setBulletinOpen(false), () => controller.openBulletinPost(postId))
         }

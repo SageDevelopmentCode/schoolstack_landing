@@ -1,6 +1,7 @@
 import { buildParentHomeGreeting } from '@/components/parent/home/use-parent-home-dashboard-model';
 
 jest.mock('@/contexts/parent-theme-context', () => ({}));
+jest.mock('expo-router', () => ({ useRouter: jest.fn(), useLocalSearchParams: jest.fn(() => ({})) }));
 
 describe('buildParentHomeGreeting', () => {
   it('uses the hour for the prefix and emoji', () => {

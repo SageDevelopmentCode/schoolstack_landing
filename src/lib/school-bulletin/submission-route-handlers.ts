@@ -44,6 +44,7 @@ export async function buildBulletinSubmissionsPayload(
   const enabled = bulletinSubmissionsOpenFor(input.gate, input.kind);
   const posts = await listMyBulletinSubmissions(admin, {
     organizationId: input.organizationId,
+    authorKind: input.kind,
     linkedUserIds: input.linkedUserIds,
   });
   const pending = posts.filter((post) => post.status === "pending").length;
@@ -134,6 +135,7 @@ export async function handleBulletinSubmissionWithdraw(input: {
     const result = await withdrawBulletinSubmission(input.admin, {
       organizationId: input.organizationId,
       postId: input.postId,
+      authorKind: input.author.kind,
       linkedUserIds: input.author.linkedUserIds,
     });
     runAfterResponse(() =>

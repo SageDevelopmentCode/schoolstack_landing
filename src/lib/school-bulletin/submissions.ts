@@ -30,6 +30,7 @@ import type {
   AdminBulletinPost,
   BulletinAudience,
   BulletinSubmissionAudience,
+  BulletinSubmitterKind,
   MyBulletinSubmission,
 } from "./types";
 
@@ -281,7 +282,13 @@ export async function submitBulletinPost(
 /** The author's own posts: pending, live/scheduled/expired, taken down, and recent declines. */
 export async function listMyBulletinSubmissions(
   admin: SupabaseClient,
-  input: { organizationId: string; linkedUserIds: string[]; now?: Date },
+  input: {
+    organizationId: string;
+    /** Only this portal's posts: someone who is a parent and staff sees each in its own portal. */
+    authorKind: BulletinSubmitterKind;
+    linkedUserIds: string[];
+    now?: Date;
+  },
 ): Promise<MyBulletinSubmission[]> {
   if (input.linkedUserIds.length === 0) return [];
   const now = input.now ?? new Date();
@@ -293,7 +300,7 @@ export async function listMyBulletinSubmissions(
     .from("school_bulletin_posts")
     .select(BULLETIN_POST_SELECT)
     .eq("organization_id", input.organizationId)
-    .in("author_kind", ["family", "staff"])
+    .eq("author_kind", input.authorKind)
     .in("author_user_id", input.linkedUserIds)
     .or(`status.neq.declined,reviewed_at.gte.${declinedSince}`)
     .order("submitted_at", { ascending: false })
@@ -353,22 +360,38 @@ export type WithdrawBulletinSubmissionResult = {
  */
 export async function withdrawBulletinSubmission(
   admin: SupabaseClient,
-  input: { organizationId: string; postId: string; linkedUserIds: string[] },
+  input: {
+    organizationId: string;
+    postId: string;
+    authorKind: BulletinSubmitterKind;
+    linkedUserIds: string[];
+  },
   deps: Pick<BulletinSubmissionDeps, "removeFiles"> = {},
 ): Promise<WithdrawBulletinSubmissionResult> {
   const removeFiles = deps.removeFiles ?? deleteBulletinAttachmentFiles;
   const { data, error } = await admin
     .from("school_bulletin_posts")
-    .select("id, title, status, author_user_id")
+    .select("id, title, status, author_kind, author_user_id")
     .eq("organization_id", input.organizationId)
     .eq("id", input.postId)
     .maybeSingle();
   if (error) throw new BulletinError(error.message, "load_failed", 500);
 
   const row = data as
-    | { id: string; title: string; status: string; author_user_id: string | null }
+    | {
+        id: string;
+        title: string;
+        status: string;
+        author_kind: string | null;
+        author_user_id: string | null;
+      }
     | null;
-  if (!row || !row.author_user_id || !input.linkedUserIds.includes(row.author_user_id)) {
+  if (
+    !row ||
+    row.author_kind !== input.authorKind ||
+    !row.author_user_id ||
+    !input.linkedUserIds.includes(row.author_user_id)
+  ) {
     throw new BulletinError("Post not found.", "not_found", 404);
   }
 

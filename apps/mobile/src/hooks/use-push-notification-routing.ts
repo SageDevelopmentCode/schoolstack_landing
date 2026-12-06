@@ -15,6 +15,7 @@ import {
 } from '@/lib/push-notifications';
 import {
   parentBulletinDetailRoute,
+  parentBulletinMineRoute,
   parentClassroomSignupDetailRoute,
   parentMoreRoute,
   parentNewsletterEditionRoute,
@@ -29,6 +30,7 @@ import {
 } from '@/lib/school-admin/school-admin-nav';
 import {
   teacherBulletinDetailRoute,
+  teacherBulletinMineRoute,
   teacherCommitteeWorkspaceRoute,
   teacherMessageThreadRoute,
   teacherMoreRoute,
@@ -74,12 +76,20 @@ function committeeRoute(data: CommitteePushNotificationData): Href | null {
 }
 
 function bulletinRoute(data: BulletinPushNotificationData): Href | null {
+  // The author's own post was reviewed: a live post opens; declined or
+  // scheduled ones open Home on "Your posts", where the status (and reason) is.
+  const openMine = data.intent === 'mine' && data.outcome !== 'published';
+
   if (data.portal === 'parent') {
-    return parentBulletinDetailRoute(data.organizationSlug, data.postId);
+    return openMine
+      ? parentBulletinMineRoute(data.organizationSlug)
+      : parentBulletinDetailRoute(data.organizationSlug, data.postId);
   }
 
   if (data.portal === 'teacher') {
-    return teacherBulletinDetailRoute(data.organizationSlug, data.postId);
+    return openMine
+      ? teacherBulletinMineRoute(data.organizationSlug)
+      : teacherBulletinDetailRoute(data.organizationSlug, data.postId);
   }
 
   if (data.portal === 'admin') {
@@ -114,7 +124,7 @@ function staffHoursRoute(data: StaffHoursPushNotificationData): Href | null {
   return teacherMoreRoute(data.organizationSlug, 'my-hours');
 }
 
-function pushNotificationRoute(data: PushNotificationData): Href | null {
+export function pushNotificationRoute(data: PushNotificationData): Href | null {
   switch (data.kind) {
     case 'message':
       return messageThreadRoute(data);

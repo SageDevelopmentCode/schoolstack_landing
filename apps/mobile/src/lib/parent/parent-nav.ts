@@ -250,6 +250,11 @@ export function parentBulletinDetailRoute(slug: string, postId: string): Href {
   return `/parent/${slug}/bulletin/${encodeURIComponent(postId)}` as Href;
 }
 
+/** Home with the bulletin sheet open on "Your posts". */
+export function parentBulletinMineRoute(slug: string): Href {
+  return `/parent/${slug}/home?bulletin=mine` as Href;
+}
+
 export function parentMessageThreadRoute(slug: string, threadId: string): Href {
   return `/parent/${slug}/messages/${encodeURIComponent(threadId)}` as Href;
 }
@@ -463,6 +468,13 @@ export function resolveParentWebParentHrefToMobileRoute(
       }
       return parentChildDetailRoute(slug, applicationId, section);
     }
+  }
+
+  // Reviewed community post (activity item / email): Home on "Your posts".
+  if ((featureKey === 'portal' || featureKey === 'home') && /(?:^|&)bulletin=mine(?:&|$)/.test(query ?? '')) {
+    return programSlug
+      ? (`${parentProgramTabRoute(slug, programSlug, 'home')}?bulletin=mine` as Href)
+      : parentBulletinMineRoute(slug);
   }
 
   return getParentFeatureRoute(slug, featureKey, programSlug);

@@ -48,6 +48,11 @@ export function teacherBulletinDetailRoute(slug: string, postId: string): Href {
   return `/teacher/${slug}/bulletin/${encodeURIComponent(postId)}` as Href;
 }
 
+/** Home with the bulletin sheet open on "Your posts". */
+export function teacherBulletinMineRoute(slug: string): Href {
+  return `/teacher/${slug}/home?bulletin=mine` as Href;
+}
+
 export function isTeacherBulletinDetailPath(pathname: string): boolean {
   return /\/bulletin\/[^/]+$/.test(pathname);
 }
@@ -108,6 +113,10 @@ export function resolveTeacherFocusHref(slug: string, webHref: string): Href | n
   const teacherMatch = trimmed.match(/\/school\/[^/]+\/teacher\/([^/?#]+)/);
   if (teacherMatch?.[1]) {
     const featureKey = teacherMatch[1].replace(/-/g, '_');
+    // Reviewed community post (activity item / email): Home on "Your posts".
+    if ((featureKey === 'dashboard' || featureKey === 'home') && /[?&]bulletin=mine(?:&|#|$)/.test(trimmed)) {
+      return teacherBulletinMineRoute(slug);
+    }
     return getTeacherFeatureRoute(slug, featureKey);
   }
 

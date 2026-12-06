@@ -10,6 +10,7 @@ import {
   reviewBulletinSubmission,
   submitBulletinPost,
   validateSubmissionContent,
+  listMyBulletinSubmissions,
   withdrawBulletinSubmission,
 } from "./submissions";
 import type { BulletinSubmissionGate } from "./submission-settings";
@@ -269,6 +270,20 @@ describe("submitBulletinPost", () => {
   });
 });
 
+describe("listMyBulletinSubmissions", () => {
+  it("only lists posts sent from this portal", async () => {
+    const { client, calls } = createFakeSupabase(() => ({ data: [] }));
+    await listMyBulletinSubmissions(client, {
+      organizationId: "org-1",
+      authorKind: "staff",
+      linkedUserIds: ["user-1"],
+      now: NOW,
+    });
+    const select = calls.find((call) => call.table === "school_bulletin_posts");
+    assert.equal(filterValue(select!, "author_kind"), "staff");
+  });
+});
+
 describe("withdrawBulletinSubmission", () => {
   function withdrawHandler(row: Partial<BulletinPostRow> | null, deletedRows = [{ id: "post-1" }]) {
     return (query: FakeQuery) => {
@@ -291,6 +306,21 @@ describe("withdrawBulletinSubmission", () => {
       withdrawBulletinSubmission(client, {
         organizationId: "org-1",
         postId: "post-1",
+        authorKind: "family",
+        linkedUserIds: ["user-1"],
+      }),
+      "not_found",
+      404,
+    );
+  });
+
+  it("hides the same person's posts from their other portal", async () => {
+    const { client } = createFakeSupabase(withdrawHandler({ author_kind: "family" }));
+    await rejectsWith(
+      withdrawBulletinSubmission(client, {
+        organizationId: "org-1",
+        postId: "post-1",
+        authorKind: "staff",
         linkedUserIds: ["user-1"],
       }),
       "not_found",
@@ -303,7 +333,12 @@ describe("withdrawBulletinSubmission", () => {
     let removed: string[] = [];
     const result = await withdrawBulletinSubmission(
       client,
-      { organizationId: "org-1", postId: "post-1", linkedUserIds: ["user-1", "user-1b"] },
+      {
+        organizationId: "org-1",
+        postId: "post-1",
+        authorKind: "family",
+        linkedUserIds: ["user-1", "user-1b"],
+      },
       { removeFiles: async (_admin, paths) => void (removed = paths) },
     );
     assert.equal(result.outcome, "withdrawn");
@@ -318,6 +353,7 @@ describe("withdrawBulletinSubmission", () => {
       withdrawBulletinSubmission(client, {
         organizationId: "org-1",
         postId: "post-1",
+        authorKind: "family",
         linkedUserIds: ["user-1"],
       }),
       "already_reviewed",
@@ -330,6 +366,7 @@ describe("withdrawBulletinSubmission", () => {
     const result = await withdrawBulletinSubmission(client, {
       organizationId: "org-1",
       postId: "post-1",
+      authorKind: "family",
       linkedUserIds: ["user-1"],
     });
     assert.equal(result.outcome, "taken_down");
@@ -344,6 +381,7 @@ describe("withdrawBulletinSubmission", () => {
       withdrawBulletinSubmission(client, {
         organizationId: "org-1",
         postId: "post-1",
+        authorKind: "family",
         linkedUserIds: ["user-1"],
       }),
       "not_withdrawable",

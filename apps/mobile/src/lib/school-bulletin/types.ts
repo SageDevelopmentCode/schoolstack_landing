@@ -101,3 +101,32 @@ export type BulletinReviewEdits = Partial<{
   publishedAt: string | null;
   expiresAt: string | null;
 }>;
+
+/** Who is sending a community post. */
+export type BulletinSubmitterKind = 'family' | 'staff';
+
+/**
+ * What a submitter picks. Families: `families` | `everyone`.
+ * Staff: `everyone` | `families` | `staff`.
+ */
+export type BulletinSubmissionAudience = 'families' | 'everyone' | 'staff';
+
+/** A post as its own author sees it in "Your posts". */
+export type MyBulletinSubmission = BulletinPost & {
+  submission: BulletinSubmissionMeta;
+};
+
+/** GET …/bulletin-submissions: "Your posts" plus whether this person can send one. */
+export type BulletinSubmissionsPayload = {
+  enabled: boolean;
+  canSubmit: boolean;
+  posts: MyBulletinSubmission[];
+  limits: {
+    maxPending: number;
+    pending: number;
+    maxAttachments: number;
+    maxBytes: number;
+    titleMax: number;
+    bodyMax: number;
+  };
+};
