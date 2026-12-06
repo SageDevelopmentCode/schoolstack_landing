@@ -74,9 +74,12 @@ function submitHandler(options: {
   attemptError?: string;
   /** An admin reviewed the post first, so the guarded rollback delete matches nothing. */
   reviewedFirst?: boolean;
+  /** The guarded rollback delete itself fails. */
+  deleteError?: string;
 }) {
   return (query: FakeQuery) => {
     if (query.table === "school_bulletin_posts" && query.op === "delete") {
+      if (options.deleteError) return { data: null, error: { message: options.deleteError } };
       return { data: options.reviewedFirst ? [] : [{ id: "post-new" }] };
     }
     if (query.table === "school_bulletin_submission_attempts" && query.head) {
@@ -397,6 +400,7 @@ describe("submitBulletinPost", () => {
   it("removes the pending post when the daily-cap record can't be saved", async () => {
     const { client, calls } = createFakeSupabase(submitHandler({ attemptError: "attempts down" }));
     let removed: string[] = [];
+    let reported = false;
 
     await rejectsWith(
       submitBulletinPost(
@@ -409,11 +413,16 @@ describe("submitBulletinPost", () => {
             removed = paths;
           },
           insertAttachments: async () => undefined,
+          reportError: async () => {
+            reported = true;
+          },
         },
       ),
       "create_failed",
       500,
     );
+
+    assert.equal(reported, false, "the thrown 500 is reported by the route");
 
     const deleted = calls.find(
       (call) => call.op === "delete" && call.table === "school_bulletin_posts",
@@ -427,6 +436,16 @@ describe("submitBulletinPost", () => {
       submitHandler({ attemptError: "attempts down", reviewedFirst: true }),
     );
     let removeCalled = false;
+    const reported: Array<{
+      operation: string;
+      error: string;
+      organizationId?: string | null;
+      entityType?: string | null;
+      entityId?: string | null;
+      surface: string;
+      actor: { type: string; userId?: string | null; email?: string | null };
+      cause: unknown;
+    }> = [];
 
     const post = await submitBulletinPost(
       client,
@@ -438,11 +457,74 @@ describe("submitBulletinPost", () => {
           removeCalled = true;
         },
         insertAttachments: async () => undefined,
+        reportError: async (input) => {
+          reported.push({
+            operation: input.operation,
+            error: input.error,
+            organizationId: input.organizationId,
+            entityType: input.entityType,
+            entityId: input.entityId,
+            surface: input.surface,
+            actor: input.actor,
+            cause: input.cause,
+          });
+        },
       },
     );
 
     assert.equal(removeCalled, false, "a reviewed post's attachment rows point at these files");
     assert.equal(post.attachments.length, 1);
+    assert.deepEqual(reported, [
+      {
+        operation: "bulletin_submission_record_attempt",
+        error: "attempts down",
+        organizationId: "org-1",
+        entityType: "school_bulletin_post",
+        entityId: post.id,
+        surface: "parent_portal",
+        actor: { type: "parent", userId: "user-1", email: "sarah@example.com" },
+        cause: { message: "attempts down" },
+      },
+    ]);
+  });
+
+  it("keeps the post when the daily-cap rollback delete fails and reports both errors", async () => {
+    const { client } = createFakeSupabase(
+      submitHandler({ attemptError: "attempts down", deleteError: "delete down" }),
+    );
+    let removeCalled = false;
+    const reported: Array<{ operation: string; error: string; cause: unknown }> = [];
+
+    const post = await submitBulletinPost(
+      client,
+      { ...baseInput, files: [textFile("a.pdf")] },
+      {
+        now: () => NOW,
+        upload: fakeUpload([]),
+        removeFiles: async () => {
+          removeCalled = true;
+        },
+        insertAttachments: async () => undefined,
+        reportError: async (input) => {
+          reported.push({ operation: input.operation, error: input.error, cause: input.cause });
+        },
+      },
+    );
+
+    assert.equal(removeCalled, false);
+    assert.equal(post.attachments.length, 1);
+    assert.deepEqual(reported, [
+      {
+        operation: "bulletin_submission_record_attempt",
+        error: "attempts down",
+        cause: { message: "attempts down" },
+      },
+      {
+        operation: "bulletin_submission_rollback_delete",
+        error: "delete down",
+        cause: { message: "delete down" },
+      },
+    ]);
   });
 
   it("keeps the files when the post was approved before its attachment rows failed", async () => {

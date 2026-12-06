@@ -1,5 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  reportOperationalError,
+  type ReportOperationalErrorInput,
+} from "@/lib/operational-errors";
+import {
   deleteBulletinAttachmentFiles,
   insertBulletinAttachments,
   MAX_BULLETIN_ATTACHMENTS,
@@ -69,6 +73,7 @@ export type BulletinSubmissionDeps = {
   upload?: typeof uploadBulletinAttachment;
   removeFiles?: typeof deleteBulletinAttachmentFiles;
   insertAttachments?: typeof insertBulletinAttachments;
+  reportError?: (input: ReportOperationalErrorInput) => Promise<void>;
 };
 
 export function validateSubmissionContent(input: {
@@ -189,6 +194,7 @@ export async function submitBulletinPost(
   const upload = deps.upload ?? uploadBulletinAttachment;
   const removeFiles = deps.removeFiles ?? deleteBulletinAttachmentFiles;
   const insertAttachments = deps.insertAttachments ?? insertBulletinAttachments;
+  const reportError = deps.reportError ?? reportOperationalError;
 
   if (!bulletinSubmissionsOpenFor(input.gate, input.author.kind)) {
     throw new BulletinError(
@@ -281,9 +287,12 @@ export async function submitBulletinPost(
 
   // Only a post nobody reviewed yet is removed, and its files go only with it. An
   // admin can approve the post as soon as the row exists; that post keeps its
-  // files, since its attachment rows may already point at them. Returns whether
-  // the post was removed.
-  const rollbackPendingPost = async (): Promise<boolean> => {
+  // files, since its attachment rows may already point at them. A delete error is
+  // returned so the caller can report it; the files stay either way.
+  const rollbackPendingPost = async (): Promise<{
+    removed: boolean;
+    deleteError: { message: string } | null;
+  }> => {
     const { data: deleted, error: deleteError } = await admin
       .from("school_bulletin_posts")
       .delete()
@@ -291,10 +300,29 @@ export async function submitBulletinPost(
       .eq("id", postId)
       .eq("status", "pending")
       .select("id");
-    if (deleteError || (deleted?.length ?? 0) === 0) return false;
+    if (deleteError || (deleted?.length ?? 0) === 0) {
+      return { removed: false, deleteError };
+    }
     await removeUploaded();
-    return true;
+    return { removed: true, deleteError: null };
   };
+
+  const reportSubmissionFailure = (failure: { operation: string; error: string; cause: unknown }) =>
+    reportError({
+      supabase: admin,
+      surface: input.author.kind === "family" ? "parent_portal" : "teacher_portal",
+      organizationId: input.organizationId,
+      operation: failure.operation,
+      error: failure.error,
+      entityType: "school_bulletin_post",
+      entityId: postId,
+      actor: {
+        type: input.author.kind === "family" ? "parent" : "teacher",
+        userId: input.author.userId,
+        email: input.author.email,
+      },
+      cause: failure.cause,
+    });
 
   try {
     await insertAttachments(admin, input.organizationId, postId, uploaded);
@@ -313,10 +341,27 @@ export async function submitBulletinPost(
       post_id: postId,
       submitted_at: now.toISOString(),
     });
-  // If an admin reviewed the post first, it is already out with its files, so the
-  // author gets success; only this one submit goes uncounted toward the daily cap.
-  if (attemptError && (await rollbackPendingPost())) {
-    throw new BulletinError(attemptError.message, "create_failed", 500);
+  // A still-pending post is removed and the author sees an error (the route reports
+  // that 500). If an admin already reviewed it, or the delete fails, the post and
+  // its files stay and the author gets success. Those failures are reported here;
+  // only this one submit goes uncounted toward the daily cap.
+  if (attemptError) {
+    const rollback = await rollbackPendingPost();
+    if (rollback.removed) {
+      throw new BulletinError(attemptError.message, "create_failed", 500);
+    }
+    await reportSubmissionFailure({
+      operation: "bulletin_submission_record_attempt",
+      error: attemptError.message,
+      cause: attemptError,
+    });
+    if (rollback.deleteError) {
+      await reportSubmissionFailure({
+        operation: "bulletin_submission_rollback_delete",
+        error: rollback.deleteError.message,
+        cause: rollback.deleteError,
+      });
+    }
   }
 
   const attachments = uploaded.map((file) =>
