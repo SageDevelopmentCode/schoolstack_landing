@@ -6,6 +6,33 @@ export const DEFAULT_PORTAL_CACHE_TTL_MS = 2 * 60 * 1000;
 
 const DISK_WRITE_FAILURE_REPORT_WINDOW_MS = 10 * 60 * 1000;
 
+const STORAGE_FULL_PATTERNS = [
+  /no space left on device/i,
+  /isn.t enough space/i,
+  /NSCocoaErrorDomain Code=640\b/,
+  /NSPOSIXErrorDomain Code=28\b/,
+  /\bENOSPC\b/,
+  /database or disk is full/i,
+  /SQLITE_FULL/,
+];
+
+/**
+ * Shared by every portal cache: once the device reports it is out of space, further disk
+ * writes this launch would only fail again, so they're skipped and reported once.
+ */
+let diskWritesDisabled = false;
+
+/** True when a storage error means the device itself is out of space (iOS 640 / ENOSPC, SQLite full). */
+export function isStorageFullError(err: unknown): boolean {
+  const message = err instanceof Error ? err.message : String(err);
+  return STORAGE_FULL_PATTERNS.some((pattern) => pattern.test(message));
+}
+
+/** Test helper. */
+export function resetPortalCacheDiskStateForTests(): void {
+  diskWritesDisabled = false;
+}
+
 type DiskCacheEntry<T> = {
   cachedAt: number;
   data: T;
@@ -120,6 +147,17 @@ export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
   }
 
   function reportDiskWriteFailure(err: unknown): void {
+    if (isStorageFullError(err)) {
+      // Not our bug and not actionable per cache: the phone is full. Stop writing for this
+      // launch (memory caching still works) and report once across all caches.
+      if (diskWritesDisabled) return;
+      diskWritesDisabled = true;
+      reportMobileGlobalOperationalError('device_storage_full', err, {
+        metadata: { cache: diskCachePrefix },
+      });
+      return;
+    }
+
     const now = Date.now();
     if (now - lastDiskWriteFailureReportAt < DISK_WRITE_FAILURE_REPORT_WINDOW_MS) return;
     lastDiskWriteFailureReportAt = now;
@@ -133,6 +171,7 @@ export function createPortalCache<T>(diskCachePrefix: string): PortalCache<T> {
    * the fetch that already got fresh data. Reported at most once per window per cache.
    */
   function writeDisk(key: string, data: T, cachedAt: number): void {
+    if (diskWritesDisabled) return;
     let serialized: string;
     try {
       serialized = JSON.stringify({ cachedAt, data } satisfies DiskCacheEntry<T>);

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AppState,
   Platform,
   StyleSheet,
   Text,
@@ -30,6 +31,11 @@ import { useMobileErrorReporter } from '@/lib/use-mobile-error-reporter';
 
 /** Time allowed for the viewer to show the first page (pdf.js renders later pages on demand). */
 const LOAD_TIMEOUT_MS = 45_000;
+/**
+ * A load timer firing this much later than due was paused with the app (iOS stops JS timers in
+ * the background), not delayed by a busy JS thread.
+ */
+const SUSPENDED_TIMER_SLACK_MS = 15_000;
 /** A second process termination within this window of a silent reload is a crash loop. */
 const TERMINATION_CRASH_LOOP_WINDOW_MS = 30_000;
 
@@ -121,8 +127,26 @@ export function ParentEmbeddedPdfWebView({
   const viewerReadyRef = useRef(false);
   const firstPageShownRef = useRef(false);
   const reportedKeysRef = useRef<Set<string>>(new Set());
+  /** The app left the foreground at least once during this document load. */
+  const backgroundedDuringLoadRef = useRef(false);
+  /** When the current foreground load window started (ms); the timeout counts from here. */
+  const loadWindowStartedAtRef = useRef(0);
   /** When the viewer was last remounted after its process was killed (ms). */
   const lastTerminationReloadAtRef = useRef<number | null>(null);
+
+  // JS timers stop while iOS has the app in the background, so a load timer left running fires
+  // the moment the app returns, however long it was away. Only foreground time counts.
+  const [appActive, setAppActive] = useState(() => AppState.currentState === 'active');
+  /** Bumped to start a fresh load window after a timer that was suspended with the app. */
+  const [loadWindowKey, setLoadWindowKey] = useState(0);
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      const active = state === 'active';
+      if (!active) backgroundedDuringLoadRef.current = true;
+      setAppActive(active);
+    });
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     lastTerminationReloadAtRef.current = null;
@@ -132,6 +156,7 @@ export function ParentEmbeddedPdfWebView({
     setPhase('loading');
     loadStartedAtRef.current = Date.now();
     firstPageShownRef.current = false;
+    backgroundedDuringLoadRef.current = AppState.currentState !== 'active';
     reportedKeysRef.current = new Set();
   }, [url, reloadKey, nativeFallback]);
 
@@ -154,6 +179,8 @@ export function ParentEmbeddedPdfWebView({
           viewerReady: viewerReadyRef.current,
           firstPageShown: firstPageShownRef.current,
           elapsedMs: Date.now() - loadStartedAtRef.current,
+          appState: AppState.currentState,
+          backgroundedDuringLoad: backgroundedDuringLoadRef.current,
           ...(extra ?? {}),
         },
       });
@@ -162,14 +189,30 @@ export function ParentEmbeddedPdfWebView({
   );
 
   useEffect(() => {
-    if (phase !== 'loading') return;
+    if (phase !== 'loading' || !appActive) return;
+    // Each return to the foreground starts a full window: the WebView's network was likely
+    // suspended too, so time left over from before is not a fair measure.
+    loadWindowStartedAtRef.current = Date.now();
     const timer = setTimeout(() => {
+      // A timer that fires well past its time, or while the app is not active, was suspended
+      // with the app (the AppState events can arrive after it, or not at all): start a fresh
+      // window instead of reporting time the user spent elsewhere.
+      const overdueMs = Date.now() - loadWindowStartedAtRef.current - LOAD_TIMEOUT_MS;
+      if (AppState.currentState !== 'active' || overdueMs > SUSPENDED_TIMER_SLACK_MS) {
+        backgroundedDuringLoadRef.current = true;
+        setLoadWindowKey((key) => key + 1);
+        return;
+      }
       reportViewerFailure(
         'parent_pdf_viewer_load_timeout',
         new Error(
           `PDF viewer did not show the first page within ${LOAD_TIMEOUT_MS / 1000}s.`,
         ),
-        { assetsReady, timeoutMs: LOAD_TIMEOUT_MS },
+        {
+          assetsReady,
+          timeoutMs: LOAD_TIMEOUT_MS,
+          foregroundWindowMs: Date.now() - loadWindowStartedAtRef.current,
+        },
       );
       setPhase('error');
     }, LOAD_TIMEOUT_MS);
@@ -177,7 +220,7 @@ export function ParentEmbeddedPdfWebView({
     // `assetsReady` is diagnostic only; do not restart the timer when it flips. A native
     // fallback restarts it so the native viewer gets the full window too.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, url, reloadKey, nativeFallback, reportViewerFailure]);
+  }, [phase, appActive, loadWindowKey, url, reloadKey, nativeFallback, reportViewerFailure]);
 
   /** iOS: switch this document to the native WKWebView viewer (once) and report why. */
   const fallBackToNative = useCallback(

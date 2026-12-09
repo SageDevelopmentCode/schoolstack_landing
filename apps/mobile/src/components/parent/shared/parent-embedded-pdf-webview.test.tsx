@@ -1,6 +1,6 @@
 import { act } from 'react';
 import TestRenderer from 'react-test-renderer';
-import { Platform } from 'react-native';
+import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 import { ParentEmbeddedPdfWebView } from '@/components/parent/shared/parent-embedded-pdf-webview';
 import { buildPdfViewerLoadMessage } from '@/lib/pdf/mobile-pdf-webview-source';
@@ -125,9 +125,10 @@ jest.mock('@/components/parent/garden/ui', () => {
   return { GToyButton: Button, GOutlineButton: Button };
 });
 
+const mockReportError = jest.fn();
 jest.mock('@/lib/use-mobile-error-reporter', () => ({
   useMobileErrorReporter: () => ({
-    reportError: jest.fn(),
+    reportError: mockReportError,
   }),
 }));
 
@@ -137,9 +138,32 @@ const urlC = 'https://cdn.example/guide.pdf?token=c';
 
 describe('ParentEmbeddedPdfWebView', () => {
   const originalOs = Platform.OS;
+  const originalAppStateDescriptor = Object.getOwnPropertyDescriptor(AppState, 'currentState');
   let renderer: TestRenderer.ReactTestRenderer | undefined;
 
+  let appState: AppStateStatus = 'active';
+  let appStateListeners: ((state: AppStateStatus) => void)[] = [];
+
+  function setAppState(state: AppStateStatus) {
+    appState = state;
+    act(() => {
+      for (const listener of appStateListeners) listener(state);
+    });
+  }
+
   beforeEach(() => {
+    appState = 'active';
+    appStateListeners = [];
+    mockReportError.mockClear();
+    Object.defineProperty(AppState, 'currentState', { configurable: true, get: () => appState });
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+      appStateListeners.push(listener as (state: AppStateStatus) => void);
+      return {
+        remove: () => {
+          appStateListeners = appStateListeners.filter((item) => item !== listener);
+        },
+      } as ReturnType<typeof AppState.addEventListener>;
+    });
     const harness = pdfWebViewHarness();
     harness.postMessage.mockClear();
     harness.mountCount = 0;
@@ -155,6 +179,11 @@ describe('ParentEmbeddedPdfWebView', () => {
       renderer = undefined;
     }
     Object.defineProperty(Platform, 'OS', { configurable: true, value: originalOs });
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+    if (originalAppStateDescriptor) {
+      Object.defineProperty(AppState, 'currentState', originalAppStateDescriptor);
+    }
   });
 
   function renderViewer(url: string) {
@@ -249,5 +278,95 @@ describe('ParentEmbeddedPdfWebView', () => {
     expect(pdfWebViewHarness().postMessage.mock.calls).toEqual([
       [buildPdfViewerLoadMessage(urlB)],
     ]);
+  });
+  describe('first page timeout', () => {
+    const timeoutReports = () =>
+      mockReportError.mock.calls.filter(([operation]) => operation === 'parent_pdf_viewer_load_timeout');
+
+    function emitLoaded() {
+      const onMessage = pdfWebViewHarness().props?.onMessage;
+      if (!onMessage) {
+        throw new Error('PDF WebView is not mounted.');
+      }
+      act(() => {
+        onMessage({ nativeEvent: { data: 'pdf-loaded' } });
+      });
+    }
+
+    function advance(ms: number) {
+      act(() => {
+        jest.advanceTimersByTime(ms);
+      });
+    }
+
+    const webViewMounted = () =>
+      (renderer?.root.findAllByProps({ testID: 'pdf-webview' }).length ?? 0) > 0;
+
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
+
+    it('reports a first page that never shows while the app stays open', () => {
+      renderViewer(urlA);
+      emitReady();
+      advance(45_000);
+
+      expect(timeoutReports()).toHaveLength(1);
+      expect(timeoutReports()[0][2].metadata).toEqual(
+        expect.objectContaining({ appState: 'active', backgroundedDuringLoad: false }),
+      );
+      expect(webViewMounted()).toBe(false);
+    });
+
+    it('does not count time spent in the background', () => {
+      renderViewer(urlA);
+      emitReady();
+      advance(10_000);
+      setAppState('background');
+      advance(10 * 60_000);
+      setAppState('active');
+
+      expect(timeoutReports()).toHaveLength(0);
+      expect(webViewMounted()).toBe(true);
+
+      advance(44_000);
+      expect(timeoutReports()).toHaveLength(0);
+
+      emitLoaded();
+      advance(60_000);
+      expect(timeoutReports()).toHaveLength(0);
+      expect(webViewMounted()).toBe(true);
+    });
+
+    it('still reports a hang after returning to the app, with the background noted', () => {
+      renderViewer(urlA);
+      emitReady();
+      setAppState('background');
+      advance(10 * 60_000);
+      setAppState('active');
+      advance(45_000);
+
+      expect(timeoutReports()).toHaveLength(1);
+      expect(timeoutReports()[0][2].metadata).toEqual(
+        expect.objectContaining({ backgroundedDuringLoad: true, foregroundWindowMs: 45_000 }),
+      );
+    });
+
+    it('restarts the window when a suspended timer fires late without an AppState event', () => {
+      renderViewer(urlA);
+      emitReady();
+      // The JS thread was frozen with the app: the clock moved 10 min but the timer did not run.
+      jest.setSystemTime(Date.now() + 10 * 60_000);
+      advance(45_000);
+
+      expect(timeoutReports()).toHaveLength(0);
+      expect(webViewMounted()).toBe(true);
+
+      advance(45_000);
+      expect(timeoutReports()).toHaveLength(1);
+      expect(timeoutReports()[0][2].metadata).toEqual(
+        expect.objectContaining({ backgroundedDuringLoad: true }),
+      );
+    });
   });
 });
