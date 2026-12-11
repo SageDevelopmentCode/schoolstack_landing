@@ -45,10 +45,16 @@ describe("isOutreachSequenceStoppedByCrmStatus", () => {
 describe("renderOutreachEmail", () => {
   it("adds the legal footer and escapes HTML", () => {
     const { text, html } = renderOutreachEmail({ body: "Hi <Sam>,\n\nLine one\nline two", mailingAddress: "PO Box 1, Round Rock, TX" });
-    assert.match(text, /Hi <Sam>,\n\nLine one\nline two\n\n--\nJulius Cecilia · MudKitchen \(trymudkitchen\.com\) · Sage Field, Round Rock, TX · PO Box 1, Round Rock, TX\nIf this isn't useful/);
+    assert.match(text, /Hi <Sam>,\n\nLine one\nline two\nBook a time with me: https:\/\/trymudkitchen\.com\/get-started\n\n--\nJulius Cecilia · MudKitchen \(trymudkitchen\.com\) · Sage Field, Round Rock, TX · PO Box 1, Round Rock, TX\nIf this isn't useful/);
     assert.match(html, /Hi &lt;Sam&gt;,/);
     assert.match(html, /Line one<br>line two/);
     assert.doesNotMatch(html, /<img/);
+  });
+
+  it("puts the booking link right under the sign-off, before the footer", () => {
+    const { html } = renderOutreachEmail({ body: "Hi Sam,\n\nA line.\n\nJulius", mailingAddress: "A" });
+    assert.match(html, /<p style="margin:0 0 14px;">Julius<br><a href="https:\/\/trymudkitchen\.com\/get-started">Book a time with me<\/a><\/p><p style="margin:24px 0 0;/);
+    assert.equal(html.match(/get-started/g)?.length, 1);
   });
 
   it("turns bare URLs into links", () => {
@@ -78,6 +84,15 @@ describe("outreachWarnings", () => {
     const codes = outreachWarnings({ stepId: "first", subject: "Re: hi", body: "Quick question https://a.test https://b.test" }).map((w) => w.code);
     assert.deepEqual(new Set(codes), new Set(["subject", "length", "links", "stock_phrase"]));
     assert.deepEqual(outreachWarnings({ stepId: "first", subject: "three word subject", body: longBody }), []);
+  });
+
+  it("flags bump and guilt phrases, and keeps follow-ups at 25–90 words", () => {
+    const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
+    assert.ok(outreachWarnings({ stepId: "close", body: `${words(40)} I haven't heard back` }).some((w) => w.code === "stock_phrase"));
+    assert.ok(outreachWarnings({ stepId: "follow-1", body: `${words(40)} just checking in` }).some((w) => w.code === "stock_phrase"));
+    assert.ok(outreachWarnings({ stepId: "follow-1", body: words(24) }).some((w) => w.code === "length"));
+    assert.deepEqual(outreachWarnings({ stepId: "follow-1", body: words(90) }), []);
+    assert.ok(outreachWarnings({ stepId: "follow-1", body: words(91) }).some((w) => w.code === "length"));
   });
 
   it("caps social notes at 200 characters", () => {

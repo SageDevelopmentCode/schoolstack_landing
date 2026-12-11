@@ -254,7 +254,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention the handwritten note, then one real question about how families pay tuition, from their own tuition page, plus one proof number",
-      subject: "BVHA's first-Tuesday tuition",
+      subject: "A note from Round Rock, Amber",
       body: `Hi Amber,
 
 I mailed you a handwritten note last week with a card for BVHA.
@@ -271,10 +271,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the how-families-pay question a one-word reply, one human line, then the 60-second Loom of their demo",
       body: `Hi Amber,
 
-In case it's useful, I recorded a 60-second walkthrough of a BVHA version of MudKitchen: a family requesting a visit, the enrollment checklist after acceptance, and monthly tuition in the parent portal.
+Picking up my question about how families pay tuition. A one-word answer is plenty: the new portal, or another way for now? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of a BVHA version. It shows a family requesting a visit, the enrollment checklist after acceptance, and monthly tuition in the parent portal.
 
 {loom link}
 
@@ -292,14 +294,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot from a parent's side, opening with a strength (monthly tuition that's easy to budget), no reply needed, plus Rooted Meadows",
       body: `Hi Amber,
 
-I went through the BVHA site from a family's side, from booking a visit to monthly tuition, and wrote up what I noticed. No reply needed:
+I also made a one-page snapshot of BVHA from a parent's side, from booking a visit to paying monthly tuition. It starts with what you already do well, like spelling out the due date and grace period so families can budget. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -307,12 +309,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the campus campaign, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Amber,
 
-I'll leave it here so I'm not cluttering your inbox. The BVHA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not adding to your inbox. I hope the campus campaign goes well, and that BVHA finds the land it's looking for.
 
-Good luck with the campus campaign.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The BVHA demo and snapshot stay up either way.
 
 Julius`,
     },

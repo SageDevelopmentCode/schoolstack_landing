@@ -19,6 +19,66 @@ import { DEMO_ROUTES } from "@/data/school-demos/demo-routes";
 /** Judgement words that make a snapshot read as an attack rather than a helpful look. */
 const JUDGEMENT_WORDS = /\b(bad|outdated|ugly|poor|terrible|awful|confusing|clunky|broken|amateur|messy|old-fashioned)\b/i;
 
+/**
+ * Plans rewritten in the warmer Dec 2026 style (letter mailed, sequence not started). Their first
+ * subject must point at the letter, not a product topic. Add a slug here when its plan is rewritten.
+ */
+const WARM_SEQUENCE_SLUGS = new Set([
+  "a-mind-of-magic-and-reason",
+  "adelphia-classical-christian-academy",
+  "ahb-community-school",
+  "apogee-la-microschool",
+  "ascend-micro-school",
+  "asheboro-hybrid-academy",
+  "athena-microacademy",
+  "austin-micro-school",
+  "beacon-of-hope-academy",
+  "bmf-microschools",
+  "brazos-valley-honor-academy",
+  "bright-minds-future-leaders",
+  "choice-acton-academy",
+  "coastal-sage-montessori",
+  "coys-camps-and-classes",
+  "creation-acres",
+  "desert-dragon-school",
+  "gathered-oak-farm",
+  "hilton-horizons-academy",
+  "homework-hub",
+  "kats-community-microschool",
+  "kinder-academy-prep-school",
+  "little-sprigs-tampa",
+  "micahs-mission-school",
+  "monarch-hills-education",
+  "naples-microschools",
+  "paradise-earth-academy",
+  "piedmont-forest-school",
+  "prestige-homeschool-academy",
+  "spring-river-school",
+  "the-focus-academy",
+  "wonderhere-lakeland",
+  "zoe-learning-house",
+]);
+
+/** A letter plan's subject should read like a note from a person, not a pitch. */
+const PITCH_SUBJECT = /\b(mudkitchen|software|demo|tuition|billing|payments?)\b/i;
+
+/**
+ * Sequences written one school at a time from a deep research brief (Dec 2026 onward), not from a
+ * template. No two of them may open a follow-up or close with the same sentence.
+ */
+const CRAFTED_SEQUENCE_SLUGS = new Set([
+  "bright-minds-future-leaders",
+  "coastal-sage-montessori",
+  "paradise-earth-academy",
+  "piedmont-forest-school",
+]);
+
+/** The first sentence after the greeting, lowercased, for spotting template openings. */
+function openingLine(body: string): string {
+  const afterGreeting = body.split(/\n{2,}/).slice(1).join(" ").trim();
+  return (afterGreeting.match(/^[^.?!]*[.?!]?/)?.[0] ?? "").toLowerCase().replace(/\s+/g, " ");
+}
+
 /** The walkthrough a demo's /demo page shows, or null when it has no demo route. */
 function demoWalkthrough(slug: string): readonly DemoWalkthroughStep[] | null {
   // Some demos use a URL slug that differs from their config slug (e.g. monarch-hills-education → /demo/monarch-hills).
@@ -209,11 +269,25 @@ describe("outreach plans", () => {
           assert.match(first?.body ?? "", /\b(note|letter)\b/i, "the first email goes out after the letter, so mention it");
         });
 
+        if (WARM_SEQUENCE_SLUGS.has(plan.slug)) {
+          it("gives the first email a personal subject, not a pitch", () => {
+            const first = plan.steps.find((s) => s.id === "first");
+            const subject = first?.kind === "email" ? (first.subject ?? "") : "";
+            assert.doesNotMatch(subject, PITCH_SUBJECT, `"${subject}" reads like a pitch`);
+          });
+        }
+
         it("uses a letter short code no other plan uses", () => {
           const same = listOutreachPlans().filter((p) => p.letter?.shortCode.toLowerCase() === letter.shortCode.toLowerCase());
           assert.equal(same.length, 1, `short code ${letter.shortCode} is used by ${same.map((p) => p.slug).join(", ")}`);
         });
       }
+
+      it("leaves the booking link to the signature", () => {
+        for (const step of plan.steps) {
+          assert.doesNotMatch(step.body, /book a time|\/get-started/i, `${step.id}: the booking link is added under the sign-off at send time`);
+        }
+      });
 
       it("only gives the first email a subject", () => {
         for (const step of plan.steps) {
@@ -224,6 +298,26 @@ describe("outreach plans", () => {
       });
     });
   }
+});
+
+describe("crafted sequences", () => {
+  it("never share an opening line or a subject", () => {
+    const plans = listOutreachPlans().filter((p) => CRAFTED_SEQUENCE_SLUGS.has(p.slug));
+    assert.equal(plans.length, CRAFTED_SEQUENCE_SLUGS.size, "a crafted slug has no plan");
+    const seen = new Map<string, string>();
+    for (const plan of plans) {
+      for (const step of plan.steps) {
+        if (step.kind !== "email") continue;
+        const keys = [`${step.id}: ${openingLine(step.body)}`];
+        if (step.id === "first") keys.push(`subject: ${(step.subject ?? "").toLowerCase()}`);
+        for (const key of keys) {
+          const other = seen.get(key);
+          assert.equal(other, undefined, `${plan.slug} and ${other} both use "${key}"`);
+          seen.set(key, plan.slug);
+        }
+      }
+    }
+  });
 });
 
 describe("demoWalkthrough", () => {

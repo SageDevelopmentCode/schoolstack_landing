@@ -266,7 +266,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "One real question about how a quarterly invoice paid partly through EMA and partly by card is tracked, then who's asking and why",
-      subject: "Step Up invoices at NMS",
+      subject: "Dr. Dee, the card I mailed",
       body: `Hi Dr. Dee,
 
 I mailed you a handwritten note last week with a card for Naples MicroSchools.
@@ -283,10 +283,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the EMA-and-card invoice question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Dr. Dee,
 
-I set up a version of MudKitchen for Naples MicroSchools and recorded a 60-second walkthrough: a family requesting a discovery call from your homepage, the enrollment checklist they get after the farm tour, and the page where they pay quarterly tuition.
+Picking up my question about invoices that are part EMA, part card. A one-word answer is plenty: a spreadsheet, QuickBooks, or checking EMA by hand? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see than read about, here's a 60-second video of the Naples MicroSchools version, from a family requesting a discovery call to the checklist after the farm tour and quarterly tuition.
 
 {loom link}
 
@@ -304,14 +306,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Sage Field and Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (a price for every program), no reply needed, plus Rooted Meadows",
       body: `Hi Dr. Dee,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the discovery call to the waitlist and quarterly invoices. No reply needed:
+I also made a one-page snapshot of Naples MicroSchools from a parent's side, from the discovery call to the quarterly invoice. It starts with what you already do well, like a clear price for every program. No reply needed:
 
 {snapshot link}
 
-For context, Sage Field went from 0 to 35 students in under 3 months on MudKitchen, and Rooted Meadows, a K–8 school in Idaho, opened on it this August.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -319,12 +321,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for 2026–27 on the farm and the NatureQuest bucket list, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Dr. Dee,
 
-I'll leave it here so I'm not cluttering your inbox. The Naples MicroSchools version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope 2026–27 on the farm is a wonderful year, NatureQuest bucket list and all.
 
-Good luck with the rest of the NatureQuest field trip bucket list this year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Naples MicroSchools demo and snapshot stay up either way.
 
 Julius`,
     },

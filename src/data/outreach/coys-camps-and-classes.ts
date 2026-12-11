@@ -276,7 +276,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about collecting what ESA doesn't cover, then who's asking and one proof number",
-      subject: "ESA families at Prodigypreneurs",
+      subject: "Molly, about my letter",
       body: `Hi Molly,
 
 I mailed you a handwritten note last week with a card for Coy's.
@@ -293,10 +293,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Molly can see it without clicking around",
+      purpose: "Make the rest-of-the-quarter question a one-word reply, one human line, then the 60-second Loom of their demo",
       body: `Hi Molly,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Prodigypreneurs and recorded a 60-second walkthrough: an interest form landing in your admin inbox, both enrollment fees in one checklist, and the billing page families would pay from.
+Picking up my question about the part of a quarter ESA doesn't cover. A one-word answer is plenty: an invoice, a card, or it rarely comes up? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Prodigypreneurs version. It shows an interest form landing in your admin inbox, both enrollment fees in one checklist, and the billing page families would pay from.
 
 {loom link}
 
@@ -314,14 +316,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot from a parent's side, opening with a strength (a price for every option), no reply needed, plus Rooted Meadows",
       body: `Hi Molly,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the interest form to paying each quarter. No reply needed:
+I also made a one-page snapshot of Prodigypreneurs from a parent's side, from the interest form to paying each quarter. It starts with what you already do well, like putting a price on every option, from full days to STEAM Fridays. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -329,12 +331,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for Prodigypreneurs and her chess tournaments, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Molly,
 
-I'll leave it here so I'm not cluttering your inbox. The Prodigypreneurs version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'll leave your inbox be. I hope Prodigypreneurs keeps growing, from STEAM Fridays to the chess tournaments you run.
 
-Good luck with the winter tournaments.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Prodigypreneurs demo and snapshot stay up either way.
 
 Julius`,
     },

@@ -233,7 +233,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about ESA families paying from ClassWallet and a card each session, then who's asking and one proof number",
-      subject: "ESA families at AMOMAR",
+      subject: "My letter to AMOMAR",
       body: `Hi April,
 
 I mailed you a handwritten note last week with a card for AMOMAR.
@@ -250,10 +250,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the ESA question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi April,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for AMOMAR and recorded a 60-second walkthrough: a discovery call request landing in your admin inbox, the enrollment checklist with the $250 deposit, and the billing page families would pay from.
+Picking up my question about ESA families. A one-word answer is plenty: a spreadsheet, ClassWallet, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see than read about, here's a 60-second video of the AMOMAR version, with a discovery call request coming in and the $250 deposit on the enrollment checklist.
 
 {loom link}
 
@@ -271,14 +273,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (ESA direct pay through ClassWallet), no reply needed, plus Rooted Meadows",
       body: `Hi April,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to paying with ESA. It also flags one link that goes to an old form. No reply needed:
+I also made a one-page snapshot of AMOMAR from a parent's side, from finding a price to paying with ESA. It starts with what you already do well, like taking ESA direct pay through ClassWallet. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -286,12 +288,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for AMOMAR's first K–8 year, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi April,
 
-I'll leave it here so I'm not cluttering your inbox. The AMOMAR version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope AMOMAR's first year as a K–8 school, with the younger grades in, is a wonderful one.
 
-Good luck with your first K–8 year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The AMOMAR demo and snapshot stay up either way.
 
 Julius`,
     },

@@ -270,7 +270,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro after the handwritten letter: mention the note and the June email, give a new reason (the snapshot), one proof number",
-      subject: "Zoe's interest form, revisited",
+      subject: "Emily, a note from Texas",
       body: `Hi Emily,
 
 I mailed you a handwritten note last week with a card for Zoe. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from the interest form to the Child Visit Day to paying tuition.
@@ -285,10 +285,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Resource: a 60-second walkthrough",
+      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
       body: `Hi Emily,
 
-In case it's easier than clicking around, here's a 60-second walkthrough of the Zoe version: the homepage, the interest form, and what a family sees after they join.
+Happy to send the snapshot link here whenever it's useful. A yes is plenty.
+
+If it's easier to see than read about, here's a 60-second video of the Zoe version. I built MudKitchen myself and set this one up with your interest form and your 1-to-5-day options.
 
 {loom link}
 
@@ -306,14 +308,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (Weekly Learning Plans for home days), no reply needed, plus Rooted Meadows",
       body: `Hi Emily,
 
-Here's the snapshot, no reply needed:
+Here's the one-page snapshot I made of Zoe from a parent's side, from the interest form to the Child Visit Day to paying tuition. It starts with what you already do well, like the Weekly Learning Plans families take home. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -321,10 +323,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo stays up",
+      purpose: "A warm goodbye: good wishes for the garden and nature study, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Emily,
 
-I'll leave it here so I'm not cluttering your inbox. The Zoe version and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the garden and the daily nature study have a wonderful spring at Zoe.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Zoe demo and snapshot stay up either way.
 
 Julius`,
     },

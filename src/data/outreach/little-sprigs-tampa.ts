@@ -260,7 +260,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about how Step Up families pay, then who's asking and why",
-      subject: "Step Up at The Homeschool Village",
+      subject: "A letter for the Homeschool Village",
       body: `Hi Charlene,
 
 I mailed you a handwritten note last week with a card for The Homeschool Village.
@@ -277,10 +277,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the Step Up question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Charlene,
 
-I set up a version of MudKitchen for The Homeschool Village and recorded a 60-second walkthrough: a family's inquiry landing in your admin, the enrollment checklist with the contract and registration fee, and the page where they pay tuition.
+Picking up my question about Step Up for Students. A one-word answer is plenty: the same Donorbox page, a spreadsheet, or another way? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of The Homeschool Village version, with a family's inquiry landing in your admin, the enrollment checklist with the contract and registration fee, and the page where they pay tuition.
 
 {loom link}
 
@@ -298,14 +300,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Sage Field and Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (every 2026–27 cost is listed), no reply needed, plus Rooted Meadows",
       body: `Hi Charlene,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the inquiry form to paying tuition. No reply needed:
+I also made a one-page snapshot of The Homeschool Village from a parent's side, from the inquiry form to paying tuition. It starts with what you already do well, like listing every 2026–27 cost, from the deposit to each semester fee. No reply needed.
 
 {snapshot link}
 
-For context, Sage Field went from 0 to 35 students in under 3 months on MudKitchen, and Rooted Meadows, a K–8 school in Idaho, opened on it this August.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -313,12 +315,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the rest of 2026–27 in the garden and at Scout Park, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Charlene,
 
-I'll leave it here so I'm not cluttering your inbox. The Homeschool Village version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the rest of 2026–27 is a good one, out in the garden and the woods at Scout Park.
 
-Good luck with the rest of the 2026–27 year in the garden.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Homeschool Village demo and snapshot stay up either way.
 
 Julius`,
     },

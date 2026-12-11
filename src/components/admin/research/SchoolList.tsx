@@ -1,13 +1,14 @@
 "use client";
 
-import { ChevronRight, FileText, Mail, MailCheck, Monitor, SearchX, type LucideIcon } from "lucide-react";
+import { ChevronRight, Eye, FileText, Mail, MailCheck, Monitor, SearchX, type LucideIcon } from "lucide-react";
 import { GChip, G_FOCUS } from "@/components/school-parent/garden/ui";
 import { GardenSearchInput } from "@/components/school-admin/garden/blocks";
 import { ROW_INTERACTIVE } from "@/components/school-admin/garden/kit";
-import { SCHOOL_TRAITS, SCHOOL_TRAIT_LABEL, journeyChip, journeyNextLine, type SchoolTrait } from "./research-ui";
+import { INTERACTION_ICON } from "./interaction-icons";
+import { SCHOOL_TRAITS, SCHOOL_TRAIT_LABEL, interactionBadge, journeyChip, journeyNextLine, type SchoolTrait } from "./research-ui";
 import { listFilterLabel, type ListFilter, type WorkspaceRow } from "./useResearchWorkspaceModel";
 
-const TRAIT_ICON: Record<SchoolTrait, LucideIcon> = { demo: Monitor, snapshot: FileText, letter: Mail };
+const TRAIT_ICON: Record<SchoolTrait, LucideIcon> = { demo: Monitor, snapshot: FileText, letter: Mail, engaged: Eye };
 
 /** Multi-select "Has" chips: show only schools that have every chip that's on. */
 function TraitFilters({
@@ -127,8 +128,10 @@ export function SchoolList({
         </div>
       ) : (
         <ul className="m-0 min-h-0 flex-1 list-none overflow-y-auto p-1.5" data-testid="research-school-list">
-          {rows.map(({ school, journey }) => {
+          {rows.map(({ school, journey, lastInteraction }) => {
             const chip = journeyChip(journey);
+            const badge = lastInteraction ? interactionBadge(lastInteraction) : null;
+            const BadgeIcon = lastInteraction ? INTERACTION_ICON[lastInteraction.kind] : null;
             const next = journeyNextLine(journey);
             const selected = school.id === selectedId;
             const flashing = school.id === flashId;
@@ -168,6 +171,14 @@ export function SchoolList({
                       {next && journey.next?.dueAt ? (
                         <span className={`text-[12px] font-bold ${journey.due ? "text-[var(--sf-clay-deep)]" : "text-[var(--sf-soft)]"}`}>
                           {next.split(" · ")[1]}
+                        </span>
+                      ) : null}
+                      {badge && BadgeIcon ? (
+                        <span title={badge.title} className="inline-flex" data-testid="research-last-interaction">
+                          <GChip tone={badge.tone}>
+                            <BadgeIcon className="h-3 w-3" strokeWidth={2.5} aria-hidden />
+                            {badge.label}
+                          </GChip>
                         </span>
                       ) : null}
                     </span>

@@ -6,6 +6,7 @@ import { apiError } from "@/lib/api/route-errors";
 import {
   buildEmailNotificationContext,
   sendAdminSupportRequestResolved,
+  readSupportRequestResolvedMessage,
 } from "@/lib/emails";
 import { reportOperationalError } from "@/lib/operational-errors";
 import { createAdminClient } from "@/utils/supabase/admin";
@@ -25,6 +26,16 @@ export async function POST(request: Request, context: RouteContext) {
   try {
     const adminUser = await requirePlatformAdminUser(supabase, request);
     const admin = createAdminClient();
+
+    const parsedMessage = await readSupportRequestResolvedMessage(request);
+    if ("error" in parsedMessage) {
+      return apiError(ROUTE, {
+        request,
+        status: 400,
+        error: parsedMessage.error,
+        code: "invalid_message",
+      });
+    }
 
     const { data: ticket, error: loadError } = await admin
       .from("admin_support_requests")
@@ -56,6 +67,7 @@ export async function POST(request: Request, context: RouteContext) {
       submitterEmail: ticket.submitter_email,
       schoolName: ticket.organization_name,
       topic: ticket.topic,
+      message: parsedMessage.message,
       notificationContext: buildEmailNotificationContext({
         organizationId: ticket.organization_id,
         organizationSlug: ticket.organization_slug,

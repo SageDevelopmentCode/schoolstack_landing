@@ -241,7 +241,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "Kitchen to Market billing",
+      subject: "The card I mailed Spring River",
       body: `Hi Carrie,
 
 I mailed you a handwritten note last week with a card for Spring River. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from the tuition table to camp sign-ups.
@@ -258,10 +258,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
       body: `Hi Carrie,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Spring River version: your 4-Day, 2-Day and Forest School pathways, the application, and what a parent sees for tuition.
+If you'd like the snapshot link by email, from the tuition table to camp sign-ups, a yes is plenty and I'll send it.
+
+Or if it's easier to see than read about, here's a 60-second video of the Spring River version, with your 4-Day, 2-Day and Forest School pathways, the application, and what a parent sees for tuition.
 
 {loom link}
 
@@ -279,14 +281,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (camp prices with family discounts), no reply needed, plus Rooted Meadows",
       body: `Hi Carrie,
 
-Here's the snapshot, no reply needed:
+Here's the one-page snapshot I made of Spring River from a parent's side, from the tuition table to camp sign-ups. It starts with what you already do well, like weekly camp prices with a sibling discount. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -294,12 +296,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the search for a permanent home, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Carrie,
 
-I'll leave it here so I'm not cluttering your inbox. The Spring River version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. After a decade in borrowed spaces, I hope Spring River finds the land for its permanent home soon.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Spring River demo and snapshot stay up either way.
 
 Julius`,
     },

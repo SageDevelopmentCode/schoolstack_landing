@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { logNotificationFailure } from "@/lib/admissions/notification-logging";
 import { getOutreachPlan } from "@/data/outreach";
 import { notifyOutreachSnapshotViewed } from "@/lib/discord";
+import { recordOutreachPageView } from "@/lib/outreach/page-views";
 import { PRODUCTION_SITE_URL } from "@/lib/site";
 import { createAdminClient } from "@/utils/supabase/admin";
 
@@ -26,6 +27,10 @@ export async function POST(request: Request) {
   const plan = getOutreachPlan(slug);
   if (!plan?.snapshot || plan.snapshot.token !== token) return new NextResponse(null, { status: 404 });
 
+  // Saved for the /admin/research interaction history on every open (Discord below is throttled).
+  const fromLetter = viaLetter && Boolean(plan.letter);
+  await recordView(slug, fromLetter);
+
   const now = Date.now();
   const key = viaLetter ? `${slug}:letter` : slug;
   const last = lastAlertAt.get(key) ?? 0;
@@ -37,7 +42,7 @@ export async function POST(request: Request) {
       schoolName: plan.schoolName,
       slug,
       adminUrl: `${PRODUCTION_SITE_URL}/admin/research?demo=${encodeURIComponent(slug)}`,
-      viaLetter: viaLetter && Boolean(plan.letter),
+      viaLetter: fromLetter,
     });
   } catch (error) {
     lastAlertAt.delete(key);
@@ -48,4 +53,17 @@ export async function POST(request: Request) {
     });
   }
   return new NextResponse(null, { status: 204 });
+}
+
+async function recordView(slug: string, fromLetter: boolean) {
+  const admin = createAdminClient();
+  try {
+    await recordOutreachPageView(admin, { slug, kind: "snapshot_opened", via: fromLetter ? "letter" : null });
+  } catch (error) {
+    void logNotificationFailure(admin, {
+      operation: "outreach_page_view_record",
+      error,
+      metadata: { slug, kind: "snapshot_opened", viaLetter: fromLetter },
+    });
+  }
 }

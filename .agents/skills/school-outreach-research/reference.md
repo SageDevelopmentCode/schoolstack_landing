@@ -3,9 +3,13 @@
 Everything the school-outreach-research skill writes from. The full playbook (with sources) is the
 "MudKitchen Cold Outreach Playbook" doc: https://claude.ai/artifact/WD2mEghd6CUmHfLSixXDnq
 
-## Footer (added at send time, never write it into the body)
+## Signature and footer (added at send time, never write them into the body)
+
+The body ends with "Julius". At send time the booking link goes right under it, then the legal footer:
 
 ```
+Julius
+Book a time with me          ← linked to https://trymudkitchen.com/get-started
 --
 Julius Cecilia · MudKitchen (trymudkitchen.com) · Sage Field, Round Rock, TX · {OUTREACH_POSTAL_ADDRESS}
 If this isn't useful, reply "no thanks" and I won't email again.
@@ -13,10 +17,20 @@ If this isn't useful, reply "no thanks" and I won't email again.
 
 ## Who's writing
 
-Julius Cecilia runs **Sage Field** with his fiancée, an outdoor-focused private microschool in Round Rock,
-Texas (ages 4–11). They built MudKitchen (trymudkitchen.com) from the start to run it (website,
-enrollment, tuition, parent portal, teacher and admin dashboards), and it's a big part of how they grew.
-Now they offer it to other microschools. Emails are from Julius, a person, not from "the MudKitchen team".
+Julius Cecilia runs **Sage Field** with his fiancée **Sabrina**, Sage Field's co-founder: an outdoor-focused
+private microschool in Round Rock, Texas (ages 4–11). Julius built MudKitchen (trymudkitchen.com) himself,
+from the start, to run it (website, enrollment, tuition, parent portal, teacher and admin dashboards), and
+it's a big part of how they grew. Now they offer it to other microschools. Emails are from Julius, a person,
+not from "the MudKitchen team".
+
+**The only personal details you may use** (Julius approved these, Dec 2026):
+- Sabrina, his fiancée, is Sage Field's co-founder and runs it with him.
+- Julius built MudKitchen himself.
+- Sage Field is an outdoor microschool in Round Rock, Texas, for ages 4–11.
+- Sage Field went from 0 to 35 students in under 3 months on MudKitchen.
+
+Never invent a story, a feeling or a moment ("we did billing by hand our first summer", "I remember
+how hard…"). A warm line built on a made-up detail costs more trust than it earns.
 
 ## When the school also gets a handwritten letter
 
@@ -24,6 +38,13 @@ Some plans have a `letter` (written by the `school-letter` skill). The letter is
 /admin/research holds the first email until 5 business days after Julius logs the letter as mailed.
 - The first email opens by mentioning the note in one plain clause ("I mailed you a handwritten note last
   week with a card for <school>…"). The validator checks for "note" or "letter".
+- **The subject points at the letter, not a product topic**, so it reads as the next line of a
+  conversation they've already started. 2–6 words; their first name or short school name is fine; no
+  question mark, no "Re:". Vary them across schools. Good: "The note from Round Rock" (echoes the sticky
+  note), "My letter to Bright Minds", "Angela, the card I mailed", "The card with the QR code". Never:
+  "Payment plans at Bright Minds", "TEFA families at Athena", anything with MudKitchen, software, demo,
+  tuition, billing or payment in it (the validator fails these for plans listed in
+  `WARM_SEQUENCE_SLUGS` in `src/data/outreach/outreach-plans.test.ts`; add new letter plans there).
 - Don't repeat the letter: no second founder hook, no "my fiancée and I". Keep the email's own angle
   (a snapshot detail or one real question) and its proof number.
 - Re-contact plans still mention `priorContact.when` ("I first wrote about it in June").
@@ -47,9 +68,12 @@ Never invent other customers, numbers or results.
 - **Name MudKitchen once in the first email**, as what Julius built and runs Sage Field on
   ("…0 to 35 students in under 3 months on MudKitchen, the system I built to run it").
   No link in the body: the footer carries trymudkitchen.com. The validator fails a first email without it.
-- One small ask. First email: permission ("Want me to send it?"). No calendar links, no meeting asks.
-- First email 50–125 words (aim 60–90); follow-ups 20–80; social note under 200 characters.
-- Subject: 2–6 words, honest, specific to them ("TEFA families at Athena"), lowercase is fine.
+- One small ask per email, and it's something they can answer by replying: permission ("Want me to send
+  it?") or one easy question. Never ask for a meeting in the body. The "Book a time with me" link under
+  the name is added at send time, so whoever wants a call has one; never write it into the body.
+- First email 50–125 words (aim 60–90); follow-ups 25–90; social note under 200 characters.
+- Subject: 2–6 words, honest, lowercase is fine. With a letter: about the letter (above). Without one:
+  specific to them ("TEFA families at Athena").
 - At most one link in the first email; prefer none.
 - Greet "Hi {first name}," and sign "Julius". Contractions are good. No colons-into-feature-lists,
   no groups of three adjectives, no exclamation marks.
@@ -58,7 +82,8 @@ Never invent other customers, numbers or results.
 
 quick question · I hope this finds you · hope you're well · worth a look · yours to keep · touch base ·
 circle back · I came across · just following up · following up on my last email · did you get a chance ·
-fellow founder · best-in-class · game-changer · take it to the next level · streamline · leverage
+fellow founder · best-in-class · game-changer · take it to the next level · streamline · leverage ·
+just checking in · bumping this · any thoughts · haven't heard back · per my last
 
 The full list lives in `STOCK_PHRASES` in `src/lib/admin-crm/outreach-email.ts`.
 
@@ -66,13 +91,35 @@ The full list lives in `STOCK_PHRASES` in `src/lib/admin-crm/outreach-email.ts`.
 
 | Step | Business day | Adds |
 | --- | --- | --- |
-| `first` | 0 | The researched fact + proof + permission ask |
-| `follow-1` | 3 | Resource: a 60-second Loom of *their* demo (`{loom link}`) |
+| `first` | 0 | The researched fact + proof + permission ask (or one real question) |
+| `follow-1` | 3 | The first email's question again, made tiny to answer, plus a 60-second Loom of *their* demo (`{loom link}`) |
 | `social` | 5 | A hello on Instagram, Facebook or LinkedIn. No pitch (LinkedIn forbids promotional connection notes) |
-| `follow-2` | 8 | Proof (Rooted Meadows) or a different angle from another fact on their site |
-| `close` | 20 | An honest close; the demo stays up |
+| `follow-2` | 8 | Their snapshot, opening with something they already do well, "no reply needed" (`{snapshot link}`), plus Rooted Meadows or another fact from their site |
+| `close` | 20 | A warm goodbye: something kind and specific to them, an offer to compare notes on running a small school ("no software talk"), the demo and snapshot stay up |
 
 Any reply stops the sequence (the funnel does this automatically when the status moves to Replied).
+
+## Follow-ups that get replies
+
+The follow-ups are where founders decide whether a person is writing to them. Each one must make
+replying easier, or make knowing us more appealing, than the email before it.
+
+1. **Give before asking.** Every follow-up hands over something made for *them*: their demo video,
+   their snapshot, an honest goodbye. Name what's in it in their words ("the curriculum fee on the
+   checklist"), not ours.
+2. **Make the reply tiny.** Bring the first email's question back once, with the answers already
+   written out so a reply takes five seconds: "A one-word answer is plenty: a spreadsheet, QuickBooks,
+   or mostly in your head?" Use their real options (their payment plans, their steps, their funding).
+3. **One human line, at most, per email**, from the approved personal details only. Say why you're
+   curious ("I built MudKitchen myself, so I'm always curious how other schools do it"). Name Sabrina
+   once in the sequence, usually in the close.
+4. **Founder to founder.** Be curious about their school, not our features. Point at something they do
+   well before any gap. The close offers to compare notes on running a small school, with "no software
+   talk", and wishes them well with something real (their enrollment season, a new campus, a program).
+5. **No guilt, no bumping.** Never "I haven't heard back", "bumping this", "just checking in", "did you
+   get a chance". Each email stands on its own, as if it were the first one they open.
+6. **Don't mention what they opened.** Even when /admin/research shows they scanned the QR or opened the
+   demo, never say so; it reads as being watched.
 
 ## Why these rules (data)
 
@@ -90,6 +137,66 @@ Any reply stops the sequence (the funnel does this automatically when the status
 ## Approved examples
 
 Each passed review. Use them for shape and tone, never copy their facts.
+
+**The whole sequence, letter plan (Bright Minds, Dec 2026).** This is the model for every plan with a
+`letter`. Subject: *The note from Round Rock*
+
+```
+Hi Angela,
+
+I mailed you a handwritten note last week with a card for Bright Minds.
+
+Your FAQ says families can pay yearly, monthly or every two weeks, in cash or by card, with a separate curriculum fee and testing fee on top.
+
+With you teaching all day, how do you keep track of who's on which plan and what each family still owes?
+
+I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+
+Julius
+```
+
+follow-1 (day 3):
+
+```
+Hi Angela,
+
+Picking up my question about the payment plans. A one-word answer is plenty: a spreadsheet, QuickBooks, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see than read about, here's a 60-second video of the Bright Minds version: a tour request coming in, the curriculum fee on the checklist, and yearly, monthly or biweekly billing.
+
+{loom link}
+
+Julius
+```
+
+follow-2 (day 8):
+
+```
+Hi Angela,
+
+I also made a one-page snapshot of Bright Minds from a parent's side, from finding the price to paying tuition. It starts with what you already do well, like the online tour booking. No reply needed:
+
+{snapshot link}
+
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+
+Julius
+```
+
+close (day 20):
+
+```
+Hi Angela,
+
+This is my last note, so I'm not crowding your inbox in enrollment season. I hope Fall 2026 fills every grade.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Bright Minds demo and snapshot stay up either way.
+
+Julius
+```
+
+The first-email examples below predate the letters. Their bodies are still good models; their
+subjects only fit plans without a letter.
 
 **Why now (Athena Micro-academy).** Subject: *TEFA families at Athena*
 

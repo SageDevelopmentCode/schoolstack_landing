@@ -8,7 +8,7 @@ const VIEW_DELAY_MS = 4000;
 /** Automated browsers (Lighthouse performance audits, e2e tests, crawlers) never count. */
 const AUTOMATED_UA = /HeadlessChrome|Lighthouse|bot|crawler|spider/i;
 
-function isAutomatedBrowser() {
+export function isAutomatedBrowser() {
   return navigator.webdriver === true || AUTOMATED_UA.test(navigator.userAgent);
 }
 

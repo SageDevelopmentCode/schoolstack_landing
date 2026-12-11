@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, MousePointerClick } from "lucide-react";
+import { ArrowLeft, CalendarCheck, MousePointerClick } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import SchoolDemoWordmark, {
@@ -18,6 +18,9 @@ interface Props {
   onStepSelect: (index: number) => void;
   /** Their snapshot page, when they opened it on this device. */
   snapshotHref?: string | null;
+  /** Jumps to the booking step; hidden while they're on it. */
+  onBook?: () => void;
+  bookActive?: boolean;
 }
 
 /** Back to the school's "Family experience snapshot" (shown once they've opened it here). */
@@ -149,6 +152,8 @@ export default function DemoWalkthroughPanel({
   activeStep = 0,
   onStepSelect,
   snapshotHref,
+  onBook,
+  bookActive = false,
 }: Props) {
   return (
     <aside className="hidden h-dvh w-[20%] min-w-[290px] shrink-0 flex-col overflow-y-auto border-r-2 border-[var(--sf-ink)]/10 bg-[var(--sf-paper)] lg:flex">
@@ -164,7 +169,18 @@ export default function DemoWalkthroughPanel({
           <div className="mt-5">
             <DemoStepProgress activeStep={activeStep} total={steps.length} />
           </div>
-          {snapshotHref ? <DemoSnapshotLink href={snapshotHref} className="mt-5" /> : null}
+          {onBook && !bookActive ? (
+            <button
+              type="button"
+              onClick={onBook}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--sf-clay)] px-4 py-2.5 text-sm font-extrabold text-white shadow-[0_3px_0_0_var(--sf-clay-deep)] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/30"
+              data-testid="demo-panel-book"
+            >
+              <CalendarCheck className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+              Book a 20-min walkthrough
+            </button>
+          ) : null}
+          {snapshotHref ? <DemoSnapshotLink href={snapshotHref} className={onBook && !bookActive ? "mt-3" : "mt-5"} /> : null}
         </header>
 
         <DemoWalkthroughHint />

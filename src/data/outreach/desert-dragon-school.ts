@@ -242,7 +242,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about tracking plans, quarters and ESA, then who's asking and one proof number",
-      subject: "ESA and plans at Desert Dragon",
+      subject: "The note I sent Desert Dragon",
       body: `Hi Annie,
 
 I mailed you a handwritten note last week with a card for Desert Dragon.
@@ -259,10 +259,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the what-each-family-owes question a one-word reply, one human line, then the 60-second Loom of their demo",
       body: `Hi Annie,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Desert Dragon and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the $200 materials fee, and the billing page with yearly, quarterly or monthly plans.
+Coming back to my question about what each family owes. A one-word answer is plenty: a spreadsheet, ClassWallet, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Desert Dragon version. It shows a tour request landing in your admin inbox, the enrollment checklist with the $200 materials fee, and the billing page with yearly, quarterly or monthly plans.
 
 {loom link}
 
@@ -280,14 +282,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot from a parent's side, opening with a strength (ESA and STO options explained), no reply needed, plus Rooted Meadows",
       body: `Hi Annie,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to paying tuition. No reply needed:
+I also made a one-page snapshot of Desert Dragon from a parent's side, from finding a price to paying tuition. It starts with what you already do well, like explaining ESA and STO scholarships right on the enrollment page. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -295,10 +297,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the first elementary group, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Annie,
 
-I'll leave it here so I'm not cluttering your inbox. The Desert Dragon version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope your first group of elementary schoolers has a wonderful year at Desert Dragon.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Desert Dragon demo and snapshot stay up either way.
 
 Julius`,
     },

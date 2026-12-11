@@ -6,6 +6,7 @@ import { schoolDemoRegistry } from "@/data/school-demos";
 import { isCrmStatus } from "@/lib/admin-crm/crm-status";
 import { listSchoolOutreachLogs } from "@/lib/admin-crm/demo-outreach";
 import { parseOptionalDate } from "@/lib/admin-crm/demo-outreach-api";
+import { listOutreachPageViews } from "@/lib/outreach/page-views";
 import {
   compareSchools,
   slugifySchoolName,
@@ -18,9 +19,10 @@ import {
 
 /** Schools (closing ones left out) plus their outreach logs, for /admin/research. */
 export async function loadResearchWorkspace(supabase: SupabaseClient): Promise<ResearchWorkspaceData> {
-  const [schoolsResult, outreach] = await Promise.all([
+  const [schoolsResult, outreach, pageViews] = await Promise.all([
     supabase.from("schools").select("*").order("priority_score", { ascending: false }),
     listSchoolOutreachLogs(supabase),
+    listOutreachPageViews(supabase),
   ]);
   if (schoolsResult.error) throw schoolsResult.error;
   const schools = ((schoolsResult.data ?? []) as Record<string, unknown>[])
@@ -32,7 +34,11 @@ export async function loadResearchWorkspace(supabase: SupabaseClient): Promise<R
     const plan = researchPlanFor(school.demo_slug);
     if (plan && school.demo_slug) plans[school.demo_slug] = plan;
   }
-  return { schools, outreach, plans };
+  const views: typeof pageViews = {};
+  for (const school of schools) {
+    if (school.demo_slug && pageViews[school.demo_slug]) views[school.demo_slug] = pageViews[school.demo_slug];
+  }
+  return { schools, outreach, plans, pageViews: views };
 }
 
 /** The outreach plan for a demo slug, or null. Server-only: plans carry private snapshot tokens. */

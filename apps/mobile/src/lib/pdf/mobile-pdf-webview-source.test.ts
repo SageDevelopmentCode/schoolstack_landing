@@ -102,6 +102,30 @@ describe('buildPdfViewerHtml', () => {
     expect(PDFJS_BUNDLED_WASM_URL.endsWith('/')).toBe(true);
   });
 
+  it('redraws the visible area sharply after a pinch zoom instead of stretching the page bitmap', () => {
+    const html = buildPdfViewerHtml(shellOptions);
+    // Pinch and pan arrive as visual viewport changes; scrolling the layout viewport moves pages too.
+    expect(html).toContain("window.visualViewport.addEventListener('resize', scheduleDetail)");
+    expect(html).toContain("window.visualViewport.addEventListener('scroll', scheduleDetail)");
+    expect(html).toContain("window.addEventListener('scroll', scheduleDetail");
+    // Only the on-screen part is drawn, offset with a transform, and capped below WebKit's canvas limit.
+    expect(html).toContain('transform: [1, 0, 0, 1, -area.x * k, -area.y * k]');
+    expect(html).toContain('MAX_DETAIL_PIXELS = 16000000');
+    expect(html).toContain('Math.sqrt(MAX_DETAIL_PIXELS / pixels)');
+    // A new gesture cancels in-flight detail renders; freed pages and teardown drop them.
+    expect(html).toContain('state.detailToken++');
+    expect(html).toContain('entry.detailTask.cancel()');
+    expect(html).toMatch(/function releasePage\(entry\) \{\s+clearDetail\(entry\);/);
+    expect(html).toContain('previous.entries.forEach(clearDetail)');
+  });
+
+  it('keeps the inline viewer script valid JavaScript', () => {
+    const html = buildPdfViewerHtml(shellOptions);
+    const script = html.match(/<script id="pdfjs-module" type="module">([\s\S]*?)<\/script>/)![1];
+    // Module-only syntax (top-level await) is allowed by wrapping the body in an async function.
+    expect(() => new vm.Script(`(async () => {${script}\n})`)).not.toThrow();
+  });
+
   it('surfaces module load failures from a classic script', () => {
     const html = buildPdfViewerHtml(shellOptions);
     expect(html).toContain("stage: 'module_load'");

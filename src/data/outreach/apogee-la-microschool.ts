@@ -201,7 +201,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about part-time billing (with the broken scholarship link as a helpful aside), then who's asking and one proof number",
-      subject: "Part-time families at Apogee",
+      subject: "The card with the QR code",
       body: `Hi Will and Sheila,
 
 I mailed you a handwritten note last week with a card for Apogee LA.
@@ -218,10 +218,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the part-time question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Will and Sheila,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Apogee LA and recorded a 60-second walkthrough: a discovery call request landing in your admin inbox, the enrollment checklist, and the monthly billing page families would pay from.
+Picking up my question about part-time families. A one-word answer is plenty: a spreadsheet, a shared calendar, or mostly in your heads? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Apogee LA version, with a discovery call request coming in and the monthly billing page families would pay from.
 
 {loom link}
 
@@ -239,14 +241,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (the Explorers, Trailblazers and Innovators pathways), no reply needed, plus Rooted Meadows",
       body: `Hi Will and Sheila,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a call to applying for a scholarship. No reply needed:
+I also made a one-page snapshot of Apogee LA from a parent's side, from booking a call to applying for a scholarship. It starts with what you already do well, like the Explorers, Trailblazers and Innovators pathways that show families where their child fits. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -254,10 +256,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for Apogee LA at The New Freedom Center, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Will and Sheila,
 
-I'll leave it here so I'm not cluttering your inbox. The Apogee LA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inboxes. I hope Apogee LA keeps growing at The New Freedom Center, jiu-jitsu and all.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Apogee LA demo and snapshot stay up either way.
 
 Julius`,
     },

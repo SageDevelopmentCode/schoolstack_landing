@@ -250,7 +250,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note and the June email, one snapshot detail, one proof number",
-      subject: "Monarch Hills waitlist sign-up",
+      subject: "Cat, the letter from Round Rock",
       body: `Hi Cat,
 
 I mailed you a handwritten note last week with a card for Monarch Hills. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from finding tuition to paying it.
@@ -267,10 +267,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, add one human line, then the 60-second Loom of their demo",
       body: `Hi Cat,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Monarch Hills version: the homepage, what a parent sees for enrollment and tuition, and the admin view.
+I'm happy to send the Monarch Hills snapshot here too, the one page on what a family sees, from finding tuition to paying it. A yes is plenty. Sage Field is an outdoor school too, so I'm always curious how other outdoor programs run things.
+
+If it's easier to see, here's a 60-second video of the Monarch Hills version, with the homepage, what a parent sees for enrollment and tuition, and the admin view.
 
 {loom link}
 
@@ -288,14 +290,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (smaller groups with Cal Poly interns), no reply needed, plus Rooted Meadows",
       body: `Hi Cat,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot I made of Monarch Hills from a parent's side. It starts with what you already do well, like the Cal Poly interns who let children work in smaller groups. No reply needed.
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -303,12 +305,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the Friday off-site days around San Luis Obispo, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Cat,
 
-I'll leave it here so I'm not cluttering your inbox. The Monarch Hills version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the Friday off-site days keep finding good spots around San Luis Obispo this year.
 
-Good luck with the rest of the program year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Monarch Hills demo and snapshot stay up either way.
 
 Julius`,
     },

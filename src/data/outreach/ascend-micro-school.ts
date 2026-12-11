@@ -266,7 +266,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro: acknowledge the June email, give a new reason (the snapshot), one proof number",
-      subject: "Ascend's application checklist",
+      subject: "Elizabeth, my handwritten note",
       body: `Hi Elizabeth,
 
 I mailed you a handwritten note last week with a card for Ascend. I first wrote in June about a version of MudKitchen I set up for you. Since then I put together a one-page snapshot of what a family sees on your site today, from the first call to the deposit.
@@ -283,10 +283,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
       body: `Hi Elizabeth,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Ascend version: the homepage, the enrollment checklist a family gets after acceptance, and your admin view.
+The snapshot offer still stands, and a yes is plenty. I built MudKitchen myself, so I'm always curious how schools like Ascend run admissions.
+
+If it's easier than clicking around, here's a 60-second video of the Ascend version, with the homepage, the enrollment checklist a family gets after acceptance, and your admin view.
 
 {loom link}
 
@@ -304,14 +306,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (every admissions step written out), no reply needed, plus Rooted Meadows",
       body: `Hi Elizabeth,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot I mentioned, a one-page look at Ascend from a parent's side, from the first call to the deposit. It starts with what you already do well, like writing out every admissions step in order. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -319,12 +321,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for Ascend's Monday and Wednesday groups, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Elizabeth,
 
-I'll leave it here so I'm not cluttering your inbox. The Ascend version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope Ascend's Monday and Wednesday groups have a wonderful rest of the year.
 
-Good luck with the rest of the year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Ascend demo and snapshot stay up either way.
 
 Julius`,
     },

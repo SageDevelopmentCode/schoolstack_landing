@@ -34,6 +34,7 @@ import { detectBrowserTimezone } from "@/lib/marketing/demo-timezone-options";
 import { SCHEDULER_TIMEZONE } from "@/lib/demo-scheduler";
 import { MUDKITCHEN_MARKETING_GARDEN_THEME } from "@/lib/marketing/mudkitchen-garden-marketing-theme";
 import type { DemoWalkthroughLetter } from "@/data/school-demos/walkthrough-story";
+import { sendOutreachEvent } from "@/lib/outreach/outreach-event";
 
 /** Booking UI on Garden tokens (cream, forest, clay), not the school's colour. */
 const theme = MUDKITCHEN_MARKETING_GARDEN_THEME;
@@ -312,18 +313,28 @@ function DemoContactFeedbackPanel({
   );
 }
 
-function DemoContactSchedulePanel({
+/**
+ * Name, email and school, then open times; books a 20-minute walkthrough of their version.
+ * Used by the demo's last step and inline on the school's snapshot.
+ */
+export function WalkthroughBookingForm({
   schoolSlug,
   schoolName,
-  logo,
   letter,
+  prepNote,
+  onBooked,
+  idPrefix = "concept-demo",
 }: {
   schoolSlug: string;
   schoolName: string;
-  logo: SchoolDemoLogo;
   letter: DemoWalkthroughLetter | null;
+  /** Saved on the booking so Julius knows where it came from. */
+  prepNote: string;
+  onBooked?: (booking: DemoSchedulerBooking) => void;
+  /** Keeps field ids unique if two forms are on one page. */
+  idPrefix?: string;
 }) {
-  const { subheading, scheduler, form } = mudkitchenDemoContact;
+  const { scheduler, form } = mudkitchenDemoContact;
   // From the letter, we already know who they are; they only add an email.
   const [name, setName] = useState(letter?.founderName ?? "");
   const [prefilledFor, setPrefilledFor] = useState(letter);
@@ -399,9 +410,7 @@ function DemoContactSchedulePanel({
           conceptDemoSlug: schoolSlug,
           role: "other",
           priorities: ["full"],
-          prepNotes: letter
-            ? `Booked from school concept demo walkthrough (${schoolSlug}), opened from the handwritten letter.`
-            : `Booked from school concept demo walkthrough (${schoolSlug}).`,
+          prepNotes: prepNote,
           scheduledDate: selected.date,
           scheduledTime: selected.time,
           timezone: selected.displayTimezone,
@@ -417,6 +426,7 @@ function DemoContactSchedulePanel({
       }
 
       setBooking(selected);
+      onBooked?.(selected);
     } catch {
       setSubmitError("Something went wrong. Please try again.");
     } finally {
@@ -424,11 +434,121 @@ function DemoContactSchedulePanel({
     }
   };
 
-  const successMessage = booking
-    ? form.successMessage
-        .replace("{date}", formatSelectedDate(booking.date))
-        .replace("{time}", booking.time)
-    : form.successMessage;
+  if (booking) {
+    const successMessage = form.successMessage
+      .replace("{date}", formatSelectedDate(booking.date))
+      .replace("{time}", booking.time);
+    return <SuccessCard title={form.successTitle} message={successMessage} />;
+  }
+
+  return (
+    <NotebookCard>
+      <PublicFormHoneypotField
+        value={companyWebsite}
+        onChange={setCompanyWebsite}
+      />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <GetStartedStoryTextField
+          theme={theme}
+          appearance="garden"
+          variant="intro"
+          id={`${idPrefix}-name`}
+          label={form.nameLabel}
+          value={name}
+          onChange={setName}
+          placeholder={form.namePlaceholder}
+          autoComplete="name"
+        />
+        <GetStartedStoryTextField
+          theme={theme}
+          appearance="garden"
+          variant="intro"
+          id={`${idPrefix}-email`}
+          label={form.emailLabel}
+          type="email"
+          value={email}
+          onChange={setEmail}
+          placeholder={form.emailPlaceholder}
+          autoComplete="email"
+        />
+        <div className="sm:col-span-2">
+          <GetStartedStoryTextField
+            theme={theme}
+            appearance="garden"
+            variant="intro"
+            id={`${idPrefix}-school`}
+            label={form.schoolLabel}
+            value={school}
+            onChange={setSchool}
+            placeholder={form.schoolPlaceholder}
+            autoComplete="organization"
+          />
+        </div>
+      </div>
+      {!canBook ? (
+        <p className="mt-3 text-[13px] font-semibold text-[var(--sf-soft)]">
+          {form.contactHint}
+        </p>
+      ) : null}
+
+      <div className="mb-4 mt-6 border-t-2 border-dashed border-[var(--sf-ink)]/15 pt-5 md:mt-8 md:pt-7">
+        <h3 className="sf-display text-[1.75rem] leading-[1.05] text-[var(--sf-ink)]">
+          {scheduler.heading}
+        </h3>
+        <p className="mt-1.5 text-sm font-semibold text-[var(--sf-soft)]">
+          {scheduler.subheading}
+        </p>
+      </div>
+
+      <div>
+        {availabilityLoading ? (
+          <DemoSchedulerSkeleton appearance="garden" frame="flat-on-phone" />
+        ) : availabilityError ? (
+          <div className="flex items-center justify-center px-6 py-24 text-center text-sm font-bold text-[var(--sf-clay-deep)]">
+            {availabilityError}
+          </div>
+        ) : Object.keys(availabilitySlots).length === 0 ? (
+          <div className="flex items-center justify-center px-6 py-24 text-center text-sm text-[var(--sf-soft)]">
+            No demo times are available right now. Please reach out by email
+            or phone below.
+          </div>
+        ) : (
+          <DemoScheduler
+            availabilitySlots={availabilitySlots}
+            onConfirm={handleScheduled}
+            isSubmitting={isSubmitting}
+            confirmDisabled={!canBook}
+            appearance="garden"
+            frame="flat-on-phone"
+            titleAs="h3"
+            displayTimezone={displayTimezone}
+            onDisplayTimezoneChange={setDisplayTimezone}
+          />
+        )}
+      </div>
+
+      {submitError ? (
+        <p className="mt-3 text-sm font-bold text-[var(--sf-clay-deep)]" role="alert">
+          {submitError}
+        </p>
+      ) : null}
+    </NotebookCard>
+  );
+}
+
+function DemoContactSchedulePanel({
+  schoolSlug,
+  schoolName,
+  logo,
+  letter,
+}: {
+  schoolSlug: string;
+  schoolName: string;
+  logo: SchoolDemoLogo;
+  letter: DemoWalkthroughLetter | null;
+}) {
+  const { subheading } = mudkitchenDemoContact;
+  const [booked, setBooked] = useState(false);
 
   return (
     <ContactPanelPage
@@ -438,101 +558,21 @@ function DemoContactSchedulePanel({
       accent="next steps?"
       subtitle={subheading}
     >
-      {letter && !booking ? <JuliusNote letter={letter} /> : null}
-      {booking ? (
-        <SuccessCard title={form.successTitle} message={successMessage} />
-      ) : (
-        <NotebookCard>
-          <PublicFormHoneypotField
-            value={companyWebsite}
-            onChange={setCompanyWebsite}
-          />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <GetStartedStoryTextField
-              theme={theme}
-              appearance="garden"
-              variant="intro"
-              id="concept-demo-name"
-              label={form.nameLabel}
-              value={name}
-              onChange={setName}
-              placeholder={form.namePlaceholder}
-              autoComplete="name"
-            />
-            <GetStartedStoryTextField
-              theme={theme}
-              appearance="garden"
-              variant="intro"
-              id="concept-demo-email"
-              label={form.emailLabel}
-              type="email"
-              value={email}
-              onChange={setEmail}
-              placeholder={form.emailPlaceholder}
-              autoComplete="email"
-            />
-            <div className="sm:col-span-2">
-              <GetStartedStoryTextField
-                theme={theme}
-                appearance="garden"
-                variant="intro"
-                id="concept-demo-school"
-                label={form.schoolLabel}
-                value={school}
-                onChange={setSchool}
-                placeholder={form.schoolPlaceholder}
-                autoComplete="organization"
-              />
-            </div>
-          </div>
-          {!canBook ? (
-            <p className="mt-3 text-[13px] font-semibold text-[var(--sf-soft)]">
-              {form.contactHint}
-            </p>
-          ) : null}
-
-          <div className="mb-4 mt-8 border-t-2 border-dashed border-[var(--sf-ink)]/15 pt-7">
-            <h3 className="sf-display text-[1.75rem] leading-[1.05] text-[var(--sf-ink)]">
-              {scheduler.heading}
-            </h3>
-            <p className="mt-1.5 text-sm font-semibold text-[var(--sf-soft)]">
-              {scheduler.subheading}
-            </p>
-          </div>
-
-          <div>
-            {availabilityLoading ? (
-              <DemoSchedulerSkeleton appearance="garden" />
-            ) : availabilityError ? (
-              <div className="flex items-center justify-center px-6 py-24 text-center text-sm font-bold text-[var(--sf-clay-deep)]">
-                {availabilityError}
-              </div>
-            ) : Object.keys(availabilitySlots).length === 0 ? (
-              <div className="flex items-center justify-center px-6 py-24 text-center text-sm text-[var(--sf-soft)]">
-                No demo times are available right now. Please reach out by email
-                or phone below.
-              </div>
-            ) : (
-              <DemoScheduler
-                availabilitySlots={availabilitySlots}
-                onConfirm={handleScheduled}
-                isSubmitting={isSubmitting}
-                confirmDisabled={!canBook}
-                appearance="garden"
-                titleAs="h3"
-                displayTimezone={displayTimezone}
-                onDisplayTimezoneChange={setDisplayTimezone}
-              />
-            )}
-          </div>
-
-          {submitError ? (
-            <p className="mt-3 text-sm font-bold text-[var(--sf-clay-deep)]" role="alert">
-              {submitError}
-            </p>
-          ) : null}
-        </NotebookCard>
-      )}
+      {letter && !booked ? <JuliusNote letter={letter} /> : null}
+      <WalkthroughBookingForm
+        schoolSlug={schoolSlug}
+        schoolName={schoolName}
+        letter={letter}
+        prepNote={
+          letter
+            ? `Booked from school concept demo walkthrough (${schoolSlug}), opened from the handwritten letter.`
+            : `Booked from school concept demo walkthrough (${schoolSlug}).`
+        }
+        onBooked={() => {
+          setBooked(true);
+          sendOutreachEvent({ slug: schoolSlug, kind: "booked", via: "demo" });
+        }}
+      />
     </ContactPanelPage>
   );
 }

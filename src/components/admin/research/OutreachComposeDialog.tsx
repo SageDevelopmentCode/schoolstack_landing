@@ -242,7 +242,7 @@ export function OutreachComposeDialog({
               data-garden-skip
             />
             <p className="m-0 mt-1 text-[12px] font-semibold text-[var(--sf-soft)]">
-              The footer (your name, MudKitchen, postal address and opt-out line) and an unsubscribe link are added automatically.
+              Your &ldquo;Book a time with me&rdquo; link, the footer (your name, MudKitchen, postal address and opt-out line) and an unsubscribe link are added automatically.
               {usesSnapshot && snapshotHref ? (
                 <>
                   {" "}

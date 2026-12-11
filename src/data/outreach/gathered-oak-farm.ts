@@ -290,7 +290,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about charter funds alongside class-by-class electives, then who's asking and one proof number",
-      subject: "charter funds at Gathered Oak",
+      subject: "My letter to Gathered Oak",
       body: `Hi Mindy,
 
 I mailed you a handwritten note last week with a card for Gathered Oak.
@@ -307,10 +307,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so she can see it without clicking around",
+      purpose: "Make the charter-funds question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Mindy,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Gathered Oak and recorded a 60-second walkthrough: a family's registration landing in your admin inbox, the enrollment checklist after placement, and the billing page families would pay from.
+Picking up my question about charter funds. A one-word answer is plenty: a spreadsheet, the charters' own portals, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Gathered Oak version, with a family's registration landing in your admin inbox, the enrollment checklist after placement, and the billing page families would pay from.
 
 {loom link}
 
@@ -328,14 +330,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (programs from Junior Farm School to 6th–8th), no reply needed, plus Rooted Meadows",
       body: `Hi Mindy,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a program to registering and paying. No reply needed:
+I also made a one-page snapshot of Gathered Oak from a parent's side, from finding a program to registering and paying. It starts with what you already do well, like programs that run from Junior Farm School all the way to 6th–8th grade. No reply needed.
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -343,12 +345,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the spring semester on the farm, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Mindy,
 
-I'll leave it here so I'm not cluttering your inbox. The Gathered Oak version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the spring semester on the farm is a good one, for the kids and for you and Nick.
 
-Enjoy the rest of the semester on the farm.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Gathered Oak demo and snapshot stay up either way.
 
 Julius`,
     },

@@ -57,7 +57,15 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         schoolName={found.plan.schoolName}
         demoHref={schoolDemoHref(found.plan.slug)}
         snapshot={found.snapshot}
-        letterFirstName={found.plan.letter?.founder.firstName}
+        letter={
+          found.plan.letter?.founder
+            ? {
+                founderName: found.plan.letter.founder.fullName,
+                founderFirstName: found.plan.letter.founder.firstName,
+                shortSchoolName: found.plan.letter.shortSchoolName,
+              }
+            : null
+        }
         demoPreview={demoPreviewData(getSchoolDemoConfig(found.plan.slug))}
         platform={currentPlatform(found.snapshot)}
       />

@@ -244,7 +244,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Their own options and tuition, the gap after the contact form, then the Sage Field proof and a permission ask",
-      subject: "after the FOCUS contact form",
+      subject: "My handwritten note to FOCUS",
       body: `Hi Karolyn,
 
 I mailed you a handwritten note last week with a card for FOCUS.
@@ -261,10 +261,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the link offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
       body: `Hi Karolyn,
 
-I recorded a 60-second walkthrough of the FOCUS version: a family starting a conversation from your homepage, the enrollment checklist they get after your yes, and the page where they pay for the 4-Day or 2-Day option.
+If you'd like the link to the FOCUS version by email too, a yes is plenty.
+
+If it's easier to see than read about, here's a 60-second video of it, from a family starting a conversation on your homepage to the checklist after your yes and paying for the 4-Day or 2-Day option. I built MudKitchen myself and set this one up around your two options.
 
 {loom link}
 
@@ -282,14 +284,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Sage Field and Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (an individualized learning plan for each student), no reply needed, plus Rooted Meadows",
       body: `Hi Karolyn,
 
-I also put together a one-page snapshot of what a family sees on the FOCUS site today, from the contact form to tuition and home days. No reply needed:
+I also made a one-page snapshot of FOCUS from a parent's side, from the contact form to tuition and home days. It starts with what you already do well, like the individualized learning plan each boy gets. No reply needed:
 
 {snapshot link}
 
-For context, Sage Field went from 0 to 35 students in under 3 months on MudKitchen, and Rooted Meadows, a K–8 school in Idaho, opened on it this August.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -297,12 +299,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes that FOCUS fills with the boys it was built for, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Karolyn,
 
-I'll leave it here so I'm not cluttering your inbox. The FOCUS version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope FOCUS fills with the twice-exceptional boys it was built for.
 
-Good luck with enrollment for next fall.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The FOCUS demo and snapshot stay up either way.
 
 Julius`,
     },
