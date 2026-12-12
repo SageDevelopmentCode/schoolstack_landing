@@ -29,7 +29,7 @@ import { PORTAL_HOME_CONTAINER_CLASS } from "@/lib/portal-home/layout";
  * Parent portal "My children" — Garden dashboard (parent-portal-garden-design).
  *
  * Header → child switcher → [Next steps | rail: at a glance, guides at school]
- *        → School record (Application · Checklist · Teachers · Health · Pickup).
+ *        → School record (Application · Checklist · Teachers · Health · Pickup · Documents).
  *
  * Rendered by the live portal, the admin family preview (read-only),
  * program portal previews and the marketing demo, so props stay stable.
@@ -211,6 +211,9 @@ export default function ParentChildrenPage(props: ParentChildrenPageProps) {
                       studentName={selectedChild?.studentName}
                       checklistLeft={model.attentionItems.length}
                       healthNeedsAttention={model.showHealthAttention}
+                      documents={model.documents}
+                      linkedDocumentId={model.linkedDocumentId}
+                      onLinkedDocumentOpened={model.clearLinkedDocument}
                     />
                   ) : null}
                 </div>

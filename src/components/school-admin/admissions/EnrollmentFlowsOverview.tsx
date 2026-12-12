@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarDays,
+  CheckCircle2,
   ChevronDown,
   ClipboardList,
   FileText,
@@ -26,7 +27,6 @@ import {
   ADMIN_GARDEN_CONTAINER_CLASS,
   AdminGardenPageHeader,
   GardenEmptyState,
-  GardenNotice,
   ROW_INTERACTIVE,
 } from "@/components/school-admin/garden/kit";
 import type { ApplicationFormVersion } from "@/lib/admissions/application-form-schema";
@@ -37,6 +37,7 @@ import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme
 import type { EnrollmentFlowProgramSummary } from "@/lib/school-admin/load-enrollment-flows-list-data";
 import {
   firstAttentionProgramId,
+  programFlowProblems,
   programsNeedingAttention,
 } from "./enrollment-flow-attention";
 import { buildProgramFlowBindings } from "./enrollment-flow-program-bindings";
@@ -65,6 +66,9 @@ type EnrollmentFlowsOverviewProps = {
   onDuplicateForm: (formId: string) => void;
   onOpenPostSubmit: (applyFormId: string) => void;
   onReviewAttentionProgram?: (programId: string) => void;
+  /** School-wide bookable observation openings; null when unknown. */
+  upcomingObservationOpenings?: number | null;
+  onTogglePin?: (programId: string, pinned: boolean) => void;
 };
 
 export default function EnrollmentFlowsOverview({
@@ -84,6 +88,8 @@ export default function EnrollmentFlowsOverview({
   onCreateChecklistForProgram,
   onDuplicateForm,
   onOpenPostSubmit,
+  upcomingObservationOpenings = null,
+  onTogglePin,
   onReviewAttentionProgram,
 }: EnrollmentFlowsOverviewProps) {
   const reduce = useReducedMotion() === true;
@@ -93,8 +99,11 @@ export default function EnrollmentFlowsOverview({
   const menuRef = useRef<HTMLDivElement>(null);
 
   const bindings = useMemo(
-    () => buildProgramFlowBindings(programs, forms, checklists),
-    [programs, forms, checklists],
+    () =>
+      buildProgramFlowBindings(programs, forms, checklists, {
+        upcomingObservationOpenings,
+      }),
+    [programs, forms, checklists, upcomingObservationOpenings],
   );
 
   const attentionBindings = useMemo(
@@ -137,10 +146,26 @@ export default function EnrollmentFlowsOverview({
       return;
     }
     const binding = bindings.find((row) => row.program.id === programId);
-    if (binding) {
-      handleEditFlow(programId, binding);
+    if (!binding) return;
+    // Only problem is missing observation days: go straight to the After submit stage.
+    const problems = programFlowProblems(binding);
+    if (
+      binding.applyForm &&
+      binding.observationUnavailable &&
+      problems.length === 1
+    ) {
+      onOpenPostSubmit(binding.applyForm.id);
+      return;
     }
+    handleEditFlow(programId, binding);
   };
+
+  const onlyObservationProblems =
+    attentionBindings.length > 0 &&
+    attentionBindings.every(
+      (binding) =>
+        binding.observationUnavailable && programFlowProblems(binding).length === 1,
+    );
 
   const readyCount = bindings.length - attentionBindings.length;
 
@@ -227,44 +252,69 @@ export default function EnrollmentFlowsOverview({
           }
         />
 
-        {programs.length > 0 ? (
-          <div className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-[var(--sf-ink)]/10 bg-white px-4 py-3">
-            <GProgress
-              value={readyCount}
-              total={programs.length}
-              label="Programs with a complete, published flow"
-              done={readyCount === programs.length}
-            />
-            <span className="shrink-0 text-[13px] font-extrabold tabular-nums text-[var(--sf-ink)]/70">
-              {readyCount}/{programs.length} ready
-            </span>
-          </div>
-        ) : null}
-
         {attentionBindings.length > 0 ? (
-          <button
-            type="button"
-            onClick={handleReviewAttention}
-            className="group flex w-full flex-col items-start gap-3 rounded-[22px] border-2 border-[var(--sf-ink)] bg-[var(--sf-clay)] px-5 py-4 text-left text-white shadow-[0_4px_0_0_var(--sf-ink)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/35 focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:justify-between"
+          // One card: readiness bar + what needs attention. The Review button's
+          // ::after stretches over the card so the whole card stays clickable.
+          <div
+            className="group relative flex w-full flex-col items-start gap-4 rounded-[22px] border-2 border-[var(--sf-ink)] bg-[var(--sf-clay)] px-5 py-4 text-white shadow-[0_4px_0_0_var(--sf-ink)] transition-transform hover:-translate-y-0.5 has-[button:focus-visible]:ring-4 has-[button:focus-visible]:ring-[var(--sf-clay)]/35 has-[button:focus-visible]:ring-offset-2 sm:flex-row sm:items-center sm:justify-between"
             data-testid="flows-needs-attention"
           >
-            <span className="min-w-0">
-              <span className="block text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/75">
+            <div className="w-full min-w-0 flex-1">
+              <p className="m-0 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/75">
                 Needs attention
-              </span>
-              <span className="mt-0.5 block text-[16px] font-extrabold leading-snug">
-                {attentionBindings.length === 1
+              </p>
+              <p className="m-0 mt-0.5 text-[16px] font-extrabold leading-snug">
+                {onlyObservationProblems
+                  ? "No observation days are open, so families can't book one."
+                  : attentionBindings.length === 1
                   ? "1 program has an incomplete or unpublished flow."
                   : `${attentionBindings.length} programs have an incomplete or unpublished flow.`}
-              </span>
-            </span>
-            <span className={gBtnOnAccent}>
+              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <GProgress
+                  value={readyCount}
+                  total={programs.length}
+                  label="Programs with a complete, published flow"
+                  onAccent
+                />
+                <span className="shrink-0 text-[13px] font-extrabold tabular-nums text-white/85">
+                  {readyCount}/{programs.length} ready
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleReviewAttention}
+              className={`${gBtnOnAccent} focus-visible:outline-none after:absolute after:inset-0 after:rounded-[20px] after:content-['']`}
+            >
               Review
               <ArrowRight className="h-4 w-4" aria-hidden />
-            </span>
-          </button>
+            </button>
+          </div>
         ) : programs.length > 0 ? (
-          <GardenNotice tone="success" title="Every program's flow is complete and published." />
+          <div
+            className="rounded-[22px] border-[1.5px] border-[var(--sf-forest)]/25 bg-[var(--sf-mint)]/45 px-5 py-4"
+            data-testid="flows-all-ready"
+          >
+            <p className="m-0 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--sf-forest)]">
+              <CheckCircle2 className="h-4 w-4" aria-hidden />
+              All set
+            </p>
+            <p className="m-0 mt-0.5 text-[16px] font-extrabold leading-snug text-[var(--sf-ink)]">
+              Every program&apos;s flow is complete and published.
+            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <GProgress
+                value={readyCount}
+                total={programs.length}
+                label="Programs with a complete, published flow"
+                done
+              />
+              <span className="shrink-0 text-[13px] font-extrabold tabular-nums text-[var(--sf-ink)]/70">
+                {readyCount}/{programs.length} ready
+              </span>
+            </div>
+          </div>
         ) : null}
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -334,6 +384,7 @@ export default function EnrollmentFlowsOverview({
                 onSetupApplication={onCreateApplyForProgram}
                 onSetupChecklist={onCreateChecklistForProgram}
                 onOpenPostSubmit={onOpenPostSubmit}
+                onTogglePin={onTogglePin}
               />
             </motion.section>
           ) : null}

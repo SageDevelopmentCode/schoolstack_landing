@@ -53,6 +53,7 @@ import { mapOrganizationEventRow, type OrganizationEventRow } from "@/lib/school
 import type { OrganizationEvent } from "@/lib/school-events/types";
 import { schoolParentRootPath } from "@/lib/organization-settings/parent-routes";
 import { formatCents } from "@/lib/tuition/pricing";
+import { parentStudentDocumentsHref } from "@/lib/student-documents/links";
 
 export { formatRelativeTime };
 export type { ParentNotificationContext };
@@ -92,6 +93,7 @@ export const PARENT_NOTIFICATION_ACTIONS = [
   ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_PUBLISHED,
   ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_CLOSED,
   ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_PUBLISHED,
+  ACTIVITY_ACTIONS.STUDENT_DOCUMENT_SHARED,
   ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED,
   ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED,
   ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED,
@@ -330,6 +332,7 @@ const NOTIFICATION_TITLE_BY_ACTION: Partial<Record<string, string>> = {
   [ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_PUBLISHED]: "Classroom signup open",
   [ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_CLOSED]: "Classroom signup closed",
   [ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_PUBLISHED]: "Form to sign",
+  [ACTIVITY_ACTIONS.STUDENT_DOCUMENT_SHARED]: "New document from school",
   [ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED]: "New school photos",
   [ACTIVITY_ACTIONS.BULLETIN_POST_APPROVED]: "Your bulletin post was approved",
   [ACTIVITY_ACTIONS.BULLETIN_POST_DECLINED]: "Your bulletin post wasn't approved",
@@ -494,6 +497,8 @@ function formatParentNotificationDetail(
     amountLabel?: string | null;
     uploaderName?: string | null;
     photoCount?: number | null;
+    documentTitle?: string | null;
+    studentFirstName?: string | null;
   },
 ): string {
   const student = context?.studentLabel;
@@ -597,6 +602,12 @@ function formatParentNotificationDetail(
       return formTitle
         ? `"${formTitle}" needs your signature`
         : "A form needs your signature";
+    }
+    case ACTIVITY_ACTIONS.STUDENT_DOCUMENT_SHARED: {
+      const documentTitle = context?.documentTitle;
+      const childName = context?.studentFirstName;
+      if (documentTitle && childName) return `"${documentTitle}" for ${childName}`;
+      return documentTitle ? `"${documentTitle}" was shared with you` : "The school shared a document with you";
     }
     case ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED: {
       const uploaderName = context?.uploaderName;
@@ -1270,6 +1281,17 @@ function resolveParentNotificationLink(
     return resolveTeacherParentFormPublishedLink(parentBase, formId, formCategory);
   }
 
+  if (action === ACTIVITY_ACTIONS.STUDENT_DOCUMENT_SHARED) {
+    const studentId = metadataString(event.metadata, "studentId");
+    const documentId = metadataString(event.metadata, "documentId") ?? event.entity_id;
+    return {
+      href: studentId
+        ? parentStudentDocumentsHref(parentBase, studentId, documentId)
+        : `${parentBase}/children`,
+      ctaLabel: "Open document",
+    };
+  }
+
   if (action === ACTIVITY_ACTIONS.SCHOOL_GALLERY_PHOTOS_UPLOADED) {
     return {
       href: `${parentBase}/photos`,
@@ -1511,6 +1533,8 @@ function mapActivityEventToParentNotification(
       amountLabel,
       uploaderName,
       photoCount,
+      documentTitle: metadataString(event.metadata, "documentTitle"),
+      studentFirstName: metadataString(event.metadata, "studentFirstName"),
       bulletinTitle: metadataString(event.metadata, "title"),
     }),
     createdAt: event.created_at,

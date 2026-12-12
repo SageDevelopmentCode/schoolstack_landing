@@ -72,6 +72,7 @@ const DEFAULT_FEATURE_CHILDREN: Record<string, FeatureNavChildConfig[]> = {
   my_school: [
     { key: "school_profile", label: "School profile", icon: "map-pin" },
     { key: "students", label: "My Students", icon: "users" },
+    { key: "student_documents", label: "Student documents", icon: "folder" },
     { key: "attendance", label: "Attendance", icon: "clipboard-list" },
     { key: "programs", label: "Programs", icon: "book-open" },
     { key: "staff", label: "Staff", icon: "user-check" },

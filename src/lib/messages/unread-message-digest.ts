@@ -23,6 +23,7 @@ import {
   fetchAllPostgrestRows,
 } from "@/lib/supabase/fetch-all-rows";
 import { getRuntimeSiteUrl } from "@/lib/site";
+import { groupSenderLabel, loadGroupThreadLabel } from "@/lib/messages/group-thread-label";
 
 /** Keeps `thread_id` IN lists under PostgREST URL and row limits. */
 const MESSAGE_THREAD_READS_THREAD_ID_CHUNK_SIZE = 300;
@@ -425,6 +426,8 @@ export async function sendUnreadMessageDigestsForOrganization(
     loadStaffDisplayNames(admin, organizationId, [...teacherBuckets.keys()]),
   ]);
 
+  const groupLabels = new Map<string, string | null>();
+
   async function buildThreadItems(
     threads: Map<string, DigestThreadAccumulator>,
     portal: "parent" | "teacher",
@@ -432,12 +435,22 @@ export async function sendUnreadMessageDigestsForOrganization(
     const items: UnreadDigestThreadItem[] = [];
 
     for (const entry of threads.values()) {
-      const senderName = await resolveLatestSenderName(
+      if (!groupLabels.has(entry.threadId)) {
+        groupLabels.set(
+          entry.threadId,
+          await loadGroupThreadLabel(admin, organizationId, entry.threadId),
+        );
+      }
+      const latestSenderName = await resolveLatestSenderName(
         admin,
         organizationId,
         entry.latestMessage,
         schoolOfficeLabel,
         portal,
+      );
+      const senderName = groupSenderLabel(
+        latestSenderName,
+        groupLabels.get(entry.threadId) ?? null,
       );
       items.push({
         threadId: entry.threadId,

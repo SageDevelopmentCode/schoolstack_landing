@@ -713,6 +713,8 @@ export function buildDemoEnrollmentFlowsListData(): EnrollmentFlowsListData {
     checklists: [buildDemoChecklistTemplate()],
     programs,
     stripePaymentsReady: true,
+    // Demo never shows the "No open days" warning.
+    upcomingObservationOpenings: null,
   };
 }
 

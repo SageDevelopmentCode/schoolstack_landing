@@ -11,7 +11,8 @@ export type ParentChildRecordSection =
   | "checklist"
   | "teachers"
   | "health"
-  | "pickup";
+  | "pickup"
+  | "documents";
 
 export function isParentChildRecordSection(value: string | null): value is ParentChildRecordSection {
   return (
@@ -19,7 +20,8 @@ export function isParentChildRecordSection(value: string | null): value is Paren
     value === "checklist" ||
     value === "teachers" ||
     value === "health" ||
-    value === "pickup"
+    value === "pickup" ||
+    value === "documents"
   );
 }
 

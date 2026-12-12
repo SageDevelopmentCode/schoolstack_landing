@@ -31,6 +31,7 @@ import {
   uploadStudentProfilePhotoFromParent,
 } from "@/lib/students/upload-student-profile-photo-client";
 import { emptyStudentHealthProfile } from "@/lib/student-health/types";
+import { useParentChildDocuments } from "@/components/school-parent/children/useParentChildDocuments";
 
 export type ParentChildrenPageProps = {
   branding: OrganizationBranding;
@@ -112,6 +113,8 @@ export function useParentChildrenModel({
   const [profileError, setProfileError] = useState<string | null>(null);
   const [recordSection, setRecordSection] = useState<ParentChildRecordSection>("application");
   const [photoUploading, setPhotoUploading] = useState(false);
+  /** A document id from a notification link, opened once its list loads. */
+  const [linkedDocumentId, setLinkedDocumentId] = useState<string | null>(null);
   const recordWorkspaceRef = useRef<HTMLElement>(null);
   const applyDashboardHref = previewBasePath ?? `/school/${schoolSlug}/apply`;
   const readOnly = Boolean(previewBasePath || previewMode);
@@ -287,7 +290,12 @@ export function useParentChildrenModel({
   const deepLinkHandled = useRef(false);
   useEffect(() => {
     if (deepLinkHandled.current) return;
-    const applicationId = searchParams.get("applicationId");
+    // Notification links name the student (`?student=`); older links the application.
+    const studentParam = searchParams.get("student");
+    const applicationId =
+      searchParams.get("applicationId") ??
+      (studentParam ? children.find((child) => child.studentId === studentParam)?.applicationId ?? null : null);
+    const documentParam = searchParams.get("document");
     const sectionParam = searchParams.get("section");
     const section = isParentChildRecordSection(sectionParam) ? sectionParam : null;
 
@@ -307,6 +315,9 @@ export function useParentChildrenModel({
       setSelectedApplicationId(applicationId);
       if (section) {
         setRecordSection(section);
+      }
+      if (section === "documents" && documentParam) {
+        setLinkedDocumentId(documentParam);
       }
       void loadProfile(applicationId);
       scrollToRecord();
@@ -379,6 +390,13 @@ export function useParentChildrenModel({
   /* ---------------- Derived view state ---------------- */
 
   const firstName = selectedChild ? childFirstName(selectedChild.studentName) : "";
+  const documents = useParentChildDocuments({
+    organizationId,
+    studentId: selectedChild?.studentId ?? selectedProfile?.application.studentId ?? null,
+    studentFirstName: firstName,
+    enabled: !readOnly,
+  });
+  const clearLinkedDocument = useCallback(() => setLinkedDocumentId(null), []);
   const attentionItems = useMemo(() => incompleteChecklistItems(selectedProfile), [selectedProfile]);
   const checklistProgress = selectedProfile?.checklist
     ? computeChecklistProgress(selectedProfile.checklist.items, selectedProfile.checklist.instances)
@@ -422,6 +440,9 @@ export function useParentChildrenModel({
     teachers,
     healthAttention,
     showHealthAttention,
+    documents,
+    linkedDocumentId,
+    clearLinkedDocument,
   };
 }
 

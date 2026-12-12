@@ -41,7 +41,7 @@ import {
   getOrganizationTimezone,
   todayMonthYearInTimezone,
 } from "@/lib/admissions/admissions-availability";
-import { countObservationDaysInMonth } from "@/lib/admissions/admissions-observation-availability";
+import { countUpcomingOpenObservationSlots } from "@/lib/admissions/admissions-observation-availability";
 import type { AdminThemeTokens } from "@/lib/organization-settings/theme";
 import { createClient } from "@/utils/supabase/client";
 import { BuilderQuestionCard } from "./builder-question-card";
@@ -305,9 +305,11 @@ export default function ApplicationFormPostSubmitEditor({
     try {
       const timezone = await getOrganizationTimezone(supabase, organizationId);
       const { year, month } = todayMonthYearInTimezone(timezone);
+      // Shadow days: count every opening families can still book from today on
+      // (any month, any slot type), not just whole days in the current month.
       const [slotCount, observationCount] = await Promise.all([
         countAdmissionsAvailabilitySlotsInMonth(supabase, organizationId, year, month),
-        countObservationDaysInMonth(supabase, organizationId, year, month),
+        countUpcomingOpenObservationSlots(supabase, organizationId),
       ]);
       setMonthSlotCount(slotCount);
       setMonthObservationDayCount(observationCount);
@@ -328,9 +330,10 @@ export default function ApplicationFormPostSubmitEditor({
     setMonthSlotCount(count);
   }, []);
 
-  const handleMonthObservationDayCountChange = useCallback((count: number) => {
-    setMonthObservationDayCount(count);
-  }, []);
+  // The editor reports the month it is showing; recount upcoming openings instead.
+  const handleMonthObservationDayCountChange = useCallback(() => {
+    void refreshCurrentMonthCounts();
+  }, [refreshCurrentMonthCounts]);
 
   const hasTimeSlotAvailability =
     monthSlotCount !== null && monthSlotCount > 0;
@@ -484,8 +487,8 @@ export default function ApplicationFormPostSubmitEditor({
                 className="rounded-full px-2.5 py-0.5 text-[11px] font-medium"
                 style={{ backgroundColor: C.accentLight, color: C.accent }}
               >
-                {monthObservationDayCount} open day
-                {monthObservationDayCount === 1 ? "" : "s"} this month
+                {monthObservationDayCount} open shadow day
+                {monthObservationDayCount === 1 ? "" : "s"} ahead
               </span>
             ) : null}
             {monthObservationDayCount === 0 ? (
@@ -493,14 +496,14 @@ export default function ApplicationFormPostSubmitEditor({
                 className="rounded-full px-2.5 py-0.5 text-[11px] font-medium"
                 style={{ backgroundColor: C.warningBg, color: C.warning }}
               >
-                No shadow days open this month
+                No shadow days open ahead
               </span>
             ) : null}
           </div>
 
           {monthObservationDayCount === 0 ? (
             <p className="text-[11px] leading-relaxed" style={{ color: C.textTertiary }}>
-              Open at least one shadow day this month before adding an observation step.
+              Families can&apos;t book an observation day until you open at least one upcoming shadow day.
             </p>
           ) : null}
         </div>

@@ -156,6 +156,8 @@ const ACTION_PHRASES: Record<string, string> = {
   [ACTIVITY_ACTIONS.COOP_CURRICULUM_UPDATED]: "updated co-op curriculum",
   [ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_PUBLISHED]: "published a form for families to sign",
   [ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_RESPONSE_SIGNED]: "signed a teacher form",
+  [ACTIVITY_ACTIONS.STUDENT_DOCUMENT_SHARED]: "shared a student document with a family",
+  [ACTIVITY_ACTIONS.STUDENT_DOCUMENT_ACKNOWLEDGED]: "read a student document",
 };
 
 const ACTOR_TYPE_LABELS: Record<ActorType, string> = {

@@ -1,3 +1,4 @@
+import { GROUP_MAX_MEMBERS, GROUP_MIN_MEMBERS } from "./constants";
 import type { MessageParticipantInput } from "./types";
 
 function participantToken(participant: MessageParticipantInput): string {
@@ -17,14 +18,47 @@ function participantToken(participant: MessageParticipantInput): string {
 
 export function buildParticipantSignature(
   participants: MessageParticipantInput[],
+  options?: { groupId?: string | null },
 ): string {
-  return [...participants]
-    .map(participantToken)
-    .sort()
-    .join("|");
+  const tokens = [...participants].map(participantToken).sort();
+  // Each group is its own thread, even with the same members: the group token keeps
+  // the (organization_id, participant_signature) unique index from merging them.
+  if (options?.groupId) tokens.push(`group:${options.groupId}`);
+  return tokens.join("|");
 }
 
-export function validateParticipantSet(participants: MessageParticipantInput[]): void {
+/** School office + 2..GROUP_MAX_MEMBERS parents and/or staff, nothing else. */
+function validateGroupParticipantSet(participants: MessageParticipantInput[]): void {
+  const officeCount = participants.filter((p) => p.kind === "school_office").length;
+  const people = participants.filter(
+    (p) => p.kind === "guardian" || p.kind === "staff_member",
+  );
+  const otherCount = participants.length - officeCount - people.length;
+
+  if (officeCount !== 1 || otherCount > 0) {
+    throw new Error("Invalid participant combination.");
+  }
+  if (people.length < GROUP_MIN_MEMBERS) {
+    throw new Error(`A group needs at least ${GROUP_MIN_MEMBERS} people.`);
+  }
+  if (people.length > GROUP_MAX_MEMBERS) {
+    throw new Error(`A group can have at most ${GROUP_MAX_MEMBERS} people.`);
+  }
+  const tokens = new Set(people.map(participantToken));
+  if (tokens.size !== people.length) {
+    throw new Error("A group can't include the same person twice.");
+  }
+}
+
+export function validateParticipantSet(
+  participants: MessageParticipantInput[],
+  options?: { group?: boolean },
+): void {
+  if (options?.group) {
+    validateGroupParticipantSet(participants);
+    return;
+  }
+
   if (participants.length < 2) {
     throw new Error("A thread requires at least two participants.");
   }

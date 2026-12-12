@@ -4,7 +4,9 @@ import { apiError } from "@/lib/api/route-errors";
 import {
   findOrCreateThread,
   getStaffMemberIdForUser,
+  normalizeGroupName,
   requireSchoolAdminUser,
+  resolveGroupParticipants,
   resolveParticipantsForContact,
 } from "@/lib/messages/api-helpers";
 import { loadAdminMessagesInbox } from "@/lib/messages/admin-messages";
@@ -78,19 +80,48 @@ export async function POST(request: Request) {
         staffMemberId?: string;
         name: string;
       };
+      /** Admin-created group: the office plus these parents and staff, everyone sees every reply. */
+      group?: {
+        name?: string;
+        members?: unknown;
+      };
     };
 
     const organizationId = body.organizationId?.trim() ?? "";
-    if (!organizationId || !body.contact) {
+    if (!organizationId || (!body.contact && !body.group)) {
       return apiError(ROUTE, {
         request,
         status: 400,
-        error: "organizationId and contact are required.",
+        error: "organizationId and contact (or group) are required.",
         code: "missing_fields",
       });
     }
 
     const user = await requireSchoolAdminUser(supabase, organizationId, request);
+
+    if (body.group) {
+      const admin = createAdminClient();
+      const participants = await resolveGroupParticipants(
+        admin,
+        organizationId,
+        body.group.members,
+      );
+      const threadId = await findOrCreateThread(admin, organizationId, participants, {
+        group: true,
+        subject: normalizeGroupName(body.group.name),
+      });
+      return NextResponse.json({ threadId });
+    }
+
+    if (!body.contact) {
+      return apiError(ROUTE, {
+        request,
+        status: 400,
+        error: "contact is required.",
+        code: "missing_fields",
+      });
+    }
+
     const staffMemberId = await getStaffMemberIdForUser(
       supabase,
       user.id,

@@ -50,10 +50,17 @@ function DetailsSheet({
   onClose: () => void;
   onStudentPress?: (studentId: string) => void;
 }) {
-  const kinds = Array.from(
-    new Set(thread.participants.map((participant) => KIND_LABEL[participant.kind])),
-  );
-  const people = thread.listAvatars?.map((avatar) => avatar.name) ?? [];
+  const groupMembers = thread.groupMembers ?? [];
+  const isGroup = groupMembers.length > 0;
+  // Groups name everyone in them; other threads name the pair and the kinds of people.
+  const kinds = isGroup
+    ? [KIND_LABEL.school_office]
+    : Array.from(
+        new Set(thread.participants.map((participant) => KIND_LABEL[participant.kind])),
+      );
+  const people = isGroup
+    ? groupMembers.map((member) => member.name)
+    : (thread.listAvatars?.map((avatar) => avatar.name) ?? []);
   const students = thread.subtitleStudents ?? [];
 
   return (
@@ -66,7 +73,11 @@ function DetailsSheet({
         <ThreadAvatar thread={thread} size="lg" />
         <View style={styles.detailCopy}>
           <Text style={styles.detailTitle}>{thread.title}</Text>
-          {thread.subject ? <Text style={styles.detailMeta}>{thread.subject}</Text> : null}
+          {isGroup ? (
+            <Text style={styles.detailMeta}>Everyone here sees every message and can reply.</Text>
+          ) : thread.subject ? (
+            <Text style={styles.detailMeta}>{thread.subject}</Text>
+          ) : null}
         </View>
       </View>
 
@@ -74,8 +85,8 @@ function DetailsSheet({
         <View style={styles.section}>
           <GKicker>Who’s here</GKicker>
           <View style={styles.chips}>
-            {people.map((name) => (
-              <GChip key={`p-${name}`} label={name} icon="person" tone="info" />
+            {people.map((name, index) => (
+              <GChip key={`p-${index}-${name}`} label={name} icon="person" tone="info" />
             ))}
             {kinds.map((kind) => (
               <GChip key={`k-${kind}`} label={kind} tone="neutral" />

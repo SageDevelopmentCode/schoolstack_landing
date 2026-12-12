@@ -12,6 +12,7 @@ import {
   CreditCard,
   Eye,
   FileSignature,
+  FileText,
   Filter,
   GraduationCap,
   HandHeart,
@@ -234,6 +235,24 @@ const PITCHES: Record<string, FreePlanPitch> = {
     },
     icon: CalendarCheck,
     tint: "mint",
+  },
+  "my_school:student_documents": {
+    emoji: "📁",
+    headlineLead: "Each student's plans,",
+    headlineAccent: "in one place.",
+    promise: "Attach education plans and reports to a student and choose who sees them.",
+    highlights: [
+      { icon: FileText, text: "Files on each student's record" },
+      { icon: Eye, text: "Families read in their portal" },
+      { icon: ShieldCheck, text: "Only the staff you choose" },
+    ],
+    scenario: {
+      moment: "A new learning plan",
+      before: "You email the PDF around and lose track of who has it.",
+      after: "It sits on the student's record, and you see when the family read it.",
+    },
+    icon: FileText,
+    tint: "sky",
   },
   "my_school:staff": {
     emoji: "🧑‍🏫",

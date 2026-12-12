@@ -65,14 +65,14 @@ export function AdminComposeMenuSheet({
       onDismissed={onDismissed}
       accessibilityLabel="Close compose options"
       title="New message"
-      subtitle="Start a one-to-one thread or message a group of parents.">
+      subtitle="Start a private chat or a group, or send a bulk message to parents.">
       <View style={styles.rows}>
         <OptionRow
           testID="admin-messages-new-conversation"
           icon="chatbubble-ellipses-outline"
           tint={Garden.peach}
           title="New conversation"
-          description="Message one parent or staff member"
+          description="Message one person, or start a group with parents and staff"
           onPress={onNewConversation}
         />
         {onBulkMessage ? (

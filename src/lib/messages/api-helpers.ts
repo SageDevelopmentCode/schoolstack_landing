@@ -10,6 +10,7 @@ import {
   markThreadRead,
 } from "@/lib/messages/threads";
 import { assertSchoolAdminCanAccessThread } from "@/lib/messages/thread-access";
+import { GROUP_MAX_MEMBERS, GROUP_MIN_MEMBERS } from "@/lib/messages/constants";
 import type { ParentPortalAccess } from "@/lib/parent-portal/parent-portal-access-rpc";
 import type { MessageContactInput, MessageParticipantInput } from "@/lib/messages/types";
 import {
@@ -226,6 +227,97 @@ export async function resolveParticipantsForContact(
   }
 
   throw new Error("Invalid contact.");
+}
+
+export type GroupMemberInput = {
+  kind: "guardian" | "staff_member";
+  guardianId?: string;
+  staffMemberId?: string;
+};
+
+async function assertIdsInOrganization(
+  admin: SupabaseClient,
+  table: "guardians" | "staff_members",
+  ids: string[],
+  organizationId: string,
+): Promise<void> {
+  if (ids.length === 0) return;
+  const { data, error } = await admin
+    .from(table)
+    .select("id")
+    .eq("organization_id", organizationId)
+    .in("id", ids);
+  if (error) throw new Error(error.message);
+  if ((data ?? []).length !== ids.length) {
+    throw new PortalRouteError("Someone in this group isn't part of this school.", 404, "not_found");
+  }
+}
+
+/**
+ * Participants for an admin-created group: the school office plus each picked parent and
+ * staff member. Ids come from the request body and are used with the service-role client,
+ * so every id must belong to this school.
+ */
+export async function resolveGroupParticipants(
+  admin: SupabaseClient,
+  organizationId: string,
+  members: unknown,
+): Promise<MessageParticipantInput[]> {
+  if (!Array.isArray(members)) {
+    throw new PortalRouteError("Pick the people for this group.", 400, "invalid_request");
+  }
+
+  const guardianIds = new Set<string>();
+  const staffMemberIds = new Set<string>();
+  for (const raw of members as GroupMemberInput[]) {
+    const guardianId = typeof raw?.guardianId === "string" ? raw.guardianId.trim() : "";
+    const staffMemberId = typeof raw?.staffMemberId === "string" ? raw.staffMemberId.trim() : "";
+    if (raw?.kind === "guardian" && guardianId) {
+      guardianIds.add(guardianId);
+    } else if (raw?.kind === "staff_member" && staffMemberId) {
+      staffMemberIds.add(staffMemberId);
+    } else {
+      throw new PortalRouteError("Groups can only include parents and staff.", 400, "invalid_request");
+    }
+  }
+
+  const count = guardianIds.size + staffMemberIds.size;
+  if (count < GROUP_MIN_MEMBERS) {
+    throw new PortalRouteError(
+      `Pick at least ${GROUP_MIN_MEMBERS} people to start a group.`,
+      400,
+      "invalid_request",
+    );
+  }
+  if (count > GROUP_MAX_MEMBERS) {
+    throw new PortalRouteError(
+      `A group can have at most ${GROUP_MAX_MEMBERS} people.`,
+      400,
+      "invalid_request",
+    );
+  }
+
+  await Promise.all([
+    assertIdsInOrganization(admin, "guardians", [...guardianIds], organizationId),
+    assertIdsInOrganization(admin, "staff_members", [...staffMemberIds], organizationId),
+  ]);
+
+  return [
+    { kind: "school_office" },
+    ...[...guardianIds].map((guardianId) => ({ kind: "guardian" as const, guardianId })),
+    ...[...staffMemberIds].map((staffMemberId) => ({
+      kind: "staff_member" as const,
+      staffMemberId,
+    })),
+  ];
+}
+
+export const GROUP_NAME_MAX_LENGTH = 80;
+
+export function normalizeGroupName(name: unknown): string | null {
+  if (typeof name !== "string") return null;
+  const trimmed = name.replace(/\s+/g, " ").trim();
+  return trimmed ? trimmed.slice(0, GROUP_NAME_MAX_LENGTH) : null;
 }
 
 export {

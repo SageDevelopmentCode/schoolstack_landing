@@ -24,6 +24,7 @@ import { sendWebPushToUsers } from "@/lib/messages/web-push";
 import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
 import { notifyPlatformSupportParentMessage } from "@/lib/discord";
 import { MUDKITCHEN_SUPPORT_TEAM_NAME } from "@/lib/messages/platform-support";
+import { groupSenderLabel, loadGroupThreadLabel } from "@/lib/messages/group-thread-label";
 import type { PortalMessage } from "./types";
 
 export type MessageNotificationContext = {
@@ -52,6 +53,17 @@ function portalPath(
   threadId: string,
 ): string {
   return `/school/${slug}/${portal}/messages?thread=${threadId}`;
+}
+
+/**
+ * 1:1 parent threads email every guardian in the family. Group threads email only the
+ * parents in the group: their co-parents aren't participants and couldn't open the link.
+ */
+export function shouldEmailWholeFamily(
+  recipient: Pick<Recipient, "portal" | "familyId">,
+  isGroup: boolean,
+): boolean {
+  return recipient.portal === "parent" && Boolean(recipient.familyId) && !isGroup;
 }
 
 function viewerToActorType(
@@ -288,12 +300,18 @@ export async function dispatchMessageNotifications(
   admin: SupabaseClient,
   context: MessageNotificationContext,
 ): Promise<void> {
-  const recipients = await resolveThreadRecipients(
-    admin,
-    context.organizationId,
-    context.threadId,
-    context.senderUserId,
-  );
+  const [recipients, groupLabel] = await Promise.all([
+    resolveThreadRecipients(
+      admin,
+      context.organizationId,
+      context.threadId,
+      context.senderUserId,
+    ),
+    loadGroupThreadLabel(admin, context.organizationId, context.threadId),
+  ]);
+  const isGroup = groupLabel !== null;
+  // "Ana Smith in Field trip" so a group message isn't mistaken for a private one.
+  const notificationSenderName = groupSenderLabel(context.senderName, groupLabel);
 
   const preview =
     context.message.body.trim() ||
@@ -362,7 +380,7 @@ export async function dispatchMessageNotifications(
       if (emailDecision.send) {
         let emailsToNotify: string[] = [];
 
-        if (recipient.portal === "parent" && recipient.familyId) {
+        if (shouldEmailWholeFamily(recipient, isGroup) && recipient.familyId) {
           if (!emailedFamilies.has(recipient.familyId)) {
             if (!familyEmailCache.has(recipient.familyId)) {
               familyEmailCache.set(
@@ -388,7 +406,7 @@ export async function dispatchMessageNotifications(
           const result = await sendNewMessageEmail({
             email,
             schoolName: context.schoolName,
-            senderName: context.senderName,
+            senderName: notificationSenderName,
             preview,
             threadUrl,
             recipientAudience: messageRecipientAudience(recipient.portal),
@@ -409,7 +427,7 @@ export async function dispatchMessageNotifications(
         if (emailed) {
           const familyRecipientIds = [...recipients.values()]
             .filter((entry) =>
-              recipient.familyId
+              recipient.familyId && !isGroup
                 ? entry.familyId === recipient.familyId
                 : entry.userId === recipient.userId,
             )
@@ -428,7 +446,7 @@ export async function dispatchMessageNotifications(
         }
       }
 
-      const pushTitle = `${context.schoolName} — ${context.senderName}`;
+      const pushTitle = `${context.schoolName} — ${notificationSenderName}`;
 
       await sendWebPushToUsers(admin, {
         organizationId: context.organizationId,
@@ -524,7 +542,8 @@ export async function dispatchMessageNotifications(
       summary: preview,
       metadata: {
         ...messageMetadata,
-        recipientPortal: "parent",
+        recipientPortal: isGroup ? "group" : "parent",
+        ...(isGroup ? { groupLabel } : {}),
       },
     });
   }

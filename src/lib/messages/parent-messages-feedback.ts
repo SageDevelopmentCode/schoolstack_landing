@@ -33,6 +33,13 @@ export function describeParentMessagesFeedback(
         title: `Conversation with ${event.name} is ready`,
         description: "Write your first message below and press Enter to send.",
       };
+    case "group_started":
+      return {
+        kind: "success",
+        id: "messages-group-started",
+        title: event.name ? `Group “${event.name}” is ready` : "Group is ready",
+        description: "Everyone in the group sees every message.",
+      };
     case "send_failed":
       return {
         kind: "error",
@@ -57,7 +64,7 @@ export function describeParentMessagesFeedback(
       const title =
         event.scope === "contacts"
           ? "Couldn’t load who you can message"
-          : event.scope === "start_conversation"
+          : event.scope === "start_conversation" || event.scope === "start_group"
             ? "Couldn’t start that conversation"
             : "Couldn’t open that conversation";
       return {

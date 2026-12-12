@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Heart, LayoutDashboard, Users } from "lucide-react";
+import { FileText, Heart, LayoutDashboard, Users } from "lucide-react";
 import StudentPhoto from "@/components/students/StudentPhoto";
 import DetailPanelSection from "@/components/school-admin/admissions/DetailPanelSection";
 import DetailPanelSectionGroup from "@/components/school-admin/admissions/DetailPanelSectionGroup";
@@ -10,6 +10,7 @@ import { GardenLoadError } from "@/components/school-admin/garden/kit";
 import { GardenFacts } from "@/components/school-admin/garden/blocks";
 import { AdminGardenSkin } from "@/components/school-admin/garden/skin";
 import ParentChildHealthTab from "@/components/school-parent/health/ParentChildHealthTab";
+import TeacherStudentDocumentsTab from "@/components/school-teacher/my-students/TeacherStudentDocumentsTab";
 import GSidePanel from "@/components/school-parent/garden/GSidePanel";
 import { GChip, GSkeleton, GTabBar } from "@/components/school-parent/garden/ui";
 import { useParentTheme } from "@/components/school-parent/ParentThemeContext";
@@ -43,11 +44,11 @@ type TeacherStudentDetailPanelProps = {
   onClose: () => void;
 };
 
-type Tab = "overview" | "family" | "health";
+type Tab = "overview" | "family" | "health" | "documents";
 
 /**
- * Staff student profile drawer (Garden `GSidePanel`): Overview, Family and
- * Health tabs, inline load error + Try again, Escape closes. Shared by the
+ * Staff student profile drawer (Garden `GSidePanel`): Overview, Family,
+ * Health and Documents tabs, inline load error + Try again, Escape closes. Shared by the
  * Dashboard, My Students and Messages.
  */
 export default function TeacherStudentDetailPanel({
@@ -186,6 +187,7 @@ export default function TeacherStudentDetailPanel({
                   { key: "overview", label: "Overview", icon: <LayoutDashboard className="h-3.5 w-3.5" aria-hidden />, testId: "teacher-student-tab-overview" },
                   { key: "family", label: "Family", icon: <Users className="h-3.5 w-3.5" aria-hidden />, testId: "teacher-student-tab-family" },
                   { key: "health", label: "Health", icon: <Heart className="h-3.5 w-3.5" aria-hidden />, testId: "teacher-student-tab-health" },
+                  { key: "documents", label: "Documents", icon: <FileText className="h-3.5 w-3.5" aria-hidden />, testId: "teacher-student-tab-documents" },
                 ]}
               />
             ) : undefined
@@ -275,6 +277,18 @@ export default function TeacherStudentDetailPanel({
                       schoolSlug={schoolSlug}
                       readOnly={readOnly}
                       onProfileChange={handleHealthProfileChange}
+                    />
+                  </div>
+                ) : null}
+
+                {visited.includes("documents") ? (
+                  <div id="teacher-student-panel-documents" role="tabpanel" aria-label="Documents" hidden={tab !== "documents"}>
+                    <TeacherStudentDocumentsTab
+                      organizationId={organizationId}
+                      studentId={student.id}
+                      studentFirstName={detail.firstName}
+                      theme={theme}
+                      C={C}
                     />
                   </div>
                 ) : null}

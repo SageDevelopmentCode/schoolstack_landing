@@ -5,6 +5,7 @@ import {
 } from "@/lib/activity-log";
 import { extractStudentLabel } from "@/lib/admissions/application-submissions";
 import { schoolAdminPath } from "@/lib/organization-settings/admin-routes";
+import { adminStudentDocumentsHref } from "@/lib/student-documents/links";
 import {
   getPaymentById,
   type PaymentRecord,
@@ -59,6 +60,7 @@ export const SCHOOL_ADMIN_NOTIFICATION_ACTIONS = [
   ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_CREATED,
   ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_UPDATED,
   ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_DELETED,
+  ACTIVITY_ACTIONS.STUDENT_DOCUMENT_ACKNOWLEDGED,
   ACTIVITY_ACTIONS.AUTHORIZED_PICKUP_CONTACT_CREATED,
   ACTIVITY_ACTIONS.AUTHORIZED_PICKUP_CONTACT_UPDATED,
   ACTIVITY_ACTIONS.AUTHORIZED_PICKUP_CONTACT_DELETED,
@@ -159,6 +161,7 @@ const NOTIFICATION_TITLE_BY_ACTION: Partial<Record<string, string>> = {
   [ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_CREATED]: "Student health update",
   [ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_UPDATED]: "Student health update",
   [ACTIVITY_ACTIONS.STUDENT_HEALTH_ITEM_DELETED]: "Student health update",
+  [ACTIVITY_ACTIONS.STUDENT_DOCUMENT_ACKNOWLEDGED]: "Document read by family",
   [ACTIVITY_ACTIONS.AUTHORIZED_PICKUP_CONTACT_CREATED]: "Authorized pickup added",
   [ACTIVITY_ACTIONS.AUTHORIZED_PICKUP_CONTACT_UPDATED]: "Authorized pickup updated",
   [ACTIVITY_ACTIONS.AUTHORIZED_PICKUP_CONTACT_DELETED]: "Authorized pickup removed",
@@ -1028,6 +1031,13 @@ export function formatActivityNotificationDetail(
     }
   }
 
+  if (action === ACTIVITY_ACTIONS.STUDENT_DOCUMENT_ACKNOWLEDGED) {
+    const summary = fallbackSummary.trim();
+    if (summary) return summary;
+    const documentTitle = metadataString(metadata, "documentTitle");
+    if (documentTitle) return `A family read “${documentTitle}”`;
+  }
+
   if (action === ACTIVITY_ACTIONS.TEACHER_PARENT_FORM_RESPONSE_SIGNED) {
     const formTitle = metadataString(metadata, "formTitle");
     const familyName = metadataString(metadata, "familyName");
@@ -1511,6 +1521,16 @@ export async function resolveActivityNotificationLink(
       href: committeesHref(slug),
       ctaLabel: "View committees",
     };
+  }
+
+  if (event.action === ACTIVITY_ACTIONS.STUDENT_DOCUMENT_ACKNOWLEDGED) {
+    const studentId = metadataString(event.metadata, "studentId");
+    return studentId
+      ? {
+          href: adminStudentDocumentsHref(schoolAdminPath(slug, "my_school", "students"), studentId),
+          ctaLabel: "Open documents",
+        }
+      : { href: schoolAdminPath(slug, "my_school", "student_documents"), ctaLabel: "View documents" };
   }
 
   if (isStudentHealthNotificationAction(event.action)) {

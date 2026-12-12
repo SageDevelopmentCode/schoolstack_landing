@@ -42,6 +42,7 @@ const SCHOOL_SLUG_FEATURE_SUFFIXES: { suffix: string; feature: string }[] = [
   { suffix: "/staff", feature: "my_school" },
   { suffix: "/classrooms", feature: "my_school" },
   { suffix: "/students", feature: "my_school" },
+  { suffix: "/student-documents", feature: "my_school" },
   { suffix: "/gallery", feature: "photos" },
   { suffix: "/bulletin", feature: "bulletin" },
 ];

@@ -242,6 +242,9 @@ export default function GardenComposer({
           placeholder={placeholder}
           disabled={readOnly || sending}
           aria-describedby={`${idPrefix}-hint`}
+          // The pill around it is the field; skip the admin skin's own field border/padding,
+          // which drew a second box (and a stray scrollbar) inside it.
+          data-garden-skip
           className="max-h-[110px] min-h-[38px] flex-1 resize-none self-center bg-transparent py-2 text-[16px] font-semibold leading-[22px] text-[var(--sf-ink)] outline-none placeholder:font-semibold placeholder:text-[var(--sf-ink)]/40 disabled:cursor-not-allowed sm:text-[15px]"
         />
         <button

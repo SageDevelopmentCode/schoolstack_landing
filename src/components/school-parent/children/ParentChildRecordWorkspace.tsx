@@ -1,8 +1,8 @@
 "use client";
 
-import { createElement, useId, useMemo, useState } from "react";
+import { createElement, useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Car, ChevronDown, ClipboardCheck, FileText, HeartPulse, Users } from "lucide-react";
+import { Car, ChevronDown, ClipboardCheck, FileText, FolderOpen, HeartPulse, Users } from "lucide-react";
 import { Tick } from "@/components/garden/ui";
 import ApplicationReadOnlyView from "@/components/admissions/ApplicationReadOnlyView";
 import EnrollmentChecklistItemReadOnlyPanel from "@/components/admissions/EnrollmentChecklistItemReadOnlyPanel";
@@ -46,6 +46,8 @@ import {
   type ParentChildRecordSection,
 } from "@/components/school-parent/children/parent-children-utils";
 import { applicationStudentFacts } from "@/components/school-parent/children/garden/child-record-format";
+import ChildDocumentsSection from "@/components/school-parent/children/garden/ChildDocumentsSection";
+import type { ParentChildDocumentsModel } from "@/components/school-parent/children/useParentChildDocuments";
 
 const RECORD_TAB_ICON_CLASS = "h-3.5 w-3.5 shrink-0";
 
@@ -74,6 +76,11 @@ type ParentChildRecordWorkspaceProps = {
   checklistLeft?: number;
   /** Health profile has items teachers should know about (tab badge). */
   healthNeedsAttention?: boolean;
+  /** Documents the school shared about this child (tab shows once there are any). */
+  documents?: ParentChildDocumentsModel;
+  /** From a notification link: open this document once it loads. */
+  linkedDocumentId?: string | null;
+  onLinkedDocumentOpened?: () => void;
 };
 
 const STATUS_TONE: Record<ChecklistItemInstanceStatus, GChipTone> = {
@@ -197,12 +204,19 @@ export default function ParentChildRecordWorkspace({
   studentName,
   checklistLeft = 0,
   healthNeedsAttention = false,
+  documents,
+  linkedDocumentId,
+  onLinkedDocumentOpened,
 }: ParentChildRecordWorkspaceProps) {
   const reduce = useReducedMotion() === true;
   const hasChecklist = Boolean(checklist && checklist.items.length > 0);
   const hasTeachersTab = Boolean(application.studentId);
   const hasHealthTab = Boolean(application.studentId);
   const hasPickupTab = Boolean(application.studentId);
+  // Only once the school has shared something (or a link points here while it loads).
+  const hasDocumentsTab =
+    Boolean(application.studentId && documents) &&
+    ((documents?.documents.length ?? 0) > 0 || activeSection === "documents");
 
   const facts = applicationStudentFacts(application);
   const firstName = childFirstName(facts.student ? facts.fullName : (studentName ?? facts.fullName));
@@ -303,18 +317,51 @@ export default function ParentChildRecordWorkspace({
     });
   }
 
+  if (hasDocumentsTab && documents) {
+    tabs.push({
+      key: "documents",
+      label: "Documents",
+      icon: <FolderOpen className={RECORD_TAB_ICON_CLASS} aria-hidden />,
+      testId: "parent-children-tab-documents",
+      suffix:
+        documents.unreadCount > 0 ? (
+          <>
+            {badge(String(documents.unreadCount), "accent")}
+            <span className="sr-only"> new</span>
+          </>
+        ) : null,
+    });
+  }
+
+  // Five tabs overflow the narrow column; keep the active one (e.g. Documents
+  // opened from a notification) scrolled into view inside the tab bar.
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = tabBarRef.current?.querySelector<HTMLElement>('[role="tablist"]');
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const tab = list.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!tab) return;
+    const listRect = list.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    const left = list.scrollLeft + tabRect.left - listRect.left - (listRect.width - tabRect.width) / 2;
+    // Instant: the page itself may be smooth-scrolling to the record right now.
+    list.scrollLeft = Math.max(0, left);
+  }, [activeSection, hasDocumentsTab, documents?.unreadCount]);
+
   const activeLabel = tabs.find((tab) => tab.key === activeSection)?.label ?? "School record";
 
   return (
     <section ref={workspaceRef} data-testid="parent-children-record-workspace" className="scroll-mt-6">
       <GCard index={4} kicker="School record" title={`${firstName}'s school record`}>
-        <GTabBar
-          items={tabs}
-          activeKey={activeSection}
-          onChange={(key) => onSectionChange(key as ParentChildRecordSection)}
-          ariaLabel={`${firstName} school record sections`}
-          data-testid="parent-children-record-nav"
-        />
+        <div ref={tabBarRef}>
+          <GTabBar
+            items={tabs}
+            activeKey={activeSection}
+            onChange={(key) => onSectionChange(key as ParentChildRecordSection)}
+            ariaLabel={`${firstName} school record sections`}
+            data-testid="parent-children-record-nav"
+          />
+        </div>
 
         <div className="mt-5" role="tabpanel" aria-label={activeLabel}>
           <AnimatePresence mode="wait" initial={false}>
@@ -412,6 +459,21 @@ export default function ParentChildRecordWorkspace({
                   studentFirstName={firstName}
                   readOnly={readOnly}
                 />
+              ) : null}
+
+              {activeSection === "documents" && hasDocumentsTab && documents ? (
+                documents.loaded && documents.documents.length === 0 ? (
+                  <NotLinkedNote>The school hasn&apos;t shared any documents about {firstName} yet.</NotLinkedNote>
+                ) : (
+                  <ChildDocumentsSection
+                    theme={theme}
+                    firstName={firstName}
+                    documentsModel={documents}
+                    readOnly={readOnly}
+                    initialDocumentId={linkedDocumentId}
+                    onInitialDocumentOpened={onLinkedDocumentOpened}
+                  />
+                )
               ) : null}
 
               {activeSection === "pickup" && !hasPickupTab ? (

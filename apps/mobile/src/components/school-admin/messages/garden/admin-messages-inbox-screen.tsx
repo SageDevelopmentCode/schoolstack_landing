@@ -170,6 +170,8 @@ export function AdminMessagesInboxScreen(props: AdminMessagesInboxScreenProps) {
         notice={feedback.newConversationNotice}
         onClose={feedback.closeNewConversation}
         onSelect={(contact) => void feedback.selectContact(contact)}
+        onStartGroup={controller.readOnly ? undefined : feedback.startGroup}
+        startingGroup={controller.startingGroup}
       />
 
       <AdminBroadcastSheet

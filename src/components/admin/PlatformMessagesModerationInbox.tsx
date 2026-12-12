@@ -48,6 +48,7 @@ function threadTypeLabel(thread: MessageThreadSummary): string {
   const section = getAdminThreadSection(thread);
   if (section === "guardian_office") return "Parent & office";
   if (section === "guardian_staff") return "Parent & teacher";
+  if (section === "group") return "Group";
   return "Other";
 }
 

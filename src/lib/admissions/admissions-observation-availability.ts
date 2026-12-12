@@ -1,5 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  getOrganizationTimezone,
+  todayKeyInTimezone,
+} from "./admissions-availability";
+import {
   ALL_DAY_TIME_SLOT,
   findWholeDaySlotForDate,
   listOccupiedObservationSlotIds,
@@ -191,4 +195,79 @@ export async function getWholeDaySlotIdForDate(
 ): Promise<string | null> {
   const slot = await findWholeDaySlotForDate(supabase, organizationId, date);
   return slot?.id ?? null;
+}
+
+/** How far ahead we look when deciding whether families can still book. */
+export const UPCOMING_OBSERVATION_HORIZON_DAYS = 180;
+
+export type UpcomingObservationSlotRow = {
+  id: string;
+  date: string;
+  startTime: string;
+  endTime: string | null;
+};
+
+/**
+ * Pure count of observation slots a family could still book: dated on or after
+ * `fromDate`, not booked by slot id, and (for whole-day slots) not on a date
+ * already taken by a whole-day booking.
+ */
+export function countOpenObservationSlots(
+  slots: UpcomingObservationSlotRow[],
+  occupiedSlotIds: Set<string>,
+  occupiedWholeDays: Set<string>,
+  fromDate: string,
+): number {
+  let open = 0;
+  for (const slot of slots) {
+    if (slot.date < fromDate) continue;
+    if (occupiedSlotIds.has(slot.id)) continue;
+    const isWholeDay = slot.startTime === ALL_DAY_TIME_SLOT && slot.endTime == null;
+    if (isWholeDay && occupiedWholeDays.has(slot.date)) continue;
+    open += 1;
+  }
+  return open;
+}
+
+/**
+ * Number of observation / shadow-day openings families can still book, from
+ * today (school timezone) through the horizon. Availability is school-wide, so
+ * this is one number per organization.
+ */
+export async function countUpcomingOpenObservationSlots(
+  supabase: SupabaseClient,
+  organizationId: string,
+  options: { fromDate?: string; horizonDays?: number } = {},
+): Promise<number> {
+  const fromDate =
+    options.fromDate ??
+    todayKeyInTimezone(await getOrganizationTimezone(supabase, organizationId));
+  const endDate = addCalendarDays(
+    fromDate,
+    options.horizonDays ?? UPCOMING_OBSERVATION_HORIZON_DAYS,
+  );
+
+  const { data, error } = await supabase
+    .from("admissions_observation_slots")
+    .select("id, date, start_time, end_time")
+    .eq("organization_id", organizationId)
+    .gte("date", fromDate)
+    .lte("date", endDate);
+
+  if (error) throw error;
+
+  const slots: UpcomingObservationSlotRow[] = (data ?? []).map((row) => ({
+    id: String(row.id),
+    date: String(row.date),
+    startTime: String(row.start_time),
+    endTime: row.end_time == null ? null : String(row.end_time),
+  }));
+  if (slots.length === 0) return 0;
+
+  const [occupiedSlotIds, occupiedWholeDays] = await Promise.all([
+    listOccupiedObservationSlotIds(supabase, organizationId, fromDate, endDate),
+    listOccupiedObservationDays(supabase, organizationId, fromDate, endDate),
+  ]);
+
+  return countOpenObservationSlots(slots, occupiedSlotIds, occupiedWholeDays, fromDate);
 }

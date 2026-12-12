@@ -1,5 +1,6 @@
 import { PORTAL_MESSAGE_DELETED_PREVIEW } from "./constants";
 import { colorForKey, formatMessageTime } from "./format";
+import { isGroupThread } from "./group-threads";
 import { MUDKITCHEN_LOGO_BRAND } from "@/lib/mudkitchen-portal/theme";
 import {
   MUDKITCHEN_SUPPORT_COLOR,
@@ -15,6 +16,7 @@ import type {
   MessageParticipantKind,
   MessageStudentRef,
   MessageStudentSummary,
+  MessageThreadGroupMember,
   MessageThreadListAvatar,
   MessageThreadParticipant,
   MessageThreadSummary,
@@ -272,12 +274,87 @@ function resolveGuardianThreadTitle(
   return resolveGuardianDisplayName(guardianId, context) ?? "Parent";
 }
 
+function staffFullName(
+  staffMemberId: string,
+  context: ParticipantDisplayContext,
+): string | null {
+  const staff = context.staffMembers.get(staffMemberId);
+  if (!staff) return null;
+  return [staff.firstName, staff.lastName].filter(Boolean).join(" ") || null;
+}
+
+/** Group members in a stable order: parents first, then staff, each by name. */
+export function resolveGroupMembers(
+  participants: MessageThreadParticipant[],
+  context: ParticipantDisplayContext,
+): MessageThreadGroupMember[] {
+  const members: MessageThreadGroupMember[] = [];
+  for (const participant of participants) {
+    if (participant.kind === "guardian" && participant.guardianId) {
+      members.push({
+        kind: "guardian",
+        id: participant.guardianId,
+        name: resolveGuardianThreadTitle(participant.guardianId, context),
+        color: colorForKey(participant.guardianId),
+        profilePhotoUrl: guardianDisplayPhotoUrl(participant.guardianId, context),
+      });
+    } else if (participant.kind === "staff_member" && participant.staffMemberId) {
+      members.push({
+        kind: "staff_member",
+        id: participant.staffMemberId,
+        name: staffFullName(participant.staffMemberId, context) ?? "Staff",
+        color: colorForKey(participant.staffMemberId),
+        profilePhotoUrl:
+          context.staffMembers.get(participant.staffMemberId)?.profilePhotoUrl ?? null,
+      });
+    }
+  }
+  const kindRank = (kind: MessageThreadGroupMember["kind"]) => (kind === "guardian" ? 0 : 1);
+  return members.sort(
+    (a, b) => kindRank(a.kind) - kindRank(b.kind) || a.name.localeCompare(b.name),
+  );
+}
+
+const GROUP_TITLE_NAME_COUNT = 3;
+
+/** "Ana, Ben, Cara +2": the group's fallback title when it has no name. */
+export function formatGroupFallbackTitle(names: string[]): string {
+  const firstNames = names.map((name) => name.trim().split(/\s+/)[0] || name);
+  const shown = firstNames.slice(0, GROUP_TITLE_NAME_COUNT).join(", ");
+  const extra = firstNames.length - GROUP_TITLE_NAME_COUNT;
+  return extra > 0 ? `${shown} +${extra}` : shown || "Group";
+}
+
+function resolveGroupThreadDisplay(
+  participants: MessageThreadParticipant[],
+  context: ParticipantDisplayContext,
+  options: { subject?: string | null; threadId?: string | null },
+) {
+  const members = resolveGroupMembers(participants, context);
+  // The viewer doesn't need their own name in the fallback title.
+  const others = members.filter(
+    (member) => !(member.kind === "guardian" && member.id === context.viewerGuardianId),
+  );
+  const subject = options.subject?.trim();
+  return {
+    title: subject || formatGroupFallbackTitle((others.length > 0 ? others : members).map((m) => m.name)),
+    subtitle: `Group · ${members.length} people`,
+    listAvatars: members.slice(0, 2).map((member) => ({
+      name: member.name,
+      color: member.color,
+      profilePhotoUrl: member.profilePhotoUrl ?? null,
+    })),
+    color: colorForKey(options.threadId ?? members.map((m) => m.id).join("|")),
+  };
+}
+
 export function resolveThreadTitle(
   participants: MessageThreadParticipant[],
   context: ParticipantDisplayContext,
   viewer: "parent" | "teacher" | "admin",
   lastMessage?: PortalMessageRow | null,
   threadMessages?: PortalMessageRow[] | null,
+  group?: { subject?: string | null; threadId?: string | null },
 ): {
   title: string;
   subtitle?: string;
@@ -293,6 +370,12 @@ export function resolveThreadTitle(
   const staffParticipants = participants.filter((p) => p.kind === "staff_member");
   const hasOffice = participants.some((p) => p.kind === "school_office");
   const hasPlatformSupport = participants.some((p) => p.kind === "platform_support");
+
+  // Groups first: they also have an office and a parent, so the 1:1 office branch below
+  // would otherwise title them after whichever parent came first.
+  if (isGroupThread(participants)) {
+    return resolveGroupThreadDisplay(participants, context, group ?? {});
+  }
 
   if (
     hasPlatformSupport &&
@@ -666,7 +749,9 @@ export function mapThreadSummary(
     viewer,
     lastMessage,
     threadMessages,
+    { subject: thread.subject, threadId: String(thread.id) },
   );
+  const isGroup = isGroupThread(participants);
 
   return {
     id: String(thread.id),
@@ -688,5 +773,8 @@ export function mapThreadSummary(
       : null,
     unreadCount,
     participants,
+    ...(isGroup
+      ? { isGroup: true, groupMembers: resolveGroupMembers(participants, context) }
+      : {}),
   };
 }

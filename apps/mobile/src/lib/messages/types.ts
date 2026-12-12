@@ -89,6 +89,15 @@ export type MessageThreadListAvatar = {
   profilePhotoUrl?: string | null;
 };
 
+/** One person in an admin-created group thread (the school office is not listed). */
+export type MessageThreadGroupMember = {
+  kind: 'guardian' | 'staff_member';
+  id: string;
+  name: string;
+  color: string;
+  profilePhotoUrl?: string | null;
+};
+
 export type MessageThreadSummary = {
   id: string;
   subject: string | null;
@@ -104,6 +113,9 @@ export type MessageThreadSummary = {
   lastMessageTimeLabel: string | null;
   unreadCount: number;
   participants: MessageThreadParticipant[];
+  /** Set only for group threads (office + 2 or more people); see `isGroupThread`. */
+  isGroup?: boolean;
+  groupMembers?: MessageThreadGroupMember[];
 };
 
 export type MessageThreadDetail = MessageThreadSummary & {

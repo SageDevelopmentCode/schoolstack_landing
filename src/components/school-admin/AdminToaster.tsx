@@ -29,6 +29,7 @@ const GARDEN_ADMIN_ROUTES = [
   "my_school/staff",
   "my_school/classrooms",
   "my_school/students",
+  "my_school/student_documents",
   "my_school/attendance",
   "my_school/forms_documents",
   "my_school/friday_branch",
@@ -42,6 +43,7 @@ const GARDEN_ADMIN_ROUTES = [
   "bulletin",
   "photos",
   "notifications",
+  "documentation",
 ] as const;
 
 function usesGardenToasts(pathname: string | null): boolean {

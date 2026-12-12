@@ -266,6 +266,7 @@ export default function MessagesInboxLayout({
     loadContacts: () => void;
     loadThread: (threadId: string) => void;
     openContact: (contact: MessageContact) => void;
+    createGroup: (members: MessageContact[], name: string) => void;
     send: () => void;
     confirmDelete: () => void;
   } | null>(null);
@@ -672,6 +673,65 @@ export default function MessagesInboxLayout({
     [contacts, listedThreads, openContact, requestComposerNavigation, selectThread],
   );
 
+  const [creatingGroup, setCreatingGroup] = useState(false);
+
+  /** Admin only: create a group thread (office + picked parents/staff) and open it. */
+  const handleCreateGroup = useCallback(
+    async (members: MessageContact[], name: string): Promise<boolean> => {
+      if (readOnly || creatingGroup || api.viewer !== "admin") return false;
+      setCreatingGroup(true);
+      try {
+        const data = await fetchJson<{ threadId: string }>(`${api.basePath}/threads`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            organizationId: api.organizationId,
+            group: {
+              name: name.trim() || undefined,
+              members: members.map((member) => ({
+                kind: member.kind,
+                guardianId: member.guardianId,
+                staffMemberId: member.staffMemberId,
+              })),
+            },
+          }),
+        });
+        setNewConversationOpen(false);
+        setMobileView("chat");
+        setActiveThreadId(data.threadId);
+        await loadThread(data.threadId);
+        emitFeedback({
+          type: "group_started",
+          name: name.trim(),
+          memberCount: members.length,
+        });
+        return true;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Failed to start the group.";
+        emitFeedback({
+          type: "load_failed",
+          scope: "start_group",
+          message,
+          retry: () => retryActionsRef.current?.createGroup(members, name),
+        });
+        reportMessagesError("messages.start_group", err);
+        return false;
+      } finally {
+        setCreatingGroup(false);
+      }
+    },
+    [
+      api.basePath,
+      api.organizationId,
+      api.viewer,
+      creatingGroup,
+      emitFeedback,
+      loadThread,
+      readOnly,
+      reportMessagesError,
+    ],
+  );
+
   const handleNewConversationSelect = useCallback(
     (contact: MessageContact) => {
       setNewConversationOpen(false);
@@ -1044,6 +1104,9 @@ export default function MessagesInboxLayout({
       openContact: (contact) => {
         void openContact(contact);
       },
+      createGroup: (members, name) => {
+        void handleCreateGroup(members, name);
+      },
       send: () => {
         void handleSend();
       },
@@ -1051,7 +1114,7 @@ export default function MessagesInboxLayout({
         void handleConfirmDelete();
       },
     };
-  }, [handleConfirmDelete, handleSend, loadContacts, loadThread, openContact]);
+  }, [handleConfirmDelete, handleCreateGroup, handleSend, loadContacts, loadThread, openContact]);
 
   const onThreadMessage = useCallback(
     (threadId: string) => {
@@ -1302,6 +1365,8 @@ export default function MessagesInboxLayout({
               void handleOpenBroadcast();
             },
             broadcastDisabled: readOnly || contactsBusyOrEmpty,
+            createGroup: handleCreateGroup,
+            creatingGroup,
           }
         : undefined,
       actions: {

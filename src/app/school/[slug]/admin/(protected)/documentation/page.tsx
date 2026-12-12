@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import AdminDocumentationPage from "@/components/school-admin/AdminDocumentationPage";
+import AdminDocumentationSkeleton from "@/components/school-admin/help-center/AdminDocumentationSkeleton";
+import { ParentThemeProvider } from "@/components/school-parent/ParentThemeContext";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
 import { requireSchoolAdminPage } from "@/lib/school-admin/page-access";
 
@@ -27,15 +29,18 @@ export default async function SchoolAdminDocumentationRoute({ params }: PageProp
   const { slug } = await params;
   const { org } = await requireSchoolAdminPage(slug);
 
+  // The Garden page and its skeleton read the school's theme from this provider.
   return (
-    <Suspense fallback={null}>
-      <AdminDocumentationPage
-        slug={slug}
-        schoolName={org.name}
-        branding={org.branding}
-        features={org.features}
-        plan={org.plan}
-      />
-    </Suspense>
+    <ParentThemeProvider branding={org.branding}>
+      <Suspense fallback={<AdminDocumentationSkeleton />}>
+        <AdminDocumentationPage
+          slug={slug}
+          schoolName={org.name}
+          branding={org.branding}
+          features={org.features}
+          plan={org.plan}
+        />
+      </Suspense>
+    </ParentThemeProvider>
   );
 }

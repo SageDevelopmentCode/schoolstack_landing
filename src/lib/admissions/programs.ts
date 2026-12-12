@@ -36,6 +36,8 @@ export type Program = {
   start_date: string | null;
   end_date: string | null;
   capacity: number | null;
+  /** Set when an admin pinned this program on Enrollment flows. */
+  pinned_at?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -97,6 +99,7 @@ function programFromRow(row: Record<string, unknown>): Program {
       row.capacity === null || row.capacity === undefined
         ? null
         : Number(row.capacity),
+    pinned_at: row.pinned_at ? String(row.pinned_at) : null,
     created_at: String(row.created_at),
     updated_at: String(row.updated_at),
   };
@@ -238,6 +241,37 @@ export async function updateProgram(
       status: program.status,
       parentPortalMode: program.parent_portal_settings.mode,
     },
+  });
+  return program;
+}
+
+export async function setProgramPinned(
+  supabase: SupabaseClient,
+  programId: string,
+  organizationId: string,
+  pinned: boolean,
+): Promise<Program> {
+  const { data, error } = await supabase
+    .from("programs")
+    .update({ pinned_at: pinned ? new Date().toISOString() : null })
+    .eq("id", programId)
+    .eq("organization_id", organizationId)
+    .select("*")
+    .single();
+
+  if (error) throw error;
+  const program = programFromRow(data as Record<string, unknown>);
+  void logActivityEvent(supabase, {
+    organizationId,
+    actorType: "school_admin",
+    surface: "school_admin",
+    action: ACTIVITY_ACTIONS.PROGRAM_UPDATED,
+    entityType: "program",
+    entityId: program.id,
+    summary: pinned
+      ? `Pinned program “${program.name}” on Enrollment flows`
+      : `Unpinned program “${program.name}” on Enrollment flows`,
+    metadata: { pinned },
   });
   return program;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Check, ClipboardList, FileText, Info, ListTodo } from "lucide-react";
+import { AlertTriangle, Check, ClipboardList, FileText, Info, ListTodo, Star } from "lucide-react";
 import AdminCard from "@/components/school-admin/ui/story/AdminCard";
 import AdminChip from "@/components/school-admin/ui/story/AdminChip";
 import AdminDisplayHeading from "@/components/school-admin/ui/story/AdminDisplayHeading";
@@ -32,6 +32,7 @@ type EnrollmentFlowsProgramTableProps = {
   onSetupApplication: (programId: string) => void;
   onSetupChecklist: (programId: string) => void;
   onOpenPostSubmit: (applyFormId: string) => void;
+  onTogglePin?: (programId: string, pinned: boolean) => void;
 };
 
 const FLOW_STEP_TILE_CLASS =
@@ -194,6 +195,7 @@ function PostSubmitStep({
   theme,
   programId,
   applyForm,
+  observationUnavailable,
   onSetupApplication,
   onOpenPostSubmit,
 }: {
@@ -201,6 +203,7 @@ function PostSubmitStep({
   theme: ParentThemeTokens;
   programId: string;
   applyForm?: ApplicationFormVersion;
+  observationUnavailable: boolean;
   onSetupApplication: (programId: string) => void;
   onOpenPostSubmit: (applyFormId: string) => void;
 }) {
@@ -255,9 +258,17 @@ function PostSubmitStep({
         <FlowStepTile onClick={() => onOpenPostSubmit(applyForm.id)}>
           <span
             className="mt-0.5 flex h-[29px] w-[29px] shrink-0 items-center justify-center rounded-[9px]"
-            style={{ backgroundColor: "#FFF8ED", color: "#8A7355" }}
+            style={
+              observationUnavailable
+                ? { backgroundColor: "#FFF4E8", color: "#A26B22" }
+                : { backgroundColor: "#FFF8ED", color: "#8A7355" }
+            }
           >
-            <ListTodo className="h-3.5 w-3.5" />
+            {observationUnavailable ? (
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+            ) : (
+              <ListTodo className="h-3.5 w-3.5" />
+            )}
           </span>
           <span className="min-w-0">
             {labels.slice(0, 2).map((label) => (
@@ -274,9 +285,27 @@ function PostSubmitStep({
                 + {labels.length - 2} more
               </span>
             ) : null}
-            <AdminChip theme={theme} tone="info" className="mt-1.5">
-              {enabledCount} {enabledCount === 1 ? "step" : "steps"}
-            </AdminChip>
+            {observationUnavailable ? (
+              <>
+                <AdminChip
+                  theme={theme}
+                  tone="warning"
+                  className="mt-1.5"
+                >
+                  <span data-testid="flow-observation-unavailable">No open days</span>
+                </AdminChip>
+                <span
+                  className="mt-1 block text-[9px] leading-relaxed"
+                  style={{ color: "#A26B22" }}
+                >
+                  Families can&apos;t book an observation day yet
+                </span>
+              </>
+            ) : (
+              <AdminChip theme={theme} tone="info" className="mt-1.5">
+                {enabledCount} {enabledCount === 1 ? "step" : "steps"}
+              </AdminChip>
+            )}
           </span>
         </FlowStepTile>
       )}
@@ -345,6 +374,7 @@ function FlowRow({
   onSetupApplication,
   onSetupChecklist,
   onOpenPostSubmit,
+  onTogglePin,
 }: {
   C: AdminThemeTokens;
   theme: ParentThemeTokens;
@@ -353,22 +383,47 @@ function FlowRow({
   onSetupApplication: (programId: string) => void;
   onSetupChecklist: (programId: string) => void;
   onOpenPostSubmit: (applyFormId: string) => void;
+  onTogglePin?: (programId: string, pinned: boolean) => void;
 }) {
-  const { program, applyForm, checklist } = binding;
+  const { program, applyForm, checklist, observationUnavailable } = binding;
+  const pinned = Boolean(program.pinned_at);
   const openLabel = formatProgramOpenLabel(program);
   const isOpen = program.status === "open";
 
   return (
-    <article>
+    <article data-testid="flow-program-card" data-program-id={program.id}>
       <div className="min-w-0">
-        <AdminDisplayHeading
-          theme={theme}
-          as="h2"
-          size="section"
-          className="text-xl leading-tight tracking-[-0.025em] lg:text-[21px]"
-        >
-          {program.name}
-        </AdminDisplayHeading>
+        <div className="flex items-start justify-between gap-3">
+          <AdminDisplayHeading
+            theme={theme}
+            as="h2"
+            size="section"
+            className="min-w-0 text-xl leading-tight tracking-[-0.025em] lg:text-[21px]"
+          >
+            {program.name}
+          </AdminDisplayHeading>
+          {onTogglePin ? (
+            <button
+              type="button"
+              onClick={() => onTogglePin(program.id, !pinned)}
+              aria-pressed={pinned}
+              aria-label={pinned ? `Unpin ${program.name}` : `Pin ${program.name} to top`}
+              title={pinned ? "Unpin" : "Pin to top"}
+              data-testid="flow-pin-toggle"
+              className={`inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/35 ${
+                pinned
+                  ? "border-[var(--sf-ink)]/30 bg-[var(--sf-butter)] text-[var(--sf-ink)]"
+                  : "border-[var(--sf-ink)]/15 bg-white text-[var(--sf-ink)]/45 hover:border-[var(--sf-ink)]/40 hover:text-[var(--sf-ink)]/80"
+              }`}
+            >
+              <Star
+                className="h-4 w-4"
+                fill={pinned ? "currentColor" : "none"}
+                aria-hidden
+              />
+            </button>
+          ) : null}
+        </div>
         <p className="mt-2 text-[10px] leading-relaxed" style={{ color: theme.muted }}>
           {formatProgramMetaLine(program)}
         </p>
@@ -410,6 +465,7 @@ function FlowRow({
             theme={theme}
             programId={program.id}
             applyForm={applyForm}
+            observationUnavailable={observationUnavailable}
             onSetupApplication={onSetupApplication}
             onOpenPostSubmit={onOpenPostSubmit}
           />
@@ -446,6 +502,7 @@ export default function EnrollmentFlowsProgramTable({
   onSetupApplication,
   onSetupChecklist,
   onOpenPostSubmit,
+  onTogglePin,
 }: EnrollmentFlowsProgramTableProps) {
   const query = searchQuery.toLowerCase().trim();
   const filtered = bindings.filter((binding) => bindingMatchesSearch(binding, query));
@@ -469,6 +526,7 @@ export default function EnrollmentFlowsProgramTable({
               onSetupApplication={onSetupApplication}
               onSetupChecklist={onSetupChecklist}
               onOpenPostSubmit={onOpenPostSubmit}
+              onTogglePin={onTogglePin}
             />
           </AdminCard>
         ))

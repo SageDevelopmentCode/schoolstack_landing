@@ -134,7 +134,7 @@ export function useAdminDashboardModel({
   const guidesFetchStartedRef = useRef(false);
 
   const howToGuides = useMemo(
-    () => buildAdminDocumentationGuides(slug, features, plan),
+    () => buildAdminDocumentationGuides(slug, features, plan, "web"),
     [slug, features, plan],
   );
   const groupedHowToGuides = useMemo(
@@ -449,19 +449,6 @@ export function useAdminDashboardModel({
   const closeGuide = useCallback(() => {
     setActiveGuide(null);
   }, []);
-
-  useEffect(() => {
-    if (!activeGuide) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeGuide();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeGuide, closeGuide]);
 
   const resolvedActiveTab = visibleTabs.includes(activeTab) ? activeTab : "today";
 

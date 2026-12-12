@@ -4320,6 +4320,77 @@ export async function sendUnreadMessagesDigestEmail(payload: {
   return true;
 }
 
+export function buildStudentDocumentSharedEmailHtml(payload: {
+  schoolName: string;
+  studentFirstName: string;
+  documentTitle: string;
+  categoryLabel: string;
+  sharedByName: string | null;
+  documentUrl: string;
+}): string {
+  const absoluteUrl = payload.documentUrl.startsWith("http")
+    ? payload.documentUrl
+    : `${getRuntimeSiteUrl()}${payload.documentUrl}`;
+
+  const details: { label: string; value: string }[] = [
+    { label: "School", value: payload.schoolName },
+    { label: "Student", value: payload.studentFirstName },
+    { label: "Document", value: payload.documentTitle },
+    { label: "Type", value: payload.categoryLabel },
+  ];
+  if (payload.sharedByName) {
+    details.push({ label: "Shared by", value: payload.sharedByName });
+  }
+
+  return composeEmail({
+    preheader: `${payload.schoolName} shared ${payload.documentTitle} for ${payload.studentFirstName}`,
+    contentHtml: `
+      ${emailBadge("New Document")}
+      ${emailHeading(`A document for ${escapeHtml(payload.studentFirstName)} from ${escapeHtml(payload.schoolName)}`)}
+      ${emailParagraph(
+        `The school shared <strong>${escapeHtml(payload.documentTitle)}</strong> with your family. Open it in the parent portal to read it, and let the school know you've read it.`,
+      )}
+      ${emailDetailCard(details)}
+      ${emailCta({ label: "Open document", href: absoluteUrl })}
+      ${emailSignOff()}
+    `,
+  });
+}
+
+export async function sendStudentDocumentSharedEmail(payload: {
+  to: string;
+  schoolName: string;
+  studentFirstName: string;
+  documentTitle: string;
+  categoryLabel: string;
+  sharedByName: string | null;
+  documentUrl: string;
+  notificationContext?: OutboundEmailNotificationContext;
+}): Promise<{ ok: boolean }> {
+  if (!(await isZohoConfigured())) {
+    return { ok: false };
+  }
+
+  const result = await sendZohoEmail({
+    toAddress: payload.to,
+    subject: `New document for ${payload.studentFirstName} — ${payload.schoolName}`,
+    content: buildStudentDocumentSharedEmailHtml(payload),
+    discord: schoolOutboundDiscord(
+      "student_document_shared",
+      "parent",
+      payload.schoolName,
+      payload.notificationContext,
+    ),
+  });
+
+  if (!result.success) {
+    console.error("Student document shared email failed:", result.error);
+    return { ok: false };
+  }
+
+  return { ok: true };
+}
+
 export function buildTeacherParentFormPublishedEmailHtml(payload: {
   schoolName: string;
   publisherName: string;

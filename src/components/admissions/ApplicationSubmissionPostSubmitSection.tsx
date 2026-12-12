@@ -1,6 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { AlertTriangle } from "lucide-react";
+import { countUpcomingOpenObservationSlots } from "@/lib/admissions/admissions-observation-availability";
+import { schoolAdminPath } from "@/lib/organization-settings/admin-routes";
+import { createClient } from "@/utils/supabase/client";
 import { DetailButton } from "@/components/school-admin/admissions/detail-garden";
 import ConfirmDialog from "@/components/school-admin/ConfirmDialog";
 import PostSubmitStepCompleteDialog from "@/components/school-admin/admissions/PostSubmitStepCompleteDialog";
@@ -55,6 +61,30 @@ export default function ApplicationSubmissionPostSubmitSection({
 }: ApplicationSubmissionPostSubmitSectionProps) {
   // Preview: step updates are disabled (no uploads or writes).
   const { previewMode } = useSubmissionDetailPreview();
+  const params = useParams<{ slug?: string }>();
+  const schoolSlug = typeof params?.slug === "string" ? params.slug : null;
+  const hasPendingObservationStep = steps.some(
+    (step) => step.status === "pending" && step.type === "schedule_observation_day",
+  );
+  // null = unknown (not loaded, failed, or preview): show no warning.
+  const [observationOpenings, setObservationOpenings] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (previewMode || !hasPendingObservationStep) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      countUpcomingOpenObservationSlots(createClient(), organizationId)
+        .then((count) => {
+          if (!cancelled) setObservationOpenings(count);
+        })
+        .catch(() => {
+          // Advisory only; never block the review drawer on it.
+        });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [hasPendingObservationStep, organizationId, previewMode]);
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(
     null,
   );
@@ -282,6 +312,10 @@ export default function ApplicationSubmissionPostSubmitSection({
       steps.map((step) => {
         const isScheduled = step.status === "scheduled";
         const isManual = Boolean(step.booking?.completedManuallyAt);
+        const noOpenDays =
+          !isScheduled &&
+          step.type === "schedule_observation_day" &&
+          observationOpenings === 0;
 
         return {
           id: step.actionId,
@@ -289,7 +323,11 @@ export default function ApplicationSubmissionPostSubmitSection({
           status: isScheduled ? "completed" : "not_started",
           kindLabel: "Post-application",
           optional: !step.required,
-          meta: isScheduled ? formatBookingLabel(step) : "Not scheduled",
+          meta: isScheduled
+            ? formatBookingLabel(step)
+            : noOpenDays
+              ? "Not scheduled · No open days, so the family can't book"
+              : "Not scheduled",
           trailingAction: isScheduled ? (
             <div className="flex items-center gap-2">
               <button
@@ -324,8 +362,11 @@ export default function ApplicationSubmissionPostSubmitSection({
           ),
         };
       }),
-    [C, steps],
+    [C, observationOpenings, steps],
   );
+
+  const showNoOpenDaysNotice =
+    hasPendingObservationStep && observationOpenings === 0;
 
   const showStatusText = timelineItems.some(
     (item) => item.status !== "completed",
@@ -346,6 +387,31 @@ export default function ApplicationSubmissionPostSubmitSection({
         id={SUBMISSION_POST_APPLICATION_STEPS_ANCHOR_ID}
         title="Post-application steps"
       >
+        {showNoOpenDaysNotice ? (
+          <div
+            role="status"
+            data-testid="post-submit-no-observation-days"
+            className="mb-3 flex items-start gap-2.5 rounded-[12px] px-3 py-2.5 text-[12px] leading-relaxed"
+            style={{ backgroundColor: "#FFF4E8", color: "#7A4F14" }}
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "#A26B22" }} aria-hidden />
+            <span className="min-w-0">
+              <strong className="font-bold">No observation days are open.</strong>{" "}
+              This family can&apos;t book one until you open upcoming dates.
+              {schoolSlug ? (
+                <>
+                  {" "}
+                  <Link
+                    href={`${schoolAdminPath(schoolSlug, "schedule")}?tab=shadow`}
+                    className="font-bold underline underline-offset-2"
+                  >
+                    Open shadow days
+                  </Link>
+                </>
+              ) : null}
+            </span>
+          </div>
+        ) : null}
         <DetailPanelStepTimeline
           C={C}
           items={timelineItems}
