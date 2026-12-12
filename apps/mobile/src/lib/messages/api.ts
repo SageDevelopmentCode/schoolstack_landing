@@ -92,6 +92,32 @@ export async function createMessageThread(
   return payload.threadId;
 }
 
+/**
+ * Admin: start a group (school office + these parents/staff; everyone sees every reply).
+ * Always creates a new thread, even when another group has the same people.
+ */
+export async function createMessageGroup(
+  organizationId: string,
+  members: MessageContact[],
+  name: string,
+): Promise<string> {
+  const payload = await fetchSchoolAdminApi<{ threadId: string }>(`${BASE_PATH}/threads`, {
+    method: 'POST',
+    body: {
+      organizationId,
+      group: {
+        name: name.trim() || undefined,
+        members: members.map((member) => ({
+          kind: member.kind,
+          guardianId: member.guardianId,
+          staffMemberId: member.staffMemberId,
+        })),
+      },
+    },
+  });
+  return payload.threadId;
+}
+
 export async function sendMessage(
   threadId: string,
   params: {

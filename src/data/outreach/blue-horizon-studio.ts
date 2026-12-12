@@ -44,10 +44,10 @@ export const blueHorizonStudioOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds).",
     "Blue Horizon hasn't opened yet (August 2027) and is still securing a location; the pitch is setting up before launch.",
     "Founders Club enrollment runs through Spark Your School (application and payments). Ask what they use for billing before pitching it as new.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "JueVAl4NYlBaD6WQx8EKsw",
@@ -208,17 +208,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about charter-funded billing before launch (with the not-found Studio Guide link as a helpful aside), then who's asking and one proof number",
-      subject: "Charter funds at Blue Horizon",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up charter-fund billing next to the Founders Club, and one question about filling the first 14 seats",
+      subject: "My note about the foam launchers",
       body: `Hi Danielle,
 
-I mailed you a handwritten note last week with a card for Blue Horizon.
+Along with my handwritten note about the foam launchers at Champions Park, I tucked in a card with two things I made for Blue Horizon:
 
-Your Tuition page says many families will use California charter funds to cover part or all of tuition. One small thing: the "full Studio Guide here" link in that FAQ opens a page not found.
+Your own version of MudKitchen, set up for Blue Horizon: {demo link}
+A one-page look at Blue Horizon from a parent's side, starting with what you already do well: {snapshot link}
 
-With a 14-student cohort opening next August, how are you planning to track what each charter pays and what each family still owes?
+We'd set it up so charter families see their charter's share and their own on one page, right next to their Founders Club rate.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as you fill your first 14 seats for August 2027?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -226,12 +229,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her 19 years teaching middle school science, seen in the pop-up, then the letter's own question about the Founders Club",
       body: `Hi Danielle,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Blue Horizon and recorded a 60-second walkthrough: an info session RSVP landing in your admin inbox, the Founders Club checklist with the deposit, and the monthly billing page.
+I can see your nineteen years of teaching middle school science all through Blue Horizon, from the foam launchers at Champions Park to a studio built around grades 3 to 8.
 
-{loom link}
+How is the Founders Club coming together? A line or two would be lovely.
 
 Julius`,
     },
@@ -239,22 +242,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Blue Horizon is, with no pitch",
+      purpose: "Say hello where Blue Horizon is, celebrating the science pop-up, no pitch",
       where: "Facebook (Blue Horizon Studio community, linked on the Contact page)",
-      body: "Hi Danielle, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. No homework and a studio open until 6 is a great promise to working families.",
+      body: "Hi Danielle, I'm Julius from Sage Field, a small outdoor school in Round Rock. Kids testing foam launchers at Champions Park is such a fun first look at Blue Horizon. Cheering you on!",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, while she gets ready to open, with an easy way out and an earlier-or-later question",
       body: `Hi Danielle,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the Founders Club to paying with charter funds. No reply needed:
+Opening a school is a lot to hold at once, so here's a light offer: 15 minutes with Sabrina and me, no slides. We'd trade notes on running a small school and walk you through your Blue Horizon version, from an info session RSVP to a charter family's first bill. If it isn't for you, we'll still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would earlier or later in the week be easier?
 
 Julius`,
     },
@@ -262,12 +263,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a full Founders Club and the right home for Blue Horizon; the door stays open and their version stays ready",
       body: `Hi Danielle,
 
-I'll leave it here so I'm not cluttering your inbox. The Blue Horizon version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+No more emails from me after this, just a wish for Blue Horizon: a full Founders Club, a home that feels just right, and a first August as fun as that day at Champions Park.
 
-Good luck with the launch.
+Whenever you want to compare notes, Sabrina and I are glad to, and your Blue Horizon version stays ready for launch.
 
 Julius`,
     },

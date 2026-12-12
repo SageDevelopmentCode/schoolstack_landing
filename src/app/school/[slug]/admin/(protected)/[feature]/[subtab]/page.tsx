@@ -62,6 +62,10 @@ const StaffPage = nextDynamic(
   () => import("@/components/school-admin/staff/StaffPage"),
   { loading: () => <AdminGardenRouteSkeleton label="Loading staff" layout="split" /> },
 );
+const StudentDocumentsPage = nextDynamic(
+  () => import("@/components/school-admin/student-documents/StudentDocumentsPage"),
+  { loading: () => <AdminGardenRouteSkeleton label="Loading student documents" layout="table" /> },
+);
 const ClassroomsPage = nextDynamic(
   () => import("@/components/school-admin/classrooms/ClassroomsPage"),
   { loading: () => <AdminGardenRouteSkeleton label="Loading classrooms" layout="split" /> },
@@ -317,6 +321,18 @@ export default async function SchoolAdminSubtabPage({
           <StudentsTableLoader organizationId={org.id} />
         </Suspense>
       </StudentsPageShell>
+    );
+  }
+
+  if (feature === "my_school" && subtab === "student_documents") {
+    return (
+      <Suspense>
+        <StudentDocumentsPage
+          organizationId={org.id}
+          branding={org.branding}
+          slug={slug}
+        />
+      </Suspense>
     );
   }
 

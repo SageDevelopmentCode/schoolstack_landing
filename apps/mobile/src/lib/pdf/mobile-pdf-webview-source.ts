@@ -237,6 +237,7 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
   #pages { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; }
   .page { position: relative; background: #fff; box-shadow: 0 1px 3px rgba(43,36,29,0.14); overflow: hidden; }
   .page canvas { display: block; }
+  .page canvas.detail { position: absolute; pointer-events: none; }
   .page-failed { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: 13px; color: #6D6257; }
   #status { padding: 24px 16px; font-family: system-ui, sans-serif; font-size: 14px; color: #6D6257; text-align: center; }
   #error { display: none; padding: 16px; font-family: system-ui, sans-serif; font-size: 14px; color: #b91c1c; text-align: center; }
@@ -274,6 +275,14 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
   var KEEP_PAGES_AROUND_VIEWPORT = 4;
   var MAX_OUTPUT_SCALE = 2;
   var RANGE_CHUNK_SIZE = 524288;
+  // Pinch zoom only stretches each page's bitmap, so once a pinch or pan settles the part of the
+  // page on screen is redrawn at the zoomed resolution onto a "detail" canvas over the page. It
+  // covers only the visible area (plus a margin for small pans), so it stays about screen-sized
+  // whatever the zoom, and is capped below WebKit's 16.7 MP per-canvas limit.
+  var DETAIL_MIN_ZOOM = 1.05;
+  var DETAIL_SETTLE_MS = 200;
+  var DETAIL_MARGIN = 0.25;
+  var MAX_DETAIL_PIXELS = 16000000;
   var BUNDLED_WASM_URL = createBundledWasmUrl(${wasmUrlJson});
 
   /**
@@ -354,12 +363,15 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
     if (!current) return;
     var previous = current;
     current = null;
+    if (previous.detailTimer) clearTimeout(previous.detailTimer);
+    previous.entries.forEach(clearDetail);
     try { previous.observer && previous.observer.disconnect(); } catch (e) {}
     try { previous.loadingTask && previous.loadingTask.destroy(); } catch (e) {}
     document.getElementById('pages').replaceChildren();
   }
 
   function releasePage(entry) {
+    clearDetail(entry);
     if (entry.canvas) {
       entry.canvas.width = 0;
       entry.canvas.height = 0;
@@ -434,6 +446,160 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
     });
   }
 
+  function pinchZoom() {
+    var vv = window.visualViewport;
+    return vv && vv.scale > 0 ? vv.scale : 1;
+  }
+
+  function isCancelledRender(err) {
+    return Boolean(err && err.name === 'RenderingCancelledException');
+  }
+
+  function disposeCanvas(canvas) {
+    canvas.width = 0;
+    canvas.height = 0;
+    canvas.remove();
+  }
+
+  function clearDetail(entry) {
+    if (entry.detailTask) {
+      try { entry.detailTask.cancel(); } catch (e) {}
+      entry.detailTask = null;
+    }
+    if (entry.detail) {
+      disposeCanvas(entry.detail);
+      entry.detail = null;
+    }
+  }
+
+  /**
+   * The part of a page on screen (plus a margin), in the page's CSS pixels, or null. Works in
+   * document coordinates: while pinch-zoomed, WebKit measures client rects from the visual
+   * viewport and Chromium from the layout viewport, but pageLeft/pageTop and offsets agree.
+   */
+  function visiblePageRect(entry) {
+    var vv = window.visualViewport;
+    if (!vv) return null;
+    var pageLeft = 0;
+    var pageTop = 0;
+    for (var node = entry.div; node; node = node.offsetParent) {
+      pageLeft += node.offsetLeft;
+      pageTop += node.offsetTop;
+    }
+    var marginX = vv.width * DETAIL_MARGIN;
+    var marginY = vv.height * DETAIL_MARGIN;
+    var left = Math.max(pageLeft, vv.pageLeft - marginX);
+    var top = Math.max(pageTop, vv.pageTop - marginY);
+    var right = Math.min(pageLeft + entry.div.offsetWidth, vv.pageLeft + vv.width + marginX);
+    var bottom = Math.min(pageTop + entry.div.offsetHeight, vv.pageTop + vv.height + marginY);
+    if (right - left < 1 || bottom - top < 1) return null;
+    return { x: left - pageLeft, y: top - pageTop, width: right - left, height: bottom - top };
+  }
+
+  async function renderDetail(state, entry, token) {
+    var area = visiblePageRect(entry);
+    if (!area) {
+      clearDetail(entry);
+      return;
+    }
+    var dpr = window.devicePixelRatio || 1;
+    var k = dpr * pinchZoom();
+    var pixels = area.width * k * area.height * k;
+    if (pixels > MAX_DETAIL_PIXELS) k = k * Math.sqrt(MAX_DETAIL_PIXELS / pixels);
+    // The base canvas is already this sharp.
+    if (k <= Math.min(dpr, MAX_OUTPUT_SCALE) * 1.1) {
+      clearDetail(entry);
+      return;
+    }
+
+    var page = await state.pdf.getPage(entry.number);
+    if (state !== current || token !== state.detailToken || !entry.rendered) return;
+    var baseViewport = page.getViewport({ scale: 1 });
+    var viewport = page.getViewport({ scale: (state.cssWidth / baseViewport.width) * k });
+    var canvas = document.createElement('canvas');
+    canvas.className = 'detail';
+    canvas.width = Math.ceil(area.width * k);
+    canvas.height = Math.ceil(area.height * k);
+    canvas.style.left = area.x + 'px';
+    canvas.style.top = area.y + 'px';
+    canvas.style.width = area.width + 'px';
+    canvas.style.height = area.height + 'px';
+    var task = page.render({
+      canvasContext: canvas.getContext('2d'),
+      canvas: canvas,
+      viewport: viewport,
+      transform: [1, 0, 0, 1, -area.x * k, -area.y * k]
+    });
+    entry.detailTask = task;
+    try {
+      await task.promise;
+    } catch (err) {
+      canvas.width = 0;
+      canvas.height = 0;
+      if (isCancelledRender(err)) return;
+      throw err;
+    } finally {
+      if (entry.detailTask === task) entry.detailTask = null;
+    }
+    if (state !== current || token !== state.detailToken || !entry.rendered) {
+      canvas.width = 0;
+      canvas.height = 0;
+      return;
+    }
+    // Swap only once the new pixels are ready, so the page never flashes blurry or blank.
+    var previous = entry.detail;
+    entry.div.appendChild(canvas);
+    entry.detail = canvas;
+    if (previous) disposeCanvas(previous);
+    page.cleanup();
+  }
+
+  async function updateDetail(state) {
+    if (state !== current || !state.pdf) return;
+    var token = state.detailToken;
+    var zoomed = pinchZoom() >= DETAIL_MIN_ZOOM;
+    var targets = [];
+    state.entries.forEach(function (entry) {
+      if (zoomed && entry.rendered && visiblePageRect(entry)) targets.push(entry);
+      else if (entry.detail || entry.detailTask) clearDetail(entry);
+    });
+    for (var i = 0; i < targets.length; i++) {
+      if (state !== current || token !== state.detailToken) return;
+      try {
+        await renderDetail(state, targets[i], token);
+      } catch (err) {
+        if (!state.reportedDetailFailure) {
+          state.reportedDetailFailure = true;
+          postError('render_detail_' + targets[i].number, err, false);
+        }
+      }
+    }
+  }
+
+  /** Called on every pinch / pan step: drop in-flight detail work, redraw once things settle. */
+  function scheduleDetail() {
+    var state = current;
+    if (!state || !state.pdf) return;
+    state.detailToken++;
+    state.entries.forEach(function (entry) {
+      if (entry.detailTask) {
+        try { entry.detailTask.cancel(); } catch (e) {}
+        entry.detailTask = null;
+      }
+    });
+    if (state.detailTimer) clearTimeout(state.detailTimer);
+    state.detailTimer = setTimeout(function () {
+      state.detailTimer = null;
+      void updateDetail(state);
+    }, DETAIL_SETTLE_MS);
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleDetail);
+    window.visualViewport.addEventListener('scroll', scheduleDetail);
+  }
+  window.addEventListener('scroll', scheduleDetail, { passive: true });
+
   async function pump(state) {
     if (state.pumping) return;
     state.pumping = true;
@@ -450,6 +616,8 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
           }
         }
         evictFarPages(state);
+        // A page that finished while zoomed in still needs its sharp detail.
+        if (pinchZoom() >= DETAIL_MIN_ZOOM) scheduleDetail();
       }
     } finally {
       state.pumping = false;
@@ -486,7 +654,10 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
         visible: new Set(),
         cssWidth: Math.max(window.innerWidth - 16, 100),
         pumping: false,
-        reportedPageFailure: false
+        reportedPageFailure: false,
+        detailToken: 0,
+        detailTimer: null,
+        reportedDetailFailure: false
       };
       current = state;
 
@@ -510,6 +681,8 @@ export function buildPdfViewerHtml(options: PdfViewerShellOptions): string {
           number: pageNumber,
           div: div,
           canvas: null,
+          detail: null,
+          detailTask: null,
           rendered: false,
           rendering: false,
           failed: false

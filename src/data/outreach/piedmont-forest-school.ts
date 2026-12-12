@@ -14,6 +14,18 @@ export const piedmontForestSchoolOutreach: OutreachPlan = {
     "One real question: the new Agile Learning Center can take the Opportunity Scholarship as well as ESA+, and families set up a billing plan in Brightwheel, so who tracks the share a scholarship family still owes",
   facts: [
     {
+      fact: "A Nov 21, 2026 Instagram collab post (Prism × Piedmont Forest School) says the Nature Explorers found an old dock tangled in vines at the creek and wanted it at base camp for a treehouse",
+      source: "Instagram, prism.guide × piedmontforestschool",
+      url: "https://www.instagram.com/prism.guide/p/DgAajV9kbvi/",
+      readOn: "2026-12-10",
+    },
+    {
+      fact: "The 2026–27 calendar has fall semester ending Dec 18, a Winter Solstice event Dec 21, winter break Dec 21 – Jan 1, spring semester from Jan 4, and 2027–28 enrollment opening Mar 1",
+      source: "Piedmont Forest School, 2026–2027 Annual Calendar (PDF)",
+      url: "https://piedmontforestschool.org/pdfs/2026-2027-pfs-annual-calendar.pdf",
+      readOn: "2026-12-10",
+    },
+    {
       fact: "The Agile Learning Center launches in the 2026–2027 school year at Little Creek Park, licensed as a private school, for ages 5–12, Monday to Thursday 9:30 am–3:30 pm, with afternoons at the Little Creek Neighborhood Center",
       source: "Piedmont Forest School Agile Learning Center page",
       url: "https://piedmontforestschool.org/alc",
@@ -51,14 +63,17 @@ export const piedmontForestSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
+    "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
+    "Crafted sequence: open the Nov 21 dock post yourself and check the wording (Nature Explorers, old dock in the vines, treehouse at base camp) before sending the first email; the research read it through a summary.",
+    "Crafted sequence: never position MudKitchen against Prism; PFS co-posts with Prism and the What We See host founded it.",
     "The site still describes the ALC and the move to Little Creek Park in the future tense. Their Instagram is active this fall (Bushcraft Oct 15–Dec 10, a Nov 14 Prism post), but confirm the ALC actually opened before sending; the first email only says what the ALC page says.",
     "Sheri Grace is Founder and Director; Tausha is the Enrollment and Billing Coordinator who answers inquiries. Confirm Sheri is the right recipient and that the CRM address reaches her (Tausha may be a better fit for billing).",
     "PFS runs enrollment paperwork, billing plans and daily check-in on Brightwheel. Replacing an all-in-one tool they already use is a bigger ask; decide whether to pitch replacing it or lead with the scholarship billing question only.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "The ALC uses Prism for learning portfolios and the site takes donations through Donorbox. We work alongside both; don't pitch replacing them.",
     "PFS is a 501(c)3 nonprofit with a Board of Directors, not a for-profit microschool. Keep the tone peer-to-peer, not founder-to-founder.",
-    "The demo's testimonials are placeholders and the ALC card says \"Enrollment details TBD\"; check the demo before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo's testimonials are placeholders and the ALC card says \"Enrollment details TBD\"; check the demo before sending the first email (it links the demo).",
   ],
   snapshot: {
     token: "NbfFQQNsF1Scb97jxOhI1g",
@@ -269,18 +284,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose:
-        "Mention last week's handwritten note, then one real question about how the share a scholarship family still owes gets tracked, then who's asking and why",
-      subject: "Scholarship families at the ALC",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one form and inbox serves all her programs, and one question about March enrollment",
+      subject: "My note about the fort",
       body: `Hi Sheri,
 
-I mailed you a handwritten note last week with a card for Piedmont Forest School.
+Last week's handwritten note about the fort episode had a card with two things I made for Piedmont Forest School:
 
-Your ALC page says the new full-day program can take the Opportunity Scholarship ($3,000 to $7,000) as well as ESA+, and your FAQ has families set up a billing plan in Brightwheel once they're enrolled.
+Your own version of MudKitchen, set up for PFS: {demo link}
+A one-page look at PFS from a family's side, starting with what you already do well: {snapshot link}
 
-When a scholarship covers part of tuition, how do you keep track of the share each family still owes?
+It brings every program, from Forest Kindergarten to the ALC and camps, into one enrollment form and one inbox, with billing and a family app alongside.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX, and billing like that is why I built MudKitchen, the software we run it on.
+Would that help when 2027–28 enrollment opens in March?
+
+My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -288,12 +305,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: the dock the Nature Explorers found, as the sequel to the fort, with a playful one-line question",
       body: `Hi Sheri,
 
-I set up a version of MudKitchen for Piedmont Forest School and recorded a 60-second walkthrough: a family starting an inquiry from your homepage, the enrollment checklist they get after the tour, and the page where they pay tuition.
+Since my note, I saw on Instagram that the Nature Explorers found an old dock tangled in vines at the creek and want it at base camp for a treehouse. It felt like the sequel to the fort.
 
-{loom link}
+So I have to ask: did the dock make it to base camp?
 
 Julius`,
     },
@@ -301,35 +318,35 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is active, with no pitch",
-      where: "Instagram (@piedmontforestschool, linked from the site footer)",
-      body: "Hi from Sage Field, a small outdoor microschool in Round Rock, TX. The clay deposits and sandy creeksides at Little Creek sound like a dream for forest school.",
+      purpose: "Say hello on Instagram about the dock, no pitch",
+      where: "Instagram (@piedmontforestschool)",
+      body: "Hi Sheri, I'm Julius from Sage Field, an outdoor school in Round Rock. The dock-in-the-vines treehouse plan made our week. Cheering on the Nature Explorers from Texas!",
     },
     {
       id: "follow-2",
       kind: "email",
-      businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Sage Field and Rooted Meadows proof",
+      businessDay: 16,
+      purpose: "Spring semester: her scholarship mission (ESA+, Opportunity Scholarship), then 15 minutes with Julius and Sabrina, no slides, and an easy timing question",
       body: `Hi Sheri,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the inquiry form and tour to scholarships and billing. No reply needed:
+Welcome back to the woods for spring semester.
 
-{snapshot link}
+The part of PFS I keep coming back to is how you open the door with ESA+ and the Opportunity Scholarship. Sabrina and I would love 15 minutes with you, no slides, to hear how that works for your families and show you how we'd set up a scholarship and the family's share side by side.
 
-For context, Sage Field went from 0 to 35 students in under 3 months on MudKitchen, and Rooted Meadows, a K–8 school in Idaho, opened on it this August.
+Is there a week this month that's calmer for you?
 
 Julius`,
     },
     {
       id: "close",
       kind: "email",
-      businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      businessDay: 25,
+      purpose: "A muddy, happy goodbye that closes the dock story; the door stays open",
       body: `Hi Sheri,
 
-I'll leave it here so I'm not cluttering your inbox. The Piedmont Forest School version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the woods after this.
 
-Good luck with the spring semester at Little Creek.
+I hope spring is off to a muddy, happy start, and that the dock found its treehouse. If you ever want to talk forest schools, scholarships or anything else, Sabrina and I would love to, and your version stays set up for whenever it's useful.
 
 Julius`,
     },

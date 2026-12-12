@@ -51,13 +51,13 @@ export const stepsLearningCenterOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (the Contact page embeds KaiPod's shared founder-website form, so Steps is likely a KaiPod partner).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Here it's FES-UA through Step Up's EMA, which MudKitchen works alongside; don't pitch replacing it.",
     "The tour calendar showing no times may be deliberate if Steps is full. The snapshot names it plainly as what a family sees, without guessing why.",
     "The site now describes Steps as a tutoring and developmental support center for homeschoolers, while the 2025 podcast calls it a K-8 microschool. The plan uses the site's wording.",
     "Batch note: this school was pulled forward from batch 4 because Peninsular Prep and the Santa Monica Beach Microschool row were skipped.",
     "No Instagram or Facebook is linked from the site; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "G0yv4DajxeVburVRk3_BXQ",
@@ -238,17 +238,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about FES-UA and family payments, then who's asking and one proof number",
-      subject: "FES-UA families at Steps",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the FES-UA share and the family's own on one billing page, and one question about her next school year",
+      subject: "My note about bridging the gap",
       body: `Hi Alexandra,
 
-I mailed you a handwritten note last week with a card for Steps.
+The handwritten note I mailed you last week, about bridging the gap, had a card with two things I made for Steps:
 
-Your Services page says FES-UA pays Steps monthly or quarterly, the $25 intake fee isn't available through FES-UA, and families can also pay on monthly or bi-weekly plans.
+Your own version of MudKitchen, set up for Steps: {demo link}
+A one-page look at Steps from a parent's side, starting with what you already do well: {snapshot link}
 
-When one family's bill comes from the scholarship and from them, how do they see what they still owe?
+We'd set it up so each family's billing page shows the FES-UA share and their own, with autopay by card or ACH for their part.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as Steps plans its next school year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -256,12 +259,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her 10+ years as an ESE teacher and why she started Steps in 2022, then a friendly question about families",
       body: `Hi Alexandra,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Steps and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the intake checklist, and the billing page a family would pay their part from.
+More than ten years as an ESE teacher, then starting Steps in 2022 so families wouldn't have to piece support together on their own, says a lot about you.
 
-{loom link}
+What do families tell you most often after their first month at Steps?
 
 Julius`,
     },
@@ -269,7 +272,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Steps is, with no pitch",
+      purpose: "Say hello about how Steps brings support together, no pitch",
       where: "Facebook, Instagram or LinkedIn (none are linked from the site; search for Steps Learning Center Orlando or Alexandra first)",
       body: "Hi Alexandra, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I enjoyed reading how Steps brings tutoring, life skills and therapy together.",
     },
@@ -277,14 +280,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: hear the story of Steps and walk through their version, with an easy way out and a lunchtime-or-after-school question",
       body: `Hi Alexandra,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to paying. One thing in it: the Book a Tour calendar shows no open times right now. No reply needed:
+Sabrina and I would love to hear the story of Steps from you, in 15 minutes with no slides. We'd swap notes on running something small for families and walk you through the Steps version, from a first inquiry to a family's FES-UA share and their own. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would lunchtime or after the school day suit you better?
 
 Julius`,
     },
@@ -292,12 +293,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish in the words of their own header, every learner thriving; the door stays open",
       body: `Hi Alexandra,
 
-I'll leave it here so I'm not cluttering your inbox. The Steps version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I hope every family who finds Steps gets the support that helps their learner thrive.
 
-Good luck with the rest of the year.
+I'll leave your inbox be after this, but if you ever want to compare notes, Sabrina and I would love to, and your Steps version stays ready.
 
 Julius`,
     },

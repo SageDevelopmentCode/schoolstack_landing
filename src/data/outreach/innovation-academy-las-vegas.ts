@@ -48,12 +48,12 @@ export const innovationAcademyLasVegasOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "Find a name before sending: the site only says \"Headmaster Bray\". A nonprofit filing lists Mary M. Bray as the organization's contact, but nothing confirms she's the headmaster. If you can't confirm it, greet \"Hi Innovation Academy team,\" in every step.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Here it's whichever Nevada scholarships they use, which we'd work alongside.",
     "The site blocks automated downloads, so the registration packet PDF wasn't read; the snapshot only says it's a download.",
     "No Instagram or Facebook is linked from the site; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "065q8aJiLi5nAzUU0lhQDw",
@@ -203,17 +203,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the Pricing page detail from the snapshot, one proof number, offer the snapshot",
-      subject: "Innovation Academy's pricing page",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up online tour booking and registration, and one question about next year's enrollment",
+      subject: "My note about your nut-free campus",
       body: `Hi Mary,
 
-I mailed you a handwritten note last week with a card for Innovation Academy. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+You heard from me by email in May, and last week by handwritten note, with a card holding two things I made for Innovation Academy:
 
-One thing stood out: the Pricing page lists no prices, and its CALL TODAY button opens a page-not-found error.
+Your own version of MudKitchen, set up for Innovation Academy: {demo link}
+A one-page look at Innovation Academy from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so families book a tour online, any time of day, then fill in and sign registration in one online checklist.
 
-Want me to send the snapshot link here too?
+Would something like this help as Innovation Academy heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -221,12 +224,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the Purple Star designation, then the letter's how-families-find-you question as an easy either-or",
       body: `Hi Mary,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Innovation Academy version: a tour request landing in your admin inbox, registration as an online checklist, and the billing page families would pay from.
+I hadn't heard of Purple Star schools before reading your site. Being recognized by the Military Child Education Coalition says a lot about how you welcome military families.
 
-{loom link}
+Do more families find you for the nut-free campus or for Montessori?
 
 Julius`,
     },
@@ -234,7 +237,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Innovation Academy is, with no pitch",
+      purpose: "Say hello about the nut-free campus, no pitch",
       where: "Facebook (search for Innovation Academy Las Vegas first)",
       body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. A fully nut-free campus so every child can eat together is a thoughtful choice.",
     },
@@ -242,14 +245,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through their version, with an easy way out and an early-or-late-in-the-week question",
       body: `Hi Mary,
 
-Here's the snapshot, no reply needed:
+A Montessori K–8 with STEAM is a school Sabrina and I would love to hear more about, and 15 minutes with you would do it, no slides. We'd swap notes on running a small school and walk you through the Innovation Academy version, from a tour request to registration. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Is early in the week or later in the week easier for you?
 
 Julius`,
     },
@@ -257,12 +258,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish that families looking for a safe place to eat together find the school; the door stays open",
       body: `Hi Mary,
 
-I'll leave it here so I'm not cluttering your inbox. The Innovation Academy version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My parting wish is that every family looking for a safe place for their child to eat with friends finds Innovation Academy.
 
-Good luck with the rest of the year.
+If you ever want to compare notes, Sabrina and I would love to, and your version stays ready.
 
 Julius`,
     },

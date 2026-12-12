@@ -17,8 +17,15 @@ import type { MessageContact } from '@/lib/messages/types';
 export function useAdminMessagesFeedback(controller: AdminMessagesInboxController) {
   const toast = useGardenToast();
   const [newConversationNotice, setNewConversationNotice] = useState<NewConversationNotice | null>(null);
-  const { startConversation, setNewConversationOpen, openThread, existingContactKeys, readOnly, onBroadcastSent } =
-    controller;
+  const {
+    startConversation,
+    startGroup,
+    setNewConversationOpen,
+    openThread,
+    existingContactKeys,
+    readOnly,
+    onBroadcastSent,
+  } = controller;
 
   const { pullRefreshing, onPullRefresh } = useGardenPullRefresh({
     refresh: controller.refresh,
@@ -69,6 +76,35 @@ export function useAdminMessagesFeedback(controller: AdminMessagesInboxControlle
     [closeNewConversation, existingContactKeys, openThread, readOnly, startConversation, toast],
   );
 
+  /** Resolves true when the group was created (the sheet clears its picks). */
+  const startGroupFromSheet = useCallback(
+    async (members: MessageContact[], name: string): Promise<boolean> => {
+      setNewConversationNotice(null);
+      const result = await startGroup(members, name);
+      if (!result) return false;
+      if (!result.ok) {
+        haptic.error();
+        setNewConversationNotice({
+          tone: 'error',
+          title: "Couldn't start that group",
+          message: `${result.error} No group was created, and your picks are still selected. Tap Start group to try again.`,
+        });
+        return false;
+      }
+      haptic.success();
+      const trimmed = name.trim();
+      closeThen(closeNewConversation, () => {
+        openThread(result.threadId);
+        toast.success(trimmed ? `Group “${trimmed}” started` : 'Group started', {
+          id: 'admin-messages-group-started',
+          description: `Everyone in it (${members.length} people) sees every message and can reply.`,
+        });
+      });
+      return true;
+    },
+    [closeNewConversation, openThread, startGroup, toast],
+  );
+
   const onSent = useCallback(
     ({ sentCount, complete }: BroadcastSentResult) => {
       onBroadcastSent();
@@ -83,5 +119,13 @@ export function useAdminMessagesFeedback(controller: AdminMessagesInboxControlle
     [onBroadcastSent, toast],
   );
 
-  return { pullRefreshing, onPullRefresh, newConversationNotice, closeNewConversation, selectContact, onSent };
+  return {
+    pullRefreshing,
+    onPullRefresh,
+    newConversationNotice,
+    closeNewConversation,
+    selectContact,
+    startGroup: startGroupFromSheet,
+    onSent,
+  };
 }

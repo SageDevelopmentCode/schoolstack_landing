@@ -59,12 +59,12 @@ export const familyLyceumOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in September 2026 (the first email says so).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "The FIREFLY Register Now form shows \"currently unavailable\". It may be closed on purpose (8 spots); the snapshot card only says what a family sees and doesn't guess why.",
     "The first email says tuition can come from several places; the site doesn't say how they bill today, so don't claim it in a reply.",
-    "The demo's FIREFLY card says \"Tue/Thu or Mon/Wed\"; the site says Tuesdays and Thursdays only. Fix the demo before recording the Loom.",
+    "The demo's FIREFLY card says \"Tue/Thu or Mon/Wed\"; the site says Tuesdays and Thursdays only. Fix the demo before sending the first email (it links the demo).",
     "Dropped from the tool stack: Venmo (a 2019 class supply fee paid to one teacher) and SignUpGenius (2023 summer camps). Both pages are still live but neither looks current.",
   ],
   snapshot: {
@@ -267,17 +267,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro: acknowledge the September email, give a new reason (the snapshot), one proof number",
-      subject: "Utah Fits All at Family Lyceum",
+      purpose: "Acknowledge September, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd record Utah Fits All, Children's First or credits against tuition, and one question about next year's enrollment",
+      subject: "My note about the FIRE",
       body: `Hi Renae,
 
-I mailed you a handwritten note last week with a card for Family Lyceum. I first wrote in September about a version of MudKitchen I set up for you. Since then I put together a one-page snapshot of what a family sees on your site today, from applying to paying tuition.
+Since I first wrote in September, I've mailed you a handwritten note about igniting the FIRE, and its card held two things I made for Family Lyceum:
 
-One thing stood out: your tuition page lists Utah Fits All, Children's First and up to $2,225 in online-school credits, so one family's $5,200 can come from several places.
+Your own version of MudKitchen, set up for Family Lyceum: {demo link}
+A one-page look at Family Lyceum from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so a family's Utah Fits All, Children's First or online-school credit is recorded against their tuition, and they see and pay only what's left.
 
-Want me to email the snapshot too?
+Would that help as families sign up for next school year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -285,12 +288,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: parents as primary mentors (Our Name page), then the letter's own question about campus days and home days",
       body: `Hi Renae,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Family Lyceum version: the homepage, the enrollment checklist and tuition page a parent sees, and your admin view.
+Your Our Name page says Family Lyceum supports parents as the primary mentors in their families. That's a big promise, and a kind one.
 
-{loom link}
+In my note I asked how families take to the campus days and the home days. Which do the kids look forward to more?
 
 Julius`,
     },
@@ -298,7 +301,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello on Facebook about teaching history in order, no pitch",
       where: "Facebook (familylyceum)",
       body: "Hi Renae, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Teaching history in order, Ancients to Modern, with a book of the month at home sounds wonderful.",
     },
@@ -306,14 +309,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (two buildings side by side, K–5 and junior high), then 15 minutes with Julius and Sabrina, no slides; before or after school",
       body: `Hi Renae,
 
-Here's the snapshot, no reply needed:
+An elementary building and a junior high next door to each other in Clearfield sounds like a lively place to run.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Family Lyceum version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would before school or after school work better?
 
 Julius`,
     },
@@ -321,12 +324,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish built on the FIRE, from FIREFLY to the junior high; the door stays open",
       body: `Hi Renae,
 
-I'll leave it here so I'm not cluttering your inbox. The Family Lyceum version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+One last wish from Texas, and then I'll stop filling your inbox.
 
-Good luck with the rest of the school year.
+I hope the FIRE keeps catching in every student, from the FIREFLY preschoolers to the junior high. If you ever want to compare notes, Sabrina and I would love that, and your Family Lyceum version stays ready.
 
 Julius`,
     },

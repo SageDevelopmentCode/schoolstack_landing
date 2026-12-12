@@ -56,13 +56,13 @@ export const morganPrepAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (Morgan and Murphy both send enrollment to kaipodlearning.jotform.com, so they're likely in KaiPod's network).",
     "We'd build: Several locations in one account",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "TEFA payments go through Odyssey. MudKitchen works alongside it; don't pitch replacing it.",
     "The site (built on theo.site) is fast and recent, with a mobile PageSpeed of 99. Don't pitch a website rebuild; lead with enrollment across the three schools and billing.",
     "The Murphy form tag may be deliberate if KaiPod routes all three schools through one form; ask rather than assume it's a mistake.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "Qa_PYZA2nS-56w8BZnRsPw",
@@ -262,17 +262,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then the Murphy Prep pre-enrollment form as a why-now question, then who's asking and one proof number",
-      subject: "Murphy Prep pre-enrollment",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run Morgan, Murphy and Anderson from one account with TEFA shown, and one question about Murphy Prep's first families",
+      subject: "My note about Murphy Prep",
       body: `Hi Consuelo,
 
-I mailed you a handwritten note last week with a card for Morgan Prep.
+Inside the handwritten note I mailed you last week was a card with two things I made for Morgan Prep:
 
-I noticed Murphy Prep's pre-enrollment opens in December. Its Begin Enrollment button goes to the same KaiPod form as Morgan Prep's, tagged "Morgan Preparatory Academy for Boys."
+Your own version of MudKitchen, set up for Morgan Prep: {demo link}
+A one-page look at Morgan Prep from a parent's side, starting with what you already do well: {snapshot link}
 
-When girls' families start signing up next month, how will you tell them apart from Morgan families?
+We'd set it up so Morgan, Murphy and Anderson each have their own enrollment under one account, and TEFA families see the state's share and their own.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Murphy Prep welcomes its first families?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -280,12 +283,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Consuelo can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: her belief that behavior is a skill, then a friendly question about Murphy Prep",
       body: `Hi Consuelo,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Morgan Prep and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the enrollment offer and deposit in one checklist, and the billing page families would pay from.
+Your belief that behavior is a skill you can teach, without giving up academic growth, is one I wish more schools shared. Building a whole school day around it, and now a sister school, says a lot.
 
-{loom link}
+What are you most looking forward to as Murphy Prep gets ready to open?
 
 Julius`,
     },
@@ -293,7 +296,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Morgan Prep is, with no pitch",
+      purpose: "Say hello where Morgan Prep or Dr. Boykins posts, about movement breaks, no pitch",
       where: "Facebook, Instagram or LinkedIn (none are linked from the site; search for Morgan Prep or Dr. Boykins first)",
       body: "Hi Consuelo, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I like that movement breaks are part of Morgan Prep's plan, not time away from it.",
     },
@@ -301,14 +304,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-3:30 question",
       body: `Hi Consuelo,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first inquiry to paying tuition. No reply needed:
+Opening a sister school while running the first is a big season, and Sabrina and I would love to hear how you're approaching it.
 
-{snapshot link}
+Could we have 15 minutes, no slides? We'd swap notes on running a small school and walk you through the Morgan Prep version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Friday or an afternoon after 3:30 be easier?
 
 Julius`,
     },
@@ -316,12 +319,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for Murphy Prep's first girls and Anderson Academy; the door stays open",
       body: `Hi Consuelo,
 
-I'll leave it here so I'm not cluttering your inbox. The Morgan Prep version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My wish for you is a full first class at Murphy Prep in 2027–28, with Anderson Academy close behind.
 
-Good luck with Murphy Prep's first families.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Morgan Prep version stays ready.
 
 Julius`,
     },

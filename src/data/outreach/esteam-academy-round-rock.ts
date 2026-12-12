@@ -55,13 +55,13 @@ export const esteamAcademyRoundRockOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). TEFA payments go through Odyssey; MudKitchen works alongside it.",
     "ESTEAM is in Round Rock too, about as close as a school can be to Sage Field. The letter asks for coffee; keep the tone neighborly.",
     "Applications run through Enrollsy and visits through a LeadConnector booking page; both work for families today, so the snapshot doesn't call them broken.",
     "Nicholle also runs ESTEAM EDU (consulting) and ESTEAM Learning Labs (camps). The plan is only about the Academy.",
     "Instagram (esteam_academy), Facebook (esteamacademyrr) and LinkedIn are linked on the home page.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "LD7vS6QCHQBmEsRuF1iXzQ",
@@ -258,17 +258,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the TEFA two-payer detail from the snapshot, one proof number, offer the snapshot",
-      subject: "TEFA families at ESTEAM",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show TEFA's share and the family's on one bill, and one question about next year's enrollment",
+      subject: "My note from across town",
       body: `Hi Nicholle,
 
-I mailed you a handwritten note last week with a card for ESTEAM. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+I first emailed you in May, and last week mailed a handwritten note from across town, with a card holding two things I made for ESTEAM:
 
-One thing stood out: at $14,900 for the 5-day program and $10,474 from TEFA, a full-time TEFA family still owes about $4,426, so one learner has two payers.
+Your own version of MudKitchen, set up for ESTEAM: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool here in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so a TEFA family sees the TEFA share and their own on one bill, with autopay for their part while Odyssey pays as it does now.
 
-Want me to send the snapshot link here too?
+Would something like this help as ESTEAM heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool here in Round Rock, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -276,12 +279,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her Round the Rock TEFA series, then the letter's own question about the first TEFA year",
       body: `Hi Nicholle,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the ESTEAM version: an inquiry landing in your admin inbox, the onboarding checklist, and the billing page a TEFA family would see.
+I enjoyed "Education Freedom Is Personal" and the rest of your Round the Rock series. Helping other Round Rock families make sense of TEFA, while running a learner-driven school since 2014, is generous work.
 
-{loom link}
+How has the first TEFA year felt for ESTEAM families?
 
 Julius`,
     },
@@ -289,7 +292,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where ESTEAM is, with no pitch",
+      purpose: "Say hello where ESTEAM posts, about her TEFA series, with no pitch",
       where: "Instagram (@esteam_academy), Facebook (esteamacademyrr) or LinkedIn, all linked on the home page",
       body: "Hi Nicholle, I'm Julius. I run Sage Field, a small outdoor microschool here in Round Rock. Your TEFA series in Round the Rock is a clear guide for local families.",
     },
@@ -297,14 +300,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Coffee in person with Julius and Sabrina (same town), no slides, with an easy way out and a weekday-or-weekend question",
       body: `Hi Nicholle,
 
-Here's the snapshot, no reply needed:
+We're only across town, so Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school in Round Rock and show you your ESTEAM version. If it isn't for you, we'd still be glad to know our neighbors.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a weekday morning or a weekend suit you better?
 
 Julius`,
     },
@@ -312,12 +313,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A neighborly goodbye wishing her TEFA series keeps helping families find ESTEAM; the coffee offer and her version stay open",
       body: `Hi Nicholle,
 
-I'll leave it here so I'm not cluttering your inbox. The ESTEAM version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing with a wish: that your TEFA series keeps helping Round Rock families, and that plenty of them find their way to ESTEAM.
 
-Good luck with the next Quest.
+The coffee with Sabrina and me stands whenever you'd like it, and your version stays ready.
 
 Julius`,
     },

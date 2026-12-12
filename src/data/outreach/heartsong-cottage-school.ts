@@ -56,12 +56,12 @@ export const heartsongCottageSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Find a name before sending: the site names no teacher, director or founder. Swap \"Heartsong team\" in every step for a first name once you have one (ask by text or email, or check their social pages).",
     "Send to the school's Gmail address from the Contact page; type it in the send screen.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Heartsong isn't a UFA vendor; confirm we'd keep each family's receipts ready for UFA and OpenEd claims before sending the snapshot.",
     "We'd build: An ordered waitlist with automatic offers. Confirm before sending the snapshot.",
     "No Instagram or Facebook is linked from the site; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "W0Hy9S7fTRr5lSMPjCy3xA",
@@ -275,17 +275,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about Venmo payments and UFA or OpenEd reimbursement, then who's asking and one proof number",
-      subject: "Venmo receipts at Heartsong",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one application covers every child and the $250 is paid from a billing page, and one question about next year's three classes",
+      subject: "My note about lunch by candlelight",
       body: `Hi Heartsong team,
 
-I mailed you a handwritten note last week with a card for Heartsong.
+I sent a handwritten note last week about your candlelight lunches and tucked in a card with two things I made for Heartsong:
 
-Your Classes page says the $250 monthly tuition, lunch included, can go through Venmo, and that families may use their UFA scholarship or OpenEd for reimbursement.
+Your own version of MudKitchen, set up for Heartsong: {demo link}
+A one-page look at Heartsong from a parent's side, starting with what you already do well: {snapshot link}
 
-When a family claims that money back, what do they send as proof of a Venmo payment?
+It lets a family apply once for all their children and pay the $250 each month from their own billing page.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as you fill next year's three classes?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -293,12 +296,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: the cozy in-home classrooms from their home page, then the letter's who's-behind-it question, which also gets us a name",
       body: `Hi Heartsong team,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Heartsong and recorded a 60-second walkthrough: an application landing in your admin inbox, the one-year commitment and fees in one checklist, and the billing page families would pay from.
+Your home page describes cozy in-home classrooms, small classes and tuition families can manage, and it sounds like a lovely place to spend a morning.
 
-{loom link}
+Who should I thank by name for starting Heartsong?
 
 Julius`,
     },
@@ -306,7 +309,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Heartsong is, with no pitch",
+      purpose: "Say hello about lunch by candlelight, no pitch",
       where: "Facebook or Instagram (none linked from the site; find their page first)",
       body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love that Heartsong serves lunch by candlelight.",
     },
@@ -314,14 +317,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through their version, with an easy way out and a timing question that fits their Tuesday-to-Thursday mornings",
       body: `Hi Heartsong team,
 
-I also put together a one-page snapshot of what a family sees on your site today, from applying to paying each month. No reply needed:
+Fifteen minutes is all we'd ask: Sabrina and I would love to meet whoever keeps Heartsong running, with no slides. We'd swap notes on running a small school and walk you through your Heartsong version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would an afternoon after class or a Monday suit you better?
 
 Julius`,
     },
@@ -329,12 +330,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for small, full classes and lunch by candlelight for years; the door stays open",
       body: `Hi Heartsong team,
 
-I'll leave it here so I'm not cluttering your inbox. The Heartsong version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll say goodbye with a wish: that your three classes stay small and full, and that lunch by candlelight carries on for years.
 
-Enjoy the rest of the school year.
+If you'd ever like to compare notes, Sabrina and I are glad to, and your Heartsong version stays ready.
 
 Julius`,
     },

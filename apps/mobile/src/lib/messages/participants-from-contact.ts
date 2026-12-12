@@ -1,3 +1,4 @@
+import { isGroupThread } from '@/lib/messages/group-threads';
 import type { MessageThreadParticipant } from '@/lib/messages/types';
 
 export function contactKeyForThread(
@@ -8,6 +9,10 @@ export function contactKeyForThread(
   viewer: 'parent' | 'teacher' | 'admin',
   context: { guardianId?: string | null; staffMemberId?: string | null },
 ): string | null {
+  // A group is never "the" thread with one contact: picking the school office or a
+  // parent must open (or create) their private thread, not a group they're in.
+  if (isGroupThread(threadParticipants)) return null;
+
   const hasPlatformSupport = threadParticipants.some((p) => p.kind === 'platform_support');
   const guardianParticipant = threadParticipants.find((p) => p.kind === 'guardian');
 

@@ -44,10 +44,10 @@ export const apogeeLaMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Apogee LA is an affiliate of the Apogee Strong network (shared curriculum, community and values); the network may supply tools or decide on software.",
     "Tuition on the site is \"projected\", so the school may be new or still setting prices. The demo shows the pathways and the ~$1,200 figure only.",
     "Both founders get every step (\"Hi Will and Sheila\"); Will oversees admissions, so you could write to him alone.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "csBPlqL-yJl1noILgXlvnQ",
@@ -200,17 +200,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about part-time billing (with the broken scholarship link as a helpful aside), then who's asking and one proof number",
-      subject: "Part-time families at Apogee",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up discovery calls and full-time and part-time billing for them, and one question about next year's enrollment",
+      subject: "My note about jiu-jitsu and projects",
       body: `Hi Will and Sheila,
 
-I mailed you a handwritten note last week with a card for Apogee LA.
+The handwritten note I mailed you last week came with a card holding two things I made for Apogee LA:
 
-Your Tuition page puts full time at around $1,200 a month, with flexible part-time options for homeschool families. One small thing: the Apply For Assistance button on your Scholarships page opens a page that isn't found.
+Your own version of MudKitchen, set up for Apogee LA: {demo link}
+A one-page look at Apogee LA from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you keep part-time families' days and bills straight from month to month?
+We'd set it up so families book a discovery call on their own, and full-time and part-time families each see the right monthly bill.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as Apogee LA heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -218,12 +221,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: Will's Meet the Team line about truth, physicality and curiosity, then the letter's own question about what families notice first",
       body: `Hi Will and Sheila,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Apogee LA and recorded a 60-second walkthrough: a discovery call request landing in your admin inbox, the enrollment checklist, and the monthly billing page families would pay from.
+Will, your line on Meet the Team stayed with me: after 20 years in education, you wanted a place where truth, physicality and curiosity are celebrated, not just tolerated. Jiu-jitsu in the school week makes that easy to picture.
 
-{loom link}
+When a family visits for the first time, what do they notice first?
 
 Julius`,
     },
@@ -231,7 +234,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Apogee LA is, with no pitch",
+      purpose: "Say hello where Apogee LA is, about jiu-jitsu in the school week, no pitch",
       where: "Instagram (@apogeela) or Facebook (Apogee La)",
       body: "Hi Will and Sheila, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Jiu-jitsu as part of the school week is a great idea.",
     },
@@ -239,14 +242,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, to swap notes and walk through their version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Will and Sheila,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a call to applying for a scholarship. No reply needed:
+Sabrina and I would love 15 minutes with you both, no slides. We'd swap notes on running a small school and walk you through your Apogee LA version, from a discovery call to a family's first monthly bill. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon suit you better?
 
 Julius`,
     },
@@ -254,10 +255,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing Apogee LA full pathways at The New Freedom Center; the door stays open with Sabrina and their version stays ready",
       body: `Hi Will and Sheila,
 
-I'll leave it here so I'm not cluttering your inbox. The Apogee LA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave your inbox in peace after this one, with a wish: that Apogee LA keeps filling with Explorers, Trailblazers and Innovators at The New Freedom Center, jiu-jitsu and all.
+
+If you ever want to compare notes, Sabrina and I are a reply away, and your Apogee LA version stays ready.
 
 Julius`,
     },

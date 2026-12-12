@@ -49,11 +49,11 @@ export const luffLearningOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Confirm the founder's first name is Sarah (only \"Ms. Sarah\" in parent testimonials) and find her email; the CRM has no contact.",
     "Re-open lufflearning.org/programs/ in a normal browser: confirm the Sawyer class list is still empty and the menu pages still 404 before sending (the first email names both).",
     "Confirm Luff is still running classes: the homepage was updated in May 2026, but the calendar has nothing after January 2024 and the directory listing on thehomeschoolmom.com is gone (410).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "LHwGrMS3hOV3tnp1amqu-g",
@@ -233,19 +233,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro: acknowledge the June email, give a new reason (the snapshot), one proof number",
-      subject: "Luff's Tuition & Fees page",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how it puts the Virtual Academy in front of families, and one question about welcoming new families",
+      subject: "My note about classes of ten",
       body: `Hi Sarah,
 
-I mailed you a handwritten note last week with a card for Luff.
+I wrote to you in June about Luff, and last week I mailed a handwritten note with a card holding two things I made for you:
 
-I wrote in June about a version of MudKitchen I set up for Luff. Since then I put together a one-page snapshot of what a family sees on your site today.
+Your own version of MudKitchen, set up for Luff: {demo link}
+A one-page look at Luff from a parent's side, starting with what you already do well: {snapshot link}
 
-One thing stood out: the homepage now leads with the Virtual Academy, but Tuition & Fees, FAQ and Contact in the menu open "page not found", and the class list on Our Programs comes up empty.
+It lists the Virtual Academy with your other programs, so families can read about it, ask to join and pay tuition, with every inquiry landing in one inbox for you.
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+Would something like this help as the Virtual Academy welcomes new families?
 
-Want me to send the snapshot?
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -253,12 +254,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her post on why all education should be special education, then the letter's own question about the Virtual Academy",
       body: `Hi Sarah,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Luff version: your programs with the Virtual Academy, what a parent sees for tuition, and your admin view.
+I've thought a lot about your post on why you started Luff, and the idea that all education should be special education, with never more than 10 students to a teacher. A virtual academy for bright kids with ADHD feels like that idea carried online.
 
-{loom link}
+How is the Virtual Academy going so far?
 
 Julius`,
     },
@@ -266,22 +267,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where Luff posts, about her founding post, no pitch",
       where: "Facebook (LuffLearning) or Instagram (luff_learning, private account)",
-      body: "Hi Sarah, I'm Julius. I run Sage Field, a microschool up in Round Rock. I enjoyed your Learning Curve posts on kids and boundaries.",
+      body: "Hi Sarah, I'm Julius from Sage Field, a small school in Round Rock. Loved your post on why all education should be special education. Classes of ten or fewer is a real gift.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, one Texas school to another, with an easy way out and a morning-or-afternoon question",
       body: `Hi Sarah,
 
-Here's the snapshot, no reply needed:
+Two small Texas schools ought to meet at least once, so here's an offer: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and show you your Luff version, with the Virtual Academy next to your other programs. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon be better for you?
 
 Julius`,
     },
@@ -289,12 +288,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish that the Virtual Academy finds the kids it was built for; the door stays open with Sabrina",
       body: `Hi Sarah,
 
-I'll leave it here so I'm not cluttering your inbox. The Luff version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My last wish for Luff: that the Virtual Academy finds the bright, wonderful kids it was built for, ten at a time.
 
-Good luck with the Virtual Academy.
+If you ever want to compare notes, Sabrina and I would love to, and your Luff version stays ready.
 
 Julius`,
     },

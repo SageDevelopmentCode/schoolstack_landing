@@ -44,11 +44,11 @@ export const choiceActonAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Utah Fits All payments go through Odyssey; MudKitchen works alongside it.",
     "JeVonne and Paul Tanner founded CHOICE in 2020 (LiberatED and Dimond Education podcasts). The email greets both; Paul handles payment changes.",
     "CHOICE is an Acton Academy affiliate; Acton network tools may already be in use.",
     "The CRM row listed two addresses; the school's site maps 1423 West 500 South, Woods Cross, so the letter uses that.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "ji5QyLE8DpzNO4mHF5T7Ag",
@@ -208,17 +208,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking Utah Fits All and installment families across agreement versions (with the visible page-builder code as a helpful aside), then who's asking and one proof number",
-      subject: "Utah Fits All at CHOICE",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Utah Fits All billing and one agreement per family, and one question about next year's enrollment",
+      subject: "My note about your LiberatED story",
       body: `Hi JeVonne and Paul,
 
-I mailed you a handwritten note last week with a card for CHOICE.
+Last week I mailed you a handwritten note about how CHOICE began, and its card held two things I made for you:
 
-Your Financial Agreement has Utah Fits All families pay $8,000 through Odyssey and $2,350 themselves, while others pay ten installments by check, card or invoice. One small thing: the admissions steps on your Enrollment page show raw page-builder code.
+Your own version of MudKitchen, set up for CHOICE: {demo link}
+A one-page look at CHOICE from a parent's side, starting with what you already do well: {snapshot link}
 
-With six versions of the agreement, how do you keep track of which family is on which path?
+We'd set it up so a Utah Fits All family sees the Odyssey share and their own side by side, and every family signs just their own agreement with the deposit, in one place.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as CHOICE heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -226,12 +229,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the LiberatED story of how CHOICE began, then the letter's own question about this year's quests",
       body: `Hi JeVonne and Paul,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for CHOICE and recorded a 60-second walkthrough: a tour request landing in your admin inbox, one enrollment checklist with the contract and $1,150 deposit, and the billing page a Utah Fits All family would see.
+I still smile at your LiberatED story, and how CHOICE grew from one idea into three studios in six years.
 
-{loom link}
+What quest are your heroes on this session?
 
 Julius`,
     },
@@ -239,7 +242,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where CHOICE is, with no pitch",
+      purpose: "Say hello where CHOICE is, about the three studios, no pitch",
       where: "Facebook or Instagram (search for CHOICE An Acton Academy)",
       body: "Hi JeVonne and Paul, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Spark, Fire and DELTA is a great way to name a journey.",
     },
@@ -247,14 +250,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Couple to couple: 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-3:00 question (studios run Monday to Thursday)",
       body: `Hi JeVonne and Paul,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to signing the Financial Agreement. No reply needed:
+Sabrina and I would love to meet you both, 15 minutes and no slides, to swap notes on running a small school and walk you through the CHOICE version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Friday, when the studios are closed, or an afternoon after 3:00 be easier?
 
 Julius`,
     },
@@ -262,10 +263,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing the heroes a year of good stories, from Spark to DELTA; the door stays open with Sabrina",
       body: `Hi JeVonne and Paul,
 
-I'll leave it here so I'm not cluttering your inbox. The CHOICE version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll let you get back to the studios after this, with a wish: that this year's quests, from Spark to DELTA, give your heroes plenty of stories for the Hero's Chronicle.
+
+If you ever want to compare notes, Sabrina and I are a reply away, and your CHOICE version stays ready.
 
 Julius`,
     },

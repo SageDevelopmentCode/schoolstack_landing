@@ -282,7 +282,7 @@ type StudentRow = {
     | null;
 };
 
-async function fetchTeacherAssignmentsByStudentIds(
+export async function fetchTeacherAssignmentsByStudentIds(
   supabase: SupabaseClient,
   organizationId: string,
   studentIds: string[],

@@ -13,6 +13,24 @@ export const brightMindsFutureLeadersOutreach: OutreachPlan = {
     "One real question: families can pay yearly, monthly over 12 months or every two weeks, in cash or by card with a fee, plus a separate curriculum fee and testing fee, while Angela teaches all day. How does she keep track of who's on which plan?",
   facts: [
     {
+      fact: "The FAQ says there is no formal financial aid, but Angela works out custom payment arrangements with families because she would rather make it work than turn a child away",
+      source: "Bright Minds, FAQ (Tuition & Fees)",
+      url: "https://brightmindsfutureleaders.com/faq",
+      readOn: "2026-12-10",
+    },
+    {
+      fact: "The approach page lists Outdoor Learning: nature exploration, gardening and physical activities",
+      source: "Bright Minds, Our Approach",
+      url: "https://brightmindsfutureleaders.com/approach",
+      readOn: "2026-12-10",
+    },
+    {
+      fact: "Angela's About page says what matters most to her is relationships, and that in a small setting she knows every child personally",
+      source: "Bright Minds, About",
+      url: "https://brightmindsfutureleaders.com/about",
+      readOn: "2026-12-10",
+    },
+    {
       fact: "Bright Minds Future Leaders is a K–5 private micro school in New Caney, Texas, with classes of 12 or fewer, ability-based learning and a year-round calendar, founded by certified teacher Angela Gilmer; it is now enrolling for Fall 2026 with a few seats per grade",
       source: "Bright Minds, Home and FAQ",
       url: "https://brightmindsfutureleaders.com/",
@@ -44,10 +62,12 @@ export const brightMindsFutureLeadersOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
+    "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
+    "Crafted sequence: the site still says \"Now enrolling for Fall 2026\" (unchanged since June 24); never mention it, and never wish for Fall 2026 enrollment.",
     "We'd build: An ordered waitlist with automatic offers.",
     "Bright Minds is a one-teacher school (Angela is founder and teacher), so keep the pitch about saving her time.",
     "The site doesn't mention TEFA; the plan doesn't raise it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "1ld3lZJQdGyLQroQ7SOcMQ",
@@ -200,17 +220,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking three payment plans plus separate fees, then who's asking and one proof number",
-      subject: "Payment plans at Bright Minds",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it saves her time while she teaches, and one question about filling next year's classes",
+      subject: "My note from Round Rock",
       body: `Hi Angela,
 
-I mailed you a handwritten note last week with a card for Bright Minds.
+My handwritten note last week came with a card holding two things I made for Bright Minds:
 
-Your FAQ says families can pay yearly, monthly or every two weeks, in cash or by card, with a separate curriculum fee and testing fee on top.
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at Bright Minds from a parent's side, starting with what you already do well: {snapshot link}
 
-With you teaching all day, how do you keep track of who's on which plan and what each family still owes?
+With you teaching all day, it handles tour requests, enrollment, and your yearly, monthly or biweekly plans with autopay, so families aren't waiting on you after school.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as you fill next year's classes of 12?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock. I built MudKitchen to run it, and we went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -218,12 +241,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her FAQ line about payment arrangements, then the letter's own question about what's surprised her",
       body: `Hi Angela,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Bright Minds and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the curriculum fee, and the billing page with yearly, monthly or biweekly plans.
+I loved reading in your FAQ that you'd rather work out a payment arrangement than turn a child away. That says a lot about Bright Minds.
 
-{loom link}
+In my note I asked what's surprised you most about running the school and teaching in it. I'd still love to hear, even in a line.
 
 Julius`,
     },
@@ -232,32 +255,34 @@ Julius`,
       kind: "social",
       businessDay: 5,
       purpose: "Say hello where Bright Minds is, with no pitch",
-      where: "Facebook (brightmindsfutureleaders)",
-      body: "Hi Angela, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. A classroom of 12 where kids work at their real level is a gift to New Caney.",
+      where: "Facebook (Bright Minds Future Leaders)",
+      body: "Hi Angela, I'm Julius from Sage Field, a small outdoor school in Round Rock. A classroom of 12 where every child is known is such a gift to New Caney. Cheering you on!",
     },
     {
       id: "follow-2",
       kind: "email",
-      businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      businessDay: 16,
+      purpose: "After the holidays: the outdoor-learning link (her approach page), then 15 minutes with Julius and Sabrina, no slides; before or after school, like her tours",
       body: `Hi Angela,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to paying tuition. No reply needed:
+Happy new year. I noticed your approach page lists nature exploration and gardening, and since Sabrina and I run an outdoor school, that caught our eye.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides: trade notes on running a small Texas school, and walk you through the Bright Minds version from a tour request to the first tuition payment. If it isn't for you, we'll still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would before school or after school work better?
 
 Julius`,
     },
     {
       id: "close",
       kind: "email",
-      businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      businessDay: 25,
+      purpose: "A goodbye wish for spring tours, in her own value of knowing every child; the door stays open",
       body: `Hi Angela,
 
-I'll leave it here so I'm not cluttering your inbox. The Bright Minds version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing after this one, with a wish for the spring: that every family who tours finds what you built, a classroom where each child is known.
+
+If you ever want to compare notes, Sabrina and I are a reply away, and the Bright Minds version will stay ready for you.
 
 Julius`,
     },

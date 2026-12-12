@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Camera, CheckCircle2, CircleX, ExternalLink, Eye, Heart, LayoutDashboard, Users } from "lucide-react";
+import { Camera, CheckCircle2, CircleX, ExternalLink, Eye, FileText, Heart, LayoutDashboard, Users } from "lucide-react";
 import GSidePanel from "@/components/school-parent/garden/GSidePanel";
 import { GChip, GSkeleton, GTabBar, gLinkSm, type GChipTone } from "@/components/school-parent/garden/ui";
 import DetailPanelSection from "@/components/school-admin/admissions/DetailPanelSection";
@@ -14,6 +14,7 @@ import { GardenFacts } from "@/components/school-admin/garden/blocks";
 import ParentChildHealthTab from "@/components/school-parent/health/ParentChildHealthTab";
 import StudentPhoto from "@/components/students/StudentPhoto";
 import { GardenClassroomButton, GardenStudentTeachers } from "./GardenStudentCells";
+import StudentDocumentsTab from "./documents/StudentDocumentsTab";
 import {
   formatEnrolledDate,
   formatEnrolledStudentName,
@@ -32,7 +33,12 @@ import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import { studentHasStandingHealthItems, type StudentHealthProfile } from "@/lib/student-health/types";
 import { createClient } from "@/utils/supabase/client";
 
-type Tab = "overview" | "family" | "health";
+export type StudentDetailTab = "overview" | "family" | "health" | "documents";
+type Tab = StudentDetailTab;
+
+export function parseStudentDetailTab(value: string | null | undefined): StudentDetailTab | null {
+  return value === "overview" || value === "family" || value === "health" || value === "documents" ? value : null;
+}
 
 const CONSENT: Record<string, { tone: GChipTone; icon: typeof Camera }> = {
   full: { tone: "success", icon: CheckCircle2 },
@@ -70,6 +76,8 @@ export default function StudentDetailPanel({
   assigningClassroom,
   onOpenClassrooms,
   onStudentHealthChange,
+  initialTab = "overview",
+  onTabChange,
   onClose,
 }: {
   open: boolean;
@@ -83,21 +91,26 @@ export default function StudentDetailPanel({
   assigningClassroom: boolean;
   onOpenClassrooms: () => void;
   onStudentHealthChange?: (studentId: string, hasStandingHealthItems: boolean) => void;
+  /** Tab to open on (e.g. `?tab=documents` from a notification). */
+  initialTab?: StudentDetailTab;
+  onTabChange?: (tab: StudentDetailTab) => void;
   onClose: () => void;
 }) {
   const supabase = useMemo(() => createClient(), []);
-  const [tab, setTab] = useState<Tab>("overview");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [detail, setDetail] = useState<EnrolledStudentDetail | null>(null);
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
-  const [visited, setVisited] = useState<Tab[]>(["overview"]);
+  const [visited, setVisited] = useState<Tab[]>(() => [...new Set<Tab>(["overview", initialTab])]);
+  const [documentCount, setDocumentCount] = useState<number | null>(null);
 
   // New student → reset (previous-props pattern).
   if (studentId !== loadedFor) {
     setLoadedFor(studentId);
-    setTab("overview");
-    setVisited(["overview"]);
+    setTab(initialTab);
+    setVisited([...new Set<Tab>(["overview", initialTab])]);
+    setDocumentCount(null);
     setDetail(null);
     setError(null);
     setLoading(Boolean(studentId));
@@ -183,11 +196,25 @@ export default function StudentDetailPanel({
               onChange={(key) => {
                 setTab(key as Tab);
                 setVisited((current) => (current.includes(key as Tab) ? current : [...current, key as Tab]));
+                onTabChange?.(key as Tab);
               }}
               items={[
                 { key: "overview", label: "Overview", icon: <LayoutDashboard className="h-3.5 w-3.5" aria-hidden /> },
                 { key: "family", label: "Family", icon: <Users className="h-3.5 w-3.5" aria-hidden /> },
                 { key: "health", label: "Health", icon: <Heart className="h-3.5 w-3.5" aria-hidden /> },
+                {
+                  key: "documents",
+                  label: "Documents",
+                  icon: <FileText className="h-3.5 w-3.5" aria-hidden />,
+                  testId: "student-tab-documents",
+                  suffix:
+                    documentCount != null && documentCount > 0 ? (
+                      <span className="ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--sf-ink)]/10 px-1.5 text-[11px] font-extrabold tabular-nums">
+                        {documentCount}
+                        <span className="sr-only"> documents</span>
+                      </span>
+                    ) : null,
+                },
               ]}
             />
           ) : undefined
@@ -307,6 +334,20 @@ export default function StudentDetailPanel({
                   schoolSlug={schoolSlug}
                   onProfileChange={handleHealthProfileChange}
                 />
+                </div>
+              ) : null}
+
+              {visited.includes("documents") ? (
+                <div hidden={tab !== "documents"}>
+                  <StudentDocumentsTab
+                    slug={schoolSlug}
+                    organizationId={organizationId}
+                    studentId={detail.id}
+                    studentFirstName={detail.firstName || "This student"}
+                    theme={theme}
+                    C={C}
+                    onCountChange={setDocumentCount}
+                  />
                 </div>
               ) : null}
             </>

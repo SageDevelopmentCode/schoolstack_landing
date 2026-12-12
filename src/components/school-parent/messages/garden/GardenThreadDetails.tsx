@@ -73,7 +73,27 @@ export default function GardenThreadDetails({
           onOpenStudent={onOpenStudent}
           className="m-0 mt-0.5 text-[13px] font-semibold text-[var(--sf-soft)]"
         />
-        {people.length > 0 ? (
+        {thread.groupMembers && thread.groupMembers.length > 0 ? (
+          // Groups list everyone in them, including people who haven't written yet.
+          <ul className="m-0 mt-3 list-none space-y-2 p-0" data-testid="garden-thread-group-members">
+            {thread.groupMembers.map((member) => (
+              <li key={`${member.kind}:${member.id}`} className="flex items-center gap-2.5">
+                <MessagesAvatar
+                  name={member.name}
+                  color={member.color}
+                  photoUrl={member.profilePhotoUrl}
+                  size="sm"
+                />
+                <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-[var(--sf-ink)]">
+                  {member.name}
+                </span>
+                <span className="shrink-0 text-[11.5px] font-bold text-[var(--sf-soft)]">
+                  {member.kind === "guardian" ? "Parent" : "Staff"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : people.length > 0 ? (
           <ul className="m-0 mt-3 list-none space-y-2 p-0">
             {people.map((person) => (
               <li key={person.key} className="flex items-center gap-2.5">

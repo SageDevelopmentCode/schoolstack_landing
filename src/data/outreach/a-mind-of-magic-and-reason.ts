@@ -44,10 +44,10 @@ export const aMindOfMagicAndReasonOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). ESA payments go through ClassWallet; MudKitchen works alongside it.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it. AMOMAR is a KaiPod partner and KaiPod Catalyst graduate; it may use other KaiPod tools.",
     "Tuition isn't published; the demo shows session days and the $250 deposit but no tuition figure.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "E2um_CM94YhwZLaSmVtcUw",
@@ -232,17 +232,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about ESA families paying from ClassWallet and a card each session, then who's asking and one proof number",
-      subject: "ESA families at AMOMAR",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show ESA families their share before each session, and one question about next year's enrollment",
+      subject: "My note about the K–2 Sage",
       body: `Hi April,
 
-I mailed you a handwritten note last week with a card for AMOMAR.
+Last week's handwritten note about how AMOMAR began came with a card holding two things I made for you:
 
-Your Admissions page says ESA families pay through ClassWallet and put any shortfall on a card, before each of the five sessions.
+Your own version of MudKitchen, set up for AMOMAR: {demo link}
+A one-page look at AMOMAR from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you keep track of which part each family still owes when a session is about to start?
+With five sessions a year and ESA families paying through ClassWallet, we'd set it up so each family sees the ESA share and their own before every session starts.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as AMOMAR heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -250,12 +253,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the joke that started AMOMAR, then the letter's own question about adding the younger grades",
       body: `Hi April,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for AMOMAR and recorded a 60-second walkthrough: a discovery call request landing in your admin inbox, the enrollment checklist with the $250 deposit, and the billing page families would pay from.
+I still smile at how AMOMAR began: parents of your former students joking that you should homeschool their kids, and you opening a school after 10 years in public classrooms.
 
-{loom link}
+What made you add the younger grades in year two?
 
 Julius`,
     },
@@ -263,7 +266,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where AMOMAR is, with no pitch",
+      purpose: "Say hello where AMOMAR posts, with no pitch",
       where: "Instagram or Facebook (search for A Mind of Magic and Reason Tucson)",
       body: "Hi April, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Seekers and Sages, with a dragon on the logo, is a wonderful way to frame a school.",
     },
@@ -271,14 +274,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi April,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to paying with ESA. It also flags one link that goes to an old form. No reply needed:
+Five seven-week sessions is such a clear way to shape a school year.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the AMOMAR version, from a family's first session to their ESA share. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon suit you better?
 
 Julius`,
     },
@@ -286,12 +289,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for AMOMAR's first K–8 year and the younger grades; the door stays open",
       body: `Hi April,
 
-I'll leave it here so I'm not cluttering your inbox. The AMOMAR version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the year with one wish: that the younger grades settle in happily and AMOMAR's first year as a K–8 school is a wonderful one.
 
-Good luck with your first K–8 year.
+If you ever want to compare notes, Sabrina and I are a reply away, and your AMOMAR version stays ready.
 
 Julius`,
     },

@@ -4,7 +4,7 @@ export const mudkitchenDemoContact = {
     "Let's set up a time to walk through how this concept could work for your school — or reach out directly by email or phone.",
   scheduler: {
     heading: "Pick a time",
-    subheading: "30-minute walkthrough · Video call · Central (CT)",
+    subheading: "20-minute walkthrough · Video call · Central (CT)",
   },
   contact: {
     eyebrow: "Or reach out directly",

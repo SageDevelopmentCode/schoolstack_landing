@@ -16,6 +16,18 @@ export const paradiseEarthAcademyOutreach: OutreachPlan = {
   },
   facts: [
     {
+      fact: "Nature Day runs Wednesdays 9am–12pm (from Sept 23 this school year) at nature parks and is open to all homeschooling families; the academic program runs 1–4 days a week",
+      source: "Paradise Earth Academy, Classrooms and Rules & FAQs",
+      url: "https://paradiseearthacademy.com/classrooms/",
+      readOn: "2026-12-10",
+    },
+    {
+      fact: "The Harvesting Wisdom episode page lists a phone-free campus, the garden for science, math and art, plans for orchards, outdoor classrooms and food production, and community partners helping the garden grow",
+      source: "Harvesting Wisdom Podcast, Paradise Earth Academy episode page",
+      url: "https://harvestingwisdompodcast.org/episode-paradise-earth-academy",
+      readOn: "2026-12-10",
+    },
+    {
       fact: "Melissa Alexander is Founder & CEO; Espi Ramirez is School Director",
       source: "Paradise Earth Academy, Who We Are",
       url: "https://paradiseearthacademy.com/who-we-are/",
@@ -47,10 +59,13 @@ export const paradiseEarthAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
+    "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
+    "Crafted sequence: on send day, check the home page still says Queen Creek, Glendale and Scottsdale are \"opening soon\"; never name an opening date.",
+    "Snapshot observation on the curriculum fee says $300, but the FAQ now says about $200–$250 per child for books (read 2026-12-10). Fix the snapshot copy before relying on it.",
     "Confirm the earlier email went out in July (the first email says so).",
     "Confirm the recipient: Melissa Alexander is Founder & CEO; Espi Ramirez is School Director and may own admissions.",
     "Uses School Cues for inquiries and tuition: the snapshot pitches replacing it. ESA payments come through ClassWallet, which we work alongside, not replace.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Several locations in one account",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
@@ -231,17 +246,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the July email, one detail from the snapshot, one proof number",
-      subject: "three new P.E.A. campuses",
+      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run all four campuses from one account, and one question about the openings",
+      subject: "My note about your new campuses",
       body: `Hi Melissa,
 
-I mailed you a handwritten note last week with a card for Paradise Earth Academy. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in July) and a one-page snapshot of what a family sees on your site today, from finding tuition to paying it.
+I first emailed you in July, and last week mailed a handwritten note with a card holding two things I made for Paradise Earth:
 
-One thing stood out: Gilbert families start with a School Cues inquiry, while the Queen Creek, Scottsdale and Glendale waitlists are separate Omella forms. That's four lists before anyone tours.
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at Paradise Earth from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so Gilbert and the new campuses run from one account, with families choosing their campus on one form.
 
-Want me to send the snapshot link here too?
+Would that help as Queen Creek, Glendale and Scottsdale open?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -249,12 +267,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: the orchard plans from Harvesting Wisdom, then the letter's campus question as an easy either-or",
       body: `Hi Melissa,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Paradise Earth version: the homepage, what a parent sees for enrollment and tuition, and your admin view.
+I keep thinking about the orchard and outdoor classrooms you described on Harvesting Wisdom. Growing a garden and three new campuses at once is a lot of planting.
 
-{loom link}
+Which campus opens first: Queen Creek, Glendale or Scottsdale?
 
 Julius`,
     },
@@ -262,35 +280,35 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
-      where: "Instagram (paradiseearthacademy) or Facebook",
-      body: "Hi Melissa, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. The 1,500 sq ft garden your students built is wonderful.",
+      purpose: "Say hello on Instagram about the podcast and the orchard plans, no pitch",
+      where: "Instagram (@paradiseearthacademy)",
+      body: "Hi Melissa, I'm Julius from Sage Field, an outdoor school in Round Rock. Loved your Harvesting Wisdom episode, especially the orchard plans. Cheering on all four campuses!",
     },
     {
       id: "follow-2",
       kind: "email",
-      businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      businessDay: 16,
+      purpose: "New year: what we admire (1–4 days a week, Nature Day open to every homeschool family), then 15 minutes with Julius and Sabrina, no slides; ask whether Espi is the better contact",
       body: `Hi Melissa,
 
-Here's the snapshot, no reply needed:
+Happy new year to you and the Paradise Earth families.
 
-{snapshot link}
+What I admire most is how you've kept the homeschool spirit while growing: one to four days a week, and Nature Day open to every homeschool family. Sabrina and I would love 15 minutes with you, no slides, to hear how you're carrying that to the new campuses and to sketch how all four could run from one place.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Should I send a couple of times, or is Espi the better person to talk to?
 
 Julius`,
     },
     {
       id: "close",
       kind: "email",
-      businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      businessDay: 25,
+      purpose: "A goodbye wish for full classrooms at the new campuses and the orchard's first trees; the door stays open",
       body: `Hi Melissa,
 
-I'll leave it here so I'm not cluttering your inbox. The Paradise Earth version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Rather than keep writing, I'll end with a wish: that Queen Creek, Glendale and Scottsdale open to full classrooms, and that the orchard you talked about on Harvesting Wisdom gets its first trees.
 
-Good luck with the new campuses.
+If you ever want to compare notes on growing a school, Sabrina and I are glad to, and your Paradise Earth version stays ready.
 
 Julius`,
     },

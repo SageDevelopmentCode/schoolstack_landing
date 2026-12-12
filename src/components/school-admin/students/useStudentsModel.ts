@@ -18,6 +18,7 @@ import {
 import type { ClassroomSummary } from "@/lib/school-admin/classrooms";
 import type { StudentsTableData } from "@/lib/school-admin/load-students-table-data";
 import type { StudentsPageMeta } from "@/lib/school-admin/students-page-meta";
+import { parseStudentDetailTab, type StudentDetailTab } from "./StudentDetailPanel";
 import { adminToast, formatActionError } from "@/lib/school-admin/admin-toast";
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 
@@ -49,6 +50,7 @@ export function useStudentsModel({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const deepLinkStudentId = searchParams.get("student");
+  const deepLinkTab = parseStudentDetailTab(searchParams.get("tab"));
   const hasInitialTable = initialTableData !== undefined;
 
   const [students, setStudents] = useState<AdminEnrolledStudentSummary[]>(initialTableData?.students ?? []);
@@ -64,6 +66,7 @@ export function useStudentsModel({
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [rosterFilter, setRosterFilter] = useState<StudentRosterFilter>("all");
   const [selectedId, setSelectedIdState] = useState<string | null>(deepLinkStudentId);
+  const [drawerTab, setDrawerTab] = useState<StudentDetailTab>(deepLinkTab ?? "overview");
   const [tableReady, setTableReady] = useState(hasInitialTable);
   const [classrooms, setClassrooms] = useState<ClassroomSummary[]>([]);
   const [classroomsLoading, setClassroomsLoading] = useState(false);
@@ -323,20 +326,23 @@ export function useStudentsModel({
 
   /* ---- selection (drawer) ---- */
   const writeStudentParam = useCallback(
-    (id: string | null) => {
+    (id: string | null, tab: StudentDetailTab = "overview") => {
       if (previewMode) return;
       const params = new URLSearchParams(searchParams.toString());
       if (id) params.set("student", id);
       else params.delete("student");
+      if (id && tab !== "overview") params.set("tab", tab);
+      else params.delete("tab");
       const query = params.toString();
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     },
     [pathname, previewMode, router, searchParams],
   );
   const openStudent = useCallback(
-    (id: string) => {
+    (id: string, tab: StudentDetailTab = "overview") => {
       setSelectedIdState(id);
-      writeStudentParam(id);
+      setDrawerTab(tab);
+      writeStudentParam(id, tab);
     },
     [writeStudentParam],
   );
@@ -344,6 +350,13 @@ export function useStudentsModel({
     setSelectedIdState(null);
     writeStudentParam(null);
   }, [writeStudentParam]);
+  /** Keeps `?tab=` in step with the drawer so the link can be shared. */
+  const changeDrawerTab = useCallback(
+    (tab: StudentDetailTab) => {
+      if (selectedId) writeStudentParam(selectedId, tab);
+    },
+    [selectedId, writeStudentParam],
+  );
 
   const changeRosterFilter = useCallback((next: StudentRosterFilter) => setRosterFilter(next), []);
 
@@ -385,6 +398,8 @@ export function useStudentsModel({
     selectedStudent,
     openStudent,
     closeStudent,
+    drawerTab,
+    changeDrawerTab,
     classrooms,
     classroomsLoading,
     classroomsError,

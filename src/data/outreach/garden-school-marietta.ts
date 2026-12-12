@@ -50,12 +50,12 @@ export const gardenSchoolMariettaOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "The Garden School is an established independent school (toddler through 8th grade, Board of Trustees, AAAIS member, a five-person administration) and uses TADS for applications and tuition assistance. Like Peninsular Prep, decide whether it's worth pitching.",
     "The first email points out the misspelled email link. Keep it as a helpful aside; don't lead with it if you rewrite.",
     "Georgia GOAL scholarships and TADS tuition assistance are things MudKitchen works alongside; the plan doesn't pitch replacing them.",
     "Jas Darland founded the school but isn't on today's staff list, so the plan writes to Ashley Orio, the Head of School.",
     "Facebook and Instagram are linked in the site header.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "y9mDbZ_RIHZd9MWsVW5_tw",
@@ -273,17 +273,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking Grades admissions forms (with the misspelled link as a helpful aside), then who's asking and one proof number",
-      subject: "Grades admissions forms",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd bring each Grades application together, and one question about 2027–28 applications opening",
+      subject: "My note about your 14 acres",
       body: `Hi Ashley,
 
-I mailed you a handwritten note last week with a card for The Garden School.
+Last week's handwritten note about the Austin Waldorf connection came with a card holding two things I made for The Garden School:
 
-Your Apply page asks Grades families to send up to six PDF forms by email or upload, alongside the TADS application. One small thing: the email link under Grades 1–5 and 6–8 spells Marietta with one t.
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-With 2027–28 applications opening soon, how do you keep track of which forms each family still owes?
+We'd set it up so each Grades application, with its forms and observation days, comes together in one place for you and the family.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help when 2027–28 applications open?
+
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -291,12 +294,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the 14 acres of wetlands, farm and garden, then the letter's own question about the Grades program",
       body: `Hi Ashley,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for The Garden School and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the enrollment checklist with the work bond, and the billing page families would pay from.
+Toddlers through 8th graders learning across 14 acres of wetlands, farm and garden, rain or shine, is the kind of school Sabrina and I love to hear about.
 
-{loom link}
+How has the Grades program grown over the years?
 
 Julius`,
     },
@@ -304,22 +307,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where The Garden School is, with no pitch",
+      purpose: "Say hello where The Garden School posts, about the 14-acre campus, no pitch",
       where: "Facebook or Instagram, both linked in the site header",
-      body: "Hi Ashley, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Weekly creek and farm visits for kindergartners is a lovely rhythm.",
+      body: "Hi Ashley, I'm Julius from Sage Field, a small outdoor school in Round Rock, Texas. Toddlers to 8th graders learning on 14 acres of wetlands, farm and garden, rain or shine. We love it.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, two outdoor schools, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Ashley,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to paying tuition. It also lists a couple of links that lead nowhere. No reply needed:
+Since our school lives outdoors too, Sabrina and I would love 15 minutes with you, no slides. We'd trade notes on running a school outside and walk you through The Garden School version, from a Grades application to the first tuition payment. If it isn't for you, we'll still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon be easier for you?
 
 Julius`,
     },
@@ -327,12 +328,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for 2027–28 applications from families who love the land; the door stays open",
       body: `Hi Ashley,
 
-I'll leave it here so I'm not cluttering your inbox. The Garden School version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Rather than write again, I'll leave you with a wish: that 2027–28 applications bring families who love the wetlands and the farm as much as your students do.
 
-Good luck with 2027–28 admissions.
+If you ever want to talk outdoor schools, Sabrina and I are glad to, and your Garden School version stays ready.
 
 Julius`,
     },

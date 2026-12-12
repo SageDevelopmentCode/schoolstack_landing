@@ -42,9 +42,9 @@ export const wonderhereLakelandOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so), and who it went to.",
     "Confirm Tiffany is the right person: she's co-founder across WonderHere's locations; Amanda Thenor is the Lakeland Site Director.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "Uses Brightwheel for tuition payments and autopay: decide whether to pitch replacing it.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
   ],
@@ -220,19 +220,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro: acknowledge the June email, give a new reason (the snapshot), one proof number",
-      subject: "Step Up at WonderHere Lakeland",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show each Step Up family's amount next to what they've paid, and one question about next year's enrollment",
+      subject: "My note about Founder to Founder",
       body: `Hi Tiffany,
 
-I mailed you a handwritten note last week with a card for WonderHere Lakeland.
+Since my email in June, I've mailed you a handwritten note with a card holding two things I made for WonderHere:
 
-I wrote in June about a version of MudKitchen I set up for WonderHere Lakeland. Since then I put together a one-page snapshot of what a family sees on your site today, from the Schoolhouse page to paying tuition.
+Your own version of MudKitchen, set up for Lakeland: {demo link}
+A one-page look at Lakeland from a parent's side, starting with what you already do well: {snapshot link}
 
-One thing stood out: your Scholarship Agreement asks Step Up families to pay on the 15th out of pocket and claim it back from Step Up themselves.
+We'd set it up so each Step Up family's bill shows their Step Up amount next to what they've paid, and any credit.
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen.
+Would something like this help as Lakeland heads into next year's enrollment?
 
-Want me to send the snapshot?
+My fiancée Sabrina and I were both told as kids we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -240,12 +241,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: WonderHere's start as a small enrichment program from her podcasts, then the letter's own question",
       body: `Hi Tiffany,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the WonderHere Lakeland version: the Schoolhouse, homeschool and farm programs, the application, and what a parent sees for tuition.
+I loved hearing how WonderHere started as a small homeschool enrichment program with a handful of children, and grew into a microschool on a 10-acre farm in Lakeland.
 
-{loom link}
+What changed most when the enrichment days became a full school?
 
 Julius`,
     },
@@ -253,7 +254,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where WonderHere Lakeland posts, about the farm, with no pitch",
       where: "Instagram (wonderherelakeland) or Facebook (wonderhere.lakeland)",
       body: "Hi Tiffany, I'm Julius. I run Sage Field, a microschool in Round Rock, TX. Ten acres of farm for Friday School sounds like a wonderful place to learn.",
     },
@@ -261,14 +262,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Tiffany,
 
-Here's the snapshot, no reply needed:
+Sabrina and I would love to swap stories with you, 15 minutes and no slides. We'd trade notes on running a small school and walk you through the Lakeland version, from an application to a Step Up family's first bill. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a weekday or a Saturday be easier for you?
 
 Julius`,
     },
@@ -276,12 +275,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the children on the ten acres; the door stays open",
       body: `Hi Tiffany,
 
-I'll leave it here so I'm not cluttering your inbox. The WonderHere Lakeland version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you with a wish for Lakeland: happy animals and a garden that keeps giving, for every Schoolhouse and Friday School child on those ten acres.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes, Sabrina and I are glad to, and your version stays ready.
 
 Julius`,
     },

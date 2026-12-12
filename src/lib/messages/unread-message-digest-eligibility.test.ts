@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isMessageEligibleForUnreadDigest } from "./unread-message-digest-eligibility";
+import {
+  isMessageEligibleForUnreadDigest,
+  unreadDigestBucketKind,
+} from "./unread-message-digest-eligibility";
 
 describe("isMessageEligibleForUnreadDigest", () => {
   const recipientUserId = "recipient-user";
@@ -69,5 +72,25 @@ describe("isMessageEligibleForUnreadDigest", () => {
       }),
       true,
     );
+  });
+});
+
+describe("unreadDigestBucketKind", () => {
+  it("sends 1:1 parent threads to the whole family's digest", () => {
+    assert.equal(unreadDigestBucketKind({ portal: "parent", familyId: "f-1" }, false), "family");
+  });
+
+  it("keeps group threads to the guardian in the group", () => {
+    assert.equal(unreadDigestBucketKind({ portal: "parent", familyId: "f-1" }, true), "guardian");
+    assert.equal(unreadDigestBucketKind({ portal: "parent" }, true), "guardian");
+  });
+
+  it("skips 1:1 parent threads with no family", () => {
+    assert.equal(unreadDigestBucketKind({ portal: "parent" }, false), null);
+  });
+
+  it("routes teachers to their own digest and skips admins", () => {
+    assert.equal(unreadDigestBucketKind({ portal: "teacher" }, true), "teacher");
+    assert.equal(unreadDigestBucketKind({ portal: "admin" }, false), null);
   });
 });

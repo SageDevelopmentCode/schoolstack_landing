@@ -51,13 +51,13 @@ export const sageMontessoriNashvilleOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Sage is a Wildflower school and its application runs on Transparent Classroom, which Wildflower schools use. Decide whether to pitch replacing it, or lead with billing and the website, which Transparent Classroom doesn't cover on their site today.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Here it's Tennessee's child care payment assistance (CCAP), which pays the school directly; MudKitchen works alongside it.",
     "Two founding teacher leaders run Sage, so every step greets both. Switch to one name if you learn who handles billing (Stephanie mentions her business and administration background).",
     "The name overlap (Sage Field and Sage Montessori) is only used in the sticky note and the social hello. Keep it light. The Stephanie Hull podcast hits from the founder scan are the Girls Inc. CEO, a different person.",
     "Wildflower Schools - Bay Area is also on the P4 list (batch 18); don't reference this school there.",
     "Donations go through PayPal; that's a donation tool we work alongside, so it isn't in the snapshot.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "Ae6YOjwcgVZrUQAWdACRjQ",
@@ -245,17 +245,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then why now: Tier 5 subsidy and co-pay families have two payers, then who's asking and one proof number",
-      subject: "CCAP families at Sage",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the state's share and the family's co-pay on one bill, and one question about 2027–28 applications",
+      subject: "My note about 2nd Ave South",
       body: `Hi Stephanie and Margaret,
 
-I mailed you a handwritten note last week with a card for Sage Montessori.
+Along with last week's handwritten note about your Nashville Voyager interview came a card holding two things I made for Sage:
 
-Your tuition chart sets Tier 5 at "Subsidy/Co-Pay," and the Admissions page encourages Tier 3–5 families to apply for Tennessee's child care payment assistance. So one child's tuition can come from the state and the family.
+Your own version of MudKitchen, set up for Sage Montessori: {demo link}
+A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-How do those families see their own share each month?
+We'd set it up so a family on a co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as 2027–28 applications come in?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -263,12 +266,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the real estate hunt from their Voyager interview and their tiered tuition, then the letter's own question",
       body: `Hi Stephanie and Margaret,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Sage and recorded a 60-second walkthrough: an application landing in your admin inbox, the enrollment checklist, and the billing page a family on a co-pay would see.
+Your Voyager interview made the real estate hunt sound hard, with spaces expensive and not everyone willing to lease to a childcare program. A home on 2nd Ave South, with tuition tiered to what families earn, is a lot to be proud of.
 
-{loom link}
+How is the tiered tuition working out?
 
 Julius`,
     },
@@ -276,22 +279,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Sage is, with no pitch",
+      purpose: "Say hello from the other Sage, about their mission, no pitch",
       where: "Instagram (@sagemontessorinashville) or Facebook, both linked from the Contact page",
-      body: "Hi from the other Sage. I'm Julius, and I run Sage Field, a small outdoor microschool in Round Rock, TX. Good luck filling the Hundred Board on Giving Tuesday.",
+      body: "Hi from the other Sage. I'm Julius, and I run Sage Field, a small outdoor school in Round Rock, Texas. Montessori for every family, whatever they earn, is a beautiful mission.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina for both founders, no slides, with an easy way out and a before-or-after-school question",
       body: `Hi Stephanie and Margaret,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding their tier to applying. No reply needed:
+Would you both be up for 15 minutes with Sabrina and me, no slides? We'd swap notes on running a small school and show you how a family would go from application to first bill in your version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would before school or after pickup be easier for you two?
 
 Julius`,
     },
@@ -299,12 +300,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a classroom of families from every tier; the door stays open",
       body: `Hi Stephanie and Margaret,
 
-I'll leave it here so I'm not cluttering your inbox. The Sage version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Here's what I wish for Sage: a classroom on 2nd Ave South full of children from every tier, just as you planned it.
 
-Good luck with 2027–28 admissions.
+If you'd ever like to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
 Julius`,
     },

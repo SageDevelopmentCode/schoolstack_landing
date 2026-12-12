@@ -63,11 +63,11 @@ export const rootsAndWingsMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Julie is named on the home page as the founder and teacher; her last name appears only in the LinkedIn link, and the site shows no email address (contact form only). Find her address in the CRM or elsewhere before sending.",
-    "The demo website shows older details than her site today: K–2 at 11:45 AM–3:45 PM and Grades 3–8 at 7:45–11:45 AM, \"K–2 slots currently available\" and K–8. The current FAQ gives one schedule (Mon–Thu 7:45 AM–1:45 PM) and names no grades. Decide whether to update the demo before recording the Loom.",
-    "The demo's admin and parent views use generic data; check the tuition shown in the parent billing tab against $1,375 a quarter before recording the Loom.",
+    "The demo website shows older details than her site today: K–2 at 11:45 AM–3:45 PM and Grades 3–8 at 7:45–11:45 AM, \"K–2 slots currently available\" and K–8. The current FAQ gives one schedule (Mon–Thu 7:45 AM–1:45 PM) and names no grades. Decide whether to update the demo before sending the first email (it links the demo).",
+    "The demo's admin and parent views use generic data; check the tuition shown in the parent billing tab against $1,375 a quarter before sending the first email (it links the demo).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Confirm we'd set up quarterly invoices tracked against each family's ESA payment in ClassWallet. ClassWallet itself stays (it's how Arizona ESA pays schools); don't pitch replacing it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "BAwH57qjF3DJxoGKNwDVEA",
@@ -256,17 +256,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about her quarterly ESA invoices, then who's asking and one proof number",
-      subject: "ESA tuition at Roots and Wings",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up quarterly invoices with each family's ESA payment marked while she teaches, and one question about next year's enrollment",
+      subject: "My note about your schoolhouse",
       body: `Hi Julie,
 
-I mailed you a handwritten note last week with a card for Roots and Wings.
+A handwritten note about the little red schoolhouse went out to you last week, with a card holding two things I made for Roots and Wings:
 
-I was reading your FAQ. Once a child is accepted, you email the family an invoice, they choose RAWM in ClassWallet, and tuition is $1,375 a quarter, paid in advance and prorated.
+Your own version of MudKitchen, set up for Roots and Wings: {demo link}
+A one-page look at Roots and Wings from a parent's side, starting with what you already do well: {snapshot link}
 
-With up to ten families paying that way, how do you keep track of whose ESA payment has come through each quarter?
+With you teaching every day, we'd set it up so each quarter's invoice goes out on its own, with each family's ESA payment marked against it.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Roots and Wings heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -274,12 +277,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so she can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: the first year's three-grade gain, then the letter's own question about keeping it to ten students",
       body: `Hi Julie,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Roots and Wings and recorded a 60-second walkthrough: a family's first message landing in your admin inbox, the enrollment checklist after you accept them, and the page they'd pay each quarter from.
+Some of your first-year kids started five grades behind, and by the end of that year the whole group had moved up an average of three grades in reading and math. That's what a small class and a teacher who knows each child can do.
 
-{loom link}
+How did you settle on ten as the right number?
 
 Julius`,
     },
@@ -287,22 +290,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Julie is, with no pitch",
+      purpose: "Say hello where Julie is, about the little red schoolhouse, no pitch",
       where: "LinkedIn (linked from the Roots and Wings header)",
-      body: "Hi Julie, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading that your first group moved up an average of three grades in a year.",
+      body: "Hi Julie, I'm Julius from Sage Field, a small outdoor school in Round Rock, TX. A class of ten in North Mesa, run like the little red schoolhouse of old, sounds like a happy place to learn.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides, after her school day, with an easy way out and a Friday-or-after-1:45 question",
       body: `Hi Julie,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first message to paying each quarter. No reply needed:
+Once your school day wraps up, Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Roots and Wings version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Friday or an afternoon after 1:45 suit you better?
 
 Julius`,
     },
@@ -310,12 +311,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing every class a year like the first; the door stays open with Sabrina",
       body: `Hi Julie,
 
-I'll leave it here so I'm not cluttering your inbox. The Roots and Wings version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing after this, with a wish: that every class you teach has a year like that first one.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Roots and Wings version stays ready.
 
 Julius`,
     },

@@ -77,13 +77,19 @@ ask before rewriting it.
    - **Proof + their process**: their own admissions/enrollment steps, plus our proof points.
 
 6. **Write the sequence** following reference.md. Default shape (business days after the first send):
-   `first` (0) · `follow-1` (3, the Loom resource) · `social` (5, no pitch, under 200 characters) ·
-   `follow-2` (8, proof or a new angle) · `close` (20). Each step must add something new. The first email
+   `first` (0) · `follow-1` (3, the question made tiny to answer + the Loom) · `social` (5, no pitch, under
+   200 characters) · `follow-2` (8, the snapshot or proof, opening with a strength) · `close` (20, a warm
+   goodbye and an offer to compare notes). Each step must add something new; follow the "Follow-ups that
+   get replies" rules in reference.md (letter plans: the "Letter sequence" and its approved examples). The first email
    names MudKitchen once, as what Julius built and runs Sage Field on (no link; the footer has the site). Only the first
    email has a subject; follow-ups reply in the thread. Use `{loom link}` where Julius will paste a Loom
-   URL and `{snapshot link}` (re-contact, below); no other `{…}` placeholders. If the plan has a
-   `letter` (or one is being written for this school), the first email mentions the handwritten note
-   in one clause (reference.md, "When the school also gets a handwritten letter").
+   URL, `{snapshot link}` (re-contact, below) and `{demo link}` (letter plans); no other `{…}`
+   placeholders. If the plan has a `letter` (or one is being written for this school), write the
+   **letter sequence** instead (reference.md, "When the school also gets a handwritten letter" and
+   "Letter sequence"): the first email says what the note's card held, links their demo and snapshot,
+   says how it helps and asks one question about their goal, never about a gap; the subject points at
+   the note plus something only they'd recognise ("My note about the fort"). Check it with
+   `scripts/outreach/check-letter-sequences.ts <slug>`; `outreach-plans.test.ts` applies the same rules.
 
 6b. **Re-contact mode** (the CRM status is Contacted or later, or the user says the school was emailed
    before): the school already got a hand-sent email, usually with their demo link, and didn't reply.
@@ -177,6 +183,9 @@ ask before rewriting it.
   capability. Claims come only from `mudkitchen-capabilities.ts`; custom work is labelled "We can set
   this up for you" and listed in `checkBeforeSending`.
 - No fake familiarity: no "fellow founder" claims, no "as we discussed", no "Re:" on a first email.
-- One ask per email, and the first ask is permission ("Want me to send it?"), never a meeting.
-- The legal footer (name, postal address, opt-out) and unsubscribe link are added at send time. Don't
-  write them into the body.
+- One ask per email, something they can answer by replying; the first ask is permission ("Want me to
+  send it?") or one real question, never a meeting.
+- Personal details only from reference.md's approved list (Sabrina is co-founder, Julius built MudKitchen
+  himself, Sage Field facts). Never invent a story.
+- The "Book a time with me" link, the legal footer (name, postal address, opt-out) and the unsubscribe
+  link are added at send time. Don't write them into the body.

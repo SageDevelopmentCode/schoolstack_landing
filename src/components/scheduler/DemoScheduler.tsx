@@ -39,6 +39,7 @@ import { SITE_NAME } from "@/lib/site";
 import type { DemoSchedulerBooking } from "@/components/scheduler/demo-scheduler-types";
 import DemoSchedulerGardenView, {
   demoDisplaySlotKey,
+  type DemoSchedulerGardenFrame,
   type SlotPeriodFilter,
 } from "@/components/scheduler/garden/DemoSchedulerGardenView";
 
@@ -461,6 +462,7 @@ type DemoSchedulerCalendarProps = {
   appearance: DemoSchedulerAppearance;
   titleAs: "h2" | "h3";
   calendarHint?: string;
+  frame?: DemoSchedulerGardenFrame;
 };
 
 /** "garden" renders the MudKitchen Garden picker and needs a `.sf-garden` ancestor. */
@@ -480,6 +482,7 @@ function DemoSchedulerCalendar({
   appearance,
   titleAs,
   calendarHint,
+  frame,
 }: DemoSchedulerCalendarProps) {
   const garden = appearance === "garden";
   const initialView = initialDemoSchedulerView(
@@ -600,6 +603,7 @@ function DemoSchedulerCalendar({
         preview={preview}
         confirmDisabled={confirmDisabled}
         calendarHint={calendarHint}
+        frame={frame}
       />
     );
   }
@@ -827,6 +831,7 @@ export function DemoScheduler({
   appearance = "story",
   titleAs = "h2",
   calendarHint,
+  frame,
 }: {
   availabilitySlots: Record<string, string[]>;
   onConfirm?: (booking: DemoSchedulerBooking) => void;
@@ -841,6 +846,8 @@ export function DemoScheduler({
   titleAs?: "h2" | "h3";
   /** Replaces the default hint under the calendar. */
   calendarHint?: string;
+  /** Garden only: "flat-on-phone" when a card already frames the picker. */
+  frame?: DemoSchedulerGardenFrame;
 }) {
   const [internalTimezone, setInternalTimezone] = useState(() =>
     detectBrowserTimezone(SCHEDULER_TIMEZONE),
@@ -886,6 +893,7 @@ export function DemoScheduler({
       appearance={appearance}
       titleAs={titleAs}
       calendarHint={calendarHint}
+      frame={frame}
     />
   );
 }

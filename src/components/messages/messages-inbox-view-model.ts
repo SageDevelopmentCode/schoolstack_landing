@@ -13,13 +13,14 @@ import type {
  */
 export type MessagesFeedbackEvent =
   | { type: "conversation_started"; name: string }
+  | { type: "group_started"; name: string; memberCount: number }
   | { type: "send_failed"; message: string; restored: boolean; retry?: () => void }
   | { type: "edited" }
   | { type: "deleted" }
   | { type: "delete_failed"; message: string; retry?: () => void }
   | {
       type: "load_failed";
-      scope: "contacts" | "thread" | "start_conversation";
+      scope: "contacts" | "thread" | "start_conversation" | "start_group";
       message: string;
       retry?: () => void;
     }
@@ -40,6 +41,12 @@ export type MessagesInboxAdminModel = {
   composeDisabled: boolean;
   openBroadcast: () => void;
   broadcastDisabled: boolean;
+  /**
+   * Start a group (office + these parents/staff, everyone sees every reply) and open it.
+   * Resolves true when the group was created.
+   */
+  createGroup: (members: MessageContact[], name: string) => Promise<boolean>;
+  creatingGroup: boolean;
 };
 
 export type MessagesFeedbackHandler = (event: MessagesFeedbackEvent) => void;

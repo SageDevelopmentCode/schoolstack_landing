@@ -224,6 +224,8 @@ export default function ParentGardenMessagesView({
         audience={admin ? "admin" : "parent"}
         onClose={actions.closeNewConversation}
         onSelect={handleContactSelect}
+        onCreateGroup={model.readOnly ? undefined : model.admin?.createGroup}
+        creatingGroup={model.admin?.creatingGroup ?? false}
       />
 
       <GConfirmDialog

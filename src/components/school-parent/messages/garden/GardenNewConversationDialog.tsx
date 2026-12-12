@@ -1,9 +1,17 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ArrowRight, MessageSquarePlus, Search } from "lucide-react";
+import { ArrowRight, Check, MessageSquarePlus, Search, Users, X } from "lucide-react";
 import { GDialog } from "@/components/school-parent/garden/GDialog";
-import { GChip, GSkeleton, GTabBar, G_FOCUS, gLinkSm } from "@/components/school-parent/garden/ui";
+import {
+  GChip,
+  GSkeleton,
+  GTabBar,
+  G_FOCUS,
+  gBtnPopSm,
+  gLinkSm,
+} from "@/components/school-parent/garden/ui";
+import { GROUP_MAX_MEMBERS, GROUP_MIN_MEMBERS } from "@/lib/messages/constants";
 import {
   filterContactsByAudience,
   type MessageContactAudienceFilter,
@@ -33,6 +41,12 @@ const ADMIN_GROUP_LABEL: Partial<Record<MessageContactKind, string>> = {
 };
 
 const SEARCH_THRESHOLD = 6;
+
+const GROUP_NAME_MAX_LENGTH = 80;
+
+function isGroupSelectable(contact: MessageContact): boolean {
+  return contact.kind === "guardian" || contact.kind === "staff_member";
+}
 
 function StepPills() {
   return (
@@ -72,9 +86,14 @@ export default function GardenNewConversationDialog({
   contactKeysWithThreads,
   onClose,
   onSelect,
+  onCreateGroup,
+  creatingGroup = false,
   audience = "parent",
 }: {
   audience?: "parent" | "admin";
+  /** Admin only: start a group with the ticked parents/staff. Resolves true on success. */
+  onCreateGroup?: (members: MessageContact[], name: string) => Promise<boolean>;
+  creatingGroup?: boolean;
   theme: ParentThemeTokens;
   open: boolean;
   contacts: MessageContact[];
@@ -87,6 +106,38 @@ export default function GardenNewConversationDialog({
   const [tab, setTab] = useState<MessageContactAudienceFilter>("all");
   const searchRef = useRef<HTMLInputElement>(null);
   const isAdmin = audience === "admin";
+  const canGroup = isAdmin && Boolean(onCreateGroup);
+  const [selected, setSelected] = useState<Map<string, MessageContact>>(() => new Map());
+  const [groupName, setGroupName] = useState("");
+  const selecting = canGroup && selected.size > 0;
+  const atGroupLimit = selected.size >= GROUP_MAX_MEMBERS;
+
+  const toggleSelected = (contact: MessageContact) => {
+    setSelected((prev) => {
+      const next = new Map(prev);
+      if (next.has(contact.key)) {
+        next.delete(contact.key);
+      } else if (next.size < GROUP_MAX_MEMBERS) {
+        next.set(contact.key, contact);
+      }
+      return next;
+    });
+  };
+
+  const resetGroup = () => {
+    setSelected(new Map());
+    setGroupName("");
+  };
+
+  const startGroup = async () => {
+    if (!onCreateGroup || selected.size < GROUP_MIN_MEMBERS || creatingGroup) return;
+    const ok = await onCreateGroup([...selected.values()], groupName);
+    if (ok) {
+      setQuery("");
+      setTab("all");
+      resetGroup();
+    }
+  };
   const showSearch = contacts.length > SEARCH_THRESHOLD;
   const tabCounts = useMemo(
     () => ({
@@ -116,10 +167,89 @@ export default function GardenNewConversationDialog({
   }, [contacts, isAdmin, query, tab]);
 
   const close = () => {
+    if (creatingGroup) return;
     setQuery("");
     setTab("all");
+    resetGroup();
     onClose();
   };
+
+  const selectedList = [...selected.values()];
+  const groupFooter = selecting ? (
+    <div className="space-y-3" data-testid="admin-messages-group-footer">
+      <div className="flex flex-wrap items-center gap-1.5" aria-label="People in this group">
+        {selectedList.map((contact) => (
+          <span
+            key={contact.key}
+            className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[var(--sf-ink)]/15 bg-white py-0.5 pl-2.5 pr-1 text-[12.5px] font-extrabold text-[var(--sf-ink)]"
+          >
+            {contact.name}
+            <button
+              type="button"
+              onClick={() => toggleSelected(contact)}
+              disabled={creatingGroup}
+              aria-label={`Remove ${contact.name} from the group`}
+              className={`flex h-5 w-5 items-center justify-center rounded-full text-[var(--sf-ink)]/55 hover:bg-[var(--sf-ink)]/10 hover:text-[var(--sf-ink)] ${G_FOCUS} focus-visible:ring-offset-0`}
+            >
+              <X className="h-3 w-3" strokeWidth={3} aria-hidden />
+            </button>
+          </span>
+        ))}
+      </div>
+      {selected.size >= GROUP_MIN_MEMBERS ? (
+        <label className="block">
+          <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--sf-soft)]">
+            Group name <span className="normal-case tracking-normal">(optional)</span>
+          </span>
+          <input
+            type="text"
+            value={groupName}
+            maxLength={GROUP_NAME_MAX_LENGTH}
+            onChange={(event) => setGroupName(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                void startGroup();
+              }
+            }}
+            disabled={creatingGroup}
+            placeholder="e.g. Field trip drivers"
+            data-testid="admin-messages-group-name"
+            className="w-full rounded-full border-2 border-[var(--sf-ink)]/15 bg-white px-4 py-2 text-[16px] font-semibold text-[var(--sf-ink)] outline-none placeholder:text-[var(--sf-ink)]/40 focus:border-[var(--sf-ink)] sm:text-sm"
+          />
+        </label>
+      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-[12.5px] font-semibold text-[var(--sf-soft)]">
+          {selected.size < GROUP_MIN_MEMBERS
+            ? "Pick one more person to make a group."
+            : atGroupLimit
+              ? `That's the most for one group (${GROUP_MAX_MEMBERS}).`
+              : "Everyone picked sees every message and can reply."}
+        </p>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            className={gLinkSm}
+            onClick={resetGroup}
+            disabled={creatingGroup}
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            className={gBtnPopSm}
+            onClick={() => void startGroup()}
+            disabled={selected.size < GROUP_MIN_MEMBERS || creatingGroup}
+            data-testid="admin-messages-start-group"
+          >
+            <Users className="h-4 w-4" aria-hidden />
+            {creatingGroup ? "Starting…" : `Start group · ${selected.size}`}
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <GDialog
@@ -131,13 +261,17 @@ export default function GardenNewConversationDialog({
       icon={<MessageSquarePlus />}
       size="lg"
       initialFocusRef={showSearch ? searchRef : undefined}
+      footer={groupFooter}
+      footerBordered
       data-testid={`${isAdmin ? "admin" : "parent"}-messages-new-conversation-dialog`}
       description={
         <>
           <span className="block">
-            {isAdmin
-              ? "Choose a parent or staff member. You'll reply as the school office."
-              : "Choose who you'd like to message."}
+            {canGroup
+              ? "Pick one person for a private chat, or tick several parents and staff to start a group. You'll reply as the school office."
+              : isAdmin
+                ? "Choose a parent or staff member. You'll reply as the school office."
+                : "Choose who you'd like to message."}
           </span>
           <StepPills />
         </>
@@ -220,15 +354,47 @@ export default function GardenNewConversationDialog({
               <ul className="m-0 list-none space-y-1.5 p-0">
                 {group.contacts.map((contact) => {
                   const existing = contactKeysWithThreads.has(contact.key);
+                  const selectable = canGroup && isGroupSelectable(contact);
+                  const isSelected = selected.has(contact.key);
+                  const addDisabled = !isSelected && atGroupLimit;
                   return (
-                    <li key={contact.key}>
+                    <li key={contact.key} className="flex items-center gap-2">
+                      {selectable ? (
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={isSelected}
+                          aria-label={`Add ${contact.name} to a group`}
+                          disabled={addDisabled || creatingGroup}
+                          onClick={() => toggleSelected(contact)}
+                          data-testid="admin-messages-group-toggle"
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                            isSelected
+                              ? "border-[var(--sf-ink)] bg-[var(--sf-clay)] text-white"
+                              : "border-[var(--sf-ink)]/25 bg-white text-transparent hover:border-[var(--sf-ink)]/60"
+                          } ${G_FOCUS} focus-visible:ring-offset-0`}
+                        >
+                          <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+                        </button>
+                      ) : null}
                       <button
                         type="button"
+                        disabled={selecting && (!selectable || addDisabled || creatingGroup)}
+                        aria-pressed={selecting && selectable ? isSelected : undefined}
                         onClick={() => {
+                          // Once someone is ticked, rows add/remove people instead of opening a chat.
+                          if (selecting) {
+                            if (selectable) toggleSelected(contact);
+                            return;
+                          }
                           setQuery("");
                           onSelect(contact);
                         }}
-                        className={`group flex w-full items-center gap-3 rounded-2xl border-[1.5px] border-[var(--sf-ink)]/10 bg-white p-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--sf-ink)]/30 hover:bg-[var(--sf-accent-wash)] ${G_FOCUS} focus-visible:ring-offset-0`}
+                        className={`group flex min-w-0 flex-1 items-center gap-3 rounded-2xl border-[1.5px] p-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--sf-ink)]/30 hover:bg-[var(--sf-accent-wash)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 ${
+                          isSelected
+                            ? "border-[var(--sf-ink)]/40 bg-[var(--sf-accent-wash)]"
+                            : "border-[var(--sf-ink)]/10 bg-white"
+                        } ${G_FOCUS} focus-visible:ring-offset-0`}
                       >
                         <GardenAvatar
                           name={contact.name}
@@ -246,7 +412,13 @@ export default function GardenNewConversationDialog({
                             </span>
                           ) : null}
                         </span>
-                        {existing ? (
+                        {selecting ? (
+                          selectable ? (
+                            <span className="shrink-0 text-[13px] font-extrabold text-[var(--sf-clay-deep)]">
+                              {isSelected ? "In group" : "Add"}
+                            </span>
+                          ) : null
+                        ) : existing ? (
                           <GChip tone="info">Open conversation</GChip>
                         ) : (
                           <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-extrabold text-[var(--sf-clay-deep)]">

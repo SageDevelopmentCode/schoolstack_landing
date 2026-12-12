@@ -3,7 +3,10 @@ import { NextResponse } from "next/server";
 import { requirePlatformAdminUser } from "@/lib/admin/require-platform-admin-api";
 import { AuthError } from "@/lib/admissions/application-auth";
 import { apiError } from "@/lib/api/route-errors";
-import { sendPublicSupportRequestResolved } from "@/lib/emails";
+import {
+  readSupportRequestResolvedMessage,
+  sendPublicSupportRequestResolved,
+} from "@/lib/emails";
 import { reportOperationalError } from "@/lib/operational-errors";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
@@ -22,6 +25,16 @@ export async function POST(request: Request, context: RouteContext) {
   try {
     const adminUser = await requirePlatformAdminUser(supabase, request);
     const admin = createAdminClient();
+
+    const parsedMessage = await readSupportRequestResolvedMessage(request);
+    if ("error" in parsedMessage) {
+      return apiError(ROUTE, {
+        request,
+        status: 400,
+        error: parsedMessage.error,
+        code: "invalid_message",
+      });
+    }
 
     const { data: ticket, error: loadError } = await admin
       .from("public_support_requests")
@@ -51,6 +64,7 @@ export async function POST(request: Request, context: RouteContext) {
       name: ticket.submitter_name,
       email: ticket.submitter_email,
       topic: ticket.topic,
+      message: parsedMessage.message,
     });
 
     if (!emailResult.success) {

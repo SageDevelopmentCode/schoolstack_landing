@@ -48,11 +48,11 @@ export const innerFireAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "We'd build: Monthly billing for clubs, after-care or add-on classes. Their summer camps register on Omella.",
     "The Teachers page says Sebastian is a teenage cancer survivor; the plan and letter leave that out.",
     "No Instagram or Facebook is linked from the site; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "V9hBm59t-9Ef178A8w9Yvw",
@@ -250,17 +250,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the stale tuition year on the intake form, one proof number, offer the snapshot",
-      subject: "Inner Fire's intake form",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put visits, intros and the trial day with the application and tuition, and one question about the last 2026–27 openings",
+      subject: "My note about substitute teaching",
       body: `Hi Sebastian,
 
-I mailed you a handwritten note last week with a card for Inner Fire. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+Back in May I emailed you about Inner Fire, and last week I sent a handwritten note with a card holding two things I made for you:
 
-One thing stood out: the Apply to Enroll form still says "Our full tuition for the 2025-26 school year is $39,500," while your Tuition page is already on 2026–27.
+Your own version of MudKitchen, set up for Inner Fire: {demo link}
+A one-page look at Inner Fire from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so families book a visit, a video intro or their trial day from your open times, with the application and monthly tuition in the same place.
 
-Want me to send the snapshot link here too?
+Would that help as you fill your last 2026–27 openings?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -268,12 +271,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the leap from VP of Operations to substitute teacher, then the letter's own question about what's been harder than expected",
       body: `Hi Sebastian,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Inner Fire version: a visit request landing in your admin inbox, the enrollment checklist, and the monthly billing page a part-time family would see.
+Going from VP of Operations to substitute teacher, and finding that microschooling "felt right," is the kind of leap I admire.
 
-{loom link}
+In my note I asked what's been harder than you expected. I'd love to hear it, even in a sentence.
 
 Julius`,
     },
@@ -281,7 +284,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Inner Fire is, with no pitch",
+      purpose: "Say hello on LinkedIn or Instagram about the chess and math camp, no pitch",
       where: "LinkedIn (Sebastian) or Instagram (search for Inner Fire Academy SF first)",
       body: "Hi Sebastian, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. A chess and math camp with park recess sounds like a great week.",
     },
@@ -289,14 +292,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (moving kids ahead by subject, not grade), then 15 minutes with Julius and Sabrina, no slides; after school or a weekend",
       body: `Hi Sebastian,
 
-Here's the snapshot, no reply needed:
+Sabrina and I both love that Inner Fire moves kids ahead by subject instead of by grade.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Inner Fire version, from a visit request to a family's first month of tuition. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would after school or a weekend be easier?
 
 Julius`,
     },
@@ -304,12 +307,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the last openings and the classes of eight; the door stays open",
       body: `Hi Sebastian,
 
-I'll leave it here so I'm not cluttering your inbox. The Inner Fire version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll let you get back to class after this.
 
-Good luck filling those last openings.
+I hope your last 2026–27 openings go to families who've been looking for exactly what you built, classes of eight where a kid can run ahead in the subject they love. Sabrina and I are a reply away if you ever want to compare notes, and your Inner Fire version stays ready.
 
 Julius`,
     },

@@ -1,3 +1,4 @@
+import { isGroupThread } from "./group-threads";
 import type { MessageContactInput, MessageParticipantInput } from "./types";
 
 export function isParentPeerGuardianContact(
@@ -114,6 +115,12 @@ export function contactKeyForThread(
     staffMemberId?: string | null;
   },
 ): string | null {
+  // A group is never "the" thread with one contact: picking the school office or a
+  // parent must open (or create) their private thread, not a group they're in.
+  if (isGroupThread(threadParticipants as { kind: MessageParticipantInput["kind"] }[])) {
+    return null;
+  }
+
   const hasPlatformSupport = threadParticipants.some((p) => p.kind === "platform_support");
   const guardianParticipant = threadParticipants.find((p) => p.kind === "guardian");
 

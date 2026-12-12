@@ -55,10 +55,10 @@ export const kineoSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in August 2026 (the first email says August).",
     "Find Elizabeth Kent's email; the CRM row has no contact and the site only lists the general info inbox.",
     "Re-check both fees before sending: $172 on the Tuition and Application process pages, $170 on the FACTS application (Nov 22). The first email names them.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "Kineo runs admissions in FACTS SIS, which may also hold their student records and tuition billing: decide how hard to pitch replacing it.",
   ],
   snapshot: {
@@ -266,17 +266,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the August email, one detail from the snapshot, one proof number",
-      subject: "the Kineo application fee",
+      purpose: "Acknowledge August, say what the handwritten note's card held (their demo and snapshot, both linked), how the admissions steps sit in one place on their own site, and one question about next year's families",
+      subject: "My handwritten note to Kirkland",
       body: `Hi Elizabeth,
 
-I mailed you a handwritten note last week with a card for Kineo. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in August) and a one-page snapshot of what a family sees on your site today, from booking a tour to the enrollment contract.
+I wrote to you in August, and last week a handwritten note followed, with a card holding two things I made for Kineo:
 
-One thing stood out: your Tuition page lists a $172 application fee, but the FACTS application asks for $170.
+Your own version of MudKitchen, set up for Kineo: {demo link}
+A one-page look at Kineo's admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+It puts your admissions steps, from the application to the contract and deposit, on your own site in one place, so each family always knows what comes next.
 
-Want me to send the snapshot link here too?
+Would that help as Kineo welcomes next year's families?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -284,12 +287,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her path from Kineo parent to the board to Director, then the letter's own question made easy",
       body: `Hi Elizabeth,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Kineo version: a family applying, signing the enrollment contract and paying, and what you'd see as Director.
+Coming to Kineo as a parent, then serving on the board, then becoming Director means you've seen the school from every side.
 
-{loom link}
+What surprised you most about the move from the board to the Director's chair?
 
 Julius`,
     },
@@ -297,7 +300,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school posts, with no pitch",
+      purpose: "Say hello where Kineo posts, about the end-of-year performance, no pitch",
       where: "Instagram (kineo_school) or Facebook (thekineoschool)",
       body: "Hi Elizabeth, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. Loved reading how Kineo shapes the end-of-year performance so every student has a role.",
     },
@@ -305,14 +308,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the Kineo version, with an easy way out and a this-week-or-next question",
       body: `Hi Elizabeth,
 
-Here's the snapshot, no reply needed:
+Small schools are what Sabrina and I most enjoy talking about, so we'd love 15 minutes with you, no slides. We'd swap notes and walk you through the Kineo version, from a tour booking to the enrollment contract. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would this week or next week work better?
 
 Julius`,
     },
@@ -320,12 +321,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish that Kineo stays small by design with room for every learner; the door stays open",
       body: `Hi Elizabeth,
 
-I'll leave it here so I'm not cluttering your inbox. The Kineo version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll close with a wish for Kineo: that it stays small by design, with room for every kind of learner it was built for.
 
-Good luck with the January open house.
+If you ever want to compare notes, Sabrina and I would love to, and your Kineo version stays ready.
 
 Julius`,
     },

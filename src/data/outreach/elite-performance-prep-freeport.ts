@@ -44,13 +44,13 @@ export const elitePerformancePrepFreeportOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Network: Freeport is one of 19 Elite Performance Prep Academy centers (parent company Elite Academics, Las Vegas). The center page is on the network's LeadConnector site, and the network runs one application form for every center at apply.eliteacademics.net. Decide whether to pitch the owners directly or the network.",
     "Uses Elite Performance Prep Academy's Elite Academics application: decide whether to pitch replacing it",
     "Charlotte Jones is also an owner and runs admissions. Consider sending to her, or copying her, since the angle touches enrollment.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds).",
     "We'd build: Monthly billing for clubs, after-care or add-on classes.",
     "Step Up for Students is work-alongside; T48 Athletics bills PE directly and stays separate.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "8gHGvXXUqegO3bcZd5MlQA",
@@ -231,17 +231,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking tuition, electives and Step Up each month, then who's asking and one proof number",
-      subject: "Monthly billing at Elite Freeport",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put tuition, electives and Step Up's share on one monthly statement, and one question about growing past the founding families",
+      subject: "My note about your founding families",
       body: `Hi Trent and Stephanie,
 
-I mailed you a handwritten note last week with a card for Elite Freeport.
+The note I wrote you by hand last week came with a card holding two things I made for Elite Freeport:
 
-Your Freeport page lists founding-member tuition by the year or month, premium electives with their own monthly fee, and Step Up for Students as a way to pay.
+Your own version of MudKitchen, set up for Elite Freeport: {demo link}
+A one-page look at Elite Freeport from a parent's side, starting with what you already do well: {snapshot link}
 
-With that mix, how do you keep track of what each family owes each month?
+We'd set it up so tuition and electives land on one monthly statement for each family, with Step Up's share and the family's side by side.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Elite Freeport grows past its founding families?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -249,12 +252,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: Art with Stephanie and the cooking and art elective days, then the letter's own question about how the founding families found them",
       body: `Hi Trent and Stephanie,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Elite Freeport and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the registration fee, and a family paying monthly by card or bank.
+Seeing Art with Stephanie on your elective list made me smile. Cooking and art on Mondays and Wednesdays sounds like the part of the week kids talk about at dinner.
 
-{loom link}
+How did your founding families find you? I'd love to hear, even in a line.
 
 Julius`,
     },
@@ -262,7 +265,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Elite Freeport is, with no pitch",
+      purpose: "Say hello where Elite Freeport is, about the electives, no pitch",
       where: "Instagram (eliteacademy_freeportfl)",
       body: "Hi Trent and Stephanie, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Cooking and art as electives at a K–8 microschool is a great mix.",
     },
@@ -270,14 +273,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: two people running a school together, with an easy way out and an early-or-late-in-the-week question",
       body: `Hi Trent and Stephanie,
 
-I also put together a one-page snapshot of what a family sees on your Freeport page today, from finding a price to paying tuition. No reply needed:
+Sabrina and I run Sage Field together, much like you two run Elite Freeport, so we'd love 15 minutes with you, no slides. We'd trade notes on running a small school and walk you through your version, from a tour request to a family's first monthly statement. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would early or late in the week be easier?
 
 Julius`,
     },
@@ -285,10 +286,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing the founding families become their best word of mouth; the door stays open with Sabrina",
       body: `Hi Trent and Stephanie,
 
-I'll leave it here so I'm not cluttering your inbox. The Elite Freeport version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the center after this one. My wish for Elite Freeport is that your founding families become the ones telling everyone else in Freeport about you.
+
+If you ever want to compare notes, Sabrina and I would be glad to, and your Elite Freeport version stays ready.
 
 Julius`,
     },

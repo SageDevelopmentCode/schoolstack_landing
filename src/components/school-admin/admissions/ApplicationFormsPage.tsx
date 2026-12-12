@@ -93,7 +93,11 @@ import {
   shouldStartInEditor,
   type FlowListSelection,
 } from "./enrollment-flow-selection";
-import { listProgramsDetailed } from "@/lib/admissions/programs";
+import { listProgramsDetailed, setProgramPinned } from "@/lib/admissions/programs";
+import {
+  loadUpcomingObservationOpenings,
+  toEnrollmentFlowProgramSummary,
+} from "@/lib/school-admin/enrollment-flows-list-shared";
 import type { EnrollmentFlowProgramSummary } from "@/lib/school-admin/load-enrollment-flows-list-data";
 import ApplicationFormOutline from "./ApplicationFormOutline";
 import ApplicationFormPreview from "./ApplicationFormPreview";
@@ -463,6 +467,9 @@ export default function ApplicationFormsPage({
   const [programs, setPrograms] = useState<EnrollmentFlowProgramSummary[]>(
     initialListData?.programs ?? [],
   );
+  const [upcomingObservationOpenings, setUpcomingObservationOpenings] = useState<
+    number | null
+  >(initialListData?.upcomingObservationOpenings ?? null);
   const [showOverview, setShowOverview] = useState(() => !openEditorInitially);
   const [selection, setSelection] = useState<FlowListSelection>(() => {
     if (!openEditorInitially) return null;
@@ -729,25 +736,19 @@ export default function ApplicationFormsPage({
     setLoading(true);
     setError(null);
     try {
-      const [formRows, checklistRows, programRows, paymentsReady] = await Promise.all([
-        listApplicationFormSummaries(supabase, organizationId),
-        listEnrollmentChecklistTemplates(supabase, organizationId),
-        listProgramsDetailed(supabase, organizationId),
-        orgPaymentsReadyForFees(supabase, organizationId),
-      ]);
+      const [formRows, checklistRows, programRows, paymentsReady, observationOpenings] =
+        await Promise.all([
+          listApplicationFormSummaries(supabase, organizationId),
+          listEnrollmentChecklistTemplates(supabase, organizationId),
+          listProgramsDetailed(supabase, organizationId),
+          orgPaymentsReadyForFees(supabase, organizationId),
+          loadUpcomingObservationOpenings(supabase, organizationId),
+        ]);
       resetLoadedFormIds();
       setForms(formRows);
       setChecklists(checklistRows);
-      setPrograms(
-        programRows.map((program) => ({
-          id: program.id,
-          name: program.name,
-          type: program.type,
-          status: program.status,
-          start_date: program.start_date,
-          end_date: program.end_date,
-        })),
-      );
+      setPrograms(programRows.map(toEnrollmentFlowProgramSummary));
+      setUpcomingObservationOpenings(observationOpenings);
       setStripePaymentsReady(paymentsReady);
       setSelection((prev) =>
         resolveFlowSelection(
@@ -806,12 +807,79 @@ export default function ApplicationFormsPage({
     [syncEditorUrl],
   );
 
+  const refreshObservationOpenings = useCallback(async () => {
+    if (previewMode) return;
+    // Shadow days may have been opened in the After submit stage; keep the
+    // overview's "No open days" warning honest. Advisory, so failures are silent.
+    const next = await loadUpcomingObservationOpenings(supabase, organizationId);
+    if (next !== null) setUpcomingObservationOpenings(next);
+  }, [organizationId, previewMode, supabase]);
+
   const handleGoToOverview = () => {
     requestAction(() => {
       setShowOverview(true);
       router.replace(pathname);
+      void refreshObservationOpenings();
     });
   };
+
+  // Retry calls the latest handler without the callback referencing itself.
+  const handleTogglePinRef = useRef<(programId: string, pinned: boolean) => Promise<void>>(
+    async () => {},
+  );
+  const handleTogglePin = useCallback(
+    async (programId: string, pinned: boolean) => {
+      if (previewMode) return;
+      const program = programs.find((row) => row.id === programId);
+      if (!program) return;
+      const previousPinnedAt = program.pinned_at;
+      const errorId = `flows-pin-error-${programId}`;
+      // Optimistic: move the card now, roll back if the save fails.
+      setPrograms((prev) =>
+        prev.map((row) =>
+          row.id === programId
+            ? { ...row, pinned_at: pinned ? new Date().toISOString() : null }
+            : row,
+        ),
+      );
+      try {
+        const saved = await setProgramPinned(supabase, programId, organizationId, pinned);
+        setPrograms((prev) =>
+          prev.map((row) => (row.id === programId ? { ...row, pinned_at: saved.pinned_at ?? null } : row)),
+        );
+        adminToast.dismiss(errorId);
+        adminToast.success(pinned ? `${program.name} pinned` : `${program.name} unpinned`, {
+          id: `flows-pin-${programId}`,
+          description: pinned
+            ? "Pinned programs show first on Enrollment flows for every admin."
+            : "It's back in alphabetical order.",
+        });
+      } catch (err) {
+        setPrograms((prev) =>
+          prev.map((row) =>
+            row.id === programId ? { ...row, pinned_at: previousPinnedAt } : row,
+          ),
+        );
+        void reportPortalOperationalError("school_admin", {
+          organizationId,
+          operation: "programs.pin",
+          error: "",
+        }, err);
+        adminToast.error(pinned ? "Couldn't pin the program" : "Couldn't unpin the program", {
+          id: errorId,
+          description: `${formatActionError(err, "Something went wrong.")} The order didn't change.`,
+          action: {
+            label: "Retry",
+            onClick: () => void handleTogglePinRef.current(programId, pinned),
+          },
+        });
+      }
+    },
+    [organizationId, previewMode, programs, supabase],
+  );
+  useEffect(() => {
+    handleTogglePinRef.current = handleTogglePin;
+  }, [handleTogglePin]);
 
   const ensureFormsLoaded = useCallback(
     async (formIds: string[]) => {
@@ -2033,6 +2101,8 @@ export default function ApplicationFormsPage({
           onCreateChecklistForProgram={handleCreateChecklistForProgram}
           onDuplicateForm={handleDuplicateFormFromOverview}
           onOpenPostSubmit={handleOpenPostSubmit}
+          upcomingObservationOpenings={upcomingObservationOpenings}
+          onTogglePin={previewMode ? undefined : (id, pinned) => void handleTogglePin(id, pinned)}
         />
         {createApplyDialog}
         {createChecklistDialog}

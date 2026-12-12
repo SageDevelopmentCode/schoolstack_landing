@@ -13,6 +13,24 @@ export const coastalSageMontessoriOutreach: OutreachPlan = {
     "One real question: families can book a Tuesday or Thursday tour online, but tuition only comes after filling in a form, and the application waits until after the tour. Do most families ask about tuition before they visit, or at the tour?",
   facts: [
     {
+      fact: "Carlsbad Magazine (Sep–Oct 2026, p. 22, \"Signe Castaneda: Growing the Community, Student by Student\") says Signe started Coastal Sage five years ago with 5 students on Roosevelt Street in the Village; it now has 40 students with a goal of 120 at St. Michael's by-the-Sea. She is quoted: \"Our classroom just got bigger.\"",
+      source: "Carlsbad Magazine, Sep–Oct 2026, p. 22",
+      url: "https://fbs.advantageinc.com/carlsbadmagazine/sepoct2026/",
+      readOn: "2026-12-10",
+    },
+    {
+      fact: "The 2026–27 calendar lists a Christmas Performance on Dec 11 (subject to change), Christmas Break Dec 18 – Jan 1, students back Jan 4, and parent-teacher conferences Jan 19–21 and 26–28",
+      source: "Coastal Sage Montessori, CSM Calendar 2026–2027 (PDF)",
+      url: "https://irp.cdn-website.com/4c4962c3/files/uploaded/CSM+Calendar+2026-2027.pdf",
+      readOn: "2026-12-10",
+    },
+    {
+      fact: "Signe is Head of School and Lead Elementary Guide, and How to Apply lists her as the admissions contact; tours run Tuesday and Thursday mornings",
+      source: "Coastal Sage Montessori, Faculty & Staff and How to Apply",
+      url: "https://www.coastalsage.org/admission/how-to-apply",
+      readOn: "2026-12-10",
+    },
+    {
       fact: "The Tuition and Fees page says \"Tuition varies by program. Complete this form to receive instant access to tuition rates for your child\"; no prices are on the page",
       source: "Coastal Sage Montessori, Tuition and Fees",
       url: "https://www.coastalsage.org/admission/montessori-school-tuition-fees",
@@ -56,11 +74,14 @@ export const coastalSageMontessoriOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
+    "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
+    "Crafted sequence: quote \"Our classroom just got bigger.\" exactly as printed, and be comfortable citing the Carlsbad Magazine piece. The proof number is left out on purpose (her 5→40 over five years).",
+    "Instagram is active (posts Dec 1 and Dec 8, 2026); the earlier check about it is resolved.",
     "The CRM row is named \"Carlsbad Coastal Learning\" but its website is coastalsage.org (Coastal Sage Montessori). Confirm it's the same school, and consider renaming the CRM row.",
     "The site is built by Nido Marketing (\"Powered by Nido Marketing\") and its forms and tour booking run on LeadConnector (GoHighLevel). Their agency may own the website and lead follow-up, so lead with enrollment, tuition and the parent side, with the website as optional.",
     "Coastal Sage offers need-based financial aid with an annual application. MudKitchen doesn't assess financial need, so don't pitch replacing that part.",
     "Instagram (@coastalsagemontessori) and Facebook are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "gZsvysb5uWOssOJNpt9vPw",
@@ -282,17 +303,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about when families ask about tuition, then who's asking and one proof number",
-      subject: "tuition at Coastal Sage",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it helps her as Head, guide and admissions, and one question about her goal of 120",
+      subject: "My handwritten note from Texas",
       body: `Hi Signe,
 
-I mailed you a handwritten note last week with a card for Coastal Sage.
+Last week I mailed you a handwritten note from Texas, with a card holding two things I made for Coastal Sage:
 
-I was reading your admission pages. Families can book a Tuesday or Thursday tour online, but tuition comes through a form, and the short application waits until after the tour.
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-Do most families ask about tuition before they visit, or at the tour?
+With you leading a classroom and running admissions, it keeps inquiries, tours, enrollment and tuition in one place, so families go from a first visit to enrolled without the back-and-forth landing on you.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Coastal Sage grows toward 120?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -300,12 +324,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Signe can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: her Carlsbad Magazine line, then the letter's own question about the first fall in the new building",
       body: `Hi Signe,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Coastal Sage and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the application and enrollment checklist, and the billing page families would pay from.
+I read the Carlsbad Magazine piece about you and loved your line, "Our classroom just got bigger." Five students on Roosevelt Street to 40 at St. Michael's is a joy to read.
 
-{loom link}
+Has the new building brought more families in to visit this fall?
 
 Julius`,
     },
@@ -313,35 +337,35 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Coastal Sage is, with no pitch",
-      where: "Instagram (@coastalsagemontessori, linked from the site) or Facebook",
-      body: "Hi Signe, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Congratulations on the new campus at St. Michael's By-the-Sea.",
+      purpose: "Say hello where Coastal Sage posts, celebrating the magazine piece, no pitch",
+      where: "Instagram (@coastalsagemontessori)",
+      body: "Hi Signe, I'm Julius from Sage Field, a small outdoor school in Round Rock. Loved reading about Coastal Sage in Carlsbad Magazine. Five students to 40 by the sea is worth celebrating!",
     },
     {
       id: "follow-2",
       kind: "email",
-      businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      businessDay: 16,
+      purpose: "After the break: offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Signe,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding tuition to booking a tour and paying. No reply needed:
+Welcome back to St. Michael's for the second semester. I hope the break gave you some rest.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you this month, no slides. We'd swap notes on growing a small school and show you how a family would go from first inquiry to enrolled in your version. And if it isn't for you, we'd still love hearing how you got to 40.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Is an afternoon easier for you than a morning?
 
 Julius`,
     },
     {
       id: "close",
       kind: "email",
-      businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      businessDay: 25,
+      purpose: "A kind goodbye built on her own line and her goal of 120; the door stays open",
       body: `Hi Signe,
 
-I'll leave it here so I'm not cluttering your inbox. The Coastal Sage version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+One more note from me, and then I'll leave you to the new semester.
 
-Enjoy the first Christmas in the new building.
+I hope Coastal Sage's first full year by the sea keeps making your classroom bigger, all the way to 120. If you ever want to compare notes, or see your version running for real, just reply and Sabrina and I will make the time.
 
 Julius`,
     },

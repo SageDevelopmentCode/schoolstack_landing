@@ -534,19 +534,12 @@ export async function getThreadParticipantKinds(
   return (data ?? []).map((row) => String(row.participant_kind));
 }
 
-export async function findOrCreateThread(
+async function findExistingThreadId(
   admin: SupabaseClient,
   organizationId: string,
-  participants: MessageParticipantInput[],
-  options?: {
-    subject?: string | null;
-    programId?: string | null;
-  },
-): Promise<string> {
-  validateParticipantSet(participants);
-  const signature = buildParticipantSignature(participants);
-  const programId = options?.programId ?? null;
-
+  signature: string,
+  programId: string | null,
+): Promise<string | null> {
   let existingQuery = admin
     .from("message_threads")
     .select("id")
@@ -560,7 +553,31 @@ export async function findOrCreateThread(
   const { data: existing, error: existingError } = await existingQuery.maybeSingle();
 
   if (existingError) throw new Error(existingError.message);
-  if (existing?.id) return String(existing.id);
+  return existing?.id ? String(existing.id) : null;
+}
+
+export async function findOrCreateThread(
+  admin: SupabaseClient,
+  organizationId: string,
+  participants: MessageParticipantInput[],
+  options?: {
+    subject?: string | null;
+    programId?: string | null;
+    /** Admin-created group: always a new thread (see `isGroupThread`). */
+    group?: boolean;
+  },
+): Promise<string> {
+  const isGroup = options?.group === true;
+  validateParticipantSet(participants, { group: isGroup });
+  const signature = buildParticipantSignature(participants, {
+    groupId: isGroup ? crypto.randomUUID() : null,
+  });
+  const programId = options?.programId ?? null;
+
+  if (!isGroup) {
+    const existingId = await findExistingThreadId(admin, organizationId, signature, programId);
+    if (existingId) return existingId;
+  }
 
   const { data: thread, error: threadError } = await admin
     .from("message_threads")
@@ -755,7 +772,9 @@ export async function listThreadsForOrganization(
     const { data: participantRows, error: participantsError } = await admin
       .from("message_thread_participants")
       .select("*")
-      .in("thread_id", threadIds);
+      .in("thread_id", threadIds)
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true });
 
     if (participantsError) throw new Error(participantsError.message);
 
@@ -824,7 +843,10 @@ export async function listThreadsForOrganization(
   const { data: participantRows, error: participantsError } = await admin
     .from("message_thread_participants")
     .select("*")
-    .in("thread_id", threadIds);
+    .in("thread_id", threadIds)
+    // Stable member order for group titles and avatars.
+    .order("created_at", { ascending: true })
+    .order("id", { ascending: true });
 
   if (participantsError) throw new Error(participantsError.message);
 
@@ -908,7 +930,12 @@ export async function getThreadDetail(
     { data: participantRows, error: participantsError },
     { data: messageRows, error: messagesError },
   ] = await Promise.all([
-    admin.from("message_thread_participants").select("*").eq("thread_id", threadId),
+    admin
+      .from("message_thread_participants")
+      .select("*")
+      .eq("thread_id", threadId)
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true }),
     admin
       .from("portal_messages")
       .select("*")

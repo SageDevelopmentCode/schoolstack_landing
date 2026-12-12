@@ -243,16 +243,25 @@ export function GProgress({
   total,
   label,
   done = false,
+  onAccent = false,
   className = "",
 }: {
   value: number;
   total: number;
   label: string;
   done?: boolean;
+  /** Sits on a clay/accent card: translucent track, white fill. */
+  onAccent?: boolean;
   className?: string;
 }) {
   const reduce = useReducedMotion() === true;
   const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+  const trackClass = onAccent ? "bg-white/20" : "bg-white";
+  const fillClass = onAccent
+    ? "bg-white"
+    : done
+      ? "bg-[var(--sf-forest)]"
+      : "bg-[var(--sf-clay)]";
   return (
     <div
       role="progressbar"
@@ -260,10 +269,10 @@ export function GProgress({
       aria-valuemax={total}
       aria-valuenow={value}
       aria-label={label}
-      className={`h-2.5 w-full overflow-hidden rounded-full border-[1.5px] border-[var(--sf-ink)] bg-white ${className}`}
+      className={`h-2.5 w-full overflow-hidden rounded-full border-[1.5px] border-[var(--sf-ink)] ${trackClass} ${className}`}
     >
       <motion.div
-        className={`h-full ${done ? "bg-[var(--sf-forest)]" : "bg-[var(--sf-clay)]"}`}
+        className={`h-full ${fillClass}`}
         initial={reduce ? false : { width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ duration: 0.8, ease: PORTAL_EASE, delay: 0.2 }}

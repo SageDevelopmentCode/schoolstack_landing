@@ -47,9 +47,9 @@ export const athenaMicroacademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Confirm the founder's first name (Mily) on Athena's Meet the Founder page.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (Athena's inquiry form runs on KaiPod's account).",
     "Uses KaiPod's Newton: decide whether to pitch replacing it. Families already get school messages there, so messaging isn't pitched as a gap.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
@@ -257,17 +257,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "TEFA families at Athena",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd split TEFA's share from the family's, and one question about next year's enrollment",
+      subject: "My note from up I-35",
       body: `Hi Mily,
 
-I mailed you a handwritten note last week with a card for Athena. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today.
+After my email in June, I sent a handwritten note last week from just up the road, with a card holding two things I made for Athena:
 
-One thing stood out: with $17,000 tuition and TEFA paying $10,474, a TEFA family pays from two places, Odyssey and their own account.
+Your own version of MudKitchen, set up for Athena: {demo link}
+A one-page look at Athena from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so TEFA's share is recorded for each family, and they only see and pay what's left on whichever of your three plans they pick.
 
-Want me to send the snapshot link here too?
+Would something like this help as Athena heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool up in Round Rock, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -275,12 +278,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: what she told LiberatED about her son starting Athena, then the letter's own first-semester question",
       body: `Hi Mily,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Athena version: the homepage, what a parent sees for tuition, and your admin view.
+I loved your LiberatED episode, and how plainly you explained why Athena exists after 22 years in K–12. That kind of clarity is rare in a founder's first year.
 
-{loom link}
+What has surprised you most in Athena's first semester?
 
 Julius`,
     },
@@ -288,7 +291,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where Athena posts, celebrating its opening, no pitch",
       where: "Instagram or Facebook (athenamicroacademy)",
       body: "Hi Mily, I'm Julius. I run Sage Field, a microschool up in Round Rock. Glad to see Athena open in South Austin this fall.",
     },
@@ -296,14 +299,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Austin-area: coffee in person with Julius and Sabrina, no slides, to swap notes and walk through the Athena version, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Mily,
 
-Here's the snapshot, no reply needed:
+Since Round Rock is only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and walk you through the Athena version, from a first inquiry to a TEFA family's bill. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a weekday morning or a Saturday be easier?
 
 Julius`,
     },
@@ -311,12 +312,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish in her own words, small on purpose with plans built around each student's goals; coffee and the door stay open",
       body: `Hi Mily,
 
-I'll leave it here so I'm not cluttering your inbox. The Athena version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+One wish for Athena before I go quiet: that it stays small on purpose, with every student's plan leading where they want to go after high school.
 
-Good luck with the first term.
+If coffee ever sounds good, Sabrina and I are just up the road, and your Athena version stays ready.
 
 Julius`,
     },

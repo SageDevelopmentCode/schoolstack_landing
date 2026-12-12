@@ -8,7 +8,7 @@ import {
   useSchoolAdminMessagesInbox,
 } from '@/contexts/school-admin-messages-inbox-context';
 import { buildAdminSectionedListItems } from '@/lib/messages/admin-thread-sections';
-import { createMessageThread } from '@/lib/messages/api';
+import { createMessageGroup, createMessageThread } from '@/lib/messages/api';
 import {
   prefetchRecentSchoolAdminMessageThreads,
   prefetchSchoolAdminMessageThread,
@@ -60,6 +60,7 @@ export function useAdminMessagesInboxController({
   const [newConversationOpen, setNewConversationOpen] = useState(false);
   const [broadcastOpen, setBroadcastOpen] = useState(false);
   const [startingContactKey, setStartingContactKey] = useState<string | null>(null);
+  const [startingGroup, setStartingGroup] = useState(false);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<number | null>(null);
 
   useEffect(() => {
@@ -209,6 +210,35 @@ export function useAdminMessagesInboxController({
     [organizationId, refresh, refreshUnreadCount, reportError, startingContactKey, threads],
   );
 
+  /**
+   * Create a group (office + these parents/staff; everyone sees every reply) and refresh
+   * the inbox. Returns where to go; the caller closes the sheet and navigates.
+   */
+  const startGroup = useCallback(
+    async (members: MessageContact[], name: string): Promise<StartConversationResult | null> => {
+      if (startingGroup || startingContactKey || readOnly) return null;
+      setStartingGroup(true);
+      try {
+        const threadId = await createMessageGroup(organizationId, members, name);
+        await refresh({ silent: true });
+        await refreshUnreadCount();
+        return { ok: true, threadId, existing: false };
+      } catch (groupError) {
+        reportError('school_admin_message_group_create', groupError, {
+          entityType: 'message_thread',
+          metadata: { memberCount: members.length },
+        });
+        return {
+          ok: false,
+          error: groupError instanceof Error ? groupError.message : 'Failed to start the group.',
+        };
+      } finally {
+        setStartingGroup(false);
+      }
+    },
+    [organizationId, readOnly, refresh, refreshUnreadCount, reportError, startingContactKey, startingGroup],
+  );
+
   const onBroadcastSent = useCallback(() => {
     void refresh({ silent: true });
     void refreshUnreadCount();
@@ -246,6 +276,8 @@ export function useAdminMessagesInboxController({
     setBroadcastOpen,
     startingContactKey,
     startConversation,
+    startingGroup,
+    startGroup,
     onBroadcastSent,
   };
 }

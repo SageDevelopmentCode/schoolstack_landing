@@ -53,10 +53,10 @@ export const ascendMicroSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Open the Admissions page's application checklist link in a private window and confirm it still asks for a Google sign-in (the first email quotes it).",
-    "The demo still shows K–8, Tuesdays and Thursdays and $3,575/yr; the site now says K–6 on Mondays and Wednesdays and shows no price. Update the demo before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo still shows K–8, Tuesdays and Thursdays and $3,575/yr; the site now says K–6 on Mondays and Wednesdays and shows no price. Update the demo before sending the first email (it links the demo).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Weekly learning plans for home days",
   ],
@@ -265,17 +265,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro: acknowledge the June email, give a new reason (the snapshot), one proof number",
-      subject: "Ascend's application checklist",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how it carries families through her admissions steps, and one question about next fall's enrollment",
+      subject: "My handwritten note to Black Forest",
       body: `Hi Elizabeth,
 
-I mailed you a handwritten note last week with a card for Ascend. I first wrote in June about a version of MudKitchen I set up for you. Since then I put together a one-page snapshot of what a family sees on your site today, from the first call to the deposit.
+Back in June I emailed you about Ascend, and last week I mailed a handwritten note with a card holding two things I made for you:
 
-One thing stood out: the application checklist on your Admissions page asks families to sign in to Google before it opens.
+Your own version of MudKitchen, set up for Ascend: {demo link}
+A one-page look at Ascend from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+It carries each family from the first call through the tour, interview and deposit in one place, so they and you always know the next step.
 
-Want me to email the snapshot too?
+Would something like this help when Ascend opens enrollment for next fall?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -283,12 +286,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her bio (the woods of Northern Maine, a homeschooling family), then an easy question about home days",
       body: `Hi Elizabeth,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Ascend version: the homepage, the enrollment checklist a family gets after acceptance, and your admin view.
+I loved picturing you growing up in the woods of Northern Maine in a homeschooling family, and now leading a school where kids learn part of the week at home. It feels like a full circle.
 
-{loom link}
+What do Ascend kids love most about their home days?
 
 Julius`,
     },
@@ -296,7 +299,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where Ascend posts, celebrating the students' musical, no pitch",
       where: "Instagram or Facebook (ascendmicroschool)",
       body: "Hi Elizabeth, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading that your students wrote a musical to raise money for Casa Angelina.",
     },
@@ -304,14 +307,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Tuesday-or-Thursday question (her days off campus)",
       body: `Hi Elizabeth,
 
-Here's the snapshot, no reply needed:
+Two days on campus with an 8:1 ratio is a lovely balance for families.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Ascend version. If it isn't a fit, we'd still enjoy meeting you.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Tuesday or a Thursday be easier, away from your campus days?
 
 Julius`,
     },
@@ -319,12 +322,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for full Monday and Wednesday groups; the door stays open",
       body: `Hi Elizabeth,
 
-I'll leave it here so I'm not cluttering your inbox. The Ascend version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My wish for Ascend is a simple one: full Monday and Wednesday groups, with every family finding the mix of home and campus they came for.
 
-Good luck with the rest of the year.
+If you ever want to compare notes, Sabrina and I would be glad to, and your Ascend version stays ready.
 
 Julius`,
     },

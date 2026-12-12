@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
+  ScrollView,
   SectionList,
   StyleSheet,
   Text,
@@ -11,7 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GChip, GKicker, GPressable, GSkeleton } from '@/components/parent/garden/ui';
+import { GChip, GKicker, GPressable, GSkeleton, GToyButton } from '@/components/parent/garden/ui';
 import { Garden, GardenFonts, useGardenAccent } from '@/components/parent/garden/tokens';
 import { MessagesAvatar } from '@/components/school-admin/messages/messages-avatar';
 import { BottomSheetShell } from '@/components/story/bottom-sheet-shell';
@@ -24,7 +25,16 @@ import {
   getContactPickerEmptyMessage,
   type MessageContactAudienceFilter,
 } from '@/lib/messages/contact-filters';
+import {
+  GROUP_MAX_MEMBERS,
+  GROUP_MIN_MEMBERS,
+  GROUP_NAME_MAX_LENGTH,
+} from '@/lib/messages/group-threads';
 import type { MessageContact, MessageContactKind } from '@/lib/messages/types';
+
+function isGroupSelectable(contact: MessageContact): boolean {
+  return contact.kind === 'guardian' || contact.kind === 'staff_member';
+}
 
 const GROUP_ORDER: MessageContactKind[] = ['school_office', 'staff_member', 'guardian', 'platform_support'];
 const GROUP_LABEL: Record<MessageContactKind, string> = {
@@ -47,6 +57,13 @@ type AdminNewConversationSheetProps = {
   notice: NewConversationNotice | null;
   onClose: () => void;
   onSelect: (contact: MessageContact) => void;
+  /**
+   * Start a group with the ticked parents/staff (office + them; everyone sees every
+   * reply). Omitted in read-only preview, which hides the checkboxes. Resolves true
+   * when the group was created (the sheet then clears its picks).
+   */
+  onStartGroup?: (members: MessageContact[], name: string) => Promise<boolean>;
+  startingGroup?: boolean;
 };
 
 function StepPills() {
@@ -91,6 +108,8 @@ export function AdminNewConversationSheet({
   notice,
   onClose,
   onSelect,
+  onStartGroup,
+  startingGroup = false,
 }: AdminNewConversationSheetProps) {
   const accent = useGardenAccent();
   const insets = useSafeAreaInsets();
@@ -99,16 +118,46 @@ export function AdminNewConversationSheet({
   const [searchQuery, setSearchQuery] = useState('');
   const [audienceFilter, setAudienceFilter] = useState<MessageContactAudienceFilter>('all');
   const [wasVisible, setWasVisible] = useState(visible);
-  const busy = startingContactKey !== null;
+  const [selected, setSelected] = useState<Map<string, MessageContact>>(() => new Map());
+  const [groupName, setGroupName] = useState('');
+  const busy = startingContactKey !== null || startingGroup;
+  const canGroup = Boolean(onStartGroup);
+  const selecting = canGroup && selected.size > 0;
+  const atGroupLimit = selected.size >= GROUP_MAX_MEMBERS;
 
-  // Reset search + filter when the sheet closes (previous-value pattern, no effect).
+  // Reset search, filter and group picks when the sheet closes (previous-value pattern, no effect).
   if (wasVisible !== visible) {
     setWasVisible(visible);
     if (!visible) {
       setSearchQuery('');
       setAudienceFilter('all');
+      setSelected(new Map());
+      setGroupName('');
     }
   }
+
+  const toggleSelected = (contact: MessageContact) => {
+    if (!selected.has(contact.key) && selected.size >= GROUP_MAX_MEMBERS) {
+      haptic.warning();
+      return;
+    }
+    const next = new Map(selected);
+    if (next.has(contact.key)) {
+      next.delete(contact.key);
+    } else {
+      next.set(contact.key, contact);
+    }
+    setSelected(next);
+  };
+
+  const startGroup = async () => {
+    if (!onStartGroup || selected.size < GROUP_MIN_MEMBERS || busy) return;
+    const ok = await onStartGroup([...selected.values()], groupName);
+    if (ok) {
+      setSelected(new Map());
+      setGroupName('');
+    }
+  };
 
   const counts = useMemo(() => countContactsByAudience(contacts), [contacts]);
   const sections = useMemo(() => {
@@ -188,6 +237,24 @@ export function AdminNewConversationSheet({
           ) : null}
         </View>
 
+        {selecting && selected.size >= GROUP_MIN_MEMBERS ? (
+          <View style={styles.searchWrap}>
+            <Ionicons name="people-outline" size={18} color={Garden.soft} />
+            <TextInput
+              testID="new-conversation-group-name-input"
+              accessibilityLabel="Group name (optional)"
+              value={groupName}
+              onChangeText={setGroupName}
+              maxLength={GROUP_NAME_MAX_LENGTH}
+              editable={!busy}
+              placeholder="Group name (optional)"
+              placeholderTextColor={Garden.ink60}
+              returnKeyType="done"
+              style={styles.searchInput}
+            />
+          </View>
+        ) : null}
+
         <AdminFilterChips
           accessibilityLabel="Contact audience"
           items={[
@@ -219,7 +286,11 @@ export function AdminNewConversationSheet({
           </View>
         ) : (
           <Text style={styles.hint}>
-            Message one parent or staff member. If you already have a conversation with them, we’ll open it.
+            {selecting
+              ? 'Tap people to add or remove them. Everyone in the group sees every message and can reply.'
+              : canGroup
+                ? 'Tap one person for a private chat, or tick the boxes to start a group with several parents and staff.'
+                : 'Message one parent or staff member. If you already have a conversation with them, we’ll open it.'}
           </Text>
         )}
       </View>
@@ -267,19 +338,58 @@ export function AdminNewConversationSheet({
           renderItem={({ item }) => {
             const existing = existingContactKeys.has(item.key);
             const starting = startingContactKey === item.key;
+            const selectable = canGroup && isGroupSelectable(item);
+            const isSelected = selected.has(item.key);
+            const rowDisabled =
+              busy || (selecting && (!selectable || (!isSelected && atGroupLimit)));
+            const checkbox = selectable ? (
+              <Pressable
+                testID="new-conversation-group-toggle"
+                accessibilityRole="checkbox"
+                accessibilityLabel={`Add ${item.name} to a group`}
+                accessibilityState={{ checked: isSelected, disabled: busy || (!isSelected && atGroupLimit) }}
+                disabled={busy || (!isSelected && atGroupLimit)}
+                hitSlop={8}
+                onPress={() => {
+                  haptic.select();
+                  toggleSelected(item);
+                }}
+                style={styles.checkboxHit}>
+                <View
+                  style={[
+                    styles.checkbox,
+                    isSelected ? { backgroundColor: accent.clay, borderColor: Garden.ink } : null,
+                  ]}>
+                  {isSelected ? <Ionicons name="checkmark" size={16} color={Garden.white} /> : null}
+                </View>
+              </Pressable>
+            ) : null;
             return (
+              <View style={styles.contactLine}>
+                {checkbox}
               <GPressable
-                accessibilityLabel={`${item.name}${item.subtitle ? `, ${item.subtitle}` : ''}. ${
-                  existing ? 'Open conversation' : 'Start a conversation'
-                }`}
-                accessibilityState={{ disabled: busy, busy: starting }}
-                disabled={busy}
+                accessibilityLabel={
+                  selecting
+                    ? `${item.name}. ${isSelected ? 'In the group, tap to remove' : 'Tap to add to the group'}`
+                    : `${item.name}${item.subtitle ? `, ${item.subtitle}` : ''}. ${
+                        existing ? 'Open conversation' : 'Start a conversation'
+                      }`
+                }
+                accessibilityState={{ disabled: rowDisabled, busy: starting, selected: isSelected }}
+                disabled={rowDisabled}
                 haptic="select"
-                onPress={() => onSelect(item)}
+                onPress={() => {
+                  // Once someone is ticked, rows add/remove people instead of opening a chat.
+                  if (selecting) {
+                    if (selectable) toggleSelected(item);
+                    return;
+                  }
+                  onSelect(item);
+                }}
                 style={[
                   styles.contactRow,
-                  starting ? { borderColor: accent.clay, backgroundColor: accent.wash } : null,
-                  busy && !starting ? styles.dim : null,
+                  starting || isSelected ? { borderColor: accent.clay, backgroundColor: accent.wash } : null,
+                  rowDisabled && !starting ? styles.dim : null,
                 ]}>
                 <MessagesAvatar
                   name={item.name}
@@ -299,7 +409,13 @@ export function AdminNewConversationSheet({
                     </Text>
                   ) : null}
                 </View>
-                {starting ? (
+                {selecting ? (
+                  selectable ? (
+                    <Text style={[styles.startLabel, { color: accent.clayDeep }]}>
+                      {isSelected ? 'In group' : 'Add'}
+                    </Text>
+                  ) : null
+                ) : starting ? (
                   <View style={styles.trailing}>
                     <ActivityIndicator size="small" color={accent.clayDeep} />
                     <Text style={[styles.startLabel, { color: accent.clayDeep }]}>
@@ -315,10 +431,57 @@ export function AdminNewConversationSheet({
                   </View>
                 )}
               </GPressable>
+              </View>
             );
           }}
         />
       )}
+
+      {selecting ? (
+        <View style={styles.groupFooter} testID="new-conversation-group-footer">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.groupChips}>
+            {[...selected.values()].map((contact) => (
+              <Pressable
+                key={contact.key}
+                accessibilityRole="button"
+                accessibilityLabel={`Remove ${contact.name} from the group`}
+                disabled={busy}
+                hitSlop={4}
+                onPress={() => {
+                  haptic.select();
+                  toggleSelected(contact);
+                }}
+                style={styles.groupChip}>
+                <Text style={styles.groupChipLabel} numberOfLines={1}>
+                  {contact.name}
+                </Text>
+                <Ionicons name="close" size={14} color={Garden.ink60} />
+              </Pressable>
+            ))}
+          </ScrollView>
+          <View style={styles.groupActions}>
+            <Text style={styles.groupHint}>
+              {selected.size < GROUP_MIN_MEMBERS
+                ? 'Pick one more person to make a group.'
+                : atGroupLimit
+                  ? `That's the most for one group (${GROUP_MAX_MEMBERS}).`
+                  : `${selected.size} people`}
+            </Text>
+            <GToyButton
+              testID="new-conversation-start-group"
+              label={startingGroup ? 'Starting…' : 'Start group'}
+              icon="people"
+              loading={startingGroup}
+              disabled={selected.size < GROUP_MIN_MEMBERS || busy}
+              onPress={() => void startGroup()}
+            />
+          </View>
+        </View>
+      ) : null}
     </BottomSheetShell>
   );
 }
@@ -517,7 +680,73 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
     paddingHorizontal: 4,
   },
+  contactLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  checkboxHit: {
+    width: 36,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkbox: {
+    width: 26,
+    height: 26,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: Garden.ink25,
+    backgroundColor: Garden.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  groupFooter: {
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    borderTopWidth: 1.5,
+    borderTopColor: Garden.ink10,
+    backgroundColor: Garden.cream,
+  },
+  groupChips: {
+    gap: 6,
+    paddingRight: 8,
+  },
+  groupChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    maxWidth: 200,
+    minHeight: 32,
+    paddingLeft: 12,
+    paddingRight: 8,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    borderColor: Garden.ink15,
+    backgroundColor: Garden.white,
+  },
+  groupChipLabel: {
+    flexShrink: 1,
+    fontFamily: GardenFonts.bodyExtra,
+    fontSize: 13,
+    color: Garden.ink,
+  },
+  groupActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  groupHint: {
+    flex: 1,
+    fontFamily: GardenFonts.bodySemi,
+    fontSize: 13,
+    lineHeight: 18,
+    color: Garden.soft,
+  },
   contactRow: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,

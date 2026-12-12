@@ -47,12 +47,12 @@ export const hiltonHorizonsAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Check the Enrollment page still says 2025-26 before sending (the first email quotes it).",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (the contact form runs on KaiPod's account).",
     "Uses KaiPod's Wufoo: decide whether to pitch replacing it (the enrollment form runs on kaipodlearning.wufoo.com, and Candice is a KaiPod Catalyst).",
-    "The demo shows \"Contact for tuition\" on both programs; the site now lists $9,800 for the private school and $3,600–$7,950 for the hybrid. Consider updating it before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo shows \"Contact for tuition\" on both programs; the site now lists $9,800 for the private school and $3,600–$7,950 for the hybrid. Consider updating it before sending the first email (it links the demo).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Several locations in one account",
   ],
@@ -268,17 +268,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "Hilton Horizons enrollment page",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run four campuses and the private school from one account with the EFS shown, and one question about next year's enrollment",
+      subject: "My note to Kingsport",
       body: `Hi Candice,
 
-I mailed you a handwritten note last week, with a card for the version of MudKitchen I set up for Hilton Horizons (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today.
+I first emailed you in June, and last week sent a handwritten note to Kingsport with a card holding two things I made for you:
 
-One thing stood out: your Enrollment page still says enrollment is open for 2025-26, while the campus pages already list 2026–27 start dates.
+Your own version of MudKitchen, set up for Hilton Horizons: {demo link}
+A one-page look at Hilton Horizons from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so all four campuses and the private school run from one account, with the Education Freedom Scholarship and each family's share shown side by side.
 
-Want me to send the snapshot link here too?
+Would that help as you open next year's enrollment across all four campuses?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -286,12 +289,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her Johnson City Living line about her daughter and the community, then a friendly question about the campuses",
       body: `Hi Candice,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Hilton Horizons version: the homepage, enrollment and tuition from a parent's side, and your admin view.
+I loved reading your Johnson City Living interview about starting Hilton Horizons. Twelve students in Kingsport to four campuses says the community loved it as much as you hoped.
 
-{loom link}
+Which campus has surprised you most so far?
 
 Julius`,
     },
@@ -299,7 +302,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school posts, with no pitch",
+      purpose: "Say hello where the school posts, about the four campuses, no pitch",
       where: "Facebook (Hilton Horizons Academy) or Instagram",
       body: "Hi Candice, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. Great to see Hilton Horizons grow to four Tri-Cities campuses plus the Kingsport private school.",
     },
@@ -307,14 +310,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: hear how she grew from 12 students to four campuses and walk her through her version, with an easy way out and a before-or-after-school question",
       body: `Hi Candice,
 
-Here's the snapshot, no reply needed:
+Sabrina and I would love to hear how you went from 12 students to four campuses in two years. We'd like 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Hilton Horizons version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would before or after the school day work better?
 
 Julius`,
     },
@@ -322,12 +323,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing all four campuses keep proving her right; the door stays open with Sabrina",
       body: `Hi Candice,
 
-I'll leave it here so I'm not cluttering your inbox. The Hilton Horizons version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the Tri-Cities after this one, with a wish: that all four campuses keep proving you right about what your community would love.
 
-Good luck with the rest of the year across all four campuses.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Hilton Horizons version stays ready.
 
 Julius`,
     },

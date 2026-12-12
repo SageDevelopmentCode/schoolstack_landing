@@ -169,7 +169,37 @@ export type DemoSchedulerGardenViewProps = {
   confirmDisabled?: boolean;
   /** Replaces the default "pick a date, then a time" hint under the calendar. */
   calendarHint?: string;
+  /** See {@link DemoSchedulerGardenFrame}. */
+  frame?: DemoSchedulerGardenFrame;
 };
+
+/**
+ * "card" (default): the picker is its own bordered index card.
+ * "flat-on-phone": below `md` it drops its border, shadow, title and side padding so it sits
+ * straight inside a card that already frames it (no card inside a card on a phone).
+ */
+export type DemoSchedulerGardenFrame = "card" | "flat-on-phone";
+
+/** Classes for each part of the picker, by frame. Wider screens always get the card. */
+function frameClasses(frame: DemoSchedulerGardenFrame) {
+  const flat = frame === "flat-on-phone";
+  return {
+    root: `flex min-h-[500px] min-w-0 flex-col overflow-hidden rounded-[28px] border-2 border-[var(--sf-ink)] bg-white text-[var(--sf-ink)] shadow-[0_8px_0_0_var(--sf-ink)]${
+      flat ? " max-md:min-h-0 max-md:overflow-visible max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:shadow-none" : ""
+    }`,
+    header: `flex flex-col gap-4 border-b-2 border-dashed border-[var(--sf-ink)]/15 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-7${
+      flat ? " max-md:px-0 max-md:pt-0 max-md:pb-4" : ""
+    }`,
+    title: flat ? "min-w-0 max-md:hidden" : "min-w-0",
+    calendar: `min-w-0 p-5 md:px-7 md:py-6${flat ? " max-md:px-0" : ""}`,
+    timesMobile: `w-full overflow-hidden border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-cream)]/60 lg:hidden${
+      flat ? " max-md:-mx-1 max-md:w-auto max-md:rounded-2xl max-md:border-t-0" : ""
+    }`,
+    footer: `flex min-h-[84px] flex-col gap-4 border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-paper)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7${
+      flat ? " max-md:mt-4 max-md:min-h-0 max-md:bg-transparent max-md:px-0 max-md:pb-0" : ""
+    }`,
+  };
+}
 
 /**
  * Book-a-demo date & time picker in MudKitchen Garden: an index card with a
@@ -201,8 +231,10 @@ export default function DemoSchedulerGardenView({
   preview = false,
   confirmDisabled = false,
   calendarHint = copy.calendarHint,
+  frame = "card",
 }: DemoSchedulerGardenViewProps) {
   const reduce = useReducedMotion();
+  const cls = frameClasses(frame);
   const whenLabel =
     selectedBooking &&
     formatDemoWhenInTimezone(
@@ -223,9 +255,9 @@ export default function DemoSchedulerGardenView({
   };
 
   return (
-    <div className="flex min-h-[500px] min-w-0 flex-col overflow-hidden rounded-[28px] border-2 border-[var(--sf-ink)] bg-white text-[var(--sf-ink)] shadow-[0_8px_0_0_var(--sf-ink)]">
-      <header className="flex flex-col gap-4 border-b-2 border-dashed border-[var(--sf-ink)]/15 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-7">
-        <div className="min-w-0">
+    <div className={cls.root}>
+      <header className={cls.header}>
+        <div className={cls.title}>
           <Title className="sf-display text-[1.75rem] leading-none text-[var(--sf-ink)]">
             {copy.schedulerTitle}
           </Title>
@@ -243,7 +275,7 @@ export default function DemoSchedulerGardenView({
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 p-5 md:px-7 md:py-6">
+        <div className={cls.calendar}>
           <div className="mb-5 flex items-center justify-between gap-4">
             <button
               type="button"
@@ -306,7 +338,7 @@ export default function DemoSchedulerGardenView({
               initial={reduce ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto", transition: { duration: 0.3, ease: EASE } }}
               exit={reduce ? undefined : { opacity: 0, height: 0, transition: { duration: 0.2 } }}
-              className="w-full overflow-hidden border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-cream)]/60 lg:hidden"
+              className={cls.timesMobile}
             >
               <TimesPane {...timesProps} />
             </motion.div>
@@ -314,7 +346,7 @@ export default function DemoSchedulerGardenView({
         </AnimatePresence>
       </div>
 
-      <footer className="flex min-h-[84px] flex-col gap-4 border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-paper)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+      <footer className={cls.footer}>
         <div className="min-w-0" aria-live="polite">
           {selectedBooking && whenLabel ? (
             <>
@@ -356,17 +388,18 @@ export default function DemoSchedulerGardenView({
 }
 
 /** Loading state with the same frame and layout as the Garden scheduler. */
-export function DemoSchedulerGardenSkeleton() {
+export function DemoSchedulerGardenSkeleton({ frame = "card" }: { frame?: DemoSchedulerGardenFrame } = {}) {
   const block = "animate-pulse rounded-lg bg-[var(--sf-ink)]/[0.07] motion-reduce:animate-none";
+  const cls = frameClasses(frame);
   return (
     <div
-      className="flex min-h-[500px] min-w-0 flex-col overflow-hidden rounded-[28px] border-2 border-[var(--sf-ink)] bg-white shadow-[0_8px_0_0_var(--sf-ink)]"
+      className={cls.root}
       role="status"
       aria-busy="true"
       aria-label="Loading available times"
     >
-      <div className="flex flex-col justify-between gap-4 border-b-2 border-dashed border-[var(--sf-ink)]/15 px-5 py-5 sm:flex-row sm:px-7">
-        <div className="flex-1 space-y-2.5">
+      <div className={`${cls.header} justify-between`}>
+        <div className={`flex-1 space-y-2.5${frame === "flat-on-phone" ? " max-md:hidden" : ""}`}>
           <div className={`${block} h-7 w-56`} />
           <div className={`${block} h-3.5 w-64 max-w-full`} />
         </div>
@@ -376,7 +409,7 @@ export function DemoSchedulerGardenSkeleton() {
         </div>
       </div>
       <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="p-5 md:px-7 md:py-6">
+        <div className={cls.calendar}>
           <div className="mb-5 flex items-center justify-between">
             <div className={`${block} h-9 w-9 !rounded-full`} />
             <div className={`${block} h-5 w-36`} />

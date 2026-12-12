@@ -48,11 +48,11 @@ export const southOcHybridHomeschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "We'd build: An ordered waitlist with automatic offers.",
     "SOCHH already gives families a Parent Portal with statements; the site doesn't name the tool. Ask what they use before pitching billing as new.",
     "SOCHH has its own HR/Finance Director and Billing Coordinator (Contact Us page); Natalie is still the right first contact as founder and director.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "p2CHoaPI6-23XG_PymcjvQ",
@@ -234,17 +234,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the program-info gate and four-form admissions, one proof number, offer the snapshot",
-      subject: "Program fees at SOCHH",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how one saved application carries a family from tour to interview, and one question about next year's families",
+      subject: "My note about accidental homeschoolers",
       body: `Hi Natalie,
 
-I mailed you a handwritten note last week with a card for SOCHH. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+Since my email in May, I've mailed you a handwritten note about your accidental homeschoolers, with a card holding two things I made for SOCHH:
 
-One thing stood out: to see 2026–27 programs and fees, a family signs up for emails and texts first, then a tour form, four orientation videos and the Intent to Enroll.
+Your own version of MudKitchen, set up for SOCHH: {demo link}
+A one-page look at SOCHH from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+It lets a family go from tour to Intent to Enroll to interview in one application that saves as they go, with every family's step in one inbox for your team.
 
-Want me to send the snapshot link here too?
+Could that help as SOCHH welcomes next year's families?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -252,12 +255,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the kindergarten teacher's question from her history of SOCHH, then the letter's own question about the co-op becoming a campus",
       body: `Hi Natalie,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the SOCHH version: a tour request landing in your admin inbox, the enrollment checklist, and the statement page a CORE family would see.
+My favorite line in your history of SOCHH is the kindergarten teacher of 30 years asking, "if you can homeschool them both through these little years why wouldn't you?" Look at everything that question started.
 
-{loom link}
+How did the co-op turn into a campus? I'd love to hear it from you.
 
 Julius`,
     },
@@ -265,22 +268,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where SOCHH is, with no pitch",
+      purpose: "Say hello on Instagram about the co-op that became a campus, no pitch",
       where: "Instagram (@wearesochh)",
-      body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love seeing a co-op grow into a whole campus. The holiday marketplace looks great.",
+      body: "Hi Natalie, I'm Julius from Sage Field, a small outdoor school in Round Rock, Texas. A co-op of accidental homeschoolers growing into a whole campus is a wonderful story.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, to hear more of the SOCHH story, with an easy way out and a before-or-after-lunch question",
       body: `Hi Natalie,
 
-Here's the snapshot, no reply needed:
+There's more of the SOCHH story Sabrina and I would love to hear, so here's an offer: 15 minutes, no slides. We'd swap notes on running a small school and walk you through your SOCHH version, from a tour sign-up to an accepted family's checklist. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Is before lunch or after lunch easier for you?
 
 Julius`,
     },
@@ -288,10 +289,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for another year of accidental homeschoolers finding SOCHH; the door stays open with Sabrina",
       body: `Hi Natalie,
 
-I'll leave it here so I'm not cluttering your inbox. The SOCHH version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Thank you for reading along. My wish for SOCHH is another year of accidental homeschoolers finding their way to Mission Viejo, from TK all the way to middle school.
+
+If you ever want to compare notes, Sabrina and I would love to, and your SOCHH version stays ready.
 
 Julius`,
     },

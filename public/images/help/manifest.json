@@ -1,0 +1,632 @@
+[
+  {
+    "id": "mobile/mobile-attendance-pickup-1",
+    "file": "/images/help/mobile/mobile-attendance-pickup-1.webp",
+    "platform": "mobile",
+    "alt": "Today's attendance roster with filter chips and a Mark Present button on each student.",
+    "caption": "Mobile · Attendance",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-attendance-pickup-3",
+    "file": "/images/help/mobile/mobile-attendance-pickup-3.webp",
+    "platform": "mobile",
+    "alt": "The Record pickup sheet asking who picked up a student, with guardians and authorized pickup contacts to choose.",
+    "caption": "Mobile · Pickup",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-bulk-message-2",
+    "file": "/images/help/mobile/mobile-bulk-message-2.webp",
+    "platform": "mobile",
+    "alt": "The Bulk message sheet with a program selected and a Continue button showing how many parents it reaches.",
+    "caption": "Mobile · Bulk message",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-bulletin-post-review-4",
+    "file": "/images/help/mobile/mobile-bulletin-post-review-4.webp",
+    "platform": "mobile",
+    "alt": "The review sheet for a family's bulletin post with a preview and the Approve & publish and Decline buttons.",
+    "caption": "Mobile · Bulletin",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-committees-3",
+    "file": "/images/help/mobile/mobile-committees-3.webp",
+    "platform": "mobile",
+    "alt": "A committee join request with Access level and Duty role choices and Approve and Decline buttons.",
+    "caption": "Mobile · Committees",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-dashboard-1",
+    "file": "/images/help/mobile/mobile-dashboard-1.webp",
+    "platform": "mobile",
+    "alt": "The admin Dashboard with the Overview and Attendance switch and a work queue of things that need attention.",
+    "caption": "Mobile · Dashboard",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-get-help-2",
+    "file": "/images/help/mobile/mobile-get-help-2.webp",
+    "platform": "mobile",
+    "alt": "The Get help sheet with a Topic menu, a description box and an upload area for screenshots.",
+    "caption": "Mobile · Get help",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-mark-enrolled-2",
+    "file": "/images/help/mobile/mobile-mark-enrolled-2.webp",
+    "platform": "mobile",
+    "alt": "An enrolling application's Enrollment card with the Mark enrolled button.",
+    "caption": "Mobile · Enrollment",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-new-conversation-2",
+    "file": "/images/help/mobile/mobile-new-conversation-2.webp",
+    "platform": "mobile",
+    "alt": "The Start a conversation sheet with a contact search, All, Parents and Staff filters and a list of people.",
+    "caption": "Mobile · Messages",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-photos-1",
+    "file": "/images/help/mobile/mobile-photos-1.webp",
+    "platform": "mobile",
+    "alt": "The Photos gallery grid with Upload, Photo permissions and Select buttons.",
+    "caption": "Mobile · Photos",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-review-application-1",
+    "file": "/images/help/mobile/mobile-review-application-1.webp",
+    "platform": "mobile",
+    "alt": "The Admissions list with application count tiles, status filter chips and a Review strip for the newest submission.",
+    "caption": "Mobile · Admissions",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-review-application-3",
+    "file": "/images/help/mobile/mobile-review-application-3.webp",
+    "platform": "mobile",
+    "alt": "An application's Decision card with Accept, Mark under review and Decline buttons.",
+    "caption": "Mobile · Application",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-schedule-events-slots-3",
+    "file": "/images/help/mobile/mobile-schedule-events-slots-3.webp",
+    "platform": "mobile",
+    "alt": "A day's tour slots with 30-minute times marked Open, Closed or Booked.",
+    "caption": "Mobile · Schedule",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-sign-in-2",
+    "file": "/images/help/mobile/mobile-sign-in-2.webp",
+    "platform": "mobile",
+    "alt": "The Sign in to your school screen with an email filled in above the Send verification code button.",
+    "caption": "Mobile · Sign in",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-staff-access-learners-2",
+    "file": "/images/help/mobile/mobile-staff-access-learners-2.webp",
+    "platform": "mobile",
+    "alt": "A staff member's Portal access tab showing portal access is on, the linked account and the last sign-in.",
+    "caption": "Mobile · Staff",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-staff-hours-1",
+    "file": "/images/help/mobile/mobile-staff-hours-1.webp",
+    "platform": "mobile",
+    "alt": "The Staff hours Live view with who is clocked in now and today's completed sessions.",
+    "caption": "Mobile · Staff hours",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-staff-hours-3",
+    "file": "/images/help/mobile/mobile-staff-hours-3.webp",
+    "platform": "mobile",
+    "alt": "A pending hour adjustment showing current and proposed times with Approve and Deny buttons.",
+    "caption": "Mobile · Hour adjustments",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-student-classrooms-2",
+    "file": "/images/help/mobile/mobile-student-classrooms-2.webp",
+    "platform": "mobile",
+    "alt": "The Assign classrooms sheet for a student with a search box and classroom choices.",
+    "caption": "Mobile · Students",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "mobile/mobile-student-health-1",
+    "file": "/images/help/mobile/mobile-student-health-1.webp",
+    "platform": "mobile",
+    "alt": "A student's Health tab with Allergies, a medication on file, and the Add allergy and Add medication buttons.",
+    "caption": "Mobile · Student health",
+    "width": 720,
+    "height": 1565
+  },
+  {
+    "id": "web/accept-decline-application-2",
+    "file": "/images/help/web/accept-decline-application-2.webp",
+    "platform": "web",
+    "alt": "An application's Overview with the Decision section showing Mark under review, Accept and Decline.",
+    "caption": "Admissions · Submissions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/add-post-submit-steps-3",
+    "file": "/images/help/web/add-post-submit-steps-3.webp",
+    "platform": "web",
+    "alt": "The After submit stage with tour and shadow day availability at the top and the post-submit steps list with its Add step button.",
+    "caption": "Admissions · Application builder",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/add-second-parent-2",
+    "file": "/images/help/web/add-second-parent-2.webp",
+    "platform": "web",
+    "alt": "An application's Family portal access tab listing who can sign in, with the Add parent button.",
+    "caption": "Admissions · Submissions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/add-staff-portal-access-2",
+    "file": "/images/help/web/add-staff-portal-access-2.webp",
+    "platform": "web",
+    "alt": "Maya Rivera's staff profile on the Portal access tab with her role, sign-in status, the Sign-in link to copy and Deactivate portal access.",
+    "caption": "My School · Staff · Portal access",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/alert-channels-recipients-3",
+    "file": "/images/help/web/alert-channels-recipients-3.webp",
+    "platform": "web",
+    "alt": "The Alerts page with the channel list and the Applications channel open at Turn it on, Who gets these emails and Add someone.",
+    "caption": "Alerts · Applications",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/apply-family-tuition-discount-3",
+    "file": "/images/help/web/apply-family-tuition-discount-3.webp",
+    "platform": "web",
+    "alt": "The Adjust tuition panel for Emma with a 10% discount entered, the reason picker and the Apply adjustment button.",
+    "caption": "My School · Tuition · Adjust tuition",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/book-visit-for-family-1",
+    "file": "/images/help/web/book-visit-for-family-1.webp",
+    "platform": "web",
+    "alt": "The Book tour or interview dialog with the family search and the Add guest contact option.",
+    "caption": "Schedule · Book for a family",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/build-publish-apply-form-2",
+    "file": "/images/help/web/build-publish-apply-form-2.webp",
+    "platform": "web",
+    "alt": "The application builder with the Basics, Questions, Fees & agreements, After submit and Review & publish stages across the top.",
+    "caption": "Admissions · Application builder",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/bulletin-settings-1",
+    "file": "/images/help/web/bulletin-settings-1.webp",
+    "platform": "web",
+    "alt": "Bulletin settings with the Families can send posts and Staff can send posts switches and How community posts work.",
+    "caption": "Bulletin · Settings",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/checklist-from-template-2",
+    "file": "/images/help/web/checklist-from-template-2.webp",
+    "platform": "web",
+    "alt": "The Add checklist item dialog with blank item types and the Suggested templates below.",
+    "caption": "Admissions · Enrollment checklist",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/committee-join-requests-1",
+    "file": "/images/help/web/committee-join-requests-1.webp",
+    "platform": "web",
+    "alt": "The committees overview with a pending join request showing Access level, Duty role, Approve and Decline.",
+    "caption": "Communication · Committees · Join requests",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/committee-tasks-events-resources-2",
+    "file": "/images/help/web/committee-tasks-events-resources-2.webp",
+    "platform": "web",
+    "alt": "A committee's Tasks board with tasks in Open, Claimed, In Progress and Done lanes and an Add task button.",
+    "caption": "Communication · Committees · Tasks",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/configure-application-fee-2",
+    "file": "/images/help/web/configure-application-fee-2.webp",
+    "platform": "web",
+    "alt": "The Fees & agreements stage with Yes, charge an application fee ticked and the fee name and amount fields below.",
+    "caption": "Admissions · Application builder",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/create-classroom-roster-2",
+    "file": "/images/help/web/create-classroom-roster-2.webp",
+    "platform": "web",
+    "alt": "The Little Learners classroom open with its Staff list, Assign staff button, roster students and Add students button.",
+    "caption": "My School · Classrooms",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/create-committee-workspace-2",
+    "file": "/images/help/web/create-committee-workspace-2.webp",
+    "platform": "web",
+    "alt": "The New committee dialog on its first step, listing committee templates to choose from.",
+    "caption": "Communication · Committees · New committee",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/create-programs-1",
+    "file": "/images/help/web/create-programs-1.webp",
+    "platform": "web",
+    "alt": "The Programs page with the list of programs and the New program button at the top right.",
+    "caption": "Admissions · Programs",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/create-send-family-form-2",
+    "file": "/images/help/web/create-send-family-form-2.webp",
+    "platform": "web",
+    "alt": "The Create form screen asking how to create, with the Upload a file and Build a form choices.",
+    "caption": "My School · Forms & documents · Create form",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/finances-revenue-1",
+    "file": "/images/help/web/finances-revenue-1.webp",
+    "platform": "web",
+    "alt": "The Revenue page with Collected this month and YTD totals, the Where it comes from mix and Not collected yet.",
+    "caption": "Finances · Revenue",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/get-help-1",
+    "file": "/images/help/web/get-help-1.webp",
+    "platform": "web",
+    "alt": "The Get help dialog with the View how-to guides link, the topic choices, a description box and a screenshot drop area.",
+    "caption": "Sidebar · Need help?",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/manage-tuition-assignments-2",
+    "file": "/images/help/web/manage-tuition-assignments-2.webp",
+    "platform": "web",
+    "alt": "The Mitchell Family's Assignments tab listing Emma's and Liam's rate plans with Edit, Adjust tuition and Unassign buttons.",
+    "caption": "My School · Tuition · Families",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/mark-enrolled-3",
+    "file": "/images/help/web/mark-enrolled-3.webp",
+    "platform": "web",
+    "alt": "The Mark as enrolled dialog with the Complete checklist and record payments and Enroll only choices.",
+    "caption": "Admissions · Submissions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/observation-days-no-open-days-1",
+    "file": "/images/help/web/observation-days-no-open-days-1.webp",
+    "platform": "web",
+    "alt": "Enrollment flows with the Needs attention strip and a program card whose Post-submit box shows the No open days chip.",
+    "caption": "Admissions · Enrollment flows",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/pin-program-flows-2",
+    "file": "/images/help/web/pin-program-flows-2.webp",
+    "platform": "web",
+    "alt": "Enrollment flows with program cards; the pinned program is first and its star button is filled in.",
+    "caption": "Admissions · Enrollment flows",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/program-family-portal-2",
+    "file": "/images/help/web/program-family-portal-2.webp",
+    "platform": "web",
+    "alt": "A program's Portal configuration tab listing the parent portal features families in that program see.",
+    "caption": "Admissions · Programs",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/public-tour-page-1",
+    "file": "/images/help/web/public-tour-page-1.webp",
+    "platform": "web",
+    "alt": "The Public tour page tab showing the live tour page link with Copy link, and the Words, Times, Questions and Share steps.",
+    "caption": "Schedule · Tours & interviews · Public tour page",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/publish-bulletin-post-1",
+    "file": "/images/help/web/publish-bulletin-post-1.webp",
+    "platform": "web",
+    "alt": "The new bulletin post editor with Title, Message, Attach a flyer, Choose who sees it and Pick when.",
+    "caption": "Bulletin · New post",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/rate-catalog-fees-3",
+    "file": "/images/help/web/rate-catalog-fees-3.webp",
+    "platform": "web",
+    "alt": "The Little Learners 2026–27 rate plan on the Payment options tab with schedule cards, the default payment option and Save payment options.",
+    "caption": "My School · Tuition · Rate catalog",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/reorder-reuse-steps-1",
+    "file": "/images/help/web/reorder-reuse-steps-1.webp",
+    "platform": "web",
+    "alt": "The Questions stage with the Application steps list, the Reorder link, and the Reuse step button on the selected step.",
+    "caption": "Admissions · Application builder",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/reuse-restore-newsletter-1",
+    "file": "/images/help/web/reuse-restore-newsletter-1.webp",
+    "platform": "web",
+    "alt": "The New newsletter dialog with Week beginning and the Keep reminders marked “Reuse next week” and Keep dates options ticked.",
+    "caption": "Communication · Newsletters · New newsletter",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/review-family-staff-posts-1",
+    "file": "/images/help/web/review-family-staff-posts-1.webp",
+    "platform": "web",
+    "alt": "The Bulletin Pending tab with community posts waiting for review and a Review button for the one waiting longest.",
+    "caption": "Bulletin · Pending",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/review-staff-hours-2",
+    "file": "/images/help/web/review-staff-hours-2.webp",
+    "platform": "web",
+    "alt": "The Requests tab of Staff hours showing a pending hour adjustment with current and proposed times and Approve and Deny buttons.",
+    "caption": "My School · Staff hours · Requests",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/review-submissions-1",
+    "file": "/images/help/web/review-submissions-1.webp",
+    "platform": "web",
+    "alt": "The Submissions page with the All applications, In progress, Ready to review and Enrolled learners tiles above the list.",
+    "caption": "Admissions · Submissions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/scheduled-visit-reminder-emails-2",
+    "file": "/images/help/web/scheduled-visit-reminder-emails-2.webp",
+    "platform": "web",
+    "alt": "The Visits & scheduling alert channel, turned on, with its list of people who get visit emails and the Add someone field.",
+    "caption": "Alerts · Visits & scheduling",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/school-profile-1",
+    "file": "/images/help/web/school-profile-1.webp",
+    "platform": "web",
+    "alt": "The School profile page with the About & links, Campus, Phones, Emails, Hours & directions and School photos tabs and the profile checklist.",
+    "caption": "My School · School profile",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/see-started-applications-1",
+    "file": "/images/help/web/see-started-applications-1.webp",
+    "platform": "web",
+    "alt": "Submissions filtered to In progress, showing families with the Applying status and a progress bar for each.",
+    "caption": "Admissions · Submissions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/send-tuition-invoice-2",
+    "file": "/images/help/web/send-tuition-invoice-2.webp",
+    "platform": "web",
+    "alt": "The Mitchell Family's Schedule tab with upcoming tuition installments, each with Send invoice and Mark paid buttons.",
+    "caption": "My School · Tuition · Schedule",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/set-shadow-day-availability-2",
+    "file": "/images/help/web/set-shadow-day-availability-2.webp",
+    "platform": "web",
+    "alt": "The shadow day calendar with an open day selected and the Close this day button beside it.",
+    "caption": "Schedule · Shadow days",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/set-tour-interview-availability-2",
+    "file": "/images/help/web/set-tour-interview-availability-2.webp",
+    "platform": "web",
+    "alt": "The tour and interview availability calendar with a Tuesday selected and its time slots marked Open, Closed and Booked.",
+    "caption": "Schedule · Tours & interviews · Availability",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/setup-tuition-rate-plan-2",
+    "file": "/images/help/web/setup-tuition-rate-plan-2.webp",
+    "platform": "web",
+    "alt": "The tuition rate plan setup on its Program & schedule step, asking for the program, plan name and school year dates.",
+    "caption": "My School · Tuition · New rate plan",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/share-apply-link-2",
+    "file": "/images/help/web/share-apply-link-2.webp",
+    "platform": "web",
+    "alt": "The Dashboard's Activity tab with the Quick actions card and its Copy application link row.",
+    "caption": "Dashboard · Activity",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/start-enrollment-3",
+    "file": "/images/help/web/start-enrollment-3.webp",
+    "platform": "web",
+    "alt": "The Start enrollment dialog listing the checklist items the family will complete, with the Start enrollment button.",
+    "caption": "Admissions · Submissions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/start-message-bulk-message-3",
+    "file": "/images/help/web/start-message-bulk-message-3.webp",
+    "platform": "web",
+    "alt": "The Bulk message dialog on the Choose recipients step, with Program, Class / group, Grade and Individual parents lists.",
+    "caption": "Communication · Messages · Bulk message",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/student-profile-classrooms-2",
+    "file": "/images/help/web/student-profile-classrooms-2.webp",
+    "platform": "web",
+    "alt": "Emma Mitchell's student profile open on the Overview tab, with her classroom, teachers, family and photo permissions.",
+    "caption": "My School · My Students",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/take-attendance-pickup-1",
+    "file": "/images/help/web/take-attendance-pickup-1.webp",
+    "platform": "web",
+    "alt": "Today's attendance roster with Present, Absent, Not marked and Picked up counts and a Mark Present or Record Pickup button on each student.",
+    "caption": "My School · Attendance",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/take-attendance-pickup-4",
+    "file": "/images/help/web/take-attendance-pickup-4.webp",
+    "platform": "web",
+    "alt": "The Record Pickup panel for Emma Mitchell listing Parents on file and Authorized pickup contacts with a Confirm pickup button.",
+    "caption": "My School · Attendance · Record Pickup",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/tour-dashboard-1",
+    "file": "/images/help/web/tour-dashboard-1.webp",
+    "platform": "web",
+    "alt": "The admin Dashboard with the Today, Journey, Activity and Guides tabs and the refresh button in the header.",
+    "caption": "Dashboard · Today",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/transactions-follow-up-1",
+    "file": "/images/help/web/transactions-follow-up-1.webp",
+    "platform": "web",
+    "alt": "The Transactions page with a note that a payment failed, a View failed button, and the payment ledger below.",
+    "caption": "Finances · Transactions",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/upload-manage-photos-1",
+    "file": "/images/help/web/upload-manage-photos-1.webp",
+    "platform": "web",
+    "alt": "The Upload photos panel with Pick the day, the Add photos drop zone and the Upload step.",
+    "caption": "Photos · Upload photos",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/upload-student-document-2",
+    "file": "/images/help/web/upload-student-document-2.webp",
+    "platform": "web",
+    "alt": "The Upload a document dialog with Emma Mitchell chosen, a title filled in, Family can see this turned on and the staff access choices.",
+    "caption": "My School · Student documents",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/view-scheduled-visits-1",
+    "file": "/images/help/web/view-scheduled-visits-1.webp",
+    "platform": "web",
+    "alt": "The All visits tab listing booked tours, an interview and a shadow day with filters for type and timing.",
+    "caption": "Schedule · All visits",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "id": "web/write-publish-newsletter-4",
+    "file": "/images/help/web/write-publish-newsletter-4.webp",
+    "platform": "web",
+    "alt": "The newsletter Review & publish step with a finished checklist, the Notify families switch and the Publish newsletter button.",
+    "caption": "Communication · Newsletters · Review & publish",
+    "width": 1600,
+    "height": 1000
+  }
+]

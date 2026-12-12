@@ -10,7 +10,10 @@ import {
 import { resolveSenderDisplayName } from "@/lib/messages/message-notification-labels";
 import { resolveThreadRecipients } from "@/lib/messages/message-notifications";
 import { stampMessageThreadReadFields } from "@/lib/messages/message-thread-read-stamps";
-import { isMessageEligibleForUnreadDigest } from "@/lib/messages/unread-message-digest-eligibility";
+import {
+  isMessageEligibleForUnreadDigest,
+  unreadDigestBucketKind,
+} from "@/lib/messages/unread-message-digest-eligibility";
 import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
 import { isUnreadMessagesDailyDigestEnabled } from "@/lib/notifications/org-notification-settings";
 import { reportOperationalError } from "@/lib/operational-errors";
@@ -23,6 +26,7 @@ import {
   fetchAllPostgrestRows,
 } from "@/lib/supabase/fetch-all-rows";
 import { getRuntimeSiteUrl } from "@/lib/site";
+import { groupSenderLabel, loadGroupThreadLabel } from "@/lib/messages/group-thread-label";
 
 /** Keeps `thread_id` IN lists under PostgREST URL and row limits. */
 const MESSAGE_THREAD_READS_THREAD_ID_CHUNK_SIZE = 300;
@@ -67,6 +71,14 @@ type TeacherDigestBucket = {
 type FamilyDigestBucket = {
   familyId: string;
   userIds: Set<string>;
+  threads: Map<string, DigestThreadAccumulator>;
+};
+
+/** Group threads for one guardian: never shared with the rest of their family. */
+type GuardianDigestBucket = {
+  userId: string;
+  familyId?: string;
+  email: string | null;
   threads: Map<string, DigestThreadAccumulator>;
 };
 
@@ -338,6 +350,18 @@ export async function sendUnreadMessageDigestsForOrganization(
 
   const teacherBuckets = new Map<string, TeacherDigestBucket>();
   const familyBuckets = new Map<string, FamilyDigestBucket>();
+  const guardianBuckets = new Map<string, GuardianDigestBucket>();
+
+  const groupLabels = new Map<string, string | null>();
+  async function groupLabelFor(threadId: string): Promise<string | null> {
+    if (!groupLabels.has(threadId)) {
+      groupLabels.set(
+        threadId,
+        await loadGroupThreadLabel(admin, organizationId, threadId),
+      );
+    }
+    return groupLabels.get(threadId) ?? null;
+  }
 
   for (const threadId of threadIds) {
     const recipients = await resolveThreadRecipients(
@@ -373,7 +397,12 @@ export async function sendUnreadMessageDigestsForOrganization(
 
       if (eligible.length === 0) continue;
 
-      if (recipient.portal === "teacher") {
+      const isGroup =
+        recipient.portal === "parent" && (await groupLabelFor(threadId)) !== null;
+      const bucketKind = unreadDigestBucketKind(recipient, isGroup);
+      if (!bucketKind) continue;
+
+      if (bucketKind === "teacher") {
         let bucket = teacherBuckets.get(recipient.userId);
         if (!bucket) {
           bucket = {
@@ -385,6 +414,26 @@ export async function sendUnreadMessageDigestsForOrganization(
         }
         accumulateThreadEntry(
           bucket.threads,
+          threadId,
+          recipient.userId,
+          eligible,
+        );
+        continue;
+      }
+
+      if (bucketKind === "guardian") {
+        let guardianBucket = guardianBuckets.get(recipient.userId);
+        if (!guardianBucket) {
+          guardianBucket = {
+            userId: recipient.userId,
+            familyId: recipient.familyId,
+            email: recipient.email,
+            threads: new Map(),
+          };
+          guardianBuckets.set(recipient.userId, guardianBucket);
+        }
+        accumulateThreadEntry(
+          guardianBucket.threads,
           threadId,
           recipient.userId,
           eligible,
@@ -421,7 +470,14 @@ export async function sendUnreadMessageDigestsForOrganization(
   const discordDeliveries: UnreadDigestDiscordDelivery[] = [];
 
   const [familyDisplayNames, staffDisplayNames] = await Promise.all([
-    loadFamilyDisplayNames(admin, organizationId, [...familyBuckets.keys()]),
+    loadFamilyDisplayNames(admin, organizationId, [
+      ...new Set([
+        ...familyBuckets.keys(),
+        ...[...guardianBuckets.values()].flatMap((bucket) =>
+          bucket.familyId ? [bucket.familyId] : [],
+        ),
+      ]),
+    ]),
     loadStaffDisplayNames(admin, organizationId, [...teacherBuckets.keys()]),
   ]);
 
@@ -432,12 +488,17 @@ export async function sendUnreadMessageDigestsForOrganization(
     const items: UnreadDigestThreadItem[] = [];
 
     for (const entry of threads.values()) {
-      const senderName = await resolveLatestSenderName(
+      const groupLabel = await groupLabelFor(entry.threadId);
+      const latestSenderName = await resolveLatestSenderName(
         admin,
         organizationId,
         entry.latestMessage,
         schoolOfficeLabel,
         portal,
+      );
+      const senderName = groupSenderLabel(
+        latestSenderName,
+        groupLabel,
       );
       items.push({
         threadId: entry.threadId,
@@ -595,6 +656,72 @@ export async function sendUnreadMessageDigestsForOrganization(
         }
       }
       await stampUnreadDigestNotified(admin, stampPairs, notifiedAt);
+    } else {
+      digestFailures += 1;
+    }
+  }
+
+  for (const bucket of guardianBuckets.values()) {
+    if (bucket.threads.size === 0 || !bucket.email) continue;
+
+    const threads = await buildThreadItems(bucket.threads, "parent");
+    if (threads.length === 0) continue;
+
+    const totalUnread = threads.reduce((sum, thread) => sum + thread.unreadCount, 0);
+    const messagesUrl = `${getRuntimeSiteUrl()}${portalPath(schoolSlug, "parent")}`;
+
+    const result = await Promise.allSettled([
+      sendUnreadMessagesDigestEmail({
+        email: bucket.email,
+        schoolName,
+        recipientPortal: "parent",
+        threads,
+        totalUnread,
+        messagesUrl,
+        notificationContext: digestEmailContext,
+      }),
+    ]);
+
+    await logSettledNotificationFailures(
+      admin,
+      {
+        organizationId,
+        operation: "messages.unread_digest.notify",
+        entityType: "organization",
+        entityId: organizationId,
+        metadata: {
+          recipientPortal: "parent",
+          recipientEmail: bucket.email,
+          familyId: bucket.familyId,
+          threadCount: threads.length,
+        },
+      },
+      result,
+    );
+
+    if (result[0]?.status === "fulfilled" && result[0].value) {
+      digestsSent += 1;
+      parentDigestsSent += 1;
+      discordDeliveries.push({
+        recipientPortal: "parent",
+        recipientLabel: bucket.familyId
+          ? familyDisplayNames.get(bucket.familyId) ??
+            `Family (${bucket.familyId.slice(0, 8)})`
+          : "Parent",
+        familyId: bucket.familyId,
+        totalUnread,
+        threads: toDiscordThreadSummaries(threads),
+      });
+
+      // Only this guardian saw these group threads; co-parents stay unstamped.
+      await stampUnreadDigestNotified(
+        admin,
+        [...bucket.threads.keys()].map((threadId) => ({
+          threadId,
+          userId: bucket.userId,
+        })),
+        notifiedAt,
+      );
     } else {
       digestFailures += 1;
     }

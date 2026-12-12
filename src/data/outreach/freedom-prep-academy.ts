@@ -63,12 +63,12 @@ export const freedomPrepAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Sterling Kellis signs the 2025–26 Student Handbook as Principal and chairs both boards; the site names no other director or enrollment lead. Confirm he's the right person to write to.",
     "Freedom Prep is a tuition-free public charter, and its microschools and learning centers are run by independent third parties (Liberty). Confirm an enrollment-first pitch fits a statewide charter, and leave billing out of the Loom.",
-    "The demo walkthrough has a \"Families manage tuition\" step and shows two parent testimonials (David R., Jennifer L.) that aren't on their site; only Miriam H.'s quote is theirs. Fix the demo before recording the Loom.",
+    "The demo walkthrough has a \"Families manage tuition\" step and shows two parent testimonials (David R., Jennifer L.) that aren't on their site; only Miriam H.'s quote is theirs. Fix the demo before sending the first email (it links the demo).",
     "Open the Mesa Learning Center's Enroll Now in a private window and confirm it still opens the 23/24 form (the snapshot quotes it).",
     "The microschool map only loads in a browser: confirm it still shows 29 listings, 10 of them at 9:30–6:30 seven days a week.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Several locations in one account",
     "We'd build: Calendar that syncs to Google or Apple calendars",
   ],
@@ -274,17 +274,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "First contact: their own two-step enrollment process, one proof number, offer the snapshot",
-      subject: "Freedom Prep's two-step enrollment",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up every microschool and learning center as its own location with one enrollment inbox, and one question about next year's enrollment",
+      subject: "My note about freedom and spark",
       body: `Hi Sterling,
 
-I mailed you a handwritten note last week with a card for Freedom Prep.
+Last week I sent you a handwritten note about your line on freedom and spark, with a card holding two things I made for Freedom Prep:
 
-Your Enroll Now Typeform describes joining Freedom Prep as two steps: the form with the residency upload, then registration documents, with instructions sent by email afterwards.
+Your own version of MudKitchen, set up for Freedom Prep: {demo link}
+A one-page look at Freedom Prep from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX, and built MudKitchen to keep steps like that in one place for each family. We went from 0 to 35 students in under 3 months on it.
+We'd set it up so each microschool and learning center shows its own days, grades and openings, and every family's enrollment lands in one inbox, whichever location they found first.
 
-I put together a one-page snapshot of what a family sees on your site today, from the microschool map to the Mesa Learning Center's enroll button; the card opens it. Want me to email it too?
+Would something like this help as Freedom Prep heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -292,12 +295,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: the 29 microschools and learning centers carrying his line about spark, then the letter's own question about keeping that guidance going",
       body: `Hi Sterling,
 
-I also set up a version of MudKitchen for Freedom Prep, with your online, learning center and microschool options in it. Here's a 60-second walkthrough: an enrollment inquiry landing in your admin, then the checklist a family gets next.
+Twenty-nine microschools and learning centers across Arizona is a lot of places for the spark you wrote about to catch, and a lot of partners like Liberty carrying it.
 
-{loom link}
+In my note I asked how you keep that guidance going across so many of them. I'd still love to hear, even one thing.
 
 Julius`,
     },
@@ -305,7 +308,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where the school is, about the I Can FOCUS values, no pitch",
       where: "Facebook (freedomprepacademy.az)",
       body: "Hi Sterling, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Enjoyed reading the I Can FOCUS values on the Freedom Prep site.",
     },
@@ -313,14 +316,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides, framed humbly (one small school vs 29 locations), with an easy way out and a this-month-or-next question",
       body: `Hi Sterling,
 
-Here's the snapshot, no reply needed:
+Sabrina and I run one small school, and you have 29 microschools and learning centers, so I suspect we'd learn more from you than you would from us. We'd love 15 minutes anyway, no slides: swap notes and walk you through the Freedom Prep version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment and their parent portal on MudKitchen.
+Would this month or next suit you better?
 
 Julius`,
     },
@@ -328,12 +329,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing the spark catches at every location; the door stays open with Sabrina",
       body: `Hi Sterling,
 
-I'll leave it here so I'm not cluttering your inbox. The Freedom Prep version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll end my notes here, with a wish: that the freedom, spark and guidance you wrote about keep catching at every one of your microschools and learning centers.
 
-Good luck with the rest of the year.
+If you ever want to compare notes, Sabrina and I are a reply away, and the Freedom Prep version stays ready.
 
 Julius`,
     },

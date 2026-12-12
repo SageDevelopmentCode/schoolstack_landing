@@ -3,9 +3,13 @@
 Everything the school-outreach-research skill writes from. The full playbook (with sources) is the
 "MudKitchen Cold Outreach Playbook" doc: https://claude.ai/artifact/WD2mEghd6CUmHfLSixXDnq
 
-## Footer (added at send time, never write it into the body)
+## Signature and footer (added at send time, never write them into the body)
+
+The body ends with "Julius". At send time the booking link goes right under it, then the legal footer:
 
 ```
+Julius
+Book a time with me          ← linked to https://trymudkitchen.com/get-started
 --
 Julius Cecilia · MudKitchen (trymudkitchen.com) · Sage Field, Round Rock, TX · {OUTREACH_POSTAL_ADDRESS}
 If this isn't useful, reply "no thanks" and I won't email again.
@@ -13,20 +17,74 @@ If this isn't useful, reply "no thanks" and I won't email again.
 
 ## Who's writing
 
-Julius Cecilia runs **Sage Field** with his fiancée, an outdoor-focused private microschool in Round Rock,
-Texas (ages 4–11). They built MudKitchen (trymudkitchen.com) from the start to run it (website,
-enrollment, tuition, parent portal, teacher and admin dashboards), and it's a big part of how they grew.
-Now they offer it to other microschools. Emails are from Julius, a person, not from "the MudKitchen team".
+Julius Cecilia runs **Sage Field** with his fiancée **Sabrina**, Sage Field's co-founder: an outdoor-focused
+private microschool in Round Rock, Texas (ages 4–11). Julius built MudKitchen (trymudkitchen.com) himself,
+from the start, to run it (website, enrollment, tuition, parent portal, teacher and admin dashboards), and
+it's a big part of how they grew. Now they offer it to other microschools. Emails are from Julius, a person,
+not from "the MudKitchen team".
+
+**The only personal details you may use** (Julius approved these, Dec 2026):
+- Sabrina, his fiancée, is Sage Field's co-founder and runs it with him.
+- Julius built MudKitchen himself.
+- Sage Field is an outdoor microschool in Round Rock, Texas, for ages 4–11.
+- Sage Field went from 0 to 35 students in under 3 months on MudKitchen.
+
+Never invent a story, a feeling or a moment ("we did billing by hand our first summer", "I remember
+how hard…"). A warm line built on a made-up detail costs more trust than it earns.
 
 ## When the school also gets a handwritten letter
 
-Some plans have a `letter` (written by the `school-letter` skill). The letter is mailed first, and
-/admin/research holds the first email until 5 business days after Julius logs the letter as mailed.
-- The first email opens by mentioning the note in one plain clause ("I mailed you a handwritten note last
-  week with a card for <school>…"). The validator checks for "note" or "letter".
-- Don't repeat the letter: no second founder hook, no "my fiancée and I". Keep the email's own angle
-  (a snapshot detail or one real question) and its proof number.
-- Re-contact plans still mention `priorContact.when` ("I first wrote about it in June").
+Some plans have a `letter` (written by the `school-letter` skill). The letter is mailed first, with a QR
+card to their demo and snapshot, and /admin/research holds the first email until 5 business days after
+Julius logs it as mailed. These plans use the **letter sequence** below (approved by Julius, Dec 12 2026,
+on Coastal Sage, Bright Minds, Piedmont Forest School and Paradise Earth). `outreach-plans.test.ts` applies
+these rules to every plan with a `letter`; `scripts/outreach/check-letter-sequences.ts <slug>` checks one
+plan quickly.
+
+**The first email says what the note gave them.**
+1. The note, and the two things its card held, each on its own line with its link:
+   - "Your own version of MudKitchen, set up for <your school / short name>: {demo link}"
+   - "A one-page look at <school / your enrollment> from a parent's side, starting with what you already
+     do well: {snapshot link}"
+   Vary the opening sentence ("Last week I mailed you a handwritten note…", "My handwritten note last
+   week came with a card…", "Last week's handwritten note about <letter topic> had a card…").
+2. **One line on how it helps them**, written as what it does for *them*, from their own facts (a
+   founder who also teaches, several programs, several campuses, funding families, a tour-first
+   process). Never what they lack, never a gap from the snapshot. If it's something we'd build (custom
+   capabilities, several campuses), say "We'd set it up so…".
+3. **One question about their goal**, not their process: "Would something like this help as <school>
+   grows toward <their goal> / when <their enrollment> opens / as <new campus> opens?" Only use a goal or
+   date their sources give; otherwise "…as <school> heads into next year's enrollment?".
+4. **Who's asking**, one or two sentences: "My fiancée Sabrina and I run Sage Field, an outdoor
+   microschool in Round Rock, Texas, and I built MudKitchen to run it." Add "We went from 0 to 35
+   students in under 3 months" when it doesn't sound boastful next to their own story.
+   The "too playful" clause (school-letter reference) may replace the plain line, at most once, only for
+   outdoor or play-based schools.
+5. 50–125 words, both links counted. Re-contact plans still mention `priorContact.when` ("I first
+   emailed you in July, and last week mailed a handwritten note…").
+
+**The subject points at the note, plus something only they'd recognise**, 2–6 words: the letter's topic
+(the podcast, the fort, the new building), their place, or their plans. Good: "My note about the fort",
+"My handwritten note from Texas", "My note about your new campuses", "My note from Round Rock". Never a
+product topic or MudKitchen, software, demo, tuition, billing or payment (the validator fails those), and
+never the old "<Name>, the card I mailed" pattern.
+
+**Never ask about what they're doing wrong**, in any step: no "how do you keep track of…", "where do
+balances live…", "four lists in two places". The snapshot holds the observations; the emails don't.
+
+## Letter sequence
+
+| Step | Business day | Adds |
+| --- | --- | --- |
+| `first` | 0 | The note, their demo and snapshot links, how it helps, one goal question, who's asking (above) |
+| `follow-1` | 3 | Warmth, no links: one true detail from the letter's `founderFacts` or their site said kindly (a podcast line, a milestone, a value from their FAQ), then the letter's own closing question or another friendly one ("Which campus opens first?") |
+| `social` | 5 | A hello where they post, no pitch, under 200 characters |
+| `follow-2` | 8 | 15 minutes with Julius and Sabrina, "no slides": swap notes on running a small school and walk them through their version, with an easy way out ("if it isn't for you, we'd still be glad we met") and one either-or timing question (morning or afternoon, before or after school) |
+| `close` | 20 | A kind goodbye: one specific, true wish for them (their goal, a program, a new building), the door left open with Sabrina, "your version stays ready". Don't open with "This is my last note". |
+
+No `{loom link}` and no second `{snapshot link}` in letter sequences: they already have both. Don't write
+date-bound lines ("Happy new year", "before the break") unless the plan's step days were set around a
+known calendar and `checkBeforeSending` says when the first email must go.
 
 ## Proof points we can use
 
@@ -47,10 +105,14 @@ Never invent other customers, numbers or results.
 - **Name MudKitchen once in the first email**, as what Julius built and runs Sage Field on
   ("…0 to 35 students in under 3 months on MudKitchen, the system I built to run it").
   No link in the body: the footer carries trymudkitchen.com. The validator fails a first email without it.
-- One small ask. First email: permission ("Want me to send it?"). No calendar links, no meeting asks.
-- First email 50–125 words (aim 60–90); follow-ups 20–80; social note under 200 characters.
-- Subject: 2–6 words, honest, specific to them ("TEFA families at Athena"), lowercase is fine.
-- At most one link in the first email; prefer none.
+- One small ask per email, and it's something they can answer by replying: permission ("Want me to send
+  it?") or one easy question. Never ask for a meeting in the body. The "Book a time with me" link under
+  the name is added at send time, so whoever wants a call has one; never write it into the body.
+- First email 50–125 words (aim 60–90); follow-ups 25–90; social note under 200 characters.
+- Subject: 2–6 words, honest, lowercase is fine. With a letter: about the note (above). Without one:
+  specific to them ("TEFA families at Athena").
+- At most one link in the first email; prefer none. Letter plans are the exception: their first email
+  links `{demo link}` and `{snapshot link}`.
 - Greet "Hi {first name}," and sign "Julius". Contractions are good. No colons-into-feature-lists,
   no groups of three adjectives, no exclamation marks.
 
@@ -58,21 +120,44 @@ Never invent other customers, numbers or results.
 
 quick question · I hope this finds you · hope you're well · worth a look · yours to keep · touch base ·
 circle back · I came across · just following up · following up on my last email · did you get a chance ·
-fellow founder · best-in-class · game-changer · take it to the next level · streamline · leverage
+fellow founder · best-in-class · game-changer · take it to the next level · streamline · leverage ·
+just checking in · bumping this · any thoughts · haven't heard back · per my last
 
 The full list lives in `STOCK_PHRASES` in `src/lib/admin-crm/outreach-email.ts`.
 
-## Sequence
+## Sequence (plans without a letter)
 
 | Step | Business day | Adds |
 | --- | --- | --- |
-| `first` | 0 | The researched fact + proof + permission ask |
-| `follow-1` | 3 | Resource: a 60-second Loom of *their* demo (`{loom link}`) |
+| `first` | 0 | The researched fact + proof + permission ask (or one real question) |
+| `follow-1` | 3 | The first email's question again, made tiny to answer, plus a 60-second Loom of *their* demo (`{loom link}`) |
 | `social` | 5 | A hello on Instagram, Facebook or LinkedIn. No pitch (LinkedIn forbids promotional connection notes) |
-| `follow-2` | 8 | Proof (Rooted Meadows) or a different angle from another fact on their site |
-| `close` | 20 | An honest close; the demo stays up |
+| `follow-2` | 8 | Their snapshot, opening with something they already do well, "no reply needed" (`{snapshot link}`), plus Rooted Meadows or another fact from their site |
+| `close` | 20 | A warm goodbye: something kind and specific to them, an offer to compare notes on running a small school ("no software talk"), the demo and snapshot stay up |
 
 Any reply stops the sequence (the funnel does this automatically when the status moves to Replied).
+
+## Follow-ups that get replies
+
+The follow-ups are where founders decide whether a person is writing to them. Each one must make
+replying easier, or make knowing us more appealing, than the email before it.
+
+1. **Give before asking.** Every follow-up hands over something made for *them*: their demo video,
+   their snapshot, an honest goodbye. Name what's in it in their words ("the curriculum fee on the
+   checklist"), not ours.
+2. **Make the reply tiny.** Bring the first email's question back once, with the answers already
+   written out so a reply takes five seconds: "A one-word answer is plenty: a spreadsheet, QuickBooks,
+   or mostly in your head?" Use their real options (their payment plans, their steps, their funding).
+3. **One human line, at most, per email**, from the approved personal details only. Say why you're
+   curious ("I built MudKitchen myself, so I'm always curious how other schools do it"). Name Sabrina
+   once in the sequence, usually in the close.
+4. **Founder to founder.** Be curious about their school, not our features. Point at something they do
+   well before any gap. The close offers to compare notes on running a small school, with "no software
+   talk", and wishes them well with something real (their enrollment season, a new campus, a program).
+5. **No guilt, no bumping.** Never "I haven't heard back", "bumping this", "just checking in", "did you
+   get a chance". Each email stands on its own, as if it were the first one they open.
+6. **Don't mention what they opened.** Even when /admin/research shows they scanned the QR or opened the
+   demo, never say so; it reads as being watched.
 
 ## Why these rules (data)
 
@@ -90,6 +175,42 @@ Any reply stops the sequence (the funnel does this automatically when the status
 ## Approved examples
 
 Each passed review. Use them for shape and tone, never copy their facts.
+
+**Letter plans (Dec 12 2026).** The approved models are the whole sequences in
+`src/data/outreach/coastal-sage-montessori.ts`, `bright-minds-future-leaders.ts`,
+`piedmont-forest-school.ts` and `paradise-earth-academy.ts`. First email, Coastal Sage
+(subject *My handwritten note from Texas*):
+
+```
+Hi Signe,
+
+Last week I mailed you a handwritten note from Texas, with a card holding two things I made for Coastal Sage:
+
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+
+With you leading a classroom and running admissions, it keeps inquiries, tours, enrollment and tuition in one place, so families go from a first visit to enrolled without the back-and-forth landing on you.
+
+Would something like this help as Coastal Sage grows toward 120?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
+
+Julius
+```
+
+follow-1, Piedmont Forest School (warmth, the letter's thread, no links):
+
+```
+Hi Sheri,
+
+Since my note, I saw on Instagram that the Nature Explorers found an old dock tangled in vines at the creek and want it at base camp for a treehouse. It felt like the sequel to the fort.
+
+So I have to ask: did the dock make it to base camp?
+
+Julius
+```
+
+The examples below are for plans **without** a letter.
 
 **Why now (Athena Micro-academy).** Subject: *TEFA families at Athena*
 

@@ -30,6 +30,13 @@ export function describeAdminMessagesFeedback(
         title: `Conversation with ${event.name} started.`,
         description: "Write your first message below — you're replying as the school office.",
       };
+    case "group_started":
+      return {
+        kind: "success",
+        id: "admin-messages-group-started",
+        title: event.name ? `Group “${event.name}” started.` : "Group started.",
+        description: `Everyone in it (${event.memberCount} people) sees every message and can reply. You're writing as the school office.`,
+      };
     case "send_failed":
       return {
         kind: "error",
@@ -64,6 +71,15 @@ export function describeAdminMessagesFeedback(
       };
     case "load_failed":
       if (event.scope === "thread") return null;
+      if (event.scope === "start_group") {
+        return {
+          kind: "error",
+          id: "admin-messages-group-error",
+          title: "Couldn't start that group.",
+          description: `${event.message} No group was created, and your picks are still selected.`,
+          retry: event.retry,
+        };
+      }
       return event.scope === "contacts"
         ? {
             kind: "error",
@@ -107,5 +123,6 @@ export function describeAdminMessagesFeedback(
 /** Success ids → the error id they clear (a fixed step dismisses its error toast). */
 export const ADMIN_MESSAGES_ERROR_FOR_SUCCESS: Record<string, string> = {
   "admin-messages-conversation-started": "admin-messages-start-error",
+  "admin-messages-group-started": "admin-messages-group-error",
   "admin-messages-deleted": "admin-messages-delete-error",
 };

@@ -56,12 +56,12 @@ export const renewedRootsForestSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: An ordered waitlist with automatic offers. Confirm before sending the snapshot.",
     "The CRM row has no city; the school is in Moorhead, MN (Fargo-Moorhead), and serves North Dakota families too. Minnesota has no ESA, so the plan leaves funding out.",
     "2026–27 is the school's founding year, so keep the tone to a first-year school.",
     "Camp deposits go partly to a personal Venmo account. The snapshot describes it as Venmo without naming the account.",
     "No Instagram or Facebook is linked from the site; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "s-mixu4jgXukt3vjkd33Fw",
@@ -267,17 +267,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about camp deposits arriving three ways, then who's asking and one proof number",
-      subject: "camp deposits at Renewed Roots",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how preschool, microschool and camp share one sign-up with the deposit paid as families register, and one question about the second year",
+      subject: "My note about Red River Acres",
       body: `Hi Danielle,
 
-I mailed you a handwritten note last week with a card for Renewed Roots.
+Last week I sent a handwritten note about the pastor's 70 acres, with a card holding two things I made for Renewed Roots:
 
-Your camp form asks families to send their deposit by Venmo, a mailed check or the check dropbox in Fargo, and a spot isn't held until it arrives.
+Your own version of MudKitchen, set up for Renewed Roots: {demo link}
+A one-page look at Renewed Roots from a parent's side, starting with what you already do well: {snapshot link}
 
-With summer 2027 sign-ups coming, how do you match each deposit to the right family and week?
+It puts Forest Preschool, Microschool and Summer Camp on one sign-up, where families pay a camp deposit as they register.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Renewed Roots heads into its second year?
+
+My fiancée Sabrina and I were both called too playful growing up, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -285,12 +288,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: fifteen years in childcare and still guiding the Wanderers, then the letter's own first-winter question made easy",
       body: `Hi Danielle,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Renewed Roots and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the deposit and registration in one checklist, and the bi-weekly billing page families would pay from.
+Fifteen years in childcare, and still guiding the youngest Wanderers yourself, says a lot about how you lead.
 
-{loom link}
+In my note I asked how your first winter on the land is going. How are the Wanderers taking the cold?
 
 Julius`,
     },
@@ -298,7 +301,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Renewed Roots is, with no pitch",
+      purpose: "Say hello where Renewed Roots posts, about Gloves the goat, no pitch",
       where: "Facebook or Instagram (none are linked from the site; search for Renewed Roots Forest School Moorhead first)",
       body: "Hi Danielle, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I liked meeting Gloves the goat on your Team page.",
     },
@@ -306,14 +309,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (a founding year on a farmstead by the river), then 15 minutes with Julius and Sabrina, no slides; a morning or after pickup",
       body: `Hi Danielle,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first inquiry to the camp deposit. No reply needed:
+A founding year of forest school on a farmstead along the Red River is the kind of beginning Sabrina and I love hearing about.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides, to swap notes on running a small outdoor school and walk you through the Renewed Roots version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or after pickup be easier?
 
 Julius`,
     },
@@ -321,12 +324,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the founding year's spring and year two; the door stays open",
       body: `Hi Danielle,
 
-I'll leave it here so I'm not cluttering your inbox. The Renewed Roots version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll let you get back to the land with a wish for spring.
 
-Good luck with your first winter at Red River Acres.
+I hope Renewed Roots' founding year ends in muddy boots and happy families, with plenty of them already asking about year two. If you ever want to talk forest schools, Sabrina and I would love to, and your version stays ready.
 
 Julius`,
     },

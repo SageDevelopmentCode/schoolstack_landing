@@ -63,13 +63,13 @@ export const gatheredOakFarmOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Mindy and Nick Kinnier both sign the home page as owners; the site doesn't say who handles registration and billing. Writing to Mindy; switch to Nick if you know he runs it. The site shows only a shared hello@ address.",
-    "No tuition or payment method appears anywhere on the site or in the registration form. The demo's \"Programs from $490/semester\" line and its program times (Monday Farm School 9:00–1:00, middle school on Wednesdays) don't match the current form (Monday 8:30–12:15, middle school as a 3-day track). Check the demo before recording the Loom.",
+    "No tuition or payment method appears anywhere on the site or in the registration form. The demo's \"Programs from $490/semester\" line and its program times (Monday Farm School 9:00–1:00, middle school on Wednesdays) don't match the current form (Monday 8:30–12:15, middle school as a 3-day track). Check the demo before sending the first email (it links the demo).",
     "The 6th–8th grade program meets off site; the elective list names a \"Reche Schoolhouse Campus\" alongside the Farm Campus. Don't pitch Several locations in one account unless you confirm two campuses.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Confirm we'd set up charter-fund billing per family (which charter, what it covers, what the family owes). Charter vendor portals stay; don't pitch replacing them.",
     "We'd build: An ordered waitlist with automatic offers. Confirm before sending the snapshot.",
     "Instagram (@gatheredoakfarm) is linked from the site but wasn't opened (login wall); check it's active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "3DE2ZALGb8eGJbcIfb8dUA",
@@ -289,17 +289,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about charter funds alongside class-by-class electives, then who's asking and one proof number",
-      subject: "charter funds at Gathered Oak",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up registration, electives and charter funds for them, and one question about next year's registration",
+      subject: "My note about the barn classroom",
       body: `Hi Mindy,
 
-I mailed you a handwritten note last week with a card for Gathered Oak.
+My handwritten note about the barn classroom had a card with two things I made for Gathered Oak:
 
-I was reading your Fall 2026 registration form. Families fill in one form per child, pick electives class by class, from Herbalism to Bug Biographers, and say whether they'll pay with charter funds and through which charter.
+Your own version of MudKitchen, set up for Gathered Oak: {demo link}
+A one-page look at Gathered Oak from a parent's side, starting with what you already do well: {snapshot link}
 
-With families coming through different charters, how do you keep track of what each one has covered alongside the electives each child picked?
+We'd set it up so a family registers all their children at once, picks electives from Tiny Worlds to Theater, and sees what their charter covers.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as Gathered Oak heads into next year's registration?
+
+Sabrina, my fiancée, and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -307,12 +310,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so she can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: the barn classroom with the oak grove, goats and pigs, then the letter's own question about how the farm school started",
       body: `Hi Mindy,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Gathered Oak and recorded a 60-second walkthrough: a family's registration landing in your admin inbox, the enrollment checklist after placement, and the billing page families would pay from.
+I'm still smiling at the thought of a classroom in a barn, with an oak grove, goats and pigs just outside the door. You and Nick have made something special.
 
-{loom link}
+How did the farm school get started? Even the short version would be lovely to hear.
 
 Julius`,
     },
@@ -320,7 +323,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Gathered Oak is, with no pitch",
+      purpose: "Say hello to Mindy and Nick on Instagram about the barn and oak grove, no pitch",
       where: "Instagram (@gatheredoakfarm, linked from the site)",
       body: "Hi Mindy and Nick, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love that the barn is the classroom and the oak grove is part of the day.",
     },
@@ -328,14 +331,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina (and Nick welcome), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Mindy,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a program to registering and paying. No reply needed:
+Since Sabrina and I run an outdoor school too, we'd love 15 minutes with you and Nick, no slides. We'd trade notes on running a small school and walk you through your Gathered Oak version, from registration to a placed family's checklist. If it isn't for you, we'll still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Is a morning or an afternoon easier on farm days?
 
 Julius`,
     },
@@ -343,12 +344,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A playful goodbye wish for the electives, the goats and the barn; the door stays open with Sabrina",
       body: `Hi Mindy,
 
-I'll leave it here so I'm not cluttering your inbox. The Gathered Oak version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing here, with a wish for Gathered Oak: electives full of curious kids, happy goats, and a good year in the barn.
 
-Enjoy the rest of the semester on the farm.
+If you and Nick ever want to compare notes, Sabrina and I are a reply away, and your Gathered Oak version stays ready.
 
 Julius`,
     },

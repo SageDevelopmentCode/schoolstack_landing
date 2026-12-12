@@ -53,6 +53,7 @@ export const wildHeartsAdventureOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in July (the first email says so).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
@@ -258,17 +259,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro: acknowledge the July email, give a new reason (the snapshot), one proof number",
-      subject: "Wild Hearts family snapshot",
+      purpose: "Acknowledge July, say the handwritten note went to Roekmini and what its card held (their demo and snapshot, both linked), how we'd split charter funds from the family's part, and one question about both locations' enrollment",
+      subject: "My note to Wild Hearts",
       body: `Hi Cara,
 
-I mailed Roekmini a handwritten note last week with a card for Wild Hearts.
+I first emailed you in July, and last week I mailed Roekmini a handwritten note with a card holding two things I made for Wild Hearts:
 
-I wrote in July about a version of MudKitchen I set up for Wild Hearts. Since then I put together a one-page snapshot of what a family sees on your site today: the application checkout, paying with charter funds, and the Family Info password.
+Your own version of MudKitchen, set up for Wild Hearts: {demo link}
+A one-page look at Wild Hearts from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so each family sees what their charter covers and pays only their part, with tuition and afternoon classes on one account.
 
-Want me to send the snapshot?
+Would something like this help as Visalia and Selma head into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -276,12 +280,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the hands-on projects, then an easy, friendly question about what the kids love",
       body: `Hi Cara,
 
-In case it's easier than clicking around, here's a 60-second look at the Wild Hearts version. Each family logs in to their own parent portal instead of sharing one password.
+Woodworking, cooking, mechanics and homesteading all in one program is the kind of week kids remember.
 
-{loom link}
+Which project do the kids talk about most at pickup?
 
 Julius`,
     },
@@ -289,7 +293,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello on Facebook, with no pitch",
+      purpose: "Say hello on Facebook about the woodworking and homesteading, no pitch",
       where: "Facebook (facebook.com/WildHeartsAdventureCo)",
       body: "Hi Cara, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. The woodworking and homesteading projects at Wild Hearts look great.",
     },
@@ -297,14 +301,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina (Roekmini welcome), no slides: swap notes and walk through the Wild Hearts version, with an easy way out and a before-or-after-program question",
       body: `Hi Cara,
 
-Here's the snapshot, no reply needed:
+Sabrina and I would love to meet the people behind Wild Hearts, for 15 minutes and no slides, with Roekmini too if she'd like. We'd swap notes on running a small school and walk you through the Wild Hearts version, from an application to a charter family's monthly bill. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 farm school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would you rather talk before the program starts at 9:30 or after it ends at 2:30?
 
 Julius`,
     },
@@ -312,10 +314,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo stays up",
+      purpose: "A goodbye wish for a full year in Visalia and Selma and a run as long as Roekmini's San Diego community; the door stays open",
       body: `Hi Cara,
 
-I'll stop here so I'm not crowding your inbox. The Wild Hearts version and the snapshot stay up if they're ever useful. Just reply and I'll resend the links.
+Wishing Wild Hearts a full year in both Visalia and Selma, and a run as long and strong as Roekmini's community in San Diego.
+
+If you ever want to compare notes, Sabrina and I would love to, and your Wild Hearts version stays ready.
 
 Julius`,
     },

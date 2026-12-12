@@ -1,18 +1,21 @@
 import type { MessageThreadSummary } from "./types";
+import { isGroupThread } from "./group-threads";
 import { threadHasPlatformSupport } from "./platform-support";
 
-export type AdminThreadSection = "guardian_staff" | "guardian_office";
+export type AdminThreadSection = "guardian_staff" | "guardian_office" | "group";
 
 export type AdminConversationListItem =
   | { type: "section"; key: string; label: string; description?: string }
   | { type: "thread"; thread: MessageThreadSummary };
 
-const SECTION_LABELS: Record<"guardian_staff" | "other", string> = {
+const SECTION_LABELS: Record<"group" | "guardian_staff" | "other", string> = {
+  group: "Groups",
   guardian_staff: "Parent & teacher conversations",
   other: "Other",
 };
 
-const SECTION_DESCRIPTIONS: Partial<Record<"guardian_staff" | "other", string>> = {
+const SECTION_DESCRIPTIONS: Partial<Record<"group" | "guardian_staff" | "other", string>> = {
+  group: "Group conversations you started — everyone in them sees every reply.",
   guardian_staff:
     "For your review — messages between families and staff, not your school office inbox.",
 };
@@ -44,6 +47,10 @@ export function getAdminThreadSection(
     (participant) => participant.kind === "school_office",
   );
 
+  if (isGroupThread(thread.participants)) {
+    return "group";
+  }
+
   if (hasParent && hasStaff && !hasOffice) {
     return "guardian_staff";
   }
@@ -67,6 +74,9 @@ export function buildAdminSectionedListItems(
   const guardianOfficeThreads = sortThreadsByRecency(
     visibleThreads.filter((thread) => getAdminThreadSection(thread) === "guardian_office"),
   );
+  const groupThreads = sortThreadsByRecency(
+    visibleThreads.filter((thread) => getAdminThreadSection(thread) === "group"),
+  );
   const otherThreads = sortThreadsByRecency(
     visibleThreads.filter((thread) => getAdminThreadSection(thread) === null),
   );
@@ -75,6 +85,18 @@ export function buildAdminSectionedListItems(
 
   if (guardianOfficeThreads.length > 0) {
     for (const thread of guardianOfficeThreads) {
+      items.push({ type: "thread", thread });
+    }
+  }
+
+  if (groupThreads.length > 0) {
+    items.push({
+      type: "section",
+      key: "section-group",
+      label: SECTION_LABELS.group,
+      description: SECTION_DESCRIPTIONS.group,
+    });
+    for (const thread of groupThreads) {
       items.push({ type: "thread", thread });
     }
   }

@@ -5,16 +5,23 @@
 import type { CrmStatus } from "@/lib/admin-crm/crm-status";
 import {
   LETTER_TO_FIRST_EMAIL_BUSINESS_DAYS,
+  DEMO_LINK_TOKEN,
   OUTREACH_FILL_IN_TOKENS,
   SNAPSHOT_LINK_TOKEN,
   type OutreachPlan,
   type OutreachStep,
 } from "@/data/outreach/types";
+import { GET_STARTED_PAGE_PATH } from "@/lib/marketing/book-demo";
+import { PRODUCTION_SITE_URL } from "@/lib/site";
 
 // ── Footer and rendering ──────────────────────────────────────────────────────
 
 export const OUTREACH_SENDER_LINE = "Julius Cecilia · MudKitchen (trymudkitchen.com) · Sage Field, Round Rock, TX";
 export const OUTREACH_OPT_OUT_LINE = "If this isn't useful, reply \"no thanks\" and I won't email again.";
+
+/** Under Julius's sign-off in every outreach email: where a founder can book a call. */
+export const OUTREACH_BOOKING_LABEL = "Book a time with me";
+export const OUTREACH_BOOKING_URL = `${PRODUCTION_SITE_URL}${GET_STARTED_PAGE_PATH}`;
 
 /** The legal footer (CAN-SPAM: sender identity, postal address, opt-out). */
 export function outreachFooter(mailingAddress: string): string {
@@ -41,16 +48,21 @@ export function normalizeBody(body: string): string {
 
 /**
  * The email as it will be sent: plain text plus a minimal HTML version that looks like a personal
- * email (paragraphs only, no logo, no images). The unsubscribe link is appended later by sendZohoEmail.
+ * email (paragraphs only, no logo, no images). The booking link goes right under the sign-off (the
+ * body's last line). The unsubscribe link is appended later by sendZohoEmail.
  */
 export function renderOutreachEmail(input: { body: string; mailingAddress: string }): { text: string; html: string } {
   const body = normalizeBody(input.body);
   const footer = outreachFooter(input.mailingAddress);
-  const text = `${body}\n\n--\n${footer}`;
+  const text = `${body}\n${OUTREACH_BOOKING_LABEL}: ${OUTREACH_BOOKING_URL}\n\n--\n${footer}`;
 
-  const paragraphs = body
-    .split(/\n{2,}/)
-    .map((p) => `<p style="margin:0 0 14px;">${linkify(escapeHtml(p)).replace(/\n/g, "<br>")}</p>`)
+  const booking = `<a href="${OUTREACH_BOOKING_URL}">${OUTREACH_BOOKING_LABEL}</a>`;
+  const blocks = body.split(/\n{2,}/);
+  const paragraphs = blocks
+    .map((p, i) => {
+      const html = linkify(escapeHtml(p)).replace(/\n/g, "<br>");
+      return `<p style="margin:0 0 14px;">${i === blocks.length - 1 ? `${html}<br>${booking}` : html}</p>`;
+    })
     .join("");
   const footerHtml = `<p style="margin:24px 0 0;font-size:12px;color:#6b6b6b;">${escapeHtml(footer).replace(/\n/g, "<br>")}</p>`;
   const html = `<!doctype html><html><body><div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222;max-width:560px;">${paragraphs}${footerHtml}</div></body></html>`;
@@ -93,14 +105,32 @@ export const STOCK_PHRASES = [
   "take it to the next level",
   "streamline",
   "leverage",
+  "just checking in",
+  "bumping this",
+  "any thoughts",
+  "haven't heard back",
+  "per my last",
 ];
 
 export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
+const LINK_RE = /https?:\/\/\S+|\{loom link\}|\{snapshot link\}|\{demo link\}/gi;
+
 function countLinks(text: string): number {
-  return (text.match(/https?:\/\/\S+|\{loom link\}|\{snapshot link\}/gi) ?? []).length;
+  return (text.match(LINK_RE) ?? []).length;
+}
+
+/**
+ * Links in a first email other than the school's own demo and snapshot. Those two are what the
+ * handwritten letter's card held, so a letter's first email may carry both.
+ */
+function countOtherLinks(text: string): number {
+  return (text.match(LINK_RE) ?? []).filter((l) => {
+    const lower = l.toLowerCase();
+    return lower !== DEMO_LINK_TOKEN && lower !== SNAPSHOT_LINK_TOKEN;
+  }).length;
 }
 
 /** Path of a plan's free snapshot page, or null when it has none. */
@@ -117,6 +147,15 @@ export function fillSnapshotLink(body: string, plan: Pick<OutreachPlan, "slug" |
   const path = snapshotPath(plan);
   if (!path || !body.includes(SNAPSHOT_LINK_TOKEN)) return body;
   return body.split(SNAPSHOT_LINK_TOKEN).join(`${siteUrl.replace(/\/+$/, "")}${path}`);
+}
+
+/**
+ * Replaces `{demo link}` with the school's demo URL. `demoHref` is the demo's path
+ * (`schoolDemoHref(slug)`); left as-is when unknown, so the placeholder check blocks the send.
+ */
+export function fillDemoLink(body: string, demoHref: string | null, siteUrl: string): string {
+  if (!demoHref || !body.includes(DEMO_LINK_TOKEN)) return body;
+  return body.split(DEMO_LINK_TOKEN).join(`${siteUrl.replace(/\/+$/, "")}${demoHref}`);
 }
 
 /** Leftover `{…}` tokens. `allowFillIns` keeps the known send-time tokens (for plan files). */
@@ -151,7 +190,7 @@ export function outreachWarnings(input: {
       warnings.push({ code: "length", level: "warn", message: `Social note is ${input.body.length} characters; keep it under 200.` });
     }
   } else {
-    const [min, max] = isFirst ? [50, 125] : [20, 80];
+    const [min, max] = isFirst ? [50, 125] : [25, 90];
     if (words < min || words > max) {
       warnings.push({
         code: "length",
@@ -161,8 +200,12 @@ export function outreachWarnings(input: {
     }
   }
 
-  if (isFirst && countLinks(input.body) > 1) {
-    warnings.push({ code: "links", level: "warn", message: "More than one link in a first email hurts delivery. Keep one, or none." });
+  if (isFirst && (countLinks(input.body) > 2 || countOtherLinks(input.body) > 1)) {
+    warnings.push({
+      code: "links",
+      level: "warn",
+      message: "Too many links for a first email hurts delivery. Keep their demo and snapshot links, or one other.",
+    });
   }
 
   const lower = `${input.subject ?? ""}\n${input.body}`.toLowerCase();

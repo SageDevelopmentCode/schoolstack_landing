@@ -48,10 +48,10 @@ export const praxisEliteSportsAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it. The \"Schedule a Discovery Call\" contact form is KaiPod's network Jotform.",
     "Praxis is a KaiPod partner; KaiPod may supply other tools (billing, the Newton app) the site doesn't show.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "OI-Oz-nU_vfHa3-M4xQfCw",
@@ -237,17 +237,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the application-in-pieces detail, one proof number, offer the snapshot",
-      subject: "Shadow Days at Praxis Elite",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how each applicant's pieces sit together and Shadow Days get booked, and one question about the March 1 window",
+      subject: "My note about the 8th+ year",
       body: `Hi Amanda,
 
-I mailed you a handwritten note last week with a card for Praxis Elite. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+After my email in May, I mailed you a handwritten note last week with a card holding two things I made for Praxis Elite:
 
-One thing stood out: a 2027–28 applicant fills in the Omella form, then emails you for a Shadow Day, emails the essay, and has a coach email the recommendation.
+Your own version of MudKitchen, set up for Praxis Elite: {demo link}
+A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+It keeps each applicant's form, essay and coach recommendation together in one place, and we'd set it up so families book a Shadow Day from your open slots.
 
-Want me to send the snapshot link here too?
+Would something like this help as 2027–28 applications come in ahead of March 1?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -255,12 +258,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: two academic and two athletic periods a day and the 8th+ year, then the letter's own question about the 8th+ year",
       body: `Hi Amanda,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Praxis Elite version: a Shadow Day request landing in your admin inbox, the enrollment checklist with the $1,000 deposit, and the billing page a family would see.
+Two periods of academics and two of training every day is such a clear idea, and an 8th+ year for students who want one more year before high school is a kind one.
 
-{loom link}
+How has the 8th+ year grown since you started it?
 
 Julius`,
     },
@@ -268,7 +271,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Praxis Elite is, with no pitch",
+      purpose: "Say hello where Praxis Elite posts, with no pitch",
       where: "Instagram (@praxiselitesportsacademy) or Facebook",
       body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Two athletic periods a day for middle schoolers is a great idea.",
     },
@@ -276,14 +279,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question around training",
       body: `Hi Amanda,
 
-Here's the snapshot, no reply needed:
+Sabrina and I would love to hear how Praxis Elite came together, over 15 minutes and no slides. We'd trade notes on running a small school and walk you through the Praxis Elite version, from a Shadow Day to the $1,000 deposit. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon fit better around training?
 
 Julius`,
     },
@@ -291,12 +292,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a full 2027–28 class by March 1; the door stays open",
       body: `Hi Amanda,
 
-I'll leave it here so I'm not cluttering your inbox. The Praxis Elite version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll sign off with a wish: that the 2027–28 class fills by March 1 with kids who love the classroom and the field equally.
 
-Good luck with the Year 5 class.
+If you ever want to compare notes, Sabrina and I are glad to, and your Praxis Elite version stays ready.
 
 Julius`,
     },

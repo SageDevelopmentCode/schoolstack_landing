@@ -57,13 +57,13 @@ export const trueNorthOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Lisa Palmer is named on the Staff page as Founder and Executive Director, but the site shows no address for her (a contact form and a general school address only). Find her email in the CRM or elsewhere; Jayme Dicker (Co-Founder, Director of Education, who posted the info videos) is the alternative.",
     "\"Over 150 students\" is from the About page, which isn't dated. Keep the email's wording as \"the About page says\".",
     "The store pages ($352 and $308 monthly tuition, $75 registration fee) are marked Unavailable and aren't in the menu. We don't know how families pay today; the email asks rather than assumes.",
-    "The demo says The Woodlands, TX; the Contact page gives a Montgomery, TX address. The demo also leaves out dual credit with Lone Star College and foreign language. Decide whether to update the demo before recording the Loom.",
+    "The demo says The Woodlands, TX; the Contact page gives a Montgomery, TX address. The demo also leaves out dual credit with Lone Star College and foreign language. Decide whether to update the demo before sending the first email (it links the demo).",
     "We'd build: Monthly billing for clubs, after-care or add-on classes. Confirm we'd set up per-season athletics fees billed alongside tuition.",
     "No social accounts are linked from the site and none turned up in a search. Find Lisa on Facebook or LinkedIn before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "l1KweCX5PQtXZpaGf6P0rQ",
@@ -261,17 +261,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about how families pay monthly tuition, then who's asking and one proof number",
-      subject: "monthly tuition at True North",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how a billing page with the additional-child rate and autopay handles monthly tuition, and one question about next school year",
+      subject: "My note about the two-day model",
       body: `Hi Lisa,
 
-I mailed you a handwritten note last week with a card for True North.
+My letter last week, about True North growing from 62 students to more than 150, held a card with two things I made for you:
 
-I was reading the True North site. Tuition is $417 a month for both days, $367 for each additional child, and the About page says you now have over 150 students.
+Your own version of MudKitchen, set up for True North: {demo link}
+A one-page look at True North from a parent's side, starting with what you already do well: {snapshot link}
 
-That's a lot of payments every month. How do families pay tuition today? I couldn't tell from the site.
+It gives every family one billing page for monthly tuition, with the additional-child rate built in and autopay, so each month's payment happens on its own.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as True North heads into next school year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -279,12 +282,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so she can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: her school board service in Buckalew Elementary's founding year, then the letter's own two-day question made easy",
       body: `Hi Lisa,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for True North and recorded a 60-second walkthrough: a family's inquiry landing in your admin inbox, the enrollment checklist after you accept them, and the page where they'd pay $417 a month.
+I loved reading on your Staff page that you served on the school board at Buckalew Elementary in its founding year. True North wasn't your first time helping a school begin.
 
-{loom link}
+In my note I asked about keeping the two-day model as the school grew. What's the one thing you'd never change about it?
 
 Julius`,
     },
@@ -292,7 +295,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello on Facebook or LinkedIn about growing from 62 students to over 150, no pitch",
       where: "Facebook or LinkedIn (Lisa Palmer), if she's there; the site links no social accounts",
       body: "Hi Lisa, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. Loved reading how True North grew from 62 students in 2017 to over 150.",
     },
@@ -300,14 +303,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (Thursday dual credit with Lone Star College), then 15 minutes with Julius and Sabrina, no slides; a Monday or a Friday",
       body: `Hi Lisa,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the info videos to paying each month. No reply needed:
+Dual credit with Lone Star College on Thursdays is something Sabrina and I wish more small schools could offer.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through the True North version, from a family's first visit to their monthly tuition. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or a Friday be easier?
 
 Julius`,
     },
@@ -315,12 +318,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for True North's next chapter, from 62 students in 2017; the door stays open",
       body: `Hi Lisa,
 
-I'll leave it here so I'm not cluttering your inbox. The True North version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing after this, with a wish for True North.
 
-Good luck with the rest of the school year.
+I hope the next years go as well as the ones since 2017, when 62 students first walked in. If you ever want to compare notes, Sabrina and I would love to, and your True North version stays ready.
 
 Julius`,
     },

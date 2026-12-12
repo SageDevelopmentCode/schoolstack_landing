@@ -5,10 +5,12 @@ import ParentChildrenPage from "@/components/school-parent/ParentChildrenPage";
 import SchoolParentPageShell from "@/components/school-parent/SchoolParentPageShell";
 import {
   familyPreviewBasePath,
+  getFamilyPreviewGuardianUserId,
   listFamilyChildrenForHomeByFamilyId,
 } from "@/lib/admissions/family-preview-access";
 import { getFamilyPreviewProfile } from "@/lib/admissions/family-preview-server-cache";
 import { loadStudentHealthProfilesForStudents } from "@/lib/student-health/load-student-health-profile";
+import { loadParentStudentDocumentsByStudentId } from "@/lib/student-documents/queries";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { getParentPageLabel } from "@/lib/organization-settings/parent-nav";
 import { isParentFeatureEnabled } from "@/lib/organization-settings/parent-routes";
@@ -59,10 +61,19 @@ export default async function FamilyPreviewParentChildrenPage({ params }: PagePr
     .map((child) => child.studentId)
     .filter((studentId): studentId is string => Boolean(studentId));
 
-  const initialHealthProfiles =
+  const viewerUserId = await getFamilyPreviewGuardianUserId(supabase, org.id, familyId);
+  const [initialHealthProfiles, initialDocumentsByStudentId] =
     studentIds.length > 0
-      ? await loadStudentHealthProfilesForStudents(admin, org.id, studentIds)
-      : {};
+      ? await Promise.all([
+          loadStudentHealthProfilesForStudents(admin, org.id, studentIds),
+          loadParentStudentDocumentsByStudentId(admin, {
+            organizationId: org.id,
+            familyId,
+            studentIds,
+            viewerUserId,
+          }),
+        ])
+      : [{}, {}];
 
   const pageName = getParentPageLabel("children", org.features.feature_nav?.parent);
 
@@ -77,6 +88,7 @@ export default async function FamilyPreviewParentChildrenPage({ params }: PagePr
         userProfile={userProfile}
         previewBasePath={familyPreviewBasePath(slug, familyId)}
         initialHealthProfiles={initialHealthProfiles}
+        initialDocumentsByStudentId={initialDocumentsByStudentId}
       />
     </SchoolParentPageShell>
   );

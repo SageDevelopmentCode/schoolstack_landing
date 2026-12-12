@@ -3,6 +3,7 @@ import { logNotificationFailure } from "@/lib/admissions/notification-logging";
 import { getOutreachPlan } from "@/data/outreach";
 import { getSchoolDemoConfig } from "@/data/school-demos";
 import { notifyDemoOpened } from "@/lib/discord";
+import { recordOutreachPageView } from "@/lib/outreach/page-views";
 import { PRODUCTION_SITE_URL } from "@/lib/site";
 import { createAdminClient } from "@/utils/supabase/admin";
 
@@ -26,6 +27,9 @@ export async function POST(request: Request) {
   const config = slug ? getSchoolDemoConfig(slug) : undefined;
   if (!config) return new NextResponse(null, { status: 404 });
 
+  // Saved for the /admin/research interaction history on every open (Discord below is throttled).
+  await recordView(slug, via);
+
   const now = Date.now();
   const last = lastAlertAt.get(slug) ?? 0;
   if (now - last < THROTTLE_MS) return new NextResponse(null, { status: 204 });
@@ -48,4 +52,17 @@ export async function POST(request: Request) {
     });
   }
   return new NextResponse(null, { status: 204 });
+}
+
+async function recordView(slug: string, via: "snapshot" | "letter" | "direct") {
+  const admin = createAdminClient();
+  try {
+    await recordOutreachPageView(admin, { slug, kind: "demo_opened", via });
+  } catch (error) {
+    void logNotificationFailure(admin, {
+      operation: "outreach_page_view_record",
+      error,
+      metadata: { slug, kind: "demo_opened", via },
+    });
+  }
 }

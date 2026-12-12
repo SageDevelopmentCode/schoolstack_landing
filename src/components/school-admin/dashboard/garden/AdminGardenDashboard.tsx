@@ -154,7 +154,7 @@ function AdminGardenDashboardPage(props: AdminGardenDashboardProps) {
         <GardenAttendanceSheets att={att} organizationId={organizationId} theme={theme} C={C} />
       )}
       <AdminDocumentationGuidePanel
-        C={C}
+        theme={theme}
         guide={model.activeGuide}
         open={model.activeGuide != null}
         onClose={model.closeGuide}

@@ -49,10 +49,10 @@ export const wonderingOaksLearningOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June, and to which address (the first email says June).",
     "Confirm who runs Wondering Oaks now. The Staff page names only founder Christian Rust, who has moved abroad; the demo names Ms. Lisa and Ms. Laura but no page we could open does. If one of them leads it, change the first name in every step.",
     "Confirm the school is running in 2026–27: the calendar and tuition sheet are 2022–23 and the last public Facebook post we could see is from March 2023.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "5r3KO_M4yh3E_B28kzk5Fg",
@@ -230,17 +230,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "Wondering Oaks registration form",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up their tuition options and discounts, and one question about the next school year",
+      subject: "My note about Free Forest School",
       body: `Hi Christian,
 
-I mailed you a handwritten note last week with a card for Wondering Oaks. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from registering to paying tuition.
+A handwritten note about Free Forest School went to Wondering Oaks last week, following my email in June, with a card holding two things I made for you:
 
-One thing stood out: the Student Registration form asks about the child but not for an email or phone, so a family can send it without any way for you to reach them.
+Your own version of MudKitchen, set up for Wondering Oaks: {demo link}
+A one-page look at Wondering Oaks from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so annual, monthly and per-day tuition, with your 5% and sibling discounts, is worked out for each family, who pay by card or bank in their login.
 
-Want me to send the snapshot link here too?
+Would that help as Wondering Oaks plans next year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -248,12 +251,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her Free Forest School roots and the Morning Work Block, then the letter's own question about how Wondering Oaks is doing",
       body: `Hi Christian,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Wondering Oaks version: the registration form, what a parent sees for tuition, and the admin view.
+Your Staff page story about Free Forest School stayed with me, children exploring without constant adult direction. I can see it in the Morning Work Block, with its time for choice and deep work.
 
-{loom link}
+How is Wondering Oaks doing these days?
 
 Julius`,
     },
@@ -261,22 +264,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello on the school's page, with no pitch",
+      purpose: "Say hello on the school's page, about the Morning Work Block, no pitch",
       where: "Facebook (wonderingoakslearning)",
-      body: "Hi, I'm Julius. I run Sage Field, an outdoor microschool up in Round Rock. Love that Wondering Oaks keeps Fridays for Free Forest School and field trips.",
+      body: "Hi, I'm Julius from Sage Field, an outdoor school in Round Rock, Texas. A Morning Work Block built for choice and deep work is such a lovely part of Wondering Oaks.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, for her or whoever leads Wondering Oaks now, with an easy way out and a morning-or-evening question",
       body: `Hi Christian,
 
-Here's the snapshot, no reply needed:
+Wherever you are these days, a short call is easy to fit in: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and walk you, or whoever leads Wondering Oaks now, through your version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would your morning or your evening be easier?
 
 Julius`,
     },
@@ -284,12 +285,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a full year of Morning Work Blocks, as she designed them; the door stays open with Sabrina",
       body: `Hi Christian,
 
-I'll leave it here so I'm not cluttering your inbox. The Wondering Oaks version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My wish for Wondering Oaks is a full year of Morning Work Blocks, with children choosing their work and having time to go deep, just as you designed it.
 
-Good luck with the spring term.
+If you ever want to compare notes, Sabrina and I would love to, and your Wondering Oaks version stays ready.
 
 Julius`,
     },

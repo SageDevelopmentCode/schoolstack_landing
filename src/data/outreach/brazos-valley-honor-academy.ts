@@ -61,12 +61,12 @@ export const brazosValleyHonorAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm Amber Trapp is still BVHA's director: the only source is KBTX (March 2025); the school's site names no staff.",
-    "The demo still shows K–7 and $475/month; the site now says K–8 and $490/month. Update the demo before recording the Loom.",
+    "The demo still shows K–7 and $475/month; the site now says K–8 and $490/month. Update the demo before sending the first email (it links the demo).",
     "BVHA relaunched its site this fall (\"Website by Nurds\") with its own family portal and auction. Re-read the first email's portal question with that in mind.",
     "Confirm MudKitchen can keep the sibling and pay-in-full discounts from stacking (snapshot card on discounts).",
     "Before follow-up 2, check that mybvha.com/events still returns Not Found (snapshot website card).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "eU-pNn3ouAkJ5ItjImjATg",
@@ -253,17 +253,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention the handwritten note, then one real question about how families pay tuition, from their own tuition page, plus one proof number",
-      subject: "BVHA's first-Tuesday tuition",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how enrollment and monthly tuition sit on one family record, and one question about the campus campaign",
+      subject: "My note about the 50 acres",
       body: `Hi Amber,
 
-I mailed you a handwritten note last week with a card for BVHA.
+Along with my handwritten note about the campus campaign, last week's envelope carried a card with two things I made for BVHA:
 
-I was also reading the new BVHA tuition page. Tuition is $490 a month, due the first Tuesday, with a $25 late fee after three days, and the sibling and pay-in-full discounts can't be combined.
+Your own version of MudKitchen, set up for BVHA: {demo link}
+A one-page look at BVHA from a parent's side, starting with what you already do well: {snapshot link}
 
-Is tuition part of the family portal you're rolling out, or do families pay another way today?
+It keeps enrollment, re-enrollment and monthly tuition together, so each family's application, fees and payments sit on one record.
 
-I ask because I run Sage Field, a microschool in Round Rock, and built MudKitchen to bill families like that. We went from 0 to 35 students in under 3 months on it.
+Would something like this help as BVHA works toward a campus of its own?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -271,12 +274,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her KBTX line about the spring rodeo and families with horses, then the letter's own auction question made easy",
       body: `Hi Amber,
 
-In case it's useful, I recorded a 60-second walkthrough of a BVHA version of MudKitchen: a family requesting a visit, the enrollment checklist after acceptance, and monthly tuition in the parent portal.
+I smiled at your line to KBTX that a spring rodeo fit BVHA because so many of your families live out in the country and have horses. That's a school that knows its families.
 
-{loom link}
+Did the silent auction bring the campus fund a little closer?
 
 Julius`,
     },
@@ -284,7 +287,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello on Facebook about the campus plans, no pitch",
       where: "Facebook (myBVHA)",
       body: "Hi Amber, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading the plans for a campus with gardens, animals and a chapel.",
     },
@@ -292,14 +295,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the BVHA version, with an easy way out and a before-or-after-school question",
       body: `Hi Amber,
 
-I went through the BVHA site from a family's side, from booking a visit to monthly tuition, and wrote up what I noticed. No reply needed:
+Sabrina and I would like to hear how BVHA got this far, and 15 minutes would do it, no slides. We'd swap notes on running a small Texas school and walk you through the BVHA version, from a first visit to the first monthly payment. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would before school or after school work better?
 
 Julius`,
     },
@@ -307,12 +308,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the campaign's first $150,000 and the 50-acre campus; the door stays open with Sabrina",
       body: `Hi Amber,
 
-I'll leave it here so I'm not cluttering your inbox. The BVHA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing here, with one wish for BVHA: that the campaign reaches its first $150,000, and the 50 acres, farmhouse and chapel become home.
 
-Good luck with the campus campaign.
+If you ever want to compare notes, Sabrina and I are a reply away, and your BVHA version stays ready.
 
 Julius`,
     },

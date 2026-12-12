@@ -44,10 +44,10 @@ export const foothillChristianAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Existing platform: FCA runs on FACTS (SIS and ParentsWeb, online inquiry and application, FACTS Tuition payment plans, FACTS Grant & Aid). Pitching MudKitchen means replacing FACTS; decide whether it's worth it.",
     "Church school: a ministry of Foothill Bible Church under its elders, with about 12 teachers from Pre-K to 9th grade. Admission is for FBC families and like-minded churches, with elder approval.",
     "The \"One small thing\" aside points out the calendar page still shows 2024–25 dates; keep or cut it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "ylCRpobLBj9b49xnmgmAaA",
@@ -228,19 +228,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking families across Info Night, tour and FACTS application, then who's asking and one proof number, plus the stale calendar aside",
-      subject: "Info Night to application at FCA",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how each family moves from Info Night to application in one inbox, and one question about January's Info Nights",
+      subject: "My note about your hometown school",
       body: `Hi Alicia,
 
-I mailed you a handwritten note last week with a card for Foothill Christian.
+A card went along with my handwritten note last week, holding two things I made for Foothill Christian:
 
-Your admissions page has families sign up for Info Night on a Google Form, book a tour and interview on Google Calendar, then apply in FACTS.
+Your own version of MudKitchen, set up for Foothill Christian: {demo link}
+A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you keep track of each family from Info Night to their application?
+It carries each family from Info Night through the tour and family interview to their application in one inbox, so you can see where everyone is.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help when Info Nights start again in January?
 
-One small thing: the 2026–2027 School Calendar page still lists 2024–25 dates.
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -248,12 +249,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her 22 years at every level and coming home to Upland, then the letter's hybrid-week question as an easy either-or",
       body: `Hi Alicia,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for FCA and recorded a 60-second walkthrough: an Info Night or tour request landing in your admin inbox, the enrollment checklist with the family agreement, and monthly tuition paid on autopay.
+Teaching elementary, middle and high school over 22 years, then coming home to Upland to lead a school, is a lovely path.
 
-{loom link}
+Do your students tend to love the campus days or the home days more?
 
 Julius`,
     },
@@ -261,7 +262,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello with no pitch",
+      purpose: "Say hello on Facebook about the hybrid week, no pitch",
       where: "Facebook (Foothill Christian Academy)",
       body: "Hi Alicia, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Two and a half days on campus with parents teaching the rest is a model I admire.",
     },
@@ -269,14 +270,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: hear how a hybrid week runs and walk through their version, with an easy way out and a Monday-or-Friday question",
       body: `Hi Alicia,
 
-I also put together a one-page snapshot of what a family sees on your site today, from Info Night to paying tuition. No reply needed:
+Sabrina and I would enjoy hearing how a hybrid week runs from the inside, and we'd love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Foothill Christian version, from Info Night sign-up to monthly tuition. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or a Friday be easier for you?
 
 Julius`,
     },
@@ -284,10 +283,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for full Info Nights and the school growing in her hometown; the door stays open",
       body: `Hi Alicia,
 
-I'll leave it here so I'm not cluttering your inbox. The FCA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Before I go quiet, a wish: that your Info Nights fill up and Foothill Christian keeps growing in the town where you grew up.
+
+If you ever want to compare notes, Sabrina and I would be glad to, and your version stays ready.
 
 Julius`,
     },

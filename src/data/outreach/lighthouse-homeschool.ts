@@ -42,9 +42,9 @@ export const lighthouseHomeschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the recipient's first name: the site and Facebook name no staff; a search summary of the Alignable listing gave Robyn Pinkowski, but we couldn't open it. Change firstName (and every greeting) if Julius wrote to someone else in July.",
     "Confirm the earlier email went out in July (the first email says so); the CRM row was last updated 2026-07-31.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "Lighthouse runs on Homeschool-Life (member logins, directory, conversations): decide whether to pitch replacing it.",
   ],
   snapshot: {
@@ -213,17 +213,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the July email, one detail from the snapshot, one proof number",
-      subject: "Lighthouse's family application",
+      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how families apply, sign and pay $235 a month in one place, and one question about next year's enrollment",
+      subject: "My note to Fairview Park",
       body: `Hi Robyn,
 
-I mailed you a handwritten note last week with a card for Lighthouse. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in July) and a one-page snapshot of what a family sees on your site today, from finding a tour to paying tuition.
+After my email in July, I mailed you a handwritten note last week about your monthly lesson plans. Its card held two things I made for Lighthouse:
 
-One thing stood out: the Family Application asks a new family to create a username and password and choose directory settings before they tell you about their children.
+Your own version of MudKitchen, set up for Lighthouse: {demo link}
+A one-page look at Lighthouse from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen.
+Families apply, sign and pay the $235 a month in one place, and we'd set it up so they book information meetings from times you open.
 
-Want me to send the snapshot link here too?
+Would that help as Lighthouse heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -231,12 +234,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: the hybrid week with a teacher's plan for every day, then the letter's own question about new families' first year of home days",
       body: `Hi Robyn,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Lighthouse version: the homepage with your 2-day hybrid model, the application, and what a parent sees for monthly tuition.
+Two days together in Fairview Park and three at home, with a plan from the teachers for every one of them, sounds like a week a homeschooling parent can feel confident in.
 
-{loom link}
+In my note I asked how new families settle into the home days in their first year. I'd love to hear, even in a line.
 
 Julius`,
     },
@@ -244,7 +247,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where she is, about the monthly lesson plans, no pitch",
       where: "Instagram (Lighthouse_homeschoolacademy) or Facebook (LighthouseHomeschoolAcademy)",
       body: "Hi Robyn, I'm Julius. I run Sage Field, a microschool in Round Rock, TX. Monthly lesson plans for the home days is a thoughtful way to back up parents.",
     },
@@ -252,14 +255,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides, with an easy way out and a campus-day-or-home-day question",
       body: `Hi Robyn,
 
-Here's the snapshot, no reply needed:
+We'd love to meet the people behind Lighthouse. Sabrina and I could take 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Lighthouse version, from an application to the first monthly payment. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a campus day or a home day be easier for you?
 
 Julius`,
     },
@@ -267,12 +268,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing next year's families feel as confident as the lesson plans intend; the door stays open with Sabrina",
       body: `Hi Robyn,
 
-I'll leave it here so I'm not cluttering your inbox. The Lighthouse version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you be after this, with a wish for next year: that every new Lighthouse family feels as confident on their home days as your teachers' lesson plans mean them to.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Lighthouse version stays ready.
 
 Julius`,
     },

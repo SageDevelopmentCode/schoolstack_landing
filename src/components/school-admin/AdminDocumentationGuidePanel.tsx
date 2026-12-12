@@ -1,129 +1,106 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { GDialog } from "@/components/school-parent/garden/GDialog";
+import GSidePanel from "@/components/school-parent/garden/GSidePanel";
+import { gBtnOutlineSm } from "@/components/school-parent/garden/ui";
+import { HelpShotFigure, HelpShotZoomImage } from "@/components/school-admin/help-center/HelpShot";
 import type { AdminDocGuide } from "@/lib/school-admin/admin-documentation";
-import { getAdminButtonStyle } from "@/lib/organization-settings/admin-button-styles";
-import type { AdminThemeTokens } from "@/lib/organization-settings/theme";
+import type { HelpShot } from "@/lib/school-admin/help-center/shots";
+import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
+
+const noop = () => {};
 
 type AdminDocumentationGuidePanelProps = {
-  C: AdminThemeTokens;
+  theme: ParentThemeTokens;
   guide: AdminDocGuide | null;
   open: boolean;
   onClose: () => void;
 };
 
+/**
+ * One guide's steps in a Garden drawer. Shared by the How-to guides page and
+ * the Dashboard's Guides tab. Mount it outside ParentGardenFrame.
+ */
 export default function AdminDocumentationGuidePanel({
-  C,
+  theme,
   guide,
   open,
   onClose,
 }: AdminDocumentationGuidePanelProps) {
-  return (
-    <AnimatePresence>
-      {open && guide ? (
-        <motion.div
-          className="fixed inset-0 z-[100]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{ backgroundColor: "rgba(0,0,0,0.45)" }}
-            onClick={onClose}
-            aria-hidden="true"
-          />
-          <motion.div
-            initial={{ x: "100%", opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: "100%", opacity: 0 }}
-            transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="absolute inset-y-0 right-0 z-[15] flex w-[min(100%,44rem)] max-w-full flex-col overflow-hidden"
-            style={{
-              backgroundColor: C.surface,
-              borderLeft: `1px solid ${C.border}`,
-              boxShadow: C.shadowMedium,
-            }}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div
-              className="flex flex-shrink-0 items-start justify-between gap-3 px-4 py-3 sm:px-5"
-              style={{ borderBottom: `1px solid ${C.border}` }}
-            >
-              <div className="min-w-0">
-                <h3
-                  className="text-sm font-semibold"
-                  style={{ color: C.textPrimary }}
-                >
-                  {guide.title}
-                </h3>
-                <p
-                  className="mt-1 text-xs leading-relaxed"
-                  style={{ color: C.textTertiary }}
-                >
-                  {guide.summary}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-shrink-0 rounded p-1"
-                style={{ color: C.textTertiary }}
-                aria-label="Close"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+  const [zoomed, setZoomed] = useState<HelpShot | null>(null);
+  const hasWebShot = guide?.steps.some((step) => step.shot?.platform === "web") ?? false;
+  const platformLabel = guide?.platform === "mobile" ? "Mobile app" : "Web portal";
 
-            <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
-              <ol className="space-y-4">
-                {guide.steps.map((step, index) => (
-                  <li key={`${guide.id}-step-${index}`} className="flex gap-3">
-                    <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
-                      style={{
-                        backgroundColor: C.accentLight,
-                        color: C.accent,
-                        border: `1px solid ${C.secondaryBtnBorder}`,
-                      }}
-                    >
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className="text-sm font-medium"
-                        style={{ color: C.textPrimary }}
-                      >
-                        {step.title}
-                      </p>
-                      <p
-                        className="mt-1 text-xs leading-relaxed"
-                        style={{ color: C.textSecondary }}
-                      >
-                        {step.description}
-                      </p>
-                      {step.action ? (
-                        <a
-                          href={step.action.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-opacity hover:opacity-90"
-                          style={getAdminButtonStyle(C, "secondary")}
-                        >
-                          {step.action.label}
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      ) : null}
+  return (
+    <>
+      <GSidePanel
+        theme={theme}
+        open={open && guide != null}
+        // While a screenshot is enlarged, Escape closes only the zoom dialog.
+        onClose={zoomed ? noop : onClose}
+        title={guide?.title ?? "Guide"}
+        kicker={guide ? `${platformLabel} · ${guide.category}` : undefined}
+        subtitle={guide?.summary}
+        size={hasWebShot ? "xl" : "md"}
+        testId="admin-guide-panel"
+        panelId="admin-guide-panel"
+        closeLabel="Close guide"
+      >
+        {guide ? (
+          <ol className="m-0 flex list-none flex-col gap-6 p-0" aria-label={`Steps for ${guide.title}`}>
+            {guide.steps.map((step, index) => (
+              <li key={`${guide.id}-${index}`} className="flex gap-3.5" data-testid="admin-guide-step">
+                <span
+                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--sf-accent-wash)] text-[13px] font-extrabold tabular-nums text-[var(--sf-clay-deep)] ring-1 ring-[var(--sf-clay)]/25"
+                  aria-hidden
+                >
+                  {index + 1}
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <h3 className="m-0 text-[15px] font-extrabold leading-snug text-[var(--sf-ink)]">
+                    <span className="sr-only">Step {index + 1}: </span>
+                    {step.title}
+                  </h3>
+                  <p className="m-0 text-[13.5px] leading-relaxed text-[var(--sf-ink)]/72">{step.description}</p>
+                  {step.shot ? (
+                    <div className="mt-1">
+                      <HelpShotFigure shot={step.shot} onZoom={setZoomed} />
                     </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+                  ) : null}
+                  {step.action ? (
+                    <a
+                      href={step.action.href}
+                      target="_blank"
+                      rel={step.action.external ? "noopener noreferrer" : undefined}
+                      className={`${gBtnOutlineSm} mt-1 self-start !px-3.5 !py-2 !text-[13px]`}
+                    >
+                      {step.action.label}
+                      {step.action.external ? (
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                      ) : (
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                      )}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+      </GSidePanel>
+      <GDialog
+        theme={theme}
+        open={zoomed != null}
+        onClose={() => setZoomed(null)}
+        title={zoomed?.caption ?? "Screenshot"}
+        size={zoomed?.platform === "mobile" ? "lg" : "2xl"}
+        data-testid="admin-guide-shot-zoom"
+      >
+        {zoomed ? <HelpShotZoomImage shot={zoomed} /> : null}
+      </GDialog>
+    </>
   );
 }

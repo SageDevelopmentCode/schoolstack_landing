@@ -50,12 +50,12 @@ export const theWildSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "The Wild School is much larger than our usual school (seven locations, 25+ staff, a COO and a family experience manager) and runs on Sawyer for registration and payments across all its programs. You asked to build it anyway; decide whether to pitch replacing Sawyer or lead with admissions and families' updates.",
     "We'd build: Several locations in one account",
     "We'd build: Monthly billing for clubs, after-care or add-on classes. Their drop-ins and class packs would need this.",
     "Donna Morrow (COO and Operations Director) may own the tools; the plan writes to Lindsay as founder.",
     "Instagram and Facebook aren't linked in the page text we read; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "U2np76JYlpMpIoEu7l9EpA",
@@ -271,17 +271,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about following a family across Airtable, Sawyer and ClassDojo, then who's asking and one proof number",
-      subject: "Wild Preschool applications",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up all seven locations in one account, and one question about the next round of applications",
+      subject: "My note about your seven locations",
       body: `Hi Lindsay,
 
-I mailed you a handwritten note last week with a card for The Wild School.
+From one Texas outdoor school to another: last week I mailed you a handwritten note, with a card holding two things I made for The Wild School:
 
-On your site, Wild Preschool families apply through one Airtable form behind all seven location buttons, enroll and pay in Sawyer, and get updates in ClassDojo.
+Your own version of MudKitchen, set up for The Wild School: {demo link}
+A one-page look at The Wild School from a parent's side, starting with what you already do well: {snapshot link}
 
-With the next round of applications coming, how does your team follow one family from application to first day across those three?
+We'd set it up so all seven locations run from one account, and each family applies, enrolls and gets weather notices in one login for their own site.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help when Wild Preschool applications next open?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -289,12 +292,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her path from nature-based educator to Master Naturalist to seven locations, then the letter's land question made easy",
       body: `Hi Lindsay,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for The Wild School and recorded a 60-second walkthrough: an application landing in one admin inbox tagged by location, the registration checklist, and the billing page families would pay from.
+Going from nature-based educator training in 2023 to Texas Master Naturalist the next year, and now seven Wild Preschool locations, is a remarkable few years. Your founder's story says finding the right places across Houston was one of the hard parts.
 
-{loom link}
+Which location took the longest to find?
 
 Julius`,
     },
@@ -302,7 +305,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where The Wild School is, with no pitch",
+      purpose: "Say hello where The Wild School posts, about the seven outdoor sites, no pitch",
       where: "Instagram or Facebook (search for The Wild School Houston first)",
       body: "Hi Lindsay, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Seven fully outdoor preschool sites across Houston is a lot of wild.",
     },
@@ -310,14 +313,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, to hear how The Wild School grew and walk through every location in one place, with an easy way out and an early-or-late-week question",
       body: `Hi Lindsay,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to applying and getting updates. No reply needed:
+Sabrina and I would love to hear how The Wild School grew to seven locations, and we're happy to share how Sage Field runs. Fifteen minutes would do it, no slides, and we'd walk you through your version with every location in one place. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would early or late in the week suit you better?
 
 Julius`,
     },
@@ -325,12 +326,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A muddy, happy goodbye wish for every Wild Preschool site and the next location; the door stays open with Sabrina",
       body: `Hi Lindsay,
 
-I'll leave it here so I'm not cluttering your inbox. The Wild School version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+One last wish from Round Rock: that every Wild Preschool site has a muddy, happy year, and that the next location is easier to find than the first.
 
-Good luck with next year's play dates.
+If you ever want to compare notes on outdoor schools in Texas, Sabrina and I would love to, and your version of The Wild School stays ready.
 
 Julius`,
     },

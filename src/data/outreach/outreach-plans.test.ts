@@ -11,13 +11,32 @@ import {
   walkthroughCapabilities,
   type CapabilityId,
 } from "@/data/outreach/mudkitchen-capabilities";
-import { SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN } from "@/data/outreach/types";
+import { DEMO_LINK_TOKEN, SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN, type OutreachPlan } from "@/data/outreach/types";
 import * as walkthroughs from "@/data/school-demos/walkthrough-placeholder";
 import type { DemoWalkthroughStep } from "@/data/school-demos/walkthrough-placeholder";
 import { DEMO_ROUTES } from "@/data/school-demos/demo-routes";
 
 /** Judgement words that make a snapshot read as an attack rather than a helpful look. */
 const JUDGEMENT_WORDS = /\b(bad|outdated|ugly|poor|terrible|awful|confusing|clunky|broken|amateur|messy|old-fashioned)\b/i;
+
+
+/** A letter plan's subject should read like a note from a person, not a pitch. */
+const PITCH_SUBJECT = /\b(mudkitchen|software|demo|tuition|billing|payments?)\b/i;
+
+/**
+ * Letter plans (a handwritten letter is mailed before the first email) follow the Dec 2026 letter
+ * sequence: the first email links their demo and snapshot, the subject points at the note, and no two
+ * plans share a subject or an opening line (school-outreach-research reference.md, "Letter sequence").
+ */
+function isLetterSequence(plan: OutreachPlan): boolean {
+  return Boolean(plan.letter) && !plan.doNotEmail;
+}
+
+/** The first sentence after the greeting, lowercased, for spotting template openings. */
+function openingLine(body: string): string {
+  const afterGreeting = body.split(/\n{2,}/).slice(1).join(" ").trim();
+  return (afterGreeting.match(/^[^.?!]*[.?!]?/)?.[0] ?? "").toLowerCase().replace(/\s+/g, " ");
+}
 
 /** The walkthrough a demo's /demo page shows, or null when it has no demo route. */
 function demoWalkthrough(slug: string): readonly DemoWalkthroughStep[] | null {
@@ -98,7 +117,15 @@ describe("outreach plans", () => {
         const usesLink = plan.steps.some((s) => s.body.includes(SNAPSHOT_LINK_TOKEN));
         if (usesLink) assert.ok(plan.snapshot, "{snapshot link} used but the plan has no snapshot");
         const first = plan.steps.find((s) => s.id === "first");
-        assert.ok(!first?.body.includes(SNAPSHOT_LINK_TOKEN), "no links in a first email: offer the snapshot instead");
+        if (isLetterSequence(plan)) {
+          // The letter's card held their demo and snapshot; the first email links both again.
+          assert.ok(first?.body.includes(DEMO_LINK_TOKEN), "crafted first email should link their demo");
+          assert.ok(first?.body.includes(SNAPSHOT_LINK_TOKEN), "crafted first email should link their snapshot");
+          const subject = first?.kind === "email" ? (first.subject ?? "") : "";
+          assert.match(subject, /\b(note|letter)\b/i, `"${subject}" should point at the handwritten note`);
+        } else {
+          assert.ok(!first?.body.includes(SNAPSHOT_LINK_TOKEN), "no links in a first email: offer the snapshot instead");
+        }
       });
 
       if (plan.priorContact) {
@@ -209,11 +236,25 @@ describe("outreach plans", () => {
           assert.match(first?.body ?? "", /\b(note|letter)\b/i, "the first email goes out after the letter, so mention it");
         });
 
+        if (isLetterSequence(plan)) {
+          it("gives the first email a personal subject, not a pitch", () => {
+            const first = plan.steps.find((s) => s.id === "first");
+            const subject = first?.kind === "email" ? (first.subject ?? "") : "";
+            assert.doesNotMatch(subject, PITCH_SUBJECT, `"${subject}" reads like a pitch`);
+          });
+        }
+
         it("uses a letter short code no other plan uses", () => {
           const same = listOutreachPlans().filter((p) => p.letter?.shortCode.toLowerCase() === letter.shortCode.toLowerCase());
           assert.equal(same.length, 1, `short code ${letter.shortCode} is used by ${same.map((p) => p.slug).join(", ")}`);
         });
       }
+
+      it("leaves the booking link to the signature", () => {
+        for (const step of plan.steps) {
+          assert.doesNotMatch(step.body, /book a time|\/get-started/i, `${step.id}: the booking link is added under the sign-off at send time`);
+        }
+      });
 
       it("only gives the first email a subject", () => {
         for (const step of plan.steps) {
@@ -224,6 +265,26 @@ describe("outreach plans", () => {
       });
     });
   }
+});
+
+describe("letter sequences", () => {
+  it("never share an opening line or a subject", () => {
+    const plans = listOutreachPlans().filter(isLetterSequence);
+    assert.ok(plans.length > 0, "no letter plans found");
+    const seen = new Map<string, string>();
+    for (const plan of plans) {
+      for (const step of plan.steps) {
+        if (step.kind !== "email") continue;
+        const keys = [`${step.id}: ${openingLine(step.body)}`];
+        if (step.id === "first") keys.push(`subject: ${(step.subject ?? "").toLowerCase()}`);
+        for (const key of keys) {
+          const other = seen.get(key);
+          assert.equal(other, undefined, `${plan.slug} and ${other} both use "${key}"`);
+          seen.set(key, plan.slug);
+        }
+      }
+    }
+  });
 });
 
 describe("demoWalkthrough", () => {

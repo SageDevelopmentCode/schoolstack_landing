@@ -35,7 +35,8 @@ import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme
 import { adminToast } from "@/lib/school-admin/admin-toast";
 import { OutreachComposeDialog } from "./OutreachComposeDialog";
 import { SchoolLetterCard } from "./SchoolLetterCard";
-import { dueText, formatDay, journeyChip } from "./research-ui";
+import { INTERACTION_ICON } from "./interaction-icons";
+import { dueText, formatAgo, formatDay, formatDayTime, interactionBadge, journeyChip } from "./research-ui";
 import type { WorkspaceRow } from "./useResearchWorkspaceModel";
 
 const DEMO_OPTIONS = listSchoolDemoOptions();
@@ -557,6 +558,50 @@ function Activity({ row }: { row: WorkspaceRow }) {
   );
 }
 
+// ── Interaction history (their side) ─────────────────────────────────────────
+
+function InteractionHistory({ row }: { row: WorkspaceRow }) {
+  const items = row.interactions;
+  if (items.length === 0) {
+    return (
+      <p className="m-0 text-[13.5px] font-semibold text-[var(--sf-soft)]">
+        {row.school.demo_slug
+          ? "No opens yet. Letter QR scans, snapshot and demo opens, and replies you log show up here."
+          : "Link a demo first. Letter QR scans, snapshot and demo opens show up here once they have one."}
+      </p>
+    );
+  }
+  return (
+    <ul className="m-0 grid min-w-0 list-none grid-cols-1 gap-1 p-0" data-testid="research-interaction-history">
+      {items.map((item, i) => {
+        const Icon = INTERACTION_ICON[item.kind];
+        return (
+          <li key={item.id} className="flex min-w-0 items-start gap-3 rounded-[12px] px-2 py-2">
+            <span
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ring-1 ring-[var(--sf-ink)]/15 ${
+                i === 0 ? "bg-[var(--sf-mint)]" : "bg-[var(--sf-butter)]"
+              }`}
+              aria-hidden
+            >
+              <Icon className="h-4 w-4" strokeWidth={2.3} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13.5px] font-extrabold text-[var(--sf-ink)]">{item.title}</span>
+              {item.detail ? <span className="block truncate text-[12.5px] font-semibold text-[var(--sf-soft)]">{item.detail}</span> : null}
+            </span>
+            <span className="shrink-0 text-right text-[12px] font-bold tabular-nums text-[var(--sf-soft)]">
+              <time dateTime={item.at} className="block">
+                {formatDayTime(item.at)}
+              </time>
+              <span className="block text-[11.5px] font-semibold">{formatAgo(item.at)}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 // ── Contact & notes ──────────────────────────────────────────────────────────
 
 function ContactForm({
@@ -659,6 +704,10 @@ export function SchoolJourneyPanel({
   const snapshotHref = snapshotPath(plan);
   const lastTo = row.log.emails.find((e) => e.channel === "email" && e.toEmail)?.toEmail ?? "";
   const composeStep = composing ? journey.steps.find((s) => s.id === composing.id) : null;
+  const last = row.lastInteraction;
+  const lastBadge = last ? interactionBadge(last) : null;
+  const LastIcon = last ? INTERACTION_ICON[last.kind] : null;
+  const historyId = `research-interactions-${school.id}`;
 
   async function changeStatus(status: CrmStatus) {
     setStatusPending(status);
@@ -676,6 +725,20 @@ export function SchoolJourneyPanel({
               <GChip tone={chip.tone}>{chip.label}</GChip>
               {journey.isRecontact ? <GChip tone="neutral">Re-contact</GChip> : null}
               {school.state ? <GChip tone="neutral">{school.state}</GChip> : null}
+              {last && lastBadge && LastIcon ? (
+                <button
+                  type="button"
+                  title={lastBadge.title}
+                  onClick={() => document.getElementById(historyId)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                  className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sf-clay)]"
+                  data-testid="research-panel-last-interaction"
+                >
+                  <GChip tone={lastBadge.tone}>
+                    <LastIcon className="h-3 w-3" strokeWidth={2.5} aria-hidden />
+                    Last interacted · {last.short} · {formatDayTime(last.at)}
+                  </GChip>
+                </button>
+              ) : null}
             </div>
             <h2 className="sf-display m-0 mt-2 text-[1.75rem] leading-[1.02] text-[var(--sf-ink)] sm:text-[2rem]">{school.name}</h2>
             <p className="m-0 mt-1 text-[13.5px] font-semibold text-[var(--sf-soft)]">
@@ -829,12 +892,17 @@ export function SchoolJourneyPanel({
         ) : null}
       </GCard>
 
+      {/* What they did: opens, QR scans, replies */}
+      <GCard id={historyId} kicker="Their side" title="Interaction history" index={3}>
+        <InteractionHistory row={row} />
+      </GCard>
+
       {/* Activity + contact */}
       <div className="grid gap-5 2xl:grid-cols-2">
-        <GCard kicker="History" title="Activity" index={3}>
+        <GCard kicker="Our side" title="Activity" index={4}>
           <Activity row={row} />
         </GCard>
-        <GCard kicker="Contact" title="Contact & notes" index={4}>
+        <GCard kicker="Contact" title="Contact & notes" index={5}>
           <ContactForm
             key={`${school.id}-${school.updated_at}`}
             school={school}
@@ -855,6 +923,7 @@ export function SchoolJourneyPanel({
         <OutreachComposeDialog
           theme={theme}
           slug={school.demo_slug}
+          demoHref={schoolDemoHref(school.demo_slug)}
           plan={plan}
           step={composing}
           stepNumber={composeStep.number}

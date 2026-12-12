@@ -50,12 +50,12 @@ export const godsLittlePeopleLearningAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (the inquiry form runs on kaipodlearning.jotform.com and the footer links to KaiPod).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "TEFA payments go through the state's program (Odyssey). MudKitchen works alongside it; don't pitch replacing it.",
     "The TEFA math assumes a TEFA family pays full tuition and TEFA pays $10,474; confirm they aren't discounting tuition for TEFA families.",
     "Instagram (@godslittlepeoplemicroschool) and Facebook are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "sUsNsOjE22KNDC8jB284dQ",
@@ -217,17 +217,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then the TEFA math as a why-now question, then who's asking and one proof number",
-      subject: "TEFA at God's Little People",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the TEFA share and the family's share on one billing page, and one question about next year's enrollment",
+      subject: "My note to you and Jacqueline",
       body: `Hi Mar'Keda,
 
-I mailed you a handwritten note last week with a card for God's Little People.
+I wrote you and Jacqueline a handwritten note last week, and its card held two things I made for God's Little People:
 
-Your About page says you accept TEFA and offer monthly billing. At $12,500 tuition, a TEFA family still owes about $2,026 on top of the $10,474 the state pays, so one student can mean two payers.
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at God's Little People from a parent's side, starting with what you already do well: {snapshot link}
 
-How are you handling the family's share?
+We'd set it up so TEFA families see the state's share and their own on one billing page, with a monthly plan and autopay for their part.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as God's Little People heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -235,12 +238,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Mar'Keda can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: four decades in early childhood between them, then the letter's own question about the first stretch",
       body: `Hi Mar'Keda,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for God's Little People and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, enrollment in one checklist, and the billing page families would pay from.
+Over four decades in early childhood between you and Jacqueline is a rare thing for a young school to start with.
 
-{loom link}
+In my note I asked how the first stretch has gone for you both. What's been the best surprise so far?
 
 Julius`,
     },
@@ -248,7 +251,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where God's Little People is, with no pitch",
+      purpose: "Say hello on Instagram or Facebook about early reading, no pitch",
       where: "Instagram (@godslittlepeoplemicroschool, linked from the site) or Facebook",
       body: "Hi Mar'Keda, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I like how much you focus on early reading.",
     },
@@ -256,14 +259,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (a mother-daughter team), then 15 minutes with Julius and Sabrina, no slides; a morning or an afternoon",
       body: `Hi Mar'Keda,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first inquiry to paying tuition. No reply needed:
+A mother and daughter building a school together is a story Sabrina and I love, since we run Sage Field as a team too.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides: swap notes on running a small Texas school, and walk you through your version from a first inquiry to a TEFA family's billing page. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon work better?
 
 Julius`,
     },
@@ -271,12 +274,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the school to keep growing the way it started, with the two of them side by side; the door stays open",
       body: `Hi Mar'Keda,
 
-I'll leave it here so I'm not cluttering your inbox. The God's Little People version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll end my notes with a wish for you and Jacqueline.
 
-Merry Christmas to you and Jacqueline.
+I hope God's Little People keeps growing the way it started, with the two of you side by side and families who feel at home from the first day. If you ever want to compare notes, Sabrina and I are glad to, and your version stays ready.
 
 Julius`,
     },

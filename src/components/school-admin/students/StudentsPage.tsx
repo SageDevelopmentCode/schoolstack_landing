@@ -117,6 +117,8 @@ export default function StudentsPage({
             assigningClassroom={model.assigningStudentId === model.selectedId}
             onOpenClassrooms={() => (model.selectedStudent ? openPicker(model.selectedStudent) : undefined)}
             onStudentHealthChange={model.setStudentHealth}
+            initialTab={model.drawerTab}
+            onTabChange={model.changeDrawerTab}
             onClose={model.closeStudent}
           />
           <StudentClassroomPicker

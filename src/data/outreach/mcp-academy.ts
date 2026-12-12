@@ -49,13 +49,13 @@ export const mcpAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). TEFA payments go through Odyssey; MudKitchen works alongside it.",
     "We'd build: Monthly billing for clubs, after-care or add-on classes. For their Saturday classes, camps and extended care.",
     "Cammy created the Texas Microschools Facebook group. If you're a member, don't imply you know her from it unless you've actually talked there.",
     "Attendance and parent messages run through Brightwheel, per the handbook; it may also handle billing. Ask rather than assume.",
     "Instagram (mcpacademytx) is listed in her Voyage Dallas profile.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "0LQ-3TBXyGhHyeM1Clu2bA",
@@ -229,17 +229,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the K–8 tuition and TEFA detail, one proof number, offer the snapshot",
-      subject: "K–8 tuition at MCPA",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put every program on one form and billing page with their payment plans, and one question about next school year",
+      subject: "My note about The 74 piece",
       body: `Hi Cammy,
 
-I mailed you a handwritten note last week with a card for MCPA. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+My handwritten note last week was my second hello after the email I sent in May, and its card held two things I made for MCPA:
 
-One thing stood out: the K–8 page lists four payment plans but no tuition amount, and the TEFA rule (Monday–Friday only) is only in the handbook.
+Your own version of MudKitchen, set up for MCPA: {demo link}
+A one-page look at MCPA from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so full-time, part-time, camps and the Monday co-op share one enrollment form and one billing page, with families choosing from your payment plans.
 
-Want me to send the snapshot link here too?
+Would something like this help as MCPA plans next school year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -247,12 +250,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: MCPA began with her search for a preschool for her daughter (Voyage Dallas), then the letter's own TEFA question made easy",
       body: `Hi Cammy,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the MCPA version: an inquiry landing in your admin inbox, the enrollment checklist, and the billing page where families pick a weekly or monthly plan.
+I loved reading your Voyage Dallas interview about how MCP Academy began. Growing it into a PreK–8 school is something to be proud of.
 
-{loom link}
+In my note I asked about your first year with TEFA families. Has it brought many new families to MCPA?
 
 Julius`,
     },
@@ -260,7 +263,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where MCPA is, with no pitch",
+      purpose: "Say hello on Instagram about the farm-to-table projects, no pitch",
       where: "Instagram (@mcpacademytx)",
       body: "Hi Cammy, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Farm-to-table projects at MCPA look like a great way to learn.",
     },
@@ -268,14 +271,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (a microschool, co-op, camps and adult classes under one roof), then 15 minutes with Julius and Sabrina, no slides; a morning or an afternoon",
       body: `Hi Cammy,
 
-Here's the snapshot, no reply needed:
+A microschool, a homeschool co-op, camps and adult classes under one roof is a lot of good things at once.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through the MCPA version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Is a morning or an afternoon easier for you?
 
 Julius`,
     },
@@ -283,12 +286,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for MCPA's families and the Texas Microschools group; the door stays open",
       body: `Hi Cammy,
 
-I'll leave it here so I'm not cluttering your inbox. The MCPA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll wrap up my notes with a wish for MCPA.
 
-Good luck with the high school pod.
+I hope your families, from Pre K 3 to 8th grade, have a wonderful rest of the year, and that the Texas Microschools group keeps growing the way your school has. If you ever want to compare notes, Sabrina and I would love to, and your MCPA version stays ready.
 
 Julius`,
     },

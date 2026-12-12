@@ -10,6 +10,10 @@ export function programFlowProblems(binding: ProgramFlowBinding): string[] {
     issues.push("Application is a draft");
   }
 
+  if (binding.observationUnavailable) {
+    issues.push("No observation days open");
+  }
+
   if (checklist && checklist.status === "draft") {
     issues.push("Checklist is a draft");
   }
