@@ -293,7 +293,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "One real question about how she tracks each family from first message through AZ ESA, then who's asking and one proof number",
-      subject: "ESA enrollment at Kat's",
+      subject: "A note from Round Rock, Kathleen",
       body: `Hi Kathleen,
 
 I mailed you a handwritten note last week with a card for Kat's.
@@ -310,10 +310,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so she can see it without clicking around",
+      purpose: "Make the question about tracking families through AZ ESA a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Kathleen,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Kat's and recorded a 60-second walkthrough: a family's visit request landing in your admin inbox, then the enrollment checklist they finish once you accept them.
+Picking up my question about families moving through AZ ESA. A one-word answer is plenty: a notebook, a spreadsheet, or your texts and email? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Kat's version, with a family's visit request landing in your admin inbox, then the enrollment checklist they finish once you accept them.
 
 {loom link}
 
@@ -331,14 +333,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (tuition-free for most Arizona families through AZ ESA), no reply needed, plus Rooted Meadows",
       body: `Hi Kathleen,
 
-I also put together a one-page snapshot of what a family sees on your site today, from Reserve a Seat to the school calendar. No reply needed:
+I also made a one-page snapshot of Kat's from a parent's side, from Reserve a Seat to the school calendar. It starts with what you already do well, like explaining up front that AZ ESA can make Kat's tuition-free for most Arizona families. No reply needed.
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -346,12 +348,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for her 3rd–6th graders, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Kathleen,
 
-I'll leave it here so I'm not cluttering your inbox. The Kat's version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the year goes well for you and your 3rd to 6th graders in Phoenix.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Kat's demo and snapshot stay up either way.
 
 Julius`,
     },

@@ -259,7 +259,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "First contact: one sourced fact from their Enroll page, one proof number, offer the snapshot",
-      subject: "AHA's 2026–27 application form",
+      subject: "A note from Round Rock, Rachel",
       body: `Hi Rachel,
 
 I mailed you a handwritten note last week with a card for AHA.
@@ -276,10 +276,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
       body: `Hi Rachel,
 
-I also set up a version of MudKitchen for AHA, with your elementary, middle and high school programs in it. Here's a 60-second walkthrough: an inquiry landing in your admin, the enrollment checklist a family gets, and their billing page.
+The snapshot offer still stands, and a yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle enrollment when grades fill up.
+
+If it's easier to see, here's a 60-second video of the AHA version, with your elementary, middle and high school programs, an inquiry coming in, and the enrollment checklist a family gets.
 
 {loom link}
 
@@ -297,14 +299,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (the parent as co-teacher, education happens together), no reply needed, plus Rooted Meadows",
       body: `Hi Rachel,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot of AHA from a parent's side, from the program pages to the $125 enrollment fee. It starts with what you already do well, like the About page's line that "education happens together." No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -312,12 +314,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the rest of AHA's year through graduation on May 20, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Rachel,
 
-I'll leave it here so I'm not cluttering your inbox. The AHA version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the rest of AHA's year goes well, all the way to graduation on May 20.
 
-Good luck with the rest of the year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The AHA demo and snapshot stay up either way.
 
 Julius`,
     },

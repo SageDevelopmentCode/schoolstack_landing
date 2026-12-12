@@ -37,6 +37,7 @@ import {
   type SendZohoEmailResult,
 } from "@/lib/zoho";
 import { formatPublicSupportRequestTopic } from "@/lib/public-support/public-support-types";
+import { SUPPORT_REQUEST_RESOLVED_MESSAGE_MAX_LENGTH } from "@/lib/support-requests/resolved-email-message";
 
 /** Optional fields from domain libs for outbound email Discord alerts. */
 export type OutboundEmailNotificationContext = Pick<
@@ -591,10 +592,57 @@ export function buildSupportRequestResolvedEmailSubject(): string {
   return `Your support request has been resolved — ${SITE_NAME}`;
 }
 
+/**
+ * Reads the optional `{ message }` body of a send-resolved-email request. No body (or a blank
+ * message) means the standard email.
+ */
+export async function readSupportRequestResolvedMessage(
+  request: Request,
+): Promise<{ message: string | null } | { error: string }> {
+  const text = await request.text().catch(() => "");
+  if (!text.trim()) return { message: null };
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return { error: "Invalid request body." };
+  }
+  const raw = (body as { message?: unknown } | null)?.message;
+  if (raw == null) return { message: null };
+  if (typeof raw !== "string") return { error: "Message must be text." };
+  const message = raw.trim();
+  if (message.length > SUPPORT_REQUEST_RESOLVED_MESSAGE_MAX_LENGTH) {
+    return {
+      error: `Message must be ${SUPPORT_REQUEST_RESOLVED_MESSAGE_MAX_LENGTH} characters or fewer.`,
+    };
+  }
+  return { message: message || null };
+}
+
+/**
+ * The admin's own note for a resolved email (blank lines start new paragraphs), or the standard
+ * "we've resolved it" line when there is none. The note is escaped: it is plain text.
+ */
+function supportRequestResolvedMessageHtml(message?: string | null): string {
+  const note = message?.trim();
+  if (!note) {
+    return emailParagraph(
+      `Thanks for reaching out to ${escapeHtml(SITE_NAME)}. We reviewed the support request you submitted and we've resolved it.`,
+    );
+  }
+  return note
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => emailParagraph(escapeHtml(paragraph).replace(/\n/g, "<br />")))
+    .join("\n");
+}
+
 export function buildAdminSupportRequestResolvedHtml(payload: {
   submitterEmail: string;
   schoolName: string;
   topic: string;
+  message?: string | null;
 }): string {
   const topicLabel =
     SUPPORT_REQUEST_TOPIC_LABELS[payload.topic] ?? payload.topic;
@@ -610,9 +658,7 @@ export function buildAdminSupportRequestResolvedHtml(payload: {
     contentHtml: `
       ${emailBadge("Support Request Resolved")}
       ${emailHeading(`Hi ${greetingName},`)}
-      ${emailParagraph(
-        `Thanks for reaching out to ${escapeHtml(SITE_NAME)}. We reviewed the support request you submitted and we've resolved it.`,
-      )}
+      ${supportRequestResolvedMessageHtml(payload.message)}
       ${emailDetailCard(detailRows)}
       ${emailParagraph(
         "If anything still does not look right or you have more questions, reply to this email and we will pick it back up.",
@@ -626,6 +672,7 @@ export async function sendAdminSupportRequestResolved(payload: {
   submitterEmail: string;
   schoolName: string;
   topic: string;
+  message?: string | null;
   notificationContext?: OutboundEmailNotificationContext;
 }): Promise<SendZohoEmailResult> {
   if (!(await isZohoConfigured())) {
@@ -649,6 +696,7 @@ export async function sendAdminSupportRequestResolved(payload: {
 export function buildPublicSupportRequestResolvedHtml(payload: {
   name: string;
   topic: string;
+  message?: string | null;
 }): string {
   const topicLabel = formatPublicSupportRequestTopic(payload.topic);
 
@@ -657,9 +705,7 @@ export function buildPublicSupportRequestResolvedHtml(payload: {
     contentHtml: `
       ${emailBadge("Support Request Resolved")}
       ${emailHeading(`Hi ${firstName(payload.name)},`)}
-      ${emailParagraph(
-        `Thanks for reaching out to ${escapeHtml(SITE_NAME)}. We reviewed the support request you submitted and we've resolved it.`,
-      )}
+      ${supportRequestResolvedMessageHtml(payload.message)}
       ${emailDetailCard([{ label: "Topic", value: topicLabel }])}
       ${emailParagraph(
         "If anything still does not look right or you have more questions, reply to this email and we will pick it back up.",
@@ -673,6 +719,7 @@ export async function sendPublicSupportRequestResolved(payload: {
   name: string;
   email: string;
   topic: string;
+  message?: string | null;
 }): Promise<SendZohoEmailResult> {
   if (!(await isZohoConfigured())) {
     return { success: false, error: "Outbound email is not configured." };
@@ -681,6 +728,7 @@ export async function sendPublicSupportRequestResolved(payload: {
   const content = buildPublicSupportRequestResolvedHtml({
     name: payload.name,
     topic: payload.topic,
+    message: payload.message,
   });
   return sendZohoEmail({
     toAddress: payload.email,

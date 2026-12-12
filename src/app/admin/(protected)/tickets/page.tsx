@@ -16,6 +16,7 @@ import { AdminEmptyState } from "@/components/admin/ui/AdminEmptyState";
 import { AdminPageState } from "@/components/admin/ui/AdminPageState";
 import { AdminSelect } from "@/components/admin/ui/AdminSelect";
 import { AdminButton } from "@/components/admin/ui/AdminButton";
+import { SUPPORT_REQUEST_RESOLVED_MESSAGE_MAX_LENGTH } from "@/lib/support-requests/resolved-email-message";
 import { TICKET_STATUS, type TicketStatus } from "@/lib/admin-ui/admin-status-styles";
 import {
   type AdminSupportRequestRow,
@@ -86,6 +87,8 @@ export default function AdminTicketsPage() {
   const [resolvingId, setResolvingId] = useState<string | null>(null);
   const [resolveFeedback, setResolveFeedback] = useState<string | null>(null);
   const [resolveError, setResolveError] = useState<string | null>(null);
+  /** Unsent "Resolve & email" notes, per ticket id. */
+  const [resolveMessages, setResolveMessages] = useState<Record<string, string>>({});
 
   useEffect(() => {
     async function load() {
@@ -225,7 +228,12 @@ export default function AdminTicketsPage() {
   );
 
   const handleResolveAndEmail = useCallback(
-    async (source: TicketSource, id: string, alreadyCompleted: boolean) => {
+    async (
+      source: TicketSource,
+      id: string,
+      alreadyCompleted: boolean,
+      message: string,
+    ) => {
       if (alreadyCompleted) {
         const confirmed = window.confirm(
           "This ticket is already completed. Send another resolved email anyway?",
@@ -243,7 +251,11 @@ export default function AdminTicketsPage() {
           : `/api/admin/public-support-requests/${id}/send-resolved-email`;
 
       try {
-        const response = await fetch(endpoint, { method: "POST" });
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: message.trim() || null }),
+        });
 
         if (!response.ok) {
           let message = "Failed to send resolved email.";
@@ -278,7 +290,14 @@ export default function AdminTicketsPage() {
           );
         }
 
-        setResolveFeedback("Resolved email sent.");
+        setResolveMessages((prev) => {
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
+        setResolveFeedback(
+          message.trim() ? "Resolved email sent with your message." : "Resolved email sent.",
+        );
       } catch {
         setResolveError("Failed to send resolved email.");
       } finally {
@@ -462,6 +481,7 @@ export default function AdminTicketsPage() {
                                 "portal",
                                 selectedPortal.id,
                                 selectedPortal.status === "completed",
+                                resolveMessages[selectedPortal.id] ?? "",
                               );
                             }}
                           >
@@ -508,6 +528,15 @@ export default function AdminTicketsPage() {
                       {selectedPortal.description}
                     </p>
                   </AdminDetailSection>
+
+                  <ResolveMessageSection
+                    ticketId={selectedPortal.id}
+                    value={resolveMessages[selectedPortal.id] ?? ""}
+                    disabled={resolvingId === selectedPortal.id}
+                    onChange={(value) =>
+                      setResolveMessages((prev) => ({ ...prev, [selectedPortal.id]: value }))
+                    }
+                  />
 
                   <AdminDetailSection title="Context">
                     <dl className="grid grid-cols-1 gap-x-4 gap-y-2 text-sm sm:grid-cols-[120px_1fr]">
@@ -597,6 +626,7 @@ export default function AdminTicketsPage() {
                               "public",
                               selectedPublic.id,
                               selectedPublic.status === "completed",
+                              resolveMessages[selectedPublic.id] ?? "",
                             );
                           }}
                         >
@@ -646,6 +676,15 @@ export default function AdminTicketsPage() {
                   </p>
                 </AdminDetailSection>
 
+                <ResolveMessageSection
+                  ticketId={selectedPublic.id}
+                  value={resolveMessages[selectedPublic.id] ?? ""}
+                  disabled={resolvingId === selectedPublic.id}
+                  onChange={(value) =>
+                    setResolveMessages((prev) => ({ ...prev, [selectedPublic.id]: value }))
+                  }
+                />
+
                 {selectedPublic.source_page_path ? (
                   <AdminDetailSection title="Context">
                     <dl className="grid grid-cols-1 gap-x-4 gap-y-2 text-sm sm:grid-cols-[120px_1fr]">
@@ -678,5 +717,38 @@ export default function AdminTicketsPage() {
         />
       </div>
     </div>
+  );
+}
+
+function ResolveMessageSection({
+  ticketId,
+  value,
+  disabled,
+  onChange,
+}: {
+  ticketId: string;
+  value: string;
+  disabled: boolean;
+  onChange: (value: string) => void;
+}) {
+  const fieldId = `resolve-message-${ticketId}`;
+  return (
+    <AdminDetailSection title="Resolution message">
+      <label htmlFor={fieldId} className="block text-sm text-admin-muted">
+        Optional. Sent with <span className="font-medium text-admin-text">Resolve &amp; email</span>{" "}
+        in place of the standard &ldquo;we&rsquo;ve resolved it&rdquo; line. The email already opens
+        with &ldquo;Hi [first name],&rdquo;. Leave a blank line between paragraphs.
+      </label>
+      <textarea
+        id={fieldId}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        disabled={disabled}
+        rows={6}
+        maxLength={SUPPORT_REQUEST_RESOLVED_MESSAGE_MAX_LENGTH}
+        placeholder="Leave empty to send the standard message."
+        className="mt-2 w-full resize-y rounded-admin-md border border-admin-border bg-admin-bg px-3 py-2 text-sm text-admin-text placeholder:text-admin-faint focus:outline-none focus:ring-2 focus:ring-admin-accent/30 disabled:opacity-60"
+      />
+    </AdminDetailSection>
   );
 }

@@ -240,7 +240,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note and the June email, one snapshot detail, one proof number",
-      subject: "Prestige's month-to-month tuition",
+      subject: "Prestige, my handwritten note",
       body: `Hi Amber,
 
 I mailed you a handwritten note last week with a card for Prestige. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from the Register Now button to monthly tuition.
@@ -257,10 +257,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
       body: `Hi Amber,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Prestige version: your Mon/Wed, Tue/Thu and 4-day options, registration, and what a parent sees for monthly tuition.
+I'm still glad to send the snapshot link here, the one about monthly tuition and Step Up. A yes is plenty.
+
+If it's easier to see than read about, here's a 60-second video of the Prestige version, with your Mon/Wed, Tue/Thu and 4-day options, registration, and what a parent sees for monthly tuition.
 
 {loom link}
 
@@ -278,14 +280,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (small classes with real-life skills), no reply needed, plus Rooted Meadows",
       body: `Hi Amber,
 
-Here's the snapshot, no reply needed:
+Here's the one-page snapshot I made of Prestige from a parent's side, from the Register Now button to monthly tuition. It starts with what you already do well, like groups of 12 or fewer learning cooking and money alongside their subjects. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -293,12 +295,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the life-skills days and this year's service projects, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Amber,
 
-I'll leave it here so I'm not cluttering your inbox. The Prestige version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the life-skills days and this year's two service projects go wonderfully for your students.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Prestige demo and snapshot stay up either way.
 
 Julius`,
     },

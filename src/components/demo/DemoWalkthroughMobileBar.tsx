@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight, List, X } from "lucide-react";
+import { CalendarCheck, ChevronLeft, ChevronRight, List, X } from "lucide-react";
 import DemoWalkthroughMobileSheet from "@/components/demo/DemoWalkthroughMobileSheet";
 import { DEMO_PREVIEW_ROLES, type DemoPreviewVariant } from "@/components/demo/DemoPreviewFrame";
 import type { DemoWalkthroughStep } from "@/data/school-demos/walkthrough-placeholder";
@@ -17,6 +17,9 @@ interface Props {
   snapshotHref?: string | null;
   /** Whose view the active step shows; tints the bar and names it ("· Admin view"). */
   preview: DemoPreviewVariant;
+  /** Jumps to the booking step; hidden while they're on it. */
+  onBook?: () => void;
+  bookActive?: boolean;
 }
 
 const FOCUS =
@@ -65,6 +68,8 @@ export default function DemoWalkthroughMobileBar({
   onStepSelect,
   snapshotHref,
   preview,
+  onBook,
+  bookActive = false,
 }: Props) {
   const role = DEMO_PREVIEW_ROLES[preview];
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -75,6 +80,7 @@ export default function DemoWalkthroughMobileBar({
   const canPrev = activeStep > 0;
   const canNext = activeStep < total - 1;
   const showHint = !hintSeen && !hintDismissed && canNext;
+  const showBook = Boolean(onBook) && !bookActive;
 
   const dismissHint = () => {
     setHintDismissed(true);
@@ -127,11 +133,30 @@ export default function DemoWalkthroughMobileBar({
             dismissHint();
             setSheetOpen(true);
           }}
-          className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full border-2 border-[var(--sf-ink)] bg-white px-2.5 text-[12px] font-extrabold text-[var(--sf-ink)] shadow-[0_2px_0_0_var(--sf-ink)] transition active:translate-y-0.5 active:shadow-none ${FOCUS}`}
+          className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full border-2 border-[var(--sf-ink)] bg-white text-[12px] font-extrabold text-[var(--sf-ink)] shadow-[0_2px_0_0_var(--sf-ink)] transition active:translate-y-0.5 active:shadow-none ${
+            showBook ? "w-9 justify-center" : "px-2.5"
+          } ${FOCUS}`}
+          aria-label="Steps"
         >
           <List className="h-4 w-4" strokeWidth={2.4} aria-hidden />
-          Steps
+          {/* With Book beside it, the list icon alone (room for the step title on a phone). */}
+          {showBook ? null : "Steps"}
         </button>
+
+        {showBook ? (
+          <button
+            type="button"
+            onClick={() => {
+              dismissHint();
+              onBook?.();
+            }}
+            className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] px-2.5 text-[12px] font-extrabold text-[var(--sf-ink)] shadow-[0_2px_0_0_var(--sf-ink)] transition active:translate-y-0.5 active:shadow-none ${FOCUS}`}
+            data-testid="demo-mobile-book"
+          >
+            <CalendarCheck className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+            Book
+          </button>
+        ) : null}
 
         <div className="relative shrink-0">
           {showHint ? (

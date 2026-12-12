@@ -269,7 +269,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "Hilton Horizons enrollment page",
+      subject: "Candice, the card I mailed",
       body: `Hi Candice,
 
 I mailed you a handwritten note last week, with a card for the version of MudKitchen I set up for Hilton Horizons (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today.
@@ -286,10 +286,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
       body: `Hi Candice,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Hilton Horizons version: the homepage, enrollment and tuition from a parent's side, and your admin view.
+I'm happy to send the Hilton Horizons snapshot here too, the one page on what a family sees on your site today. A yes is plenty.
+
+If it's easier to see than read about, here's a 60-second video of the Hilton Horizons version, with the homepage, enrollment and tuition from a parent's side, and your admin view.
 
 {loom link}
 
@@ -307,14 +309,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (the scholarship math done for families), no reply needed, plus Rooted Meadows",
       body: `Hi Candice,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot I made of Hilton Horizons from a parent's side. It starts with what you already do well, like showing families the full-time Kingsport school comes to $230 a month once the $7,500 scholarship comes off. No reply needed.
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -322,12 +324,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes across the four campuses, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Candice,
 
-I'll leave it here so I'm not cluttering your inbox. The Hilton Horizons version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the rest of the year goes well across all four campuses, from Kingsport to Hawkins County.
 
-Good luck with the rest of the year across all four campuses.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Hilton Horizons demo and snapshot stay up either way.
 
 Julius`,
     },

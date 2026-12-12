@@ -9,7 +9,12 @@ jest.mock('@/lib/mobile-global-error-reporting', () => ({
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { createPortalCache, resolvePortalProviderInit } from '@/lib/portal-cache';
+import {
+  createPortalCache,
+  isStorageFullError,
+  resetPortalCacheDiskStateForTests,
+  resolvePortalProviderInit,
+} from '@/lib/portal-cache';
 
 type Payload = { value: string };
 
@@ -25,6 +30,7 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   mockReportGlobal.mockClear();
   jest.restoreAllMocks();
+  resetPortalCacheDiskStateForTests();
 });
 
 describe('portal cache stale-while-revalidate', () => {
@@ -116,12 +122,17 @@ describe('portal cache subscriptions', () => {
   });
 });
 
+const IOS_DISK_FULL_MESSAGE =
+  'Failed to write value.Error Domain=NSCocoaErrorDomain Code=640 "You can’t save the file because there isn’t enough space." UserInfo={NSUnderlyingError=0x1 {Error Domain=NSPOSIXErrorDomain Code=28 "No space left on device"}}';
+
+function settleWrites() {
+  return new Promise((resolve) => setImmediate(resolve));
+}
+
 describe('portal cache disk failures', () => {
   it('still resolves fresh data when the disk write fails, and reports it once', async () => {
     const cache = createPortalCache<Payload>('test_disk:');
-    jest
-      .spyOn(AsyncStorage, 'setItem')
-      .mockRejectedValue(new Error('database or disk is full'));
+    jest.spyOn(AsyncStorage, 'setItem').mockRejectedValue(new Error('boom'));
 
     await expect(cache.fetchAndCache('a', async () => ({ value: '1' }))).resolves.toEqual({
       value: '1',
@@ -131,13 +142,48 @@ describe('portal cache disk failures', () => {
     });
     expect(cache.get('a')).toEqual({ value: '1' });
 
-    // Let the fire-and-forget write rejections settle.
-    await new Promise((resolve) => setImmediate(resolve));
+    await settleWrites();
     expect(mockReportGlobal).toHaveBeenCalledTimes(1);
     expect(mockReportGlobal).toHaveBeenCalledWith(
       'portal_cache_disk_write_failed',
       expect.any(Error),
       { metadata: { cache: 'test_disk:' } },
     );
+  });
+
+  it('reports a full device once across all caches and stops writing to disk', async () => {
+    const committees = createPortalCache<Payload>('test_full_committees:');
+    const students = createPortalCache<Payload>('test_full_students:');
+    const setItem = jest
+      .spyOn(AsyncStorage, 'setItem')
+      .mockRejectedValue(new Error(IOS_DISK_FULL_MESSAGE));
+    // The AsyncStorage jest mock's setItem is already a jest.fn; drop calls from earlier tests.
+    setItem.mockClear();
+
+    await committees.fetchAndCache('a', async () => ({ value: '1' }));
+    await settleWrites();
+    expect(setItem).toHaveBeenCalledTimes(1);
+
+    await students.fetchAndCache('a', async () => ({ value: '2' }));
+    committees.set('b', { value: '3' });
+    await settleWrites();
+
+    expect(setItem).toHaveBeenCalledTimes(1);
+    expect(students.get('a')).toEqual({ value: '2' });
+    expect(committees.get('b')).toEqual({ value: '3' });
+    expect(mockReportGlobal).toHaveBeenCalledTimes(1);
+    expect(mockReportGlobal).toHaveBeenCalledWith('device_storage_full', expect.any(Error), {
+      metadata: { cache: 'test_full_committees:' },
+    });
+  });
+
+  it('recognises full-storage errors from iOS and SQLite but not other failures', () => {
+    expect(isStorageFullError(new Error(IOS_DISK_FULL_MESSAGE))).toBe(true);
+    expect(isStorageFullError(new Error('database or disk is full (code 13 SQLITE_FULL)'))).toBe(
+      true,
+    );
+    expect(isStorageFullError('ENOSPC: no space left on device, write')).toBe(true);
+    expect(isStorageFullError(new Error('boom'))).toBe(false);
+    expect(isStorageFullError(new Error('Network request failed'))).toBe(false);
   });
 });

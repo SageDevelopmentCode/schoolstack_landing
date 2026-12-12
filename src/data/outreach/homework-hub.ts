@@ -254,7 +254,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "Learning Pod registration at Homework Hub",
+      subject: "Tracy, my handwritten note",
       body: `Hi Tracy,
 
 I mailed you a handwritten note last week with a card for Homework Hub. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from finding a program to paying for it.
@@ -271,10 +271,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, add one human line, then the 60-second Loom of their demo",
       body: `Hi Tracy,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Homework Hub version: the homepage, what a parent sees for enrollment and tuition, and your admin view.
+I'm happy to send the Homework Hub snapshot here too, the one page on what a family sees, from finding a program to paying for it. A yes is plenty. I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Homework Hub version, with the homepage, what a parent sees for enrollment and tuition, and your admin view.
 
 {loom link}
 
@@ -292,14 +294,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (HwH Academy's 6:1 ratio), no reply needed, plus Rooted Meadows",
       body: `Hi Tracy,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot I made of Homework Hub from a parent's side. It starts with what you already do well, like HwH Academy's 6:1 ratio for grades 5–8. No reply needed.
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -307,12 +309,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for HwH Academy's 2026–2027 enrollment, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Tracy,
 
-I'll leave it here so I'm not cluttering your inbox. The Homework Hub version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope HwH Academy fills every seat for 2026–2027.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Homework Hub demo and snapshot stay up either way.
 
 Julius`,
     },

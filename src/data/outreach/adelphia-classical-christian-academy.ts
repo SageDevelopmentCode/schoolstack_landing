@@ -217,7 +217,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about tracking a waitlist fed by mailed registration packets, then who's asking and one proof number",
-      subject: "Adelphia's 2026–27 waitlist",
+      subject: "Tiffany, my letter to Adelphia",
       body: `Hi Tiffany,
 
 I mailed you a handwritten note last week with a card for Adelphia.
@@ -234,10 +234,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the waitlist question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Tiffany,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Adelphia and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the Statement of Faith, and the billing page with sibling pricing.
+Picking up my question about the waitlist. A one-word answer is plenty: a spreadsheet, a paper list, or the order the $50 waitlist fees came in? I built MudKitchen myself, so I'm always curious how other schools handle it.
+
+If it's easier to see, here's a 60-second video of the Adelphia version, with a tour request coming in, the Statement of Faith on the enrollment checklist, and sibling pricing.
 
 {loom link}
 
@@ -255,14 +257,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (accreditation and UC A–G courses), no reply needed, plus Rooted Meadows",
       body: `Hi Tiffany,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to working out tuition. It also lists a few pages still showing past years. No reply needed:
+I also made a one-page snapshot of Adelphia from a parent's side, from booking a tour to working out tuition. It starts with what you already do well, like putting your CLSA and WASC accreditation and UC A–G courses up front. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -270,12 +272,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the rest of the year and the Latin students, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Tiffany,
 
-I'll leave it here so I'm not cluttering your inbox. The Adelphia version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the rest of the year goes well, and that your Latin students keep adding to those 15 perfect scores.
 
-Good luck with the Year of the Hebrews.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Adelphia demo and snapshot stay up either way.
 
 Julius`,
     },

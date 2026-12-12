@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import GardenRoot from "@/components/garden/GardenRoot";
 import { demoStoryShellStyle } from "@/components/demo/shared/demo-story-theme";
 import { resolveWalkthroughStepIndex } from "@/lib/demo-walkthrough";
@@ -12,6 +12,7 @@ import DemoWalkthroughMobileBar from "@/components/demo/DemoWalkthroughMobileBar
 import DemoWalkthroughPanel from "@/components/demo/DemoWalkthroughPanel";
 import { useSnapshotLink } from "@/components/demo/useSnapshotLink";
 import { useViewBeacon } from "@/lib/outreach/view-beacon";
+import { sendOutreachEvent } from "@/lib/outreach/outreach-event";
 import { buildSchoolConceptWalkthroughTheme } from "@/lib/marketing/school-concept-walkthrough-theme";
 import ScaledWebsiteDemoPreview from "@/components/demo/ScaledWebsiteDemoPreview";
 import { prefetchSchoolWebsiteDemo } from "@/components/demo/shared/lazySchoolWebsiteDemo";
@@ -221,6 +222,44 @@ function SchoolDemoShellInner({
     [steps],
   );
 
+  // A way to book from any step, not only the last one.
+  const bookStepIndex = steps.findIndex(
+    (step) => step.preview === "contact" && (step.contactPanelVariant ?? "schedule") === "schedule",
+  );
+  const handleBook = useCallback(() => {
+    if (bookStepIndex < 0) return;
+    sendOutreachEvent({ slug: config.slug, kind: "book_opened", via: "demo" });
+    handleStepSelect(bookStepIndex);
+  }, [bookStepIndex, config.slug, handleStepSelect]);
+  const onBook = bookStepIndex >= 0 ? handleBook : undefined;
+  const bookActive = activeStep === bookStepIndex;
+
+  // How far they got: saved when the tab is hidden or closed (one row per visit, moved on as they go).
+  const furthestStep = useRef(0);
+  const sentStep = useRef(0);
+  useEffect(() => {
+    furthestStep.current = Math.max(furthestStep.current, activeStep + 1);
+  }, [activeStep]);
+  useEffect(() => {
+    const report = (e: Event) => {
+      if (e.type === "visibilitychange" && document.visibilityState !== "hidden") return;
+      if (furthestStep.current <= sentStep.current) return;
+      sentStep.current = furthestStep.current;
+      sendOutreachEvent({
+        slug: config.slug,
+        kind: "demo_step_reached",
+        step: furthestStep.current,
+        stepCount: steps.length,
+      });
+    };
+    document.addEventListener("visibilitychange", report);
+    window.addEventListener("pagehide", report);
+    return () => {
+      document.removeEventListener("visibilitychange", report);
+      window.removeEventListener("pagehide", report);
+    };
+  }, [config.slug, steps.length]);
+
   const handleDiscoveryCallClick = useCallback(() => {
     setActiveStep(1);
     setScrollRequest({ target: "form", nonce: Date.now() });
@@ -267,6 +306,8 @@ function SchoolDemoShellInner({
         onStepSelect={handleStepSelect}
         snapshotHref={snapshotHref}
         preview={activePreview}
+        onBook={onBook}
+        bookActive={bookActive}
       />
       <DemoWalkthroughPanel
         schoolName={schoolName}
@@ -275,6 +316,8 @@ function SchoolDemoShellInner({
         activeStep={activeStep}
         onStepSelect={handleStepSelect}
         snapshotHref={snapshotHref}
+        onBook={onBook}
+        bookActive={bookActive}
       />
       <div className="relative h-full min-h-0 min-w-0 flex-1" style={previewStyle}>
         {activePreview === "admin" ? (

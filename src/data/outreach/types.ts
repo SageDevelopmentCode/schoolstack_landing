@@ -125,6 +125,11 @@ export type SnapshotObservation = {
     /** Optional path inside their demo, appended to the demo link (in_demo only). */
     demoPath?: string;
   };
+  /**
+   * One of the (up to) 3 shown on phones. Unset everywhere: phones show the ones that
+   * can be clicked through in the demo first, then the rest, in journey order.
+   */
+  featured?: boolean;
 };
 
 export type OutreachSnapshot = {

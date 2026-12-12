@@ -1,13 +1,16 @@
 import ParentSkeletonBlock from "@/components/school-parent/ui/ParentSkeletonBlock";
-import { DemoSchedulerGardenSkeleton } from "@/components/scheduler/garden/DemoSchedulerGardenView";
+import {
+  DemoSchedulerGardenSkeleton,
+  type DemoSchedulerGardenFrame,
+} from "@/components/scheduler/garden/DemoSchedulerGardenView";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
 
 type DemoSchedulerSkeletonProps =
   | { appearance?: "story"; storyTheme: ParentThemeTokens }
-  | { appearance: "garden"; storyTheme?: ParentThemeTokens };
+  | { appearance: "garden"; storyTheme?: ParentThemeTokens; frame?: DemoSchedulerGardenFrame };
 
 export function DemoSchedulerSkeleton(props: DemoSchedulerSkeletonProps) {
-  if (props.appearance === "garden") return <DemoSchedulerGardenSkeleton />;
+  if (props.appearance === "garden") return <DemoSchedulerGardenSkeleton frame={props.frame} />;
   const { storyTheme } = props;
   const borderColor = storyTheme.line;
 

@@ -263,7 +263,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro after the handwritten letter: mention the note and the July email, one detail from the snapshot, one proof number",
-      subject: "Scholarship families at Creation Acres",
+      subject: "A note from Texas, Jasmine",
       body: `Hi Jasmine,
 
 I mailed you a handwritten note last week with a card for Creation Acres. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in July) and a one-page snapshot of what a family sees on your site today, from the first inquiry to paying tuition.
@@ -280,10 +280,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word reply (a yes), one human line, then the 60-second Loom of their demo",
       body: `Hi Jasmine,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Creation Acres version: the homepage, the enrollment checklist and billing a parent sees, and your admin view.
+I'm happy to send the snapshot link here too, so it's one tap away instead of a QR code. A yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle scholarship families.
+
+If it's easier to see, here's a 60-second video of the Creation Acres version. It walks through the homepage, the enrollment checklist and billing a parent sees, and your admin view.
 
 {loom link}
 
@@ -301,14 +303,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Send the snapshot from a parent's side, opening with a strength (scholarship families are welcomed), no reply needed, plus Rooted Meadows",
       body: `Hi Jasmine,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot of Creation Acres from a parent's side, from the first inquiry to paying tuition. It starts with what you already do well, like how clearly the site welcomes Opportunity Scholarship and ESA+ families. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -316,12 +318,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the move to the Allen Black Road farm, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Jasmine,
 
-I'll leave it here so I'm not cluttering your inbox. The Creation Acres version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox during 2027–28 admissions. I hope the move to the Allen Black Road farm comes together well.
 
-Good luck with 2027–28 admissions.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Creation Acres demo and snapshot stay up either way.
 
 Julius`,
     },

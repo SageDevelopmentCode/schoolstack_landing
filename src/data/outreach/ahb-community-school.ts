@@ -239,7 +239,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about tracking teacher evaluations across Square and QuickSchools before January 31, then who's asking and one proof number",
-      subject: "AHB teacher evaluations",
+      subject: "Shari, my note from Round Rock",
       body: `Hi Shari,
 
 I mailed you a handwritten note last week with a card for AHB.
@@ -256,10 +256,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the teacher-evaluation question a one-word reply, then the 60-second Loom of their demo",
       body: `Hi Shari,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for AHB and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the $1,200 fee, and the billing page with monthly or per-semester payment.
+Picking up my question about teacher evaluations. A one-word answer is plenty: QuickSchools, a spreadsheet, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the AHB version, with a tour request coming in, the $1,200 fee on the enrollment checklist, and monthly or per-semester billing.
 
 {loom link}
 
@@ -277,14 +279,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (clear January 31 and March 5 application dates), no reply needed, plus Rooted Meadows",
       body: `Hi Shari,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to finding the calendar. No reply needed:
+I also made a one-page snapshot of AHB from a parent's side, from booking a tour to finding the calendar. It starts with what you already do well, like the clear January 31 and March 5 application dates. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -292,10 +294,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for first-round applications and the first year in Crestview, an offer to compare notes (and coffee) with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Shari,
 
-I'll leave it here so I'm not cluttering your inbox. The AHB version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links. The coffee offer stands too.
+This is my last note, so I'm not crowding your inbox before January 31. I hope first-round applications come in strong, and that the first year in Crestview keeps going well.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. We're up the road, so the coffee offer stands. The AHB demo and snapshot stay up either way.
 
 Julius`,
     },

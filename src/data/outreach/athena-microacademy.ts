@@ -258,7 +258,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "TEFA families at Athena",
+      subject: "My handwritten letter to Athena",
       body: `Hi Mily,
 
 I mailed you a handwritten note last week with a card for Athena. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today.
@@ -275,10 +275,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
       body: `Hi Mily,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Athena version: the homepage, what a parent sees for tuition, and your admin view.
+The snapshot offer still stands, and a yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle TEFA families.
+
+If it's easier than clicking around, here's a 60-second video of the Athena version, with the homepage, what a parent sees for tuition, and your admin view.
 
 {loom link}
 
@@ -296,14 +298,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (tuition, payment plans and the sibling discount spelled out), no reply needed, plus Rooted Meadows",
       body: `Hi Mily,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot of Athena from a parent's side, from the inquiry form to the deposit. It starts with what you already do well, like spelling out tuition, payment plans and the sibling discount before families call. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -311,12 +313,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: a wish that Athena stays small on purpose with goal-first plans (from LiberatED), an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Mily,
 
-I'll leave it here so I'm not cluttering your inbox. The Athena version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope Athena keeps growing the way you want it to, small on purpose, with each student's plan built around their goals.
 
-Good luck with the first term.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Athena demo and snapshot stay up either way.
 
 Julius`,
     },

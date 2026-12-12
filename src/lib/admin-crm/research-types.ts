@@ -40,6 +40,36 @@ export type ResearchSchool = {
 /** Sent steps and logged touches for one school (newest first). */
 export type SchoolOutreachLog = { emails: OutreachEmailRecord[]; touches: DemoOutreachTouch[] };
 
+/**
+ * What a prospect did on its outreach pages (`public.outreach_page_views`): opened the snapshot or
+ * demo, tapped Book or Text, booked a walkthrough, or how far it got in the demo's steps.
+ */
+export type OutreachPageViewKind =
+  | "snapshot_opened"
+  | "demo_opened"
+  | "book_opened"
+  | "text_tapped"
+  | "booked"
+  | "demo_step_reached";
+/** The taps and bookings saved from the pages themselves (not page opens). */
+export type OutreachCtaKind = Extract<OutreachPageViewKind, "book_opened" | "text_tapped" | "booked">;
+/**
+ * Opens: snapshot "letter" (QR card) or null (email link); demo, where they came from.
+ * Taps, bookings and demo steps: the page it happened on ("snapshot" or "demo").
+ */
+export type OutreachPageViewVia = "letter" | "snapshot" | "direct" | "demo";
+
+/** One thing a school did on its snapshot or demo. */
+export type OutreachPageView = {
+  id: string;
+  kind: OutreachPageViewKind;
+  via: OutreachPageViewVia | null;
+  occurredAt: string;
+  /** `demo_step_reached` only: the furthest step (1-based) and how many there are. */
+  step?: number;
+  stepCount?: number;
+};
+
 export type ResearchWorkspaceData = {
   schools: ResearchSchool[];
   /** Keyed by `schools.id`; schools with no outreach yet are absent. */
@@ -49,6 +79,8 @@ export type ResearchWorkspaceData = {
    * because plans carry private snapshot tokens: never import the plan registry into client code.
    */
   plans: Record<string, OutreachPlan>;
+  /** Snapshot / demo opens, keyed by demo slug (newest first); slugs never opened are absent. */
+  pageViews: Record<string, OutreachPageView[]>;
 };
 
 export const EMPTY_OUTREACH_LOG: SchoolOutreachLog = { emails: [], touches: [] };

@@ -209,7 +209,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about tracking Utah Fits All and installment families across agreement versions (with the visible page-builder code as a helpful aside), then who's asking and one proof number",
-      subject: "Utah Fits All at CHOICE",
+      subject: "A card for the CHOICE studios",
       body: `Hi JeVonne and Paul,
 
 I mailed you a handwritten note last week with a card for CHOICE.
@@ -226,10 +226,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the which-family-is-on-which-path question a one-word reply, one human line, then the 60-second Loom of their demo",
       body: `Hi JeVonne and Paul,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for CHOICE and recorded a 60-second walkthrough: a tour request landing in your admin inbox, one enrollment checklist with the contract and $1,150 deposit, and the billing page a Utah Fits All family would see.
+Returning to my question about the Financial Agreement paths. A one-word answer is plenty: a spreadsheet, the signed agreements, or memory? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the CHOICE version. It shows a tour request landing in your admin inbox, one enrollment checklist with the contract and $1,150 deposit, and the billing page a Utah Fits All family would see.
 
 {loom link}
 
@@ -247,14 +249,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot from a parent's side, opening with a strength (the Hero's Chronicle), no reply needed, plus Rooted Meadows",
       body: `Hi JeVonne and Paul,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to signing the Financial Agreement. No reply needed:
+I also made a one-page snapshot of CHOICE from a parent's side, from booking a tour to signing the Financial Agreement. It starts with what you already do well, like the Hero's Chronicle posts that let parents see the learners' quests. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -262,10 +264,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the year's quests in the three studios, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi JeVonne and Paul,
 
-I'll leave it here so I'm not cluttering your inbox. The CHOICE version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'll get out of your inbox. I hope the rest of 2026/27 goes well in all three studios, from Spark to DELTA.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The CHOICE demo and snapshot stay up either way.
 
 Julius`,
     },

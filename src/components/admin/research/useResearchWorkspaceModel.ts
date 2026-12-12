@@ -18,13 +18,21 @@ import {
   compareSchools,
   EMPTY_OUTREACH_LOG,
   type NewSchoolInput,
+  type OutreachPageView,
   type ResearchSchool,
   type ResearchWorkspaceData,
   type SchoolOutreachLog,
   type SchoolPatch,
 } from "@/lib/admin-crm/research-types";
 import { adminToast } from "@/lib/school-admin/admin-toast";
-import { SCHOOL_TRAITS, matchesTraits, parseTraitsParam, type SchoolTrait } from "./research-ui";
+import {
+  SCHOOL_TRAITS,
+  matchesTraits,
+  parseTraitsParam,
+  schoolInteractions,
+  type SchoolInteraction,
+  type SchoolTrait,
+} from "./research-ui";
 
 /** List scopes besides a single funnel lane. */
 export type ListScope = "today" | "pipeline" | "all";
@@ -49,7 +57,12 @@ export type WorkspaceRow = {
   plan: OutreachPlan | null;
   log: SchoolOutreachLog;
   journey: OutreachJourney;
+  /** What the school did (opens, QR scans, replies), newest first. */
+  interactions: SchoolInteraction[];
+  lastInteraction: SchoolInteraction | null;
 };
+
+const NO_PAGE_VIEWS: OutreachPageView[] = [];
 
 type ApiError = Error & { status?: number };
 
@@ -94,6 +107,7 @@ function buildRow(
   school: ResearchSchool,
   outreach: Record<string, SchoolOutreachLog>,
   plans: Record<string, OutreachPlan>,
+  pageViews: Record<string, OutreachPageView[]>,
   now: Date,
 ): WorkspaceRow {
   // Plans come from the server (they carry private snapshot tokens), never from the registry module.
@@ -108,7 +122,9 @@ function buildRow(
     letterReadyAt: school.letter_ready_at,
     now,
   });
-  return { school, plan, log, journey };
+  const views = school.demo_slug ? (pageViews[school.demo_slug] ?? NO_PAGE_VIEWS) : NO_PAGE_VIEWS;
+  const interactions = schoolInteractions(views, log.touches);
+  return { school, plan, log, journey, interactions, lastInteraction: interactions[0] ?? null };
 }
 
 /** Work you can do today first, then follow-ups coming soon, then priority. */
@@ -125,6 +141,7 @@ export function useResearchWorkspaceModel(initial: ResearchWorkspaceData, initia
   const [schools, setSchools] = useState<ResearchSchool[]>(initial.schools);
   const [outreach, setOutreach] = useState<Record<string, SchoolOutreachLog>>(initial.outreach);
   const [plans, setPlans] = useState<Record<string, OutreachPlan>>(initial.plans);
+  const [pageViews, setPageViews] = useState<Record<string, OutreachPageView[]>>(initial.pageViews);
   const [loadError, setLoadError] = useState<string | null>(initialLoadError);
   const [filter, setFilterState] = useState<ListFilter>("pipeline");
   const [search, setSearch] = useState("");
@@ -157,7 +174,10 @@ export function useResearchWorkspaceModel(initial: ResearchWorkspaceData, initia
     });
   }, [initial.schools]);
 
-  const rows = useMemo(() => schools.map((s) => buildRow(s, outreach, plans, now)), [schools, outreach, plans, now]);
+  const rows = useMemo(
+    () => schools.map((s) => buildRow(s, outreach, plans, pageViews, now)),
+    [schools, outreach, plans, pageViews, now],
+  );
   const counts = useMemo(() => funnelCounts(rows.map((r) => r.journey)), [rows]);
   const todayCount = useMemo(() => rows.filter((r) => r.journey.actionable).length, [rows]);
   const pipelineCount = useMemo(() => rows.filter((r) => !OUT_OF_PIPELINE.has(r.journey.stage)).length, [rows]);
@@ -246,6 +266,7 @@ export function useResearchWorkspaceModel(initial: ResearchWorkspaceData, initia
           setSchools(data.schools);
           setOutreach(data.outreach);
           setPlans(data.plans);
+          setPageViews(data.pageViews ?? {});
           setLoadError(null);
           setNow(new Date());
           setLastUpdatedAt(Date.now());

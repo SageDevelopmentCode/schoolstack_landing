@@ -265,7 +265,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then re-intro: acknowledge the August email, give a new reason (the snapshot), one proof number",
-      subject: "TEFA families at Austin Micro",
+      subject: "The note I mailed Matthew",
       body: `Hi Matthew,
 
 I mailed you a handwritten note last week with a card for Austin Micro.
@@ -284,10 +284,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
       body: `Hi Matthew,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Austin Micro version: a tour inquiry landing in your admin, the enrollment checklist and the billing page a parent sees.
+The snapshot offer still stands, and a yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle TEFA alongside auto-draft.
+
+If it's easier than clicking around, here's a 60-second video of the Austin Micro version, with a tour inquiry coming in, the enrollment checklist, and the billing page a parent sees.
 
 {loom link}
 
@@ -305,14 +307,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (online tour booking, then a free Day Pass), no reply needed, plus Rooted Meadows",
       body: `Hi Matthew,
 
-Here's the snapshot, no reply needed:
+Here's the snapshot of Austin Micro from a parent's side, from booking a tour to paying tuition. It starts with what you already do well, like online tour booking followed by a free Day Pass. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -320,12 +322,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the four open roles and the SystemsGo rocket launch, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Matthew,
 
-I'll leave it here so I'm not cluttering your inbox. The Austin Micro version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the four open roles fill with great people, and that the SystemsGo rocket launch in April goes well.
 
-Good luck filling those four open roles.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Austin Micro demo and snapshot stay up either way.
 
 Julius`,
     },

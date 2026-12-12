@@ -221,7 +221,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Re-intro: acknowledge the June email, give a new reason (the snapshot), one proof number",
-      subject: "Step Up at WonderHere Lakeland",
+      subject: "The QR card for WonderHere",
       body: `Hi Tiffany,
 
 I mailed you a handwritten note last week with a card for WonderHere Lakeland.
@@ -240,10 +240,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
       body: `Hi Tiffany,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the WonderHere Lakeland version: the Schoolhouse, homeschool and farm programs, the application, and what a parent sees for tuition.
+The snapshot I mentioned, with what I noticed about Step Up families, is ready whenever you'd like it. A yes is plenty.
+
+If it's easier to see than read about, here's a 60-second video of the WonderHere Lakeland version, with the Schoolhouse, homeschool and farm programs, the application, and what a parent sees for tuition.
 
 {loom link}
 
@@ -261,14 +263,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot, opening with a strength (three clear Schoolhouse options), no reply needed, plus Rooted Meadows",
       body: `Hi Tiffany,
 
-Here's the snapshot, no reply needed:
+Here's the one-page snapshot I made of WonderHere Lakeland from a parent's side, from the Schoolhouse page to paying tuition. It starts with what you already do well, like three clear Schoolhouse options, from half day to full day plus Fridays. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -276,12 +278,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the year on the ten-acre farm, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Tiffany,
 
-I'll leave it here so I'm not cluttering your inbox. The WonderHere Lakeland version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'm not crowding your inbox. I hope the rest of the year on the ten acres, animals and gardens included, is a happy one for the Schoolhouse and Friday School kids.
 
-Good luck with the rest of the school year.
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The WonderHere Lakeland demo and snapshot stay up either way.
 
 Julius`,
     },

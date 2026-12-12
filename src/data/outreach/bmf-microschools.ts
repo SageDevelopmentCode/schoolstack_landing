@@ -227,7 +227,7 @@ Julius`,
       kind: "email",
       businessDay: 0,
       purpose: "Mention last week's handwritten note, then one real question about tracking ESA payments across the academies (with the not-found tour link as a helpful aside), then who's asking and one proof number",
-      subject: "ESA families at Purpose Academies",
+      subject: "Tiffany, the card I mailed",
       body: `Hi Tiffany,
 
 I mailed you a handwritten note last week with a card for Purpose Academies.
@@ -244,10 +244,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Make the ESA-tracking question a one-word reply, one human line, then the 60-second Loom of their demo",
       body: `Hi Tiffany,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Purpose Academies and recorded a 60-second walkthrough: a tour request landing in your admin inbox tagged by academy, the enrollment checklist, and the billing page an ESA family would see.
+Coming back to my ESA question, made smaller. A one-word answer is plenty: a spreadsheet, ClassWallet itself, or your office team? I built MudKitchen myself, so I'm always curious how other schools do it.
+
+If it's easier to see, here's a 60-second video of the Purpose Academies version. It shows a tour request landing in your admin inbox tagged by academy, the enrollment checklist, and the billing page an ESA family would see.
 
 {loom link}
 
@@ -265,14 +267,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "The snapshot from a parent's side, opening with a strength (10–12 students and one coach per microschool), no reply needed, plus Rooted Meadows",
       body: `Hi Tiffany,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to paying with ESA. No reply needed:
+I also made a one-page snapshot of Purpose Academies from a parent's side, from booking a tour to paying with ESA. It starts with what you already do well, like how clearly you describe 10–12 students and one coach in each microschool. No reply needed:
 
 {snapshot link}
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
 
 Julius`,
     },
@@ -280,10 +282,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A warm goodbye: good wishes for the Living on Purpose meal project, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
       body: `Hi Tiffany,
 
-I'll leave it here so I'm not cluttering your inbox. The Purpose Academies version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This is my last note, so I'll leave your inbox in peace. I hope the Living on Purpose meals keep reaching more of your neighbors, with your students doing the cooking.
+
+If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Purpose Academies demo and snapshot stay up either way.
 
 Julius`,
     },
