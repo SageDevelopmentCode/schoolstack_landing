@@ -923,6 +923,7 @@ export function SchoolJourneyPanel({
         <OutreachComposeDialog
           theme={theme}
           slug={school.demo_slug}
+          demoHref={schoolDemoHref(school.demo_slug)}
           plan={plan}
           step={composing}
           stepNumber={composeStep.number}

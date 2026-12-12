@@ -74,6 +74,7 @@ export const coastalSageMontessoriOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
     "Crafted sequence: quote \"Our classroom just got bigger.\" exactly as printed, and be comfortable citing the Carlsbad Magazine piece. The proof number is left out on purpose (her 5→40 over five years).",
     "Instagram is active (posts Dec 1 and Dec 8, 2026); the earlier check about it is resolved.",
@@ -303,15 +304,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Pick up the letter's question about the first fall in the new building through her own Carlsbad Magazine line, then one easy question about visits, then who's asking",
-      subject: "Your first fall by the sea",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it helps her as Head, guide and admissions, and one question about her goal of 120",
+      subject: "My handwritten note from Texas",
       body: `Hi Signe,
 
-Since mailing my note, I read the Carlsbad Magazine piece about you and loved your line, "Our classroom just got bigger." Five students on Roosevelt Street to 40 at St. Michael's, with 120 in your sights, made me smile.
+Last week I mailed you a handwritten note from Texas, with a card holding two things I made for Coastal Sage:
 
-Before the Christmas break, I'm curious: has the new building brought more families in to visit this fall?
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-A little about me: my fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, the system we run it on.
+With you leading a classroom and running admissions, it keeps inquiries, tours, enrollment and tuition in one place, so families go from a first visit to enrolled without the back-and-forth landing on you.
+
+Would something like this help as Coastal Sage grows toward 120?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -319,14 +325,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "New angle: she is Head of School, guide and admissions at once; one detail of her version (one inquiry inbox, Tue/Thu tours); an either-or question",
+      purpose: "Warmth, no ask about gaps: her Carlsbad Magazine line, then the letter's own question about the first fall in the new building",
       body: `Hi Signe,
 
-Head of School, Lead Elementary Guide and the person families write to about admissions: that's a lot of hats before lunch.
+I read the Carlsbad Magazine piece about you and loved your line, "Our classroom just got bigger." Five students on Roosevelt Street to 40 at St. Michael's is a joy to read.
 
-It's why, in the Coastal Sage version I set up, every inquiry lands in one inbox with the child's age and program, ready for a Tuesday or Thursday tour.
-
-Which part of admissions takes more of your week, the back-and-forth before a tour or the paperwork after?
+Has the new building brought more families in to visit this fall?
 
 Julius`,
     },

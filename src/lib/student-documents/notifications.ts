@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ACTIVITY_ACTIONS, logActivityEvent } from "@/lib/activity-log";
-import { logSettledNotificationFailures } from "@/lib/admissions/notification-logging";
+import { logOutboundEmailSettledFailures } from "@/lib/admissions/notification-logging";
 import { buildEmailNotificationContext, sendStudentDocumentSharedEmail } from "@/lib/emails";
 import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
 import { schoolParentRootPath } from "@/lib/organization-settings/parent-routes";
@@ -91,7 +91,7 @@ export async function sendStudentDocumentSharedNotifications(
       }),
     ),
   );
-  await logSettledNotificationFailures(
+  await logOutboundEmailSettledFailures(
     admin,
     {
       organizationId: input.organizationId,

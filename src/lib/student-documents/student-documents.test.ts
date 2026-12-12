@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { canViewStudentDocument, type StudentDocumentAccessFields } from "./access";
 import { parentStudentDocumentsHref, adminStudentDocumentsHref } from "./links";
-import { mapStudentDocumentRow, toParentStudentDocument, toTeacherStudentDocument, type StudentDocumentRow } from "./queries";
+import {
+  groupParentStudentDocuments,
+  mapStudentDocumentRow,
+  toParentStudentDocument,
+  toTeacherStudentDocument,
+  type StudentDocumentRow,
+} from "./queries";
 import { studentDocumentStaffAccessLabel } from "./types";
 import {
   parseStudentDocumentInput,
@@ -183,6 +189,55 @@ describe("mapping", () => {
     assert.deepEqual(parentDoc.acknowledgements.map((ack) => ack.name), ["Hayley"]);
     assert.equal(parentDoc.sharedAt, "2026-12-02T10:00:00Z");
     assert.equal("storagePath" in parentDoc, false);
+  });
+
+  it("groups family-visible documents for the previewed guardian", () => {
+    const visible = mapStudentDocumentRow(row);
+    const hidden = mapStudentDocumentRow({
+      ...row,
+      id: "doc-hidden",
+      family_visible: false,
+      shared_with_family_at: null,
+    });
+    const archived = mapStudentDocumentRow({
+      ...row,
+      id: "doc-archived",
+      archived_at: "2026-12-04T10:00:00Z",
+      shared_with_family_at: "2026-12-05T10:00:00Z",
+    });
+    const newer = mapStudentDocumentRow({
+      ...row,
+      id: "doc-newer",
+      title: "Winter report",
+      shared_with_family_at: "2026-12-10T10:00:00Z",
+      student_document_acknowledgements: [
+        { user_id: "u-dad", acknowledged_by_name: "Dad", acknowledged_at: "2026-12-11T10:00:00Z" },
+      ],
+    });
+
+    const grouped = groupParentStudentDocuments(
+      [visible, hidden, archived, newer],
+      new Set(["u-mom", "u-dad"]),
+      "u-dad",
+      ["stu-1", "stu-2"],
+    );
+
+    assert.deepEqual(Object.keys(grouped).sort(), ["stu-1", "stu-2"]);
+    assert.deepEqual(grouped["stu-2"], []);
+    assert.deepEqual(
+      grouped["stu-1"].map((doc) => doc.id),
+      ["doc-newer", "doc-1"],
+    );
+    assert.equal(grouped["stu-1"][0]?.myAcknowledgedAt, "2026-12-11T10:00:00Z");
+    assert.equal(grouped["stu-1"][1]?.myAcknowledgedAt, null);
+    assert.deepEqual(
+      grouped["stu-1"][1]?.acknowledgements.map((ack) => ack.name),
+      ["Hayley"],
+    );
+
+    const unlinkedViewer = groupParentStudentDocuments([newer], new Set(["u-dad"]), "", ["stu-1"]);
+    assert.equal(unlinkedViewer["stu-1"][0]?.myAcknowledgedAt, null);
+    assert.equal(unlinkedViewer["stu-1"][0]?.acknowledgements[0]?.userId, "u-dad");
   });
 
   it("gives teachers no access settings or read receipts", () => {

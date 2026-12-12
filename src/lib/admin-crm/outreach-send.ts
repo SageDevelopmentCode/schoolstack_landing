@@ -11,6 +11,7 @@ import {
 import { completedOutreachSteps, type DemoOutreach, type OutreachChannel } from "@/lib/admin-crm/demo-outreach-types";
 import { isCrmStatus } from "@/lib/admin-crm/crm-status";
 import {
+  fillDemoLink,
   fillSnapshotLink,
   followUpSubject,
   hasBlockingWarning,
@@ -21,6 +22,7 @@ import {
   type OutreachWarning,
 } from "@/lib/admin-crm/outreach-email";
 import { isOutboundEmailDisabled } from "@/lib/outbound-email";
+import { schoolDemoHref } from "@/data/school-demos";
 import { PRODUCTION_SITE_URL } from "@/lib/site";
 import { sendZohoEmail } from "@/lib/zoho";
 
@@ -59,9 +61,13 @@ export function getOutreachPostalAddress(): string | null {
 
 type Demo = { slug: string; schoolName: string };
 
-/** `{snapshot link}` always points at production: outbound email never carries localhost URLs. */
-function withSnapshotLink(body: string, plan: OutreachPlan): string {
-  return fillSnapshotLink(body, plan, PRODUCTION_SITE_URL);
+/**
+ * `{snapshot link}` and `{demo link}` always point at production: outbound email never carries
+ * localhost URLs.
+ */
+function withPlanLinks(body: string, plan: OutreachPlan): string {
+  const withSnapshot = fillSnapshotLink(body, plan, PRODUCTION_SITE_URL);
+  return fillDemoLink(withSnapshot, schoolDemoHref(plan.slug), PRODUCTION_SITE_URL);
 }
 
 export type OutreachDraftInput = {
@@ -117,7 +123,7 @@ export async function previewOutreachEmail(
   }
 
   const mailingAddress = getOutreachPostalAddress();
-  const body = withSnapshotLink(input.draft.body, input.plan);
+  const body = withPlanLinks(input.draft.body, input.plan);
   const rendered = renderOutreachEmail({ body, mailingAddress: mailingAddress ?? "{postal address}" });
   warnings.push(...outreachWarnings({ stepId: step.id, subject: step.id === "first" ? subject : undefined, body }));
   return { subject, ...rendered, warnings, mailingAddressMissing: !mailingAddress };
@@ -170,7 +176,7 @@ export async function sendOutreachEmail(
 
   const { subject, firstMessageId, references } = await resolveSubject(supabase, school.id, step.id, draft.subject);
 
-  const body = withSnapshotLink(draft.body, plan);
+  const body = withPlanLinks(draft.body, plan);
   const warnings = outreachWarnings({ stepId: step.id, subject: step.id === "first" ? subject : undefined, body });
   if (hasBlockingWarning(warnings)) {
     throw new OutreachSendError(warnings.filter((w) => w.level === "block").map((w) => w.message).join(" "), "content_blocked", 400, warnings);

@@ -59,6 +59,7 @@ export const paradiseEarthAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
     "Crafted sequence: on send day, check the home page still says Queen Creek, Glendale and Scottsdale are \"opening soon\"; never name an opening date.",
     "Snapshot observation on the curriculum fee says $300, but the FAQ now says about $200–$250 per child for books (read 2026-12-10). Fix the snapshot copy before relying on it.",
@@ -246,15 +247,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July and the handwritten note, carry the letter's new-campus question into one easy either-or, then who's asking and one proof number",
-      subject: "Queen Creek, Glendale or Scottsdale?",
+      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run all four campuses from one account, and one question about the openings",
+      subject: "My note about your new campuses",
       body: `Hi Melissa,
 
-I first emailed you in July, and since then I've listened to your Harvesting Wisdom episode and sent a handwritten note. I keep thinking about Paradise Earth growing from a homeschool group to about 80 students, with three more campuses on the way.
+I first emailed you in July, and last week mailed a handwritten note with a card holding two things I made for Paradise Earth:
 
-So I'm curious: which one opens first, Queen Creek, Glendale or Scottsdale?
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at Paradise Earth from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, an outdoor microschool in Round Rock, Texas, with my fiancée Sabrina, and I built MudKitchen, the system we run it on. We went from 0 to 35 students in under 3 months.
+We'd set it up so Gilbert and the new campuses run from one account, with families choosing their campus on one form.
+
+Would that help as Queen Creek, Glendale and Scottsdale open?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -262,14 +268,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "New angle: the four sign-up lists in two systems, and how we'd put four campuses in one account; an either-or question about shared enrollment",
+      purpose: "Warmth, no ask about gaps: the orchard plans from Harvesting Wisdom, then the letter's campus question as an easy either-or",
       body: `Hi Melissa,
 
-Something I'd plan for with the new campuses: today Gilbert families start in School Cues, and Queen Creek, Glendale and Scottsdale each have their own Omella waitlist. That's four lists in two places before anyone tours.
+I keep thinking about the orchard and outdoor classrooms you described on Harvesting Wisdom. Growing a garden and three new campuses at once is a lot of planting.
 
-We'd put all four campuses in one MudKitchen account, with families picking their campus on one form.
-
-Will the new campuses share Gilbert's enrollment process, or will each run its own?
+Which campus opens first: Queen Creek, Glendale or Scottsdale?
 
 Julius`,
     },

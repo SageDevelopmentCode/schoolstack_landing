@@ -124,6 +124,10 @@ const SERVICE_ONLY_FUNCTIONS: Array<{ name: string; args: Record<string, unknown
     args: { p_organization_id: ZERO, p_history_limit: 100 },
   },
   {
+    name: "update_student_document_atomic",
+    args: { p_organization_id: ZERO, p_document_id: ZERO, p_patch: {}, p_selected_staff_ids: null },
+  },
+  {
     name: "create_free_school_atomic",
     args: {
       p_user_id: ZERO,
@@ -145,13 +149,18 @@ const GUARDED_FUNCTIONS: Array<{ name: string; args: Record<string, unknown> }> 
 ];
 
 /**
- * RLS helpers (20261155). Policies call them, so a signed-in user may execute them.
- * They only answer yes/no for the caller; anon stays revoked.
+ * RLS helpers. Policies call them, so a signed-in user may execute them.
+ * Anon stays revoked. The visit helpers answer yes/no for the caller.
+ * student_documents_storage_org_id (20261196) only parses a storage path.
  */
 const RLS_HELPER_FUNCTIONS: Array<{ name: string; args: Record<string, unknown> }> = [
   { name: "user_can_read_scheduled_visit", args: { p_visit_id: ZERO } },
   { name: "user_can_read_observation_slot", args: { p_slot_id: ZERO } },
   { name: "user_can_read_checklist_template", args: { p_template_id: ZERO } },
+  {
+    name: "student_documents_storage_org_id",
+    args: { object_path: `${ZERO}/file.pdf` },
+  },
 ];
 
 /** Already guarded internally by an earlier migration (platform admin / org admin only). */

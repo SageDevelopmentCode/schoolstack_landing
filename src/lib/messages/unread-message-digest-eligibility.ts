@@ -1,3 +1,5 @@
+import { shouldEmailWholeFamily } from "@/lib/messages/message-notifications";
+
 export type UnreadDigestEligibilityInput = {
   messageCreatedAt: string;
   senderUserId: string;
@@ -33,4 +35,21 @@ export function isMessageEligibleForUnreadDigest(
   }
 
   return true;
+}
+
+export type UnreadDigestBucketKind = "teacher" | "family" | "guardian";
+
+/**
+ * Which digest an unread thread lands in for one recipient. Same rule as the direct email
+ * path (`shouldEmailWholeFamily`): 1:1 parent threads go to the whole family's digest, group
+ * threads only to the guardian in the group, so co-parents outside it never see its previews.
+ */
+export function unreadDigestBucketKind(
+  recipient: { portal: "parent" | "teacher" | "admin"; familyId?: string },
+  isGroup: boolean,
+): UnreadDigestBucketKind | null {
+  if (recipient.portal === "teacher") return "teacher";
+  if (recipient.portal !== "parent") return null;
+  if (shouldEmailWholeFamily(recipient, isGroup)) return "family";
+  return isGroup ? "guardian" : null;
 }

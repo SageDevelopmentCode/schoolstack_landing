@@ -20,23 +20,42 @@ type DocumentsState = {
 
 const EMPTY: DocumentsState = { documents: [], loaded: false, loading: false, error: null };
 
+function seedDocumentsState(
+  initialByStudentId: Record<string, ParentStudentDocument[]> | undefined,
+): Record<string, DocumentsState> {
+  if (!initialByStudentId) return {};
+  const seeded: Record<string, DocumentsState> = {};
+  for (const [id, documents] of Object.entries(initialByStudentId)) {
+    seeded[id] = { documents, loaded: true, loading: false, error: null };
+  }
+  return seeded;
+}
+
 /**
  * The documents the school shared about one child, for the family's School
- * record. Cached per student so switching children doesn't refetch. Not
- * loaded in previews (the parent API needs a signed-in guardian).
+ * record. Cached per student so switching children doesn't refetch. Previews
+ * pass the list in (the parent API needs a signed-in guardian) and open files
+ * through the admin session.
  */
 export function useParentChildDocuments({
   organizationId,
   studentId,
   studentFirstName,
   enabled,
+  initialByStudentId,
+  fileFetcher,
 }: {
   organizationId: string;
   studentId: string | null;
   studentFirstName: string;
   enabled: boolean;
+  initialByStudentId?: Record<string, ParentStudentDocument[]>;
+  /** When set (family preview), open files through this instead of the guardian API. */
+  fileFetcher?: (studentId: string) => FetchStudentDocumentFile;
 }) {
-  const [byStudent, setByStudent] = useState<Record<string, DocumentsState>>({});
+  const [byStudent, setByStudent] = useState<Record<string, DocumentsState>>(() =>
+    seedDocumentsState(initialByStudentId),
+  );
   const [acknowledgingId, setAcknowledgingId] = useState<string | null>(null);
   const requestIds = useRef<Record<string, number>>({});
 
@@ -76,14 +95,16 @@ export function useParentChildDocuments({
   const state = current ?? EMPTY;
   const unreadCount = state.documents.filter((doc) => !doc.myAcknowledgedAt).length;
 
-  const fetchFile: FetchStudentDocumentFile | null = useMemo(
-    () => (studentId ? parentStudentDocumentFileFetcher(organizationId, studentId) : null),
-    [organizationId, studentId],
-  );
+  const fetchFile: FetchStudentDocumentFile | null = useMemo(() => {
+    if (!studentId) return null;
+    if (fileFetcher) return fileFetcher(studentId);
+    if (!enabled) return null;
+    return parentStudentDocumentFileFetcher(organizationId, studentId);
+  }, [enabled, fileFetcher, organizationId, studentId]);
 
   const retry = useCallback(() => {
-    if (studentId) void load(studentId);
-  }, [load, studentId]);
+    if (studentId && enabled) void load(studentId);
+  }, [enabled, load, studentId]);
 
   /** "I've read this". Returns true when saved. */
   const acknowledge = useCallback(

@@ -4,6 +4,7 @@ import {
   fetchTeacherAssignmentsByStudentIds,
   type AssignedTeacher,
 } from "@/lib/school-admin/enrolled-students";
+import { chunkArray, fetchAllPostgrestRows } from "@/lib/supabase/fetch-all-rows";
 import { canViewStudentDocument, type StudentDocumentViewer } from "./access";
 import { parseStudentDocumentCategory, parseStudentDocumentStaffAccess } from "./validate";
 import type {
@@ -180,27 +181,32 @@ type StudentNameRow = {
   families: { name: string | null } | { name: string | null }[] | null;
 };
 
+/** Keeps each student-name `.in()` under PostgREST's row cap and URL length. */
+const STUDENT_NAME_LOOKUP_CHUNK_SIZE = 200;
+
 export async function listSchoolStudentDocuments(
   admin: SupabaseClient,
   organizationId: string,
 ): Promise<SchoolStudentDocument[]> {
-  const { data, error } = await admin
-    .from("student_documents")
-    .select(STUDENT_DOCUMENT_SELECT)
-    .eq("organization_id", organizationId)
-    .order("created_at", { ascending: false })
-    .limit(1000);
-  if (error) throw error;
+  const rows = await fetchAllPostgrestRows(async (from, to) =>
+    admin
+      .from("student_documents")
+      .select(STUDENT_DOCUMENT_SELECT)
+      .eq("organization_id", organizationId)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(from, to),
+  );
 
-  const records = ((data ?? []) as StudentDocumentRow[]).map(mapStudentDocumentRow);
+  const records = (rows as StudentDocumentRow[]).map(mapStudentDocumentRow);
   const studentIds = [...new Set(records.map((record) => record.studentId))];
   const students = new Map<string, StudentNameRow>();
-  if (studentIds.length > 0) {
+  for (const studentIdChunk of chunkArray(studentIds, STUDENT_NAME_LOOKUP_CHUNK_SIZE)) {
     const { data: studentRows, error: studentError } = await admin
       .from("students")
       .select("id, first_name, last_name, families ( name )")
       .eq("organization_id", organizationId)
-      .in("id", studentIds);
+      .in("id", studentIdChunk);
     if (studentError) throw studentError;
     for (const row of (studentRows ?? []) as StudentNameRow[]) students.set(String(row.id), row);
   }
@@ -260,6 +266,34 @@ export function filterDocumentsForViewer(
   return records.filter((record) => canViewStudentDocument(viewer, record));
 }
 
+/**
+ * Family-visible documents for the requested students, newest shared first.
+ * Students with nothing shared still get an empty list so the caller can tell
+ * "loaded, none" from "not loaded".
+ */
+export function groupParentStudentDocuments(
+  records: StudentDocumentRecord[],
+  familyUserIds: Set<string>,
+  viewerUserId: string,
+  studentIds: string[],
+): Record<string, ParentStudentDocument[]> {
+  const requested = new Set(studentIds);
+  const byStudent = new Map<string, ParentStudentDocument[]>();
+  for (const studentId of studentIds) byStudent.set(studentId, []);
+
+  for (const record of filterDocumentsForViewer(records, { kind: "guardian" })) {
+    const list = byStudent.get(record.studentId);
+    if (!list || !requested.has(record.studentId)) continue;
+    list.push(toParentStudentDocument(record, familyUserIds, viewerUserId));
+  }
+
+  const grouped: Record<string, ParentStudentDocument[]> = {};
+  for (const [studentId, docs] of byStudent) {
+    grouped[studentId] = [...docs].sort((a, b) => b.sharedAt.localeCompare(a.sharedAt));
+  }
+  return grouped;
+}
+
 /** Guardian user ids for a family (to scope read receipts to this family). */
 export async function loadFamilyGuardianUserIds(
   admin: SupabaseClient,
@@ -269,6 +303,40 @@ export async function loadFamilyGuardianUserIds(
   const { data, error } = await admin.from("guardians").select("user_id").eq("family_id", familyId);
   if (error) throw error;
   return new Set((data ?? []).map((row) => (row.user_id ? String(row.user_id) : "")).filter(Boolean));
+}
+
+/**
+ * Documents a family can see, keyed by student. Used by family preview, where
+ * the signed-in user is a school admin rather than a guardian.
+ */
+export async function loadParentStudentDocumentsByStudentId(
+  admin: SupabaseClient,
+  input: {
+    organizationId: string;
+    familyId: string;
+    studentIds: string[];
+    viewerUserId: string | null;
+  },
+): Promise<Record<string, ParentStudentDocument[]>> {
+  const studentIds = [...new Set(input.studentIds.filter(Boolean))];
+  if (studentIds.length === 0) return {};
+
+  const [documentsResult, familyUserIds] = await Promise.all([
+    admin
+      .from("student_documents")
+      .select(STUDENT_DOCUMENT_SELECT)
+      .eq("organization_id", input.organizationId)
+      .in("student_id", studentIds)
+      .eq("family_visible", true)
+      .is("archived_at", null)
+      .order("created_at", { ascending: false }),
+    loadFamilyGuardianUserIds(admin, input.familyId),
+  ]);
+  if (documentsResult.error) throw documentsResult.error;
+
+  if (input.viewerUserId) familyUserIds.add(input.viewerUserId);
+  const records = ((documentsResult.data ?? []) as StudentDocumentRow[]).map(mapStudentDocumentRow);
+  return groupParentStudentDocuments(records, familyUserIds, input.viewerUserId ?? "", studentIds);
 }
 
 export type StudentDocumentStudent = {

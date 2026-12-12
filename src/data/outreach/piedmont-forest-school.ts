@@ -63,6 +63,7 @@ export const piedmontForestSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
     "Crafted sequence: open the Nov 21 dock post yourself and check the wording (Nature Explorers, old dock in the vines, treehouse at base camp) before sending the first email; the research read it through a summary.",
     "Crafted sequence: never position MudKitchen against Prism; PFS co-posts with Prism and the What We See host founded it.",
@@ -284,15 +285,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Follow the letter's fort story with the dock the Nature Explorers found; one playful one-line question; who's asking, with the 'too playful' clause",
-      subject: "After the fort, a dock",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one form and inbox serves all her programs, and one question about March enrollment",
+      subject: "My note about the fort",
       body: `Hi Sheri,
 
-After I mailed my note about the fort episode, I saw on Instagram that the Nature Explorers found an old dock tangled in vines at the creek and want it at base camp for a treehouse. It felt like the sequel.
+Last week's handwritten note about the fort episode had a card with two things I made for Piedmont Forest School:
 
-So I have to ask: did the dock make it to base camp?
+Your own version of MudKitchen, set up for PFS: {demo link}
+A one-page look at PFS from a family's side, starting with what you already do well: {snapshot link}
 
-My fiancée Sabrina and I were both told growing up that we were too playful, which is why Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+It brings every program, from Forest Kindergarten to the ALC and camps, into one enrollment form and one inbox, with billing and a family app alongside.
+
+Would that help when 2027–28 enrollment opens in March?
+
+My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -300,12 +306,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "New angle: all her programs feed one enrollment form in her version; then the letter's ALC question as a yes/no",
+      purpose: "Warmth, no ask about gaps: the dock the Nature Explorers found, as the sequel to the fort, with a playful one-line question",
       body: `Hi Sheri,
 
-While setting up the Piedmont Forest School version, I noticed how many doors families can come through: Forest Kindergarten, Nature Explorers, the ALC and summer camps. So I gave them one enrollment form for every program, landing in one inbox.
+Since my note, I saw on Instagram that the Nature Explorers found an old dock tangled in vines at the creek and want it at base camp for a treehouse. It felt like the sequel to the fort.
 
-That made me wonder about the ALC. Did it open at Little Creek this fall, or is it still on its way?
+So I have to ask: did the dock make it to base camp?
 
 Julius`,
     },

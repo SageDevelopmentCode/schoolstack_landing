@@ -62,6 +62,7 @@ export const brightMindsFutureLeadersOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Crafted sequence (Dec 12): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Dec 2026 crafted sequence: send the first email by Dec 16 so follow-1 lands before winter break. Follow-2 (day 16) and the close (day 25) assume early-to-mid January and open with new-year or new-semester lines; reword them if the first email goes later.",
     "Crafted sequence: the site still says \"Now enrolling for Fall 2026\" (unchanged since June 24); never mention it, and never wish for Fall 2026 enrollment.",
     "We'd build: An ordered waitlist with automatic offers.",
@@ -220,15 +221,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Shrink the letter's big question (what's surprised you about running and teaching) into a one-word one about her three payment plans, then who's asking and one proof number",
-      subject: "Teaching it and running it",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it saves her time while she teaches, and one question about filling next year's classes",
+      subject: "My note from Round Rock",
       body: `Hi Angela,
 
-In my note I asked what's surprised you most about running Bright Minds and teaching in it. That's a big question for a school week, so here's a smaller one.
+My handwritten note last week came with a card holding two things I made for Bright Minds:
 
-Your FAQ gives families three ways to pay: yearly, monthly or every two weeks. Which one do most Bright Minds families pick?
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at Bright Minds from a parent's side, starting with what you already do well: {snapshot link}
 
-I ask because I built MudKitchen, the system my fiancée Sabrina and I run Sage Field on, our outdoor microschool in Round Rock. We went from 0 to 35 students in under 3 months.
+With you teaching all day, it handles tour requests, enrollment, and your yearly, monthly or biweekly plans with autopay, so families aren't waiting on you after school.
+
+Would that help as you fill next year's classes of 12?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock. I built MudKitchen to run it, and we went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -236,14 +242,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "New angle: her FAQ line about payment arrangements rather than turning a child away; how her version handles plans and autopay; an either-or question",
+      purpose: "Warmth, no ask about gaps: her FAQ line about payment arrangements, then the letter's own question about what's surprised her",
       body: `Hi Angela,
 
-I loved reading in your FAQ that you'd rather work out a payment arrangement than turn a child away.
+I loved reading in your FAQ that you'd rather work out a payment arrangement than turn a child away. That says a lot about Bright Minds.
 
-With that in mind, the Bright Minds version I set up lets each family choose yearly, monthly or biweekly and pay by card or bank on autopay, so fewer money conversations wait for you after a full day of teaching.
-
-Where do family balances live for you now: a spreadsheet, or mostly in your head?
+In my note I asked what's surprised you most about running the school and teaching in it. I'd still love to hear, even in a line.
 
 Julius`,
     },

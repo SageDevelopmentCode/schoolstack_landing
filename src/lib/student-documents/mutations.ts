@@ -102,46 +102,47 @@ export type StudentDocumentUpdateResult = {
   firstSharedWithFamily: boolean;
 };
 
+/** Column-named patch for update_student_document_atomic: only the keys present change. */
+export function toStudentDocumentPatchColumns(patch: StudentDocumentPatch): Record<string, unknown> {
+  const columns: Record<string, unknown> = {};
+  if (patch.title !== undefined) columns.title = patch.title;
+  if (patch.description !== undefined) columns.description = patch.description;
+  if (patch.category !== undefined) columns.category = patch.category;
+  if (patch.staffAccess !== undefined) columns.staff_access = patch.staffAccess;
+  if (patch.familyVisible !== undefined) columns.family_visible = patch.familyVisible;
+  if (patch.archived !== undefined) columns.archived = patch.archived;
+  return columns;
+}
+
+/**
+ * Saves the fields and the named-staff list in one locked transaction, so a
+ * failure leaves the old access in place and concurrent saves can't merge lists.
+ */
 export async function updateStudentDocument(
   admin: SupabaseClient,
   organizationId: string,
-  existing: StudentDocumentRecord,
+  documentId: string,
   patch: StudentDocumentPatch,
 ): Promise<StudentDocumentUpdateResult> {
-  const update: Record<string, unknown> = {};
-  if (patch.title !== undefined) update.title = patch.title;
-  if (patch.description !== undefined) update.description = patch.description;
-  if (patch.category !== undefined) update.category = patch.category;
-  if (patch.staffAccess !== undefined) update.staff_access = patch.staffAccess;
-  if (patch.archived !== undefined) update.archived_at = patch.archived ? new Date().toISOString() : null;
-
-  let firstSharedWithFamily = false;
-  if (patch.familyVisible !== undefined) {
-    update.family_visible = patch.familyVisible;
-    if (patch.familyVisible && !existing.sharedWithFamilyAt) {
-      update.shared_with_family_at = new Date().toISOString();
-      firstSharedWithFamily = true;
+  const { data, error } = await admin.rpc("update_student_document_atomic", {
+    p_organization_id: organizationId,
+    p_document_id: documentId,
+    p_patch: toStudentDocumentPatchColumns(patch),
+    p_selected_staff_ids: patch.selectedStaffIds ?? null,
+  });
+  if (error) {
+    if (error.message?.includes("student_document:invalid_staff")) {
+      throw new StudentDocumentValidationError("One of the chosen staff members isn't at this school.");
     }
+    if (error.message?.includes("student_document:not_found")) {
+      throw new Error("Document not found.");
+    }
+    throw error;
   }
+  const firstSharedWithFamily =
+    (data as { first_shared_with_family?: boolean } | null)?.first_shared_with_family === true;
 
-  if (patch.selectedStaffIds !== undefined) {
-    await assertStaffBelongToSchool(admin, organizationId, patch.selectedStaffIds);
-  }
-
-  if (Object.keys(update).length > 0) {
-    const { error } = await admin
-      .from("student_documents")
-      .update(update)
-      .eq("organization_id", organizationId)
-      .eq("id", existing.id);
-    if (error) throw error;
-  }
-
-  if (patch.selectedStaffIds !== undefined) {
-    await replaceSelectedStaff(admin, organizationId, existing.id, patch.selectedStaffIds);
-  }
-
-  const document = await getStudentDocumentRecord(admin, organizationId, existing.id);
+  const document = await getStudentDocumentRecord(admin, organizationId, documentId);
   if (!document) throw new Error("Document not found.");
   return { document, firstSharedWithFamily };
 }

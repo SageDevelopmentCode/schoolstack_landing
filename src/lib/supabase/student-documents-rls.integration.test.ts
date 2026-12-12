@@ -54,6 +54,12 @@ describeIntegration("student documents RLS", () => {
   let unassignedTeacher: TestUser;
   let selectedTeacher: TestUser;
   let outsideTeacher: TestUser;
+  // Admin at the other school who also teaches at this one.
+  let crossAdmin: TestUser;
+  let crossAdminStaffId: string;
+  let outsideFamilyId: string;
+  let outsideStudentId: string;
+  const outsideDocIds: string[] = [];
   const staffIds: string[] = [];
   const users: TestUser[] = [];
   const docs: Record<string, string> = {};
@@ -126,7 +132,8 @@ describeIntegration("student documents RLS", () => {
     unassignedTeacher = await createUser(admin, "doc-unassigned");
     selectedTeacher = await createUser(admin, "doc-selected");
     outsideTeacher = await createUser(admin, "doc-outside");
-    users.push(parent, otherParent, assignedTeacher, unassignedTeacher, selectedTeacher, outsideTeacher);
+    crossAdmin = await createUser(admin, "doc-cross-admin");
+    users.push(parent, otherParent, assignedTeacher, unassignedTeacher, selectedTeacher, outsideTeacher, crossAdmin);
 
     familyId = await mustId(
       admin.from("families").insert({ organization_id: organizationId, name: "Doc Family" }).select("id").single(),
@@ -174,6 +181,25 @@ describeIntegration("student documents RLS", () => {
     const selectedStaffId = await addStaff(organizationId, selectedTeacher, "Selected");
     await addStaff(otherOrganizationId, outsideTeacher, "Outside");
 
+    await addMembership(otherOrganizationId, crossAdmin, "admin");
+    await addMembership(organizationId, crossAdmin, "teacher");
+    crossAdminStaffId = await addStaff(organizationId, crossAdmin, "CrossAdmin");
+    outsideFamilyId = await mustId(
+      admin.from("families").insert({ organization_id: otherOrganizationId, name: "Doc Outside Family" }).select("id").single(),
+    );
+    outsideStudentId = await mustId(
+      admin
+        .from("students")
+        .insert({
+          organization_id: otherOrganizationId,
+          family_id: outsideFamilyId,
+          first_name: "Cy",
+          last_name: "DocTest",
+        })
+        .select("id")
+        .single(),
+    );
+
     const { error: assignError } = await admin.from("student_teacher_assignments").insert({
       organization_id: organizationId,
       student_id: studentId,
@@ -195,17 +221,17 @@ describeIntegration("student documents RLS", () => {
   });
 
   after(async () => {
-    const ids = Object.values(docs);
+    const ids = [...Object.values(docs), ...outsideDocIds];
     if (ids.length) {
       await admin.from("student_document_acknowledgements").delete().in("document_id", ids);
       await admin.from("student_document_staff_access").delete().in("document_id", ids);
       await admin.from("student_documents").delete().in("id", ids);
     }
     await admin.from("student_teacher_assignments").delete().eq("student_id", studentId);
-    await admin.from("students").delete().in("id", [studentId, otherStudentId].filter(Boolean));
+    await admin.from("students").delete().in("id", [studentId, otherStudentId, outsideStudentId].filter(Boolean));
     await admin.from("staff_members").delete().in("id", staffIds);
     await admin.from("guardians").delete().in("family_id", [familyId, otherFamilyId].filter(Boolean));
-    await admin.from("families").delete().in("id", [familyId, otherFamilyId].filter(Boolean));
+    await admin.from("families").delete().in("id", [familyId, otherFamilyId, outsideFamilyId].filter(Boolean));
     for (const user of users) {
       await admin.from("organization_memberships").delete().eq("user_id", user.id);
       await admin.auth.admin.deleteUser(user.id);
@@ -314,5 +340,71 @@ describeIntegration("student documents RLS", () => {
       const signed = await user.client.storage.from("student-documents").createSignedUrl(path, 60);
       assert.ok(signed.error || !signed.data?.signedUrl, "non-admin signed a student document URL");
     }
+  });
+  describe("an admin of another school who also teaches here", () => {
+    function outsideDocument(overrides: { student?: string; storagePath?: string } = {}) {
+      const id = randomUUID();
+      const target = overrides.student ?? outsideStudentId;
+      outsideDocIds.push(id);
+      return {
+        id,
+        organization_id: otherOrganizationId,
+        student_id: target,
+        title: "Cross-school doc",
+        category: "other",
+        storage_path: overrides.storagePath ?? `${otherOrganizationId}/students/${target}/${id}/x_cross.pdf`,
+        file_name: "cross.pdf",
+        mime_type: "application/pdf",
+        size_bytes: 10,
+        family_visible: false,
+        staff_access: "admins_only",
+      };
+    }
+
+    it("can't grant themself selected-staff access to this school's document", async () => {
+      const { error } = await crossAdmin.client.from("student_document_staff_access").insert({
+        organization_id: otherOrganizationId,
+        document_id: docs.adminsOnly,
+        staff_member_id: crossAdminStaffId,
+      });
+      assert.ok(error, "cross-school access row was accepted");
+      assert.equal((await visibleKeys(crossAdmin)).includes("adminsOnly"), false);
+    });
+
+    it("still can't read the document through an access row from another school", async () => {
+      await admin.from("student_documents").update({ staff_access: "selected_staff" }).eq("id", docs.adminsOnly);
+      try {
+        const { error: injectError } = await admin.from("student_document_staff_access").insert({
+          organization_id: otherOrganizationId,
+          document_id: docs.adminsOnly,
+          staff_member_id: crossAdminStaffId,
+        });
+        assert.equal(injectError, null, injectError?.message);
+        assert.equal((await visibleKeys(crossAdmin)).includes("adminsOnly"), false);
+      } finally {
+        await admin.from("student_document_staff_access").delete().eq("document_id", docs.adminsOnly);
+        await admin.from("student_documents").update({ staff_access: "admins_only" }).eq("id", docs.adminsOnly);
+      }
+    });
+
+    it("can't attach a document to this school's student", async () => {
+      const { error } = await crossAdmin.client
+        .from("student_documents")
+        .insert(outsideDocument({ student: studentId }));
+      assert.ok(error, "document for another school's student was accepted");
+    });
+
+    it("can't point a document at this school's files", async () => {
+      const stolenPath = `${organizationId}/students/${studentId}/${docs.adminsOnly}/x_adminsOnly.pdf`;
+      const { error } = await crossAdmin.client
+        .from("student_documents")
+        .insert(outsideDocument({ storagePath: stolenPath }));
+      assert.ok(error, "document pointing at another school's file was accepted");
+    });
+
+    it("can still add a document for their own school", async () => {
+      const { error } = await crossAdmin.client.from("student_documents").insert(outsideDocument());
+      assert.equal(error, null, error?.message);
+    });
   });
 });

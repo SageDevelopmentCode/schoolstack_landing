@@ -5,7 +5,7 @@ import { AlertTriangle, Mail, Send } from "lucide-react";
 import { GDialog } from "@/components/school-parent/garden/GDialog";
 import { G_INPUT, G_LABEL, gBtnOutlineSm, gBtnPopSm } from "@/components/school-parent/garden/ui";
 import { BusyLabel, GardenNotice } from "@/components/school-admin/garden/kit";
-import { SNAPSHOT_LINK_TOKEN, type OutreachEmailStep, type OutreachPlan } from "@/data/outreach/types";
+import { DEMO_LINK_TOKEN, SNAPSHOT_LINK_TOKEN, type OutreachEmailStep, type OutreachPlan } from "@/data/outreach/types";
 import type { DemoOutreach } from "@/lib/admin-crm/demo-outreach-types";
 import { countWords, snapshotPath, type OutreachWarning } from "@/lib/admin-crm/outreach-email";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
@@ -28,6 +28,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function OutreachComposeDialog({
   theme,
   slug,
+  demoHref,
   plan,
   step,
   stepNumber,
@@ -38,6 +39,8 @@ export function OutreachComposeDialog({
 }: {
   theme: ParentThemeTokens;
   slug: string;
+  /** Their demo's path (`schoolDemoHref`), which `{demo link}` becomes. */
+  demoHref: string;
   plan: OutreachPlan;
   step: OutreachEmailStep;
   stepNumber: number;
@@ -62,6 +65,7 @@ export function OutreachComposeDialog({
   const needsFacts = plan.checkBeforeSending.length > 0;
   const usesSnapshot = body.includes(SNAPSHOT_LINK_TOKEN);
   const snapshotHref = snapshotPath(plan);
+  const usesDemo = body.includes(DEMO_LINK_TOKEN);
 
   // Re-render the exact email (and re-run the content checks) as the draft changes.
   useEffect(() => {
@@ -249,6 +253,16 @@ export function OutreachComposeDialog({
                   <code className="rounded bg-[var(--sf-ink)]/[0.06] px-1">{SNAPSHOT_LINK_TOKEN}</code> becomes their snapshot
                   link (
                   <a href={`${snapshotHref}?preview=1`} target="_blank" rel="noopener noreferrer" className="font-extrabold text-[var(--sf-clay-deep)] underline">
+                    open it
+                  </a>
+                  ).
+                </>
+              ) : null}
+              {usesDemo ? (
+                <>
+                  {" "}
+                  <code className="rounded bg-[var(--sf-ink)]/[0.06] px-1">{DEMO_LINK_TOKEN}</code> becomes their demo link (
+                  <a href={`${demoHref}?preview=1`} target="_blank" rel="noopener noreferrer" className="font-extrabold text-[var(--sf-clay-deep)] underline">
                     open it
                   </a>
                   ).

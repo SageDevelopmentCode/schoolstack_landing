@@ -5,6 +5,7 @@
 import type { CrmStatus } from "@/lib/admin-crm/crm-status";
 import {
   LETTER_TO_FIRST_EMAIL_BUSINESS_DAYS,
+  DEMO_LINK_TOKEN,
   OUTREACH_FILL_IN_TOKENS,
   SNAPSHOT_LINK_TOKEN,
   type OutreachPlan,
@@ -115,8 +116,21 @@ export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
+const LINK_RE = /https?:\/\/\S+|\{loom link\}|\{snapshot link\}|\{demo link\}/gi;
+
 function countLinks(text: string): number {
-  return (text.match(/https?:\/\/\S+|\{loom link\}|\{snapshot link\}/gi) ?? []).length;
+  return (text.match(LINK_RE) ?? []).length;
+}
+
+/**
+ * Links in a first email other than the school's own demo and snapshot. Those two are what the
+ * handwritten letter's card held, so a letter's first email may carry both.
+ */
+function countOtherLinks(text: string): number {
+  return (text.match(LINK_RE) ?? []).filter((l) => {
+    const lower = l.toLowerCase();
+    return lower !== DEMO_LINK_TOKEN && lower !== SNAPSHOT_LINK_TOKEN;
+  }).length;
 }
 
 /** Path of a plan's free snapshot page, or null when it has none. */
@@ -133,6 +147,15 @@ export function fillSnapshotLink(body: string, plan: Pick<OutreachPlan, "slug" |
   const path = snapshotPath(plan);
   if (!path || !body.includes(SNAPSHOT_LINK_TOKEN)) return body;
   return body.split(SNAPSHOT_LINK_TOKEN).join(`${siteUrl.replace(/\/+$/, "")}${path}`);
+}
+
+/**
+ * Replaces `{demo link}` with the school's demo URL. `demoHref` is the demo's path
+ * (`schoolDemoHref(slug)`); left as-is when unknown, so the placeholder check blocks the send.
+ */
+export function fillDemoLink(body: string, demoHref: string | null, siteUrl: string): string {
+  if (!demoHref || !body.includes(DEMO_LINK_TOKEN)) return body;
+  return body.split(DEMO_LINK_TOKEN).join(`${siteUrl.replace(/\/+$/, "")}${demoHref}`);
 }
 
 /** Leftover `{…}` tokens. `allowFillIns` keeps the known send-time tokens (for plan files). */
@@ -177,8 +200,12 @@ export function outreachWarnings(input: {
     }
   }
 
-  if (isFirst && countLinks(input.body) > 1) {
-    warnings.push({ code: "links", level: "warn", message: "More than one link in a first email hurts delivery. Keep one, or none." });
+  if (isFirst && (countLinks(input.body) > 2 || countOtherLinks(input.body) > 1)) {
+    warnings.push({
+      code: "links",
+      level: "warn",
+      message: "Too many links for a first email hurts delivery. Keep their demo and snapshot links, or one other.",
+    });
   }
 
   const lower = `${input.subject ?? ""}\n${input.body}`.toLowerCase();

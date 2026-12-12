@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import type { OutreachPlan } from "@/data/outreach/types";
 import {
   addBusinessDays,
+  fillDemoLink,
   fillSnapshotLink,
   followUpSubject,
   isOutreachSequenceStoppedByCrmStatus,
@@ -95,6 +96,15 @@ describe("outreachWarnings", () => {
     assert.ok(outreachWarnings({ stepId: "follow-1", body: words(91) }).some((w) => w.code === "length"));
   });
 
+  it("lets a first email carry the school's demo and snapshot links, but no more", () => {
+    const body = `${longBody} {demo link} {snapshot link}`;
+    assert.deepEqual(outreachWarnings({ stepId: "first", subject: "three word subject", body, allowFillIns: true }), []);
+    const extra = outreachWarnings({ stepId: "first", subject: "three word subject", body: `${body} https://a.test`, allowFillIns: true });
+    assert.ok(extra.some((w) => w.code === "links"));
+    const twoOther = outreachWarnings({ stepId: "first", subject: "three word subject", body: `${longBody} {demo link} https://a.test https://b.test`, allowFillIns: true });
+    assert.ok(twoOther.some((w) => w.code === "links"));
+  });
+
   it("caps social notes at 200 characters", () => {
     assert.equal(outreachWarnings({ stepId: "social", body: "x".repeat(201) })[0]?.code, "length");
   });
@@ -167,6 +177,21 @@ describe("fillSnapshotLink", () => {
   it("leaves the token when there's no snapshot, so the send is blocked", () => {
     const body = fillSnapshotLink("Here: {snapshot link}", { slug: "x" }, "https://trymudkitchen.com");
     assert.equal(body, "Here: {snapshot link}");
+    assert.ok(outreachWarnings({ stepId: "follow-2", body }).some((w) => w.code === "placeholder"));
+  });
+});
+
+describe("fillDemoLink", () => {
+  it("fills the demo URL from its path", () => {
+    assert.equal(
+      fillDemoLink("See {demo link} and {demo link}", "/demo/coastal-sage-montessori", "https://trymudkitchen.com/"),
+      "See https://trymudkitchen.com/demo/coastal-sage-montessori and https://trymudkitchen.com/demo/coastal-sage-montessori",
+    );
+  });
+
+  it("leaves the token without a demo, so the send is blocked", () => {
+    const body = fillDemoLink("See {demo link}", null, "https://trymudkitchen.com");
+    assert.equal(body, "See {demo link}");
     assert.ok(outreachWarnings({ stepId: "follow-2", body }).some((w) => w.code === "placeholder"));
   });
 });

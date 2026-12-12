@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { logNotificationFailure } from "@/lib/admissions/notification-logging";
 import { apiError } from "@/lib/api/route-errors";
 import { getSchoolAdminUserProfile } from "@/lib/school-admin/access";
 import {
@@ -37,7 +38,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     const patch = parseStudentDocumentPatch(body);
-    const { document, firstSharedWithFamily } = await updateStudentDocument(admin, organizationId, existing, patch);
+    const { document, firstSharedWithFamily } = await updateStudentDocument(admin, organizationId, existing.id, patch);
 
     let notified = false;
     if (firstSharedWithFamily && !document.archivedAt && readNotifyFamily(body.notifyFamily)) {
@@ -55,7 +56,13 @@ export async function PATCH(request: Request, context: RouteContext) {
           });
           notified = true;
         } catch (error) {
-          console.error(`[${ROUTE}] notify family failed`, error);
+          await logNotificationFailure(admin, {
+            organizationId,
+            operation: "student_document_shared_notify",
+            error,
+            entityType: "student_document",
+            entityId: document.id,
+          }).catch(() => undefined);
         }
       }
     }

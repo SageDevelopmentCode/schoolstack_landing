@@ -11,7 +11,7 @@ import {
   walkthroughCapabilities,
   type CapabilityId,
 } from "@/data/outreach/mudkitchen-capabilities";
-import { SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN } from "@/data/outreach/types";
+import { DEMO_LINK_TOKEN, SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN } from "@/data/outreach/types";
 import * as walkthroughs from "@/data/school-demos/walkthrough-placeholder";
 import type { DemoWalkthroughStep } from "@/data/school-demos/walkthrough-placeholder";
 import { DEMO_ROUTES } from "@/data/school-demos/demo-routes";
@@ -158,7 +158,15 @@ describe("outreach plans", () => {
         const usesLink = plan.steps.some((s) => s.body.includes(SNAPSHOT_LINK_TOKEN));
         if (usesLink) assert.ok(plan.snapshot, "{snapshot link} used but the plan has no snapshot");
         const first = plan.steps.find((s) => s.id === "first");
-        assert.ok(!first?.body.includes(SNAPSHOT_LINK_TOKEN), "no links in a first email: offer the snapshot instead");
+        if (CRAFTED_SEQUENCE_SLUGS.has(plan.slug)) {
+          // The letter's card held their demo and snapshot; the first email links both again.
+          assert.ok(first?.body.includes(DEMO_LINK_TOKEN), "crafted first email should link their demo");
+          assert.ok(first?.body.includes(SNAPSHOT_LINK_TOKEN), "crafted first email should link their snapshot");
+          const subject = first?.kind === "email" ? (first.subject ?? "") : "";
+          assert.match(subject, /\b(note|letter)\b/i, `"${subject}" should point at the handwritten note`);
+        } else {
+          assert.ok(!first?.body.includes(SNAPSHOT_LINK_TOKEN), "no links in a first email: offer the snapshot instead");
+        }
       });
 
       if (plan.priorContact) {

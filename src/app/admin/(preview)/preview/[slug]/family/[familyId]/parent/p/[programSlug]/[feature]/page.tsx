@@ -18,6 +18,7 @@ import {
   familyPreviewBasePath,
   familyPreviewParentBasePath,
   familyPreviewProgramParentPath,
+  getFamilyPreviewGuardianUserId,
   listFamilyChildrenForHomeByFamilyId,
 } from "@/lib/admissions/family-preview-access";
 import { loadProgramParentPortalContext } from "@/lib/admissions/program-parent-portal-access";
@@ -42,6 +43,7 @@ import { loadFamilyPreviewBulletinSubmissions } from "@/lib/school-bulletin/load
 import { loadHomeBulletinPosts } from "@/lib/school-bulletin/posts-home";
 import { filterFamilyChildrenForProgramPortal } from "@/components/school-parent/children/parent-children-utils";
 import { loadStudentHealthProfilesForStudents } from "@/lib/student-health/load-student-health-profile";
+import { loadParentStudentDocumentsByStudentId } from "@/lib/student-documents/queries";
 import { listProgramCoopCurriculumDiscussionMessages } from "@/lib/admissions/program-coop-curriculum-discussion";
 import { listProgramCoopCurriculum, signProgramCoopCurriculumUrls } from "@/lib/admissions/program-coop-curriculum-storage";
 import { buildProgramCoopFamilyNameMap } from "@/lib/admissions/program-coop-family-assignments";
@@ -357,10 +359,19 @@ export default async function FamilyPreviewProgramParentFeaturePage({
       .map((child) => child.studentId)
       .filter((studentId): studentId is string => Boolean(studentId));
 
-    const initialHealthProfiles =
+    const viewerUserId = await getFamilyPreviewGuardianUserId(supabase, org.id, familyId);
+    const [initialHealthProfiles, initialDocumentsByStudentId] =
       studentIds.length > 0
-        ? await loadStudentHealthProfilesForStudents(admin, org.id, studentIds)
-        : {};
+        ? await Promise.all([
+            loadStudentHealthProfilesForStudents(admin, org.id, studentIds),
+            loadParentStudentDocumentsByStudentId(admin, {
+              organizationId: org.id,
+              familyId,
+              studentIds,
+              viewerUserId,
+            }),
+          ])
+        : [{}, {}];
 
     return (
       <SchoolParentPageShell title={pageName}>
@@ -372,6 +383,7 @@ export default async function FamilyPreviewProgramParentFeaturePage({
           familyChildren={familyChildren}
           userProfile={userProfile}
           initialHealthProfiles={initialHealthProfiles}
+          initialDocumentsByStudentId={initialDocumentsByStudentId}
           previewBasePath={previewBasePath}
           previewMode
           programPortalLabel={programContext.displayLabel}

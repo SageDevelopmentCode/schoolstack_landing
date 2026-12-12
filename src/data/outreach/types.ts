@@ -182,10 +182,13 @@ export type SnapshotTool = {
 };
 
 /** Placeholder tokens filled in at send time. Any other `{…}` is a mistake. */
-export const OUTREACH_FILL_IN_TOKENS = ["{loom link}", "{snapshot link}"] as const;
+export const OUTREACH_FILL_IN_TOKENS = ["{loom link}", "{snapshot link}", "{demo link}"] as const;
 
 /** Filled automatically from the plan's snapshot; never typed by a person. */
 export const SNAPSHOT_LINK_TOKEN = "{snapshot link}";
+
+/** Becomes the school's MudKitchen demo URL (on production) when an email is previewed or sent. */
+export const DEMO_LINK_TOKEN = "{demo link}";
 
 /**
  * A short handwritten letter to the school's founder, mailed before the first email (written by the

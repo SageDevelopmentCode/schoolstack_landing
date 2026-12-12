@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Download, ExternalLink, FileText, Image as ImageIcon, Loader2 } from "lucide-react";
 import { GDialog } from "@/components/school-parent/garden/GDialog";
 import { GSkeleton, gBtnOutlineSm } from "@/components/school-parent/garden/ui";
@@ -108,22 +108,35 @@ export default function StudentDocumentViewer({
     setDownloadError(null);
   }
 
+  // Only the newest request may update the viewer: a late answer for an
+  // earlier document (or an earlier "Try again") is dropped.
+  const requestSeq = useRef(0);
+
   const load = useCallback(async () => {
     if (!docId) return;
+    const seq = ++requestSeq.current;
     setState({ status: "loading" });
     try {
       const link = await fetchFile(docId, false);
+      if (seq !== requestSeq.current) return;
       setState({ status: "ready", link });
     } catch (error) {
+      if (seq !== requestSeq.current) return;
       setState({ status: "error", message: error instanceof Error ? error.message : "Failed to open the document." });
     }
   }, [docId, fetchFile]);
 
   useEffect(() => {
     if (!docId) return;
+    let cancelled = false;
     queueMicrotask(() => {
-      void load();
+      if (!cancelled) void load();
     });
+    return () => {
+      // Selection changed, viewer closed or unmounted: drop in-flight requests.
+      cancelled = true;
+      requestSeq.current += 1;
+    };
   }, [docId, load]);
 
   const download = async () => {

@@ -114,18 +114,26 @@ export default function StudentDocumentEditorDialog({
   onSubmit: (values: StudentDocumentEditorValues) => Promise<boolean>;
   onClose: () => void;
 }) {
+  // Create uploads reuse one key (`new-null` school-wide, `new-${studentId}` on a
+  // student). Reset when the dialog opens, and when an open dialog switches
+  // document or student. A failed save stays open, so those choices remain.
+  const nextKey = mode.kind === "edit" ? mode.doc.id : `new-${mode.studentId}`;
   const [values, setValues] = useState(() => initialValues(mode));
   const [errors, setErrors] = useState<Partial<Record<"file" | "title" | "studentId" | "staff", string>>>({});
   const [dragOver, setDragOver] = useState(false);
-  const [modeKey, setModeKey] = useState<string>(() => (mode.kind === "edit" ? mode.doc.id : `new-${mode.studentId}`));
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevKey, setPrevKey] = useState(nextKey);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const baseId = useId().replace(/:/g, "");
 
-  const nextKey = mode.kind === "edit" ? mode.doc.id : `new-${mode.studentId}`;
-  if (open && nextKey !== modeKey) {
-    setModeKey(nextKey);
-    setValues(initialValues(mode));
-    setErrors({});
+  if (open !== prevOpen || (open && nextKey !== prevKey)) {
+    setPrevOpen(open);
+    setPrevKey(nextKey);
+    if (open) {
+      setValues(initialValues(mode));
+      setErrors({});
+      setDragOver(false);
+    }
   }
 
   const isCreate = mode.kind === "create";

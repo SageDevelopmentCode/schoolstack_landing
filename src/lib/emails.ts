@@ -4414,9 +4414,9 @@ export async function sendStudentDocumentSharedEmail(payload: {
   sharedByName: string | null;
   documentUrl: string;
   notificationContext?: OutboundEmailNotificationContext;
-}): Promise<{ ok: boolean }> {
+}): Promise<{ ok: boolean; error?: string }> {
   if (!(await isZohoConfigured())) {
-    return { ok: false };
+    return { ok: false, error: "Zoho is not configured" };
   }
 
   const result = await sendZohoEmail({
@@ -4432,8 +4432,7 @@ export async function sendStudentDocumentSharedEmail(payload: {
   });
 
   if (!result.success) {
-    console.error("Student document shared email failed:", result.error);
-    return { ok: false };
+    return { ok: false, error: result.error ?? "Zoho send failed" };
   }
 
   return { ok: true };
