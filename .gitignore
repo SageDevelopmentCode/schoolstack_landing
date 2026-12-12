@@ -71,7 +71,7 @@ apps/mobile/android/app/build/
 *.tsbuildinfo
 next-env.d.ts
 
-specs
+/specs
 
 .claude-account3
 .claude-account1
