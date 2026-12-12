@@ -55,8 +55,8 @@ export const actonAcademyPlacerOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm Kelsy is the right person to write to (the Heads of Program are listed on each campus page).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "The FAQ tells families to click a message icon at the bottom right; none loaded when we checked on Nov 22. Open the FAQ on a phone and confirm before the snapshot goes out.",
     "Open the Academic Calendar page and confirm it still shows 2025–26 before the snapshot goes out.",
     "No school Instagram or Facebook account was found; send the social note on LinkedIn only if Kelsy has a profile there, otherwise skip it.",
@@ -242,17 +242,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Their own three enrollment steps, the Sage Field proof number and a permission ask",
-      subject: "Acton Placer's three enrollment steps",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run all three campuses from one admissions inbox, and one question about her goal of reaching more families",
+      subject: "My note about the Hero's Journey",
       body: `Hi Kelsy,
 
-I mailed you a handwritten note last week with a card for Acton Placer.
+My handwritten note last week, about your years with Acton, came with a card holding two things I made for Acton Placer:
 
-Your Enrollment page lays out three steps: learn more, including a 15-minute call with you, then a Family Meetup on campus, then shadow days or enrollment to lock in a spot.
+Your own version of MudKitchen, set up for Acton Placer: {demo link}
+A one-page look at Acton Placer from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX, and built MudKitchen to track every family through steps like that in one place. We grew from 0 to 35 students in under 3 months on it.
+We'd set it up so Roseville, Sacramento and Rocklin share one admissions inbox, with each family's campus, studio and stage in one list.
 
-I set up a version for Acton Placer with your four studios and three campuses in it; the card opens it too. Want me to send the link?
+Would that help as you bring Acton to more families?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -260,12 +263,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her Story page line about the Hero's Journey as her life's work, then the letter's three-campus thread as an easy question",
       body: `Hi Kelsy,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Acton Placer version: a Parent Guide request landing in your admin, the enrollment checklist a family gets after their audition, and tuition in the parent portal.
+You wrote on your Story page that the Hero's Journey isn't just a philosophy for you, it's your life's work. After more than a decade with Acton, since the fall of 2014, that comes through.
 
-{loom link}
+Is there one tradition all three campuses share?
 
 Julius`,
     },
@@ -273,7 +276,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello with no pitch",
+      purpose: "Say hello to Kelsy about the Children's Business Fair, no pitch",
       where: "LinkedIn (Kelsy Blyakherov), if she's there; no school Instagram or Facebook found",
       body: "Hi Kelsy, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading that your Business Fair kids sell with no coaching from adults on the day.",
     },
@@ -281,14 +284,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "A new angle: a one-page snapshot of what a family sees on their site today, plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the Acton Placer version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Kelsy,
 
-I also put together a one-page snapshot of what a family sees on actonplacer.com today, from Apply Now to the Academic Calendar. No reply needed:
+Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Acton Placer version, from a Parent Info Session to a family locking in their spot. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon suit you better?
 
 Julius`,
     },
@@ -296,12 +297,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the Hero's Journey reaching more families at all three campuses; the door stays open with Sabrina",
       body: `Hi Kelsy,
 
-I'll leave it here so I'm not cluttering your inbox. The Acton Placer version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the young heroes after this one.
 
-Good luck with the rest of the year.
+I hope Acton Placer keeps bringing the Hero's Journey to more families, at all three campuses and in every studio. If you ever want to compare notes, Sabrina and I would love to, and your Acton Placer version stays ready.
 
 Julius`,
     },

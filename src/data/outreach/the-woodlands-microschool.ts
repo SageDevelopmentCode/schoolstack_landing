@@ -48,10 +48,10 @@ export const theWoodlandsMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Find Dana Yancy's current email; the site's tour buttons open an email to her older Champs Learning address, and the CRM has no contact.",
     "Confirm the \"Learn more about TEFA\" button still goes nowhere before sending (the first email names it).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
   ],
   snapshot: {
@@ -216,19 +216,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then re-intro: acknowledge the June email, give a new reason (the snapshot), one proof number",
-      subject: "TEFA at The Woodlands Microschool",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how it walks families through her six steps with TEFA shown, and one question about next year's enrollment",
+      subject: "My note about Champs",
       body: `Hi Dana,
 
-I mailed you a handwritten note last week with a card for the school.
+My handwritten note last week followed an email I sent you in June, and its card held two things I made for your school:
 
-I first wrote in June about a version of MudKitchen I set up for The Woodlands Microschool. Since then I put together a one-page snapshot of what a family sees on your site today, from booking a tour to paying tuition.
+Your own version of MudKitchen, set up for The Woodlands Microschool: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-One thing stood out: your homepage leads with TEFA, but the "Learn more about TEFA" button doesn't go anywhere, and at $13,500 a TEFA family still owes about $3,026 after the state's $10,474.
+It walks each family through your six steps, from tour to counselor meeting, and we'd set it up so TEFA families see the state's share and pay what's left.
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+Would something like this help as The Woodlands Microschool heads into next year's enrollment?
 
-Want me to send the snapshot?
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -236,12 +237,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: how Champs grew into the school, then the letter's own question about what changed",
       body: `Hi Dana,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of The Woodlands version: a family booking a tour, what a parent sees for tuition, and your admin view.
+Going from eleven years teaching math in Conroe ISD to starting Champs for credit recovery, then growing it into a school from elementary through high school, is a story I loved reading.
 
-{loom link}
+What changed most when Champs became a full school?
 
 Julius`,
     },
@@ -249,7 +250,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello with no pitch",
+      purpose: "Say hello where The Woodlands Microschool posts, about the four-hour day, no pitch",
       where: "Facebook or LinkedIn (The Woodlands Microschool / Dana Yancy)",
       body: "Hi Dana, I'm Julius. I run Sage Field, a microschool up in Round Rock. I like the four-hour day with Fridays kept for make-up work.",
     },
@@ -257,14 +258,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-1:00 question",
       body: `Hi Dana,
 
-Here's the snapshot, no reply needed:
+A four-hour day, with a counselor meeting to shape each student's plan, is a thoughtful way to run a school.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through your version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Friday or an afternoon after 1:00 be easier?
 
 Julius`,
     },
@@ -272,12 +273,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a full year from elementary through high school; the door stays open",
       body: `Hi Dana,
 
-I'll leave it here so I'm not cluttering your inbox. The Woodlands version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My wish for you is a full school next year, elementary through high school, with every student leaving with a plan that fits them.
 
-Good luck with the spring semester.
+If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
 Julius`,
     },

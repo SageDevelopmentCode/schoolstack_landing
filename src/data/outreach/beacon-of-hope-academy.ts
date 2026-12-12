@@ -56,11 +56,11 @@ export const beaconOfHopeAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "The CRM lists Beacon of Hope as a KaiPod partner, and the home page shows a KaiPod Catalyst logo. KaiPod may give them tools; check before pitching replacements.",
     "The Enroll Now page has an invisible link to beaconofhopeacademy.classreach.com/Apply (it was behind a Cloudflare check, so we couldn't read it). They may already take applications in ClassReach; if so, adjust the apply gap and the first email's question.",
     "Florida families of children with special needs often pay with Step Up's FES-UA scholarship, but the site doesn't mention it. Don't raise scholarships unless Cassandra does.",
     "Instagram (@beaconhopeacademy) and Facebook are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "2Wn5UO-24DFRaO5Lg6SxUw",
@@ -260,17 +260,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about how families get from the interest form to paying the fees, then who's asking and one proof number",
-      subject: "My letter to Beacon of Hope",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it keeps each family's application, IEP details and fees in one place while she teaches, and one question about next year's enrollment",
+      subject: "My note about your LiberatED interview",
       body: `Hi Cassandra,
 
-I mailed you a handwritten note last week with a card for Beacon of Hope.
+Last week I sent you a handwritten note about your LiberatED interview, and the card inside held two things I made for Beacon of Hope:
 
-I was reading your Enroll Now page. Apply Now opens the interest form, which asks about a child's diagnosis, IEP and therapies, and the page lists the $200 application fee and $300 curriculum fee.
+Your own version of MudKitchen, set up for Beacon of Hope: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-How does a family get from that form to paying the fees?
+With you teaching as well as leading, it brings each family's application, IEP details, agreement and fees into one place you can check between lessons.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Beacon of Hope heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -278,14 +281,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the interest-form-to-fees question a one-word reply, one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her welcome message and the daily therapy hour, then a friendly question about why she built therapy into the day",
       body: `Hi Cassandra,
 
-Back to my question about what comes after the interest form. A one-word answer is plenty: a phone call, an emailed invoice, or in person? I built MudKitchen myself, so I'm always curious how other schools do it.
+Your welcome message stayed with me, especially the hope that every student feels safe, supported and encouraged to reach their full potential. Putting the 10:15 therapy hour right in the middle of the day shows you mean it.
 
-If it's easier to see, here's a 60-second video of the Beacon of Hope version. It shows an interest form landing in your admin inbox, the enrollment agreement and fees in one checklist, and the billing page families would pay from.
-
-{loom link}
+What led you to build therapy into the school day itself?
 
 Julius`,
     },
@@ -293,22 +294,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Beacon of Hope is, with no pitch",
+      purpose: "Say hello where Beacon of Hope posts, celebrating the therapy hour, no pitch",
       where: "Instagram (@beaconhopeacademy, linked from the site) or Facebook",
-      body: "Hi Cassandra, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I like that each day at Beacon of Hope starts with a morning gathering.",
+      body: "Hi Cassandra, I'm Julius from Sage Field, a small outdoor school in Round Rock, Texas. A therapy hour built into every school day is such a caring idea. Cheering Beacon of Hope on.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot from a parent's side, opening with a strength (therapy built into the day), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a before-or-after-school question built on her 8:30 to 3:00 day",
       body: `Hi Cassandra,
 
-I also made a one-page snapshot of Beacon of Hope from a parent's side, from the interest form to paying tuition. It starts with what you already do well, like the daily therapy block built right into the school day. No reply needed:
+Sabrina and I would love to meet you on a 15-minute call, no slides. We'd trade notes on running a small school and walk you through the Beacon of Hope version, from a family's application to their first payment. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would before 8:30 or after 3:00 be easier, around your school day?
 
 Julius`,
     },
@@ -316,12 +315,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for 2026–2027 enrollment, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish in the words of her own welcome message; the door stays open",
       body: `Hi Cassandra,
 
-This is my last note, so I'm not crowding your inbox. I hope 2026–2027 enrollment goes well for Beacon of Hope.
+My wish for Beacon of Hope is a simple one: that every child who walks in feels what your welcome message promises, safe, supported and encouraged.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Beacon of Hope demo and snapshot stay up either way.
+Whenever you'd like to compare notes, Sabrina and I are a reply away, and your version stays ready for you.
 
 Julius`,
     },

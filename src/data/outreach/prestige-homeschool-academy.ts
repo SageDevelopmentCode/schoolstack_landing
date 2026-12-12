@@ -53,9 +53,9 @@ export const prestigeHomeschoolAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Confirm Amber Merrell is still the director (listed on Meet The Teachers as Prestige Homeschool Academy director).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
   ],
   snapshot: {
@@ -239,17 +239,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note and the June email, one snapshot detail, one proof number",
-      subject: "Prestige, my handwritten note",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing with autopay, and one question about filling classes of 12",
+      subject: "My note about cooking and manners",
       body: `Hi Amber,
 
-I mailed you a handwritten note last week with a card for Prestige. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from the Register Now button to monthly tuition.
+You may remember my email from June. Last week I followed it with a handwritten note, and its card held two things I made for Prestige:
 
-One thing stood out: tuition is $400 a month, month to month, with Step Up accepted, but the site doesn't say how families pay each month or how Step Up is applied.
+Your own version of MudKitchen, set up for Prestige: {demo link}
+A one-page look at Prestige from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so Step Up families see what the scholarship covers and pay only the rest, and every family's monthly tuition can come in by autopay.
 
-Want me to send the snapshot link here too?
+Would that help as Prestige fills next year's classes of 12?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -257,14 +260,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: their local partners and life skills, then the letter's own question about how the life-skills days came about",
       body: `Hi Amber,
 
-I'm still glad to send the snapshot link here, the one about monthly tuition and Step Up. A yes is plenty.
+Teaming up with SixPointSurvival and Soundside for science and fitness is such a smart way for a small school to give kids more. Add cooking, money and manners, and Prestige students get a lot more than subjects.
 
-If it's easier to see than read about, here's a 60-second video of the Prestige version, with your Mon/Wed, Tue/Thu and 4-day options, registration, and what a parent sees for monthly tuition.
-
-{loom link}
+How did the life-skills days come about? I'd love the story.
 
 Julius`,
     },
@@ -272,7 +273,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where Amber posts, about the service projects, no pitch",
       where: "Instagram or Facebook (prestigehomeschoolniceville)",
       body: "Hi Amber, I'm Julius. I run Sage Field, a microschool in Round Rock, TX. Love that every Prestige student does two community service projects a year.",
     },
@@ -280,14 +281,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (small classes with real-life skills), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, outside her 9-to-2 days, with an easy way out and a Friday-or-afternoon question",
       body: `Hi Amber,
 
-Here's the one-page snapshot I made of Prestige from a parent's side, from the Register Now button to monthly tuition. It starts with what you already do well, like groups of 12 or fewer learning cooking and money alongside their subjects. No reply needed:
+Your school days run 9 to 2, so here's an offer for after pickup or a Friday: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and walk you through your Prestige version, from a tour request to monthly tuition with Step Up. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a Friday or a weekday afternoon be easier?
 
 Julius`,
     },
@@ -295,12 +294,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the life-skills days and this year's service projects, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for classes of 12 learning life skills and serving their community; the door stays open with Sabrina",
       body: `Hi Amber,
 
-This is my last note, so I'm not crowding your inbox. I hope the life-skills days and this year's two service projects go wonderfully for your students.
+Here's my goodbye wish for Prestige: classes of 12 full of kids who can cook a meal, manage their money and lend a hand in their community.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Prestige demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are glad to, and your Prestige version stays ready.
 
 Julius`,
     },

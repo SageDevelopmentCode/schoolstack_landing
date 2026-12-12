@@ -44,11 +44,11 @@ export const ahbCommunitySchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "AHB already runs on QuickSchools (application, teacher evaluations, progress) and FACTS (tuition and aid). Pitch only as one place for families; don't present the tools as broken.",
     "AHB is larger than most of our schools: 80–105 students across K–8, with a Head of School, Associate Director and a parent-led board.",
     "Shari's surname isn't on the site; the email greets her by first name. Alexa (Associate Director) runs tours and admissions if you'd rather write to her.",
     "AHB is in Austin: the letter offers coffee.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "2MD9Afh6_6CwZ-4givMwKQ",
@@ -238,17 +238,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking teacher evaluations across Square and QuickSchools before January 31, then who's asking and one proof number",
-      subject: "Shari, my note from Round Rock",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one family login would help AHB families, and one question about March 5 acceptances",
+      subject: "My note about Crestview",
       body: `Hi Shari,
 
-I mailed you a handwritten note last week with a card for AHB.
+My handwritten note from just up the road came with a card holding two things I made for AHB:
 
-Your Apply page has families pay the fee in a Square store, apply on QuickSchools, and send their child's teachers a separate evaluation link that has to arrive before the student visit.
+Your own version of MudKitchen, set up for AHB: {demo link}
+A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-With first-round applications due January 31, how do you keep track of which families are still waiting on a teacher?
+We'd set it up so AHB families find the calendar, directory, handbook and their bills in one login, on the web and on their phones.
 
-I ask because I run Sage Field, a small outdoor microschool up the road in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help when acceptances go out on March 5?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -256,14 +259,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the teacher-evaluation question a one-word reply, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: Shari's path from AHB parent to Humanities teacher to Head, then the letter's own question about the move to Crestview",
       body: `Hi Shari,
 
-Picking up my question about teacher evaluations. A one-word answer is plenty: QuickSchools, a spreadsheet, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+I loved learning that you first came to AHB as a parent in 2014, then taught Humanities before joining the administrative team. Now you're leading it into a new home with a lounge shared with parents, which feels right for someone who started as one.
 
-If it's easier to see, here's a 60-second video of the AHB version, with a tour request coming in, the $1,200 fee on the enrollment checklist, and monthly or per-semester billing.
-
-{loom link}
+How has the move to Crestview gone so far?
 
 Julius`,
     },
@@ -271,22 +272,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where AHB is, with no pitch",
+      purpose: "Say hello on Instagram about the Crestview campus, no pitch",
       where: "Instagram (@ahbcs)",
-      body: "Hi Shari, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock. Twenty years of project-based learning in Austin is something to celebrate.",
+      body: "Hi Shari, I'm Julius from Sage Field, a small outdoor school up the road in Round Rock. A gym, a real kitchen and a lounge shared with parents. Congratulations on the Crestview campus.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (clear January 31 and March 5 application dates), no reply needed, plus Rooted Meadows",
+      purpose: "Coffee in person with Julius and Sabrina (Austin), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Shari,
 
-I also made a one-page snapshot of AHB from a parent's side, from booking a tour to finding the calendar. It starts with what you already do well, like the clear January 31 and March 5 application dates. No reply needed:
+With Sage Field just up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and show you the AHB version. If it isn't for you, we'd still be glad to have met a neighbor.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a morning or an afternoon suit you better?
 
 Julius`,
     },
@@ -294,12 +293,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for first-round applications and the first year in Crestview, an offer to compare notes (and coffee) with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A kind goodbye wishing first-round applications well by January 31 and a busy parents' lounge; the door stays open",
       body: `Hi Shari,
 
-This is my last note, so I'm not crowding your inbox before January 31. I hope first-round applications come in strong, and that the first year in Crestview keeps going well.
+I'll leave you to admissions season with a wish: that first-round applications come in strong by January 31, and that the lounge you share with parents stays busy all year.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. We're up the road, so the coffee offer stands. The AHB demo and snapshot stay up either way.
+If you'd ever like that coffee, just reply and Sabrina and I will make the time. Your AHB version stays ready.
 
 Julius`,
     },

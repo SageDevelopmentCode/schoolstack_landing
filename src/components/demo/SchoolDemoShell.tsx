@@ -13,6 +13,7 @@ import DemoWalkthroughPanel from "@/components/demo/DemoWalkthroughPanel";
 import { useSnapshotLink } from "@/components/demo/useSnapshotLink";
 import { useViewBeacon } from "@/lib/outreach/view-beacon";
 import { sendOutreachEvent } from "@/lib/outreach/outreach-event";
+import { isOutreachVisitId } from "@/lib/outreach/outreach-event-input";
 import { buildSchoolConceptWalkthroughTheme } from "@/lib/marketing/school-concept-walkthrough-theme";
 import ScaledWebsiteDemoPreview from "@/components/demo/ScaledWebsiteDemoPreview";
 import { prefetchSchoolWebsiteDemo } from "@/components/demo/shared/lazySchoolWebsiteDemo";
@@ -24,6 +25,22 @@ import type {
   DemoWalkthroughStory,
 } from "@/data/school-demos/walkthrough-story";
 import { getStepGuide } from "@/data/school-demos/walkthroughs/step-guides";
+
+const DEMO_VISIT_KEY = (slug: string) => `mk-demo-visit:${slug}`;
+
+/** One id per tab, kept across refresh, so that tab's steps stay on one row. */
+function demoVisitId(slug: string): string {
+  try {
+    const key = DEMO_VISIT_KEY(slug);
+    const existing = sessionStorage.getItem(key);
+    if (isOutreachVisitId(existing)) return existing;
+    const id = crypto.randomUUID();
+    sessionStorage.setItem(key, id);
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
 
 /**
  * Step 1 is always the school website, so only that preview ships with the page.
@@ -234,13 +251,19 @@ function SchoolDemoShellInner({
   const onBook = bookStepIndex >= 0 ? handleBook : undefined;
   const bookActive = activeStep === bookStepIndex;
 
-  // How far they got: saved when the tab is hidden or closed (one row per visit, moved on as they go).
+  // How far this tab got: saved when the tab is hidden or closed. The visit id keeps this
+  // walkthrough on its own row; a further step moves that row on.
   const furthestStep = useRef(0);
   const sentStep = useRef(0);
+  const visit = useRef<{ slug: string; id: string } | null>(null);
   useEffect(() => {
     furthestStep.current = Math.max(furthestStep.current, activeStep + 1);
   }, [activeStep]);
   useEffect(() => {
+    if (visit.current?.slug !== config.slug) {
+      visit.current = { slug: config.slug, id: demoVisitId(config.slug) };
+    }
+    const visitId = visit.current.id;
     const report = (e: Event) => {
       if (e.type === "visibilitychange" && document.visibilityState !== "hidden") return;
       if (furthestStep.current <= sentStep.current) return;
@@ -250,6 +273,7 @@ function SchoolDemoShellInner({
         kind: "demo_step_reached",
         step: furthestStep.current,
         stepCount: steps.length,
+        visitId,
       });
     };
     document.addEventListener("visibilitychange", report);

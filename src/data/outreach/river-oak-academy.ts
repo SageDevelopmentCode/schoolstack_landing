@@ -67,11 +67,11 @@ export const riverOakAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Open the home page's Apply steps in a private window: confirm Schedule a Phone Call still shows Appointlet's \"All available times are taken\" and that Schedule a Tour and Online Application still don't open anything (the first email says so).",
     "Vince Wesson is listed as Admin on the Our Team section; the site names no founder or head of school. The misconduct-reporting PDF linked from the FAQ names Mary Shaeffer as the person to report to, so she may lead the school. Confirm who to write to.",
-    "The demo calls the 7–11 studio \"Elementary Studio\" and Spark ages 4–6; the Tuition page says Explorer Studio (7–11), Spark (5–7) and Middle School (11–14). Update the demo before recording the Loom.",
+    "The demo calls the 7–11 studio \"Elementary Studio\" and Spark ages 4–6; the Tuition page says Explorer Studio (7–11), Spark (5–7) and Middle School (11–14). Update the demo before sending the first email (it links the demo).",
     "Families see progress in Journey Tracker, the Acton network's portfolio tool. We don't pitch replacing it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
   ],
   snapshot: {
@@ -283,17 +283,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then their own four apply steps, one proof number, offer the snapshot link",
-      subject: "River Oak's four apply steps",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put their four apply steps on their own site in one inbox, and one question about next year's enrollment",
+      subject: "My note about the woodworking",
       body: `Hi Vince,
 
-I mailed you a handwritten note last week with a card for River Oak.
+Last week I mailed you a handwritten note about the woodworking at River Oak, along with a card holding two things I made for the school:
 
-The River Oak home page asks families to click four steps in order. Today the phone call link opens an Appointlet page saying all available times are taken, and the tour and application buttons don't open anything, so email is the only way in.
+Your own version of MudKitchen, set up for River Oak: {demo link}
+A one-page look at River Oak from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so families book the phone call and tour on your own site, then apply, moving from call to trial to decision in one inbox.
 
-The card has a one-page snapshot of what a family sees on your site today, from the studios to the $700 deposit. Want me to send the link here too?
+Would something like this help as River Oak opens next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -301,12 +304,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: Fun Fridays carrying each session's project into music, art or field trips, then the letter's own what-did-they-build question",
       body: `Hi Vince,
 
-I also set up a version of MudKitchen for River Oak, with your Spark, elementary, middle school and Future Launch Pad studios in it. Here's a 60-second walkthrough: an inquiry landing in your admin, the enrollment checklist a family gets, and their billing page.
+Fun Fridays sound like the best day of the week at River Oak, with each session's project carried into music, art or a field trip.
 
-{loom link}
+What's the best thing a learner has made with real tools this year?
 
 Julius`,
     },
@@ -314,22 +317,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello about the woodworking with real tools, no pitch",
       where: "Instagram (riveroakacademy) or Facebook (riveroakacademy)",
-      body: "Hi Vince, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading about the Children's Business Fair and the woodworking at ROA.",
+      body: "Hi Vince, I'm Julius from Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading about the woodworking at ROA and learners making things with real tools.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the River Oak version, with an easy way out and a question that fits their session rhythm",
       body: `Hi Vince,
 
-Here's the snapshot, no reply needed:
+Sabrina and I have a small offer: 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the River Oak version, from the phone call to Learner for a Week. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would the week off between sessions or a regular school week suit you better?
 
 Julius`,
     },
@@ -337,12 +338,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for learners making real things and the next exhibition; the door stays open",
       body: `Hi Vince,
 
-I'll leave it here so I'm not cluttering your inbox. The River Oak version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+This one's a goodbye, with a wish: that River Oak's learners keep making real things with real tools, and that the next exhibition is the best one yet.
 
-Good luck with the rest of the session.
+If you ever want to compare notes, Sabrina and I would love to, and your River Oak version stays ready.
 
 Julius`,
     },

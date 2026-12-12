@@ -48,13 +48,13 @@ export const igniteMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "Ignite is very small: a one-day-a-week microschool for homeschoolers at $1,260 a year, run from Beth's home with at most 6 children at a time. Decide whether it's worth pursuing.",
     "The Location page says Ignite is registered with DSS as a Family Home Child Care Center, while the waiver page calls it \"not a licensed childcare or daycare facility.\" The plan doesn't raise this; don't bring it up.",
     "Ignite runs from Beth's home, so no address is stored; see the letter's mailing note.",
     "Batch note: pulled forward from batch 5 because The Wild School was skipped (it's a multi-site nature school, not a microschool).",
     "No Instagram or Facebook link was found on the microschool pages; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "Q5MpmTllkzzGkmX8o_WpJQ",
@@ -234,17 +234,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, one detail from the snapshot, one proof number, offer the snapshot",
-      subject: "Ignite's schedule pages",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how families would apply and pay the six payments online, and one question about next year",
+      subject: "My note about Ignite's first fall",
       body: `Hi Beth,
 
-I mailed you a handwritten note last week with a card for Ignite. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+I first wrote to you in May, and last week I sent a handwritten note with a card holding two things I made for Ignite:
 
-One thing stood out: four pages describe the microschool four ways, from Wednesdays 9:30 to 11:30 for 2026–27 to "Wednesday & Thursday" for 2025–26 and 9:30 to 1:00 in the FAQ.
+Your own version of MudKitchen, set up for Ignite: {demo link}
+A one-page look at Ignite from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so families apply online and pay the six $210 payments by card or bank, each one on their own billing page.
 
-Want me to send the snapshot link here too?
+Would something like this help as you plan Ignite's next school year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -252,12 +255,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the WYFF 4 visit and her About page, then the letter's own question about the first fall",
       body: `Hi Beth,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Ignite version: an interest form landing in your admin inbox, the waiver signed online, and the six tuition payments on a family's billing page.
+I loved your post about WYFF 4 visiting before Ignite opened in 2020 as Greenville's first microschool, and your About page, where you say Ignite was born from your heart for divergent learners.
 
-{loom link}
+How has the microschool changed since that first fall?
 
 Julius`,
     },
@@ -265,7 +268,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Ignite is, with no pitch",
+      purpose: "Say hello where Ignite posts, about the summer camp boats, no pitch",
       where: "Facebook or Instagram (search for Ignite Learning Center Greenville first)",
       body: "Hi Beth, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. The motorized boats from your summer camps look like a great week.",
     },
@@ -273,14 +276,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Monday-or-Friday question",
       body: `Hi Beth,
 
-Here's the snapshot, no reply needed:
+Six years of keeping a small school going is something Sabrina and I admire.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Ignite version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or a Friday be easier for you?
 
 Julius`,
     },
@@ -288,12 +291,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for Ignite's next cohort of divergent learners; the door stays open",
       body: `Hi Beth,
 
-I'll leave it here so I'm not cluttering your inbox. The Ignite version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll end with a wish: that Ignite's next group of divergent learners finds the same spark the first one did in 2020.
 
-Good luck with the spring semester.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Ignite version stays ready.
 
 Julius`,
     },

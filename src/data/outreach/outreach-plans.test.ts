@@ -11,7 +11,7 @@ import {
   walkthroughCapabilities,
   type CapabilityId,
 } from "@/data/outreach/mudkitchen-capabilities";
-import { DEMO_LINK_TOKEN, SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN } from "@/data/outreach/types";
+import { DEMO_LINK_TOKEN, SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN, type OutreachPlan } from "@/data/outreach/types";
 import * as walkthroughs from "@/data/school-demos/walkthrough-placeholder";
 import type { DemoWalkthroughStep } from "@/data/school-demos/walkthrough-placeholder";
 import { DEMO_ROUTES } from "@/data/school-demos/demo-routes";
@@ -19,59 +19,18 @@ import { DEMO_ROUTES } from "@/data/school-demos/demo-routes";
 /** Judgement words that make a snapshot read as an attack rather than a helpful look. */
 const JUDGEMENT_WORDS = /\b(bad|outdated|ugly|poor|terrible|awful|confusing|clunky|broken|amateur|messy|old-fashioned)\b/i;
 
-/**
- * Plans rewritten in the warmer Dec 2026 style (letter mailed, sequence not started). Their first
- * subject must point at the letter, not a product topic. Add a slug here when its plan is rewritten.
- */
-const WARM_SEQUENCE_SLUGS = new Set([
-  "a-mind-of-magic-and-reason",
-  "adelphia-classical-christian-academy",
-  "ahb-community-school",
-  "apogee-la-microschool",
-  "ascend-micro-school",
-  "asheboro-hybrid-academy",
-  "athena-microacademy",
-  "austin-micro-school",
-  "beacon-of-hope-academy",
-  "bmf-microschools",
-  "brazos-valley-honor-academy",
-  "bright-minds-future-leaders",
-  "choice-acton-academy",
-  "coastal-sage-montessori",
-  "coys-camps-and-classes",
-  "creation-acres",
-  "desert-dragon-school",
-  "gathered-oak-farm",
-  "hilton-horizons-academy",
-  "homework-hub",
-  "kats-community-microschool",
-  "kinder-academy-prep-school",
-  "little-sprigs-tampa",
-  "micahs-mission-school",
-  "monarch-hills-education",
-  "naples-microschools",
-  "paradise-earth-academy",
-  "piedmont-forest-school",
-  "prestige-homeschool-academy",
-  "spring-river-school",
-  "the-focus-academy",
-  "wonderhere-lakeland",
-  "zoe-learning-house",
-]);
 
 /** A letter plan's subject should read like a note from a person, not a pitch. */
 const PITCH_SUBJECT = /\b(mudkitchen|software|demo|tuition|billing|payments?)\b/i;
 
 /**
- * Sequences written one school at a time from a deep research brief (Dec 2026 onward), not from a
- * template. No two of them may open a follow-up or close with the same sentence.
+ * Letter plans (a handwritten letter is mailed before the first email) follow the Dec 2026 letter
+ * sequence: the first email links their demo and snapshot, the subject points at the note, and no two
+ * plans share a subject or an opening line (school-outreach-research reference.md, "Letter sequence").
  */
-const CRAFTED_SEQUENCE_SLUGS = new Set([
-  "bright-minds-future-leaders",
-  "coastal-sage-montessori",
-  "paradise-earth-academy",
-  "piedmont-forest-school",
-]);
+function isLetterSequence(plan: OutreachPlan): boolean {
+  return Boolean(plan.letter) && !plan.doNotEmail;
+}
 
 /** The first sentence after the greeting, lowercased, for spotting template openings. */
 function openingLine(body: string): string {
@@ -158,7 +117,7 @@ describe("outreach plans", () => {
         const usesLink = plan.steps.some((s) => s.body.includes(SNAPSHOT_LINK_TOKEN));
         if (usesLink) assert.ok(plan.snapshot, "{snapshot link} used but the plan has no snapshot");
         const first = plan.steps.find((s) => s.id === "first");
-        if (CRAFTED_SEQUENCE_SLUGS.has(plan.slug)) {
+        if (isLetterSequence(plan)) {
           // The letter's card held their demo and snapshot; the first email links both again.
           assert.ok(first?.body.includes(DEMO_LINK_TOKEN), "crafted first email should link their demo");
           assert.ok(first?.body.includes(SNAPSHOT_LINK_TOKEN), "crafted first email should link their snapshot");
@@ -277,7 +236,7 @@ describe("outreach plans", () => {
           assert.match(first?.body ?? "", /\b(note|letter)\b/i, "the first email goes out after the letter, so mention it");
         });
 
-        if (WARM_SEQUENCE_SLUGS.has(plan.slug)) {
+        if (isLetterSequence(plan)) {
           it("gives the first email a personal subject, not a pitch", () => {
             const first = plan.steps.find((s) => s.id === "first");
             const subject = first?.kind === "email" ? (first.subject ?? "") : "";
@@ -308,10 +267,10 @@ describe("outreach plans", () => {
   }
 });
 
-describe("crafted sequences", () => {
+describe("letter sequences", () => {
   it("never share an opening line or a subject", () => {
-    const plans = listOutreachPlans().filter((p) => CRAFTED_SEQUENCE_SLUGS.has(p.slug));
-    assert.equal(plans.length, CRAFTED_SEQUENCE_SLUGS.size, "a crafted slug has no plan");
+    const plans = listOutreachPlans().filter(isLetterSequence);
+    assert.ok(plans.length > 0, "no letter plans found");
     const seen = new Map<string, string>();
     for (const plan of plans) {
       for (const step of plan.steps) {

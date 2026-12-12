@@ -48,13 +48,13 @@ export const journeyAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Andie's exact role at Journey Academy isn't stated (the site's email link goes to Andie, and Journey Life Center names Andie Davidson as a leader). Confirm before sending, or ask who handles enrollment.",
     "Worth telling them privately, outside the snapshot: dozens of \"/family/<surname>-family/\" pages from the parent directory are in the public sitemap and open without logging in (they show only the family surname). The plan doesn't mention it.",
     "We'd build: An ordered waitlist with automatic offers. All studios are full and applying joins the waitlist.",
     "Colorado has no state ESA, so the plan leaves funding out.",
     "Instagram and Facebook are linked from the site footer.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "AdU7B9MFOPGgoHjVFDKyLQ",
@@ -215,17 +215,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, the enrollment fee form detail, one proof number, offer the snapshot",
-      subject: "Journey's enrollment fee form",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up every application step on one checklist, and one question about fall 2027",
+      subject: "My note about Courage to Grow",
       body: `Hi Andie,
 
-I mailed you a handwritten note last week with a card for Journey. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today.
+After my email in June, I mailed you a handwritten note last week, and its card held two things I made for Journey:
 
-One thing stood out: the Enrollment Fee button opens a Journey Life Center giving form for 2026–27, while the Apply page is already enrolling for fall 2027.
+Your own version of MudKitchen, set up for Journey: {demo link}
+A one-page look at Journey from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so every step of applying, from the Hero Application to the Parent-Owner Contract and interviews, sits on one checklist, with the $500 fee and 10 payments alongside.
 
-Want me to send the snapshot link here too?
+Would that help as families apply for fall 2027?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -233,12 +236,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the care in asking families to watch the TED talk and read Courage to Grow, then the letter's own question about keeping tuition at $7,000",
       body: `Hi Andie,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Journey version: an application landing in your admin inbox, the contracts and fee in one checklist, and the 10-payment billing page.
+It says a lot about Journey that families watch the TED talk and read Courage to Grow before they apply. They must arrive already knowing what a studio is about, from Sparks to Launch Pad.
 
-{loom link}
+In my note I asked how you keep tuition at $7,000 a year. I'd still love to hear the short version.
 
 Julius`,
     },
@@ -246,22 +249,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Journey is, with no pitch",
+      purpose: "Say hello where Journey posts, about the five studios, no pitch",
       where: "Instagram (journeyacademycolorado) or Facebook, both linked from the site footer",
-      body: "Hi Andie, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. No evening homework so family time stays free is a rule I like.",
+      body: "Hi Andie, I'm Julius from Sage Field, a small outdoor school in Round Rock, Texas. Five Acton studios from Sparks to Launch Pad in Littleton is wonderful to see.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, on a day the studios don't meet, with an easy way out and a Thursday-or-Friday question",
       body: `Hi Andie,
 
-Here's the snapshot, no reply needed:
+Journey's studios meet Monday to Wednesday, so maybe a quieter day suits a short call: 15 minutes with Sabrina and me, no slides. We'd trade notes on running a small school and walk you through your Journey version, from a Hero Application to the first of the 10 payments. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Thursday or a Friday be easier?
 
 Julius`,
     },
@@ -269,12 +270,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for full studios and the families waiting for fall 2027; the door stays open with Sabrina",
       body: `Hi Andie,
 
-I'll leave it here so I'm not cluttering your inbox. The Journey version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll let this be my goodbye for now, with a wish: that every Journey studio stays full of heroes, and the families hoping for fall 2027 find their spot.
 
-Good luck with the next Exhibition.
+If you ever want to compare notes, Sabrina and I would love to, and your Journey version stays ready.
 
 Julius`,
     },

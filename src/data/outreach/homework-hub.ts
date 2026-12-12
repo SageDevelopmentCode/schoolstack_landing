@@ -53,11 +53,11 @@ export const homeworkHubOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Confirm Tracy (Owner) is still the right person for HwH Academy and the Learning Pod; the Director of Home Instruction role is listed as Coming Soon.",
     "Homework Hub is mostly a tutoring and test-prep center: the pitch covers HwH Academy and the Learning Pod only.",
     "Confirm MudKitchen tuition plans can do the Learning Pod's four payments every 2.5 months, with due dates on the 1st or 15th.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
     "We'd build: Calendar that syncs to Google or Apple calendars",
   ],
@@ -253,17 +253,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "Tracy, my handwritten note",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how accepted families get one checklist and a payment plan filled in for them, and one question about next year's enrollment",
+      subject: "My letter from Texas to Melville",
       body: `Hi Tracy,
 
-I mailed you a handwritten note last week with a card for Homework Hub. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from finding a program to paying for it.
+You heard from me by email in June, and last week by handwritten note, with a card holding two things I made for Homework Hub:
 
-One thing stood out: after acceptance, a Learning Pod family fills in six separate forms, and the membership agreement has them write out each installment's date and amount.
+Your own version of MudKitchen, set up for Homework Hub: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+Once a family is accepted, it gives them one checklist for their forms and first payment, then a payment plan with every date and amount filled in.
 
-Want me to send the snapshot link here too?
+Would something like this help as HwH Academy heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -271,14 +274,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word yes, add one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: Tracy's path from a Manhattan classroom to Homework Hub, then the letter's own question about starting HwH Academy",
       body: `Hi Tracy,
 
-I'm happy to send the Homework Hub snapshot here too, the one page on what a family sees, from finding a program to paying for it. A yes is plenty. I built MudKitchen myself, so I'm always curious how other schools do it.
+I loved reading how Homework Hub began: a classroom in Manhattan, a tutoring practice that took off in the city, then Long Island and your own center in 2012. Adding a full-day microschool after all that is a lovely next chapter.
 
-If it's easier to see, here's a 60-second video of the Homework Hub version, with the homepage, what a parent sees for enrollment and tuition, and your admin view.
-
-{loom link}
+What led you to start HwH Academy?
 
 Julius`,
     },
@@ -286,22 +287,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where Homework Hub posts, about HwH Academy, no pitch",
       where: "Instagram (homeworkhub) or Facebook (HomeworkHubtutoring)",
-      body: "Hi Tracy, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. I enjoyed reading about the Learning Pod's monthly field trips.",
+      body: "Hi Tracy, I'm Julius from Sage Field, a small school in Round Rock, Texas. A grades 5 to 8 microschool at 6:1, grown from your tutoring center, is a lovely thing. Cheering HwH Academy on.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (HwH Academy's 6:1 ratio), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-late-afternoon question around tutoring",
       body: `Hi Tracy,
 
-Here's the snapshot I made of Homework Hub from a parent's side. It starts with what you already do well, like HwH Academy's 6:1 ratio for grades 5–8. No reply needed.
+Sabrina and I would love to hear the Homework Hub story in your own words, over 15 minutes and no slides. We'd swap notes on running a small school and show you how a Learning Pod family would go from acceptance to their first payment in your version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Is a morning or a late afternoon easier around tutoring?
 
 Julius`,
     },
@@ -309,12 +308,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for HwH Academy's 2026–2027 enrollment, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for HwH Academy's 6:1 classrooms; the door stays open",
       body: `Hi Tracy,
 
-This is my last note, so I'm not crowding your inbox. I hope HwH Academy fills every seat for 2026–2027.
+One wish before I stop writing: that HwH Academy's 6:1 classrooms fill with students who thrive in a room that small.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Homework Hub demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Homework Hub version stays ready.
 
 Julius`,
     },

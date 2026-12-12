@@ -50,6 +50,7 @@ export const coysCampsAndClassesOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (the microschool interest form runs on kaipodlearning.jotform.com, so Coy's may be in KaiPod's network).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
@@ -57,7 +58,6 @@ export const coysCampsAndClassesOutreach: OutreachPlan = {
     "Coy's is also a chess club, shop and camp business; Prodigypreneurs is one part. Keep the emails about the microschool.",
     "Their podcast, \"Prodigypreneurs: A Microschool Journey\" (Spotify, embedded on the About page), wasn't listened to. An episode could make a better letter hook than the 2023 blog post.",
     "Instagram (@coyscamps) and Facebook (CampCoy) are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "yyZbD-4Cgay-1AhysRiZBg",
@@ -275,17 +275,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about collecting what ESA doesn't cover, then who's asking and one proof number",
-      subject: "Molly, about my letter",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it follows families from interest form to quarterly tuition with the ESA share shown, and one question about next year's enrollment",
+      subject: "My note about your kindergarten post",
       body: `Hi Molly,
 
-I mailed you a handwritten note last week with a card for Coy's.
+The handwritten note I mailed you last week, about your kindergarten post, came with a card holding two things I made for Prodigypreneurs:
 
-I was reading your Prodigypreneurs FAQ. Tuition is paid quarterly, you take ESA funds through ClassWallet, and you try to keep tuition within what ESA covers.
+Your own version of MudKitchen, set up for Coy's: {demo link}
+A one-page look at Prodigypreneurs from a parent's side, starting with what you already do well: {snapshot link}
 
-When a family's ESA doesn't cover the whole quarter, how do you collect the rest?
+It follows each family from the interest form through the Zoom, the tour and both fees, and we'd set it up so every quarter shows the ESA share next to the family's own.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Prodigypreneurs heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -293,14 +296,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the rest-of-the-quarter question a one-word reply, one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the \"I can see a cat\" story from her blog, then a playful question tying Prodigypreneurs to the chess tournaments she directs",
       body: `Hi Molly,
 
-Picking up my question about the part of a quarter ESA doesn't cover. A one-word answer is plenty: an invoice, a card, or it rarely comes up? I built MudKitchen myself, so I'm always curious how other schools do it.
+I keep thinking about the students in your kindergarten post who could spell "I can see a cat" but couldn't come up with their own sentence about one. Prodigypreneurs feels like your answer to that.
 
-If it's easier to see, here's a 60-second video of the Prodigypreneurs version. It shows an interest form landing in your admin inbox, both enrollment fees in one checklist, and the billing page families would pay from.
-
-{loom link}
+Do any of your Prodigypreneurs turn up at the chess tournaments you direct?
 
 Julius`,
     },
@@ -308,7 +309,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Coy's is, with no pitch",
+      purpose: "Say hello where Coy's posts, with no pitch",
       where: "Instagram (@coyscamps, linked from the site) or Facebook (CampCoy)",
       body: "Hi Molly, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I like that Prodigypreneurs keeps Fridays for STEAM projects.",
     },
@@ -316,14 +317,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot from a parent's side, opening with a strength (a price for every option), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and an early-or-late-week question",
       body: `Hi Molly,
 
-I also made a one-page snapshot of Prodigypreneurs from a parent's side, from the interest form to paying each quarter. It starts with what you already do well, like putting a price on every option, from full days to STEAM Fridays. No reply needed:
+If you can spare 15 minutes, Sabrina and I would love to meet you, no slides. We'd swap notes on running a small school and show you how a family would go from your interest form to their first quarter in the Coy's version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Is early in the week or later in the week easier for you?
 
 Julius`,
     },
@@ -331,12 +330,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for Prodigypreneurs and her chess tournaments, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish built on her kindergarten post and her chess tournaments; the door stays open",
       body: `Hi Molly,
 
-This is my last note, so I'll leave your inbox be. I hope Prodigypreneurs keeps growing, from STEAM Fridays to the chess tournaments you run.
+Here's my wish for Prodigypreneurs: a room full of kids writing their own sentences about the cat, and a few new chess players along the way.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Prodigypreneurs demo and snapshot stay up either way.
+If you'd ever like to compare notes, Sabrina and I would be glad to, and your version stays ready.
 
 Julius`,
     },

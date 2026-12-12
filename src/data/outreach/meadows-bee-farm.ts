@@ -51,11 +51,11 @@ export const meadowsBeeFarmOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Meadows Bee Farm is a farm education program (Young Farmers badges, Wednesday sessions, family days), not a full-time school. The demo frames it that way; keep the email about sign-ups and payments, not tuition or enrollment years.",
     "Writing to Leigh as owner. Raquel is on the crew list and the About page gives her address for the library; switch to her if she runs sign-ups.",
     "We'd build: Monthly billing for clubs, after-care or add-on classes. Confirm we'd set up month-by-month session billing before sending the snapshot.",
     "No Instagram or Facebook is linked from the site (only YouTube, @meadowsbeefarm); find their page before the social step or use YouTube.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "d_6MYFcUqNTeWFq76ItxGQ",
@@ -254,17 +254,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about month-by-month session sign-ups and scholarships, then who's asking and one proof number",
-      subject: "Wednesday sign-ups at Meadows Bee",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how each Young Farmer's release, allergies and pickup sit in one checklist for the crew, and one question about next season",
+      subject: "My note about your Young Farmers",
       body: `Hi Leigh,
 
-I mailed you a handwritten note last week with a card for Meadows Bee.
+My handwritten note about the Young Farmers went out last week with a card holding two things I made for Meadows Bee:
 
-I was reading the Young Farmers pages. Wednesdays are $40 a session, families buy each month's sessions from the store, and scholarships are available on request.
+Your own version of MudKitchen, set up for Meadows Bee: {demo link}
+A one-page look at Young Farmer sign-ups from a parent's side, starting with what you already do well: {snapshot link}
 
-With families signing up month by month, how do you keep track of who's coming each Wednesday and who's on a scholarship?
+It keeps each Young Farmer's release, allergies and pickup contacts in one checklist your crew sees on the day.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as you plan next season's Wednesdays?
+
+My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -272,12 +275,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Leigh can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: sculpture to farming and 400+ badges a year, then a playful question in the spirit of the letter's badge-program ask",
       body: `Hi Leigh,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Meadows Bee and recorded a 60-second walkthrough: a Young Farmer sign-up landing in your admin inbox, the release and allergies in one checklist, and the billing page families would pay from.
+Going from sculpture to farming, then building a program that awards over 400 badges a year, is a wonderful path. Your Young Farmers are lucky.
 
-{loom link}
+Which badge do the kids chase hardest?
 
 Julius`,
     },
@@ -285,7 +288,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Meadows Bee is, with no pitch",
+      purpose: "Say hello about the Young Farmers' Homestead Binders, no pitch",
       where: "YouTube (@meadowsbeefarm, linked from the About page), or Instagram if you find it",
       body: "Hi Leigh, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love that Young Farmers keep a Homestead Binder of their own drawings and notes.",
     },
@@ -293,14 +296,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes on a small outdoor program and walk through the Meadows Bee version, with an easy way out and a morning-or-evening question",
       body: `Hi Leigh,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a program to signing up and paying. No reply needed:
+Between Wednesdays on the farm, Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small outdoor program and walk you through the Meadows Bee version, from a family's first sign-up to the farm release. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an evening be easier for you?
 
 Julius`,
     },
@@ -308,12 +309,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a new crop of Young Farmers and badges earned; the door stays open",
       body: `Hi Leigh,
 
-I'll leave it here so I'm not cluttering your inbox. The Meadows Bee version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the farm after this, with a wish: a new crop of Young Farmers next season and plenty of badges earned.
 
-Enjoy the winter on the farm.
+If you ever want to compare notes, Sabrina and I would love to, and your Meadows Bee version stays ready.
 
 Julius`,
     },

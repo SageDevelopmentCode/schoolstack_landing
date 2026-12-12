@@ -55,10 +55,10 @@ export const asheboroHybridAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Open the Enroll HERE page's application link in a private window and confirm the Google Form still says it's no longer accepting responses (the first email quotes it).",
     "Rachel Callicutt is the Admissions Director on the Our AHA Team page; no head of school is listed. Confirm she's the right person to write to.",
-    "The demo shows 8:30–3:00 for every level; the FAQ says 8:30–2:40 for elementary and middle and 8:30–2:55 for high school. Update the demo before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo shows 8:30–3:00 for every level; the FAQ says 8:30–2:40 for elementary and middle and 8:30–2:55 for high school. Update the demo before sending the first email (it links the demo).",
     "We'd build: Calendar that syncs to Google or Apple calendars",
   ],
   snapshot: {
@@ -258,17 +258,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "First contact: one sourced fact from their Enroll page, one proof number, offer the snapshot",
-      subject: "A note from Round Rock, Rachel",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it helps her as Admissions Director with grades near capacity, and one question about next year's enrollment",
+      subject: "My note about parent co-teachers",
       body: `Hi Rachel,
 
-I mailed you a handwritten note last week with a card for AHA.
+Last week I mailed you a handwritten note about AHA's parent co-teachers, and tucked in a card with two things I made for your school:
 
-The Enroll HERE page on the AHA site links to the 2026–2027 New Student Application, but the Google Form now says it's no longer accepting responses. With some grades full, the page doesn't say where a family should go next.
+Your own version of MudKitchen, set up for AHA: {demo link}
+A one-page look at AHA from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+With most grades close to full, it keeps every elementary, middle and high school inquiry in one inbox, so when a spot opens the $125 fee and paperwork go out together.
 
-I put together a one-page snapshot of what a family sees on your site today, from the program pages to the $125 enrollment fee. Want me to send it?
+Would something like this help as AHA heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -276,14 +279,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the FAQ's parent-governed, many-traditions line, then an easy question in the spirit of the letter's admissions ask",
       body: `Hi Rachel,
 
-The snapshot offer still stands, and a yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle enrollment when grades fill up.
+I keep coming back to the way your FAQ describes AHA: parent-governed, and open to families from many Christian traditions. That takes a lot of trust between families.
 
-If it's easier to see, here's a 60-second video of the AHA version, with your elementary, middle and high school programs, an inquiry coming in, and the enrollment checklist a family gets.
-
-{loom link}
+In my note I wondered what admissions looks like at a school parents run together. What's your favorite part of welcoming a new family?
 
 Julius`,
     },
@@ -291,7 +292,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello on Facebook or Instagram about parents growing from tutors into guides, no pitch",
       where: "Facebook (asheborohybridacademy) or Instagram (asheborohybrid)",
       body: "Hi Rachel, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Enjoyed reading how AHA parents start as tutors and grow into guides.",
     },
@@ -299,14 +300,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (the parent as co-teacher, education happens together), no reply needed, plus Rooted Meadows",
+      purpose: "What we admire (two or three days on campus, the rest at home with a parent), then 15 minutes with Julius and Sabrina, no slides; before or after the campus day",
       body: `Hi Rachel,
 
-Here's the snapshot of AHA from a parent's side, from the program pages to the $125 enrollment fee. It starts with what you already do well, like the About page's line that "education happens together." No reply needed:
+Two or three days on campus and a parent as co-teacher the rest of the week is a rhythm Sabrina and I find really lovely.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the AHA version, from a first inquiry to an enrolled family. If it isn't for you, we'd still be glad we met.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a campus day or a home day be easier for you?
 
 Julius`,
     },
@@ -314,12 +315,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the rest of AHA's year through graduation on May 20, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the rest of AHA's year through graduation on May 20; the door stays open",
       body: `Hi Rachel,
 
-This is my last note, so I'm not crowding your inbox. I hope the rest of AHA's year goes well, all the way to graduation on May 20.
+Before I let you go, one wish for AHA.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The AHA demo and snapshot stay up either way.
+I hope the rest of the year goes beautifully, right through graduation on May 20, and that next year's families feel what your About page promises, that education happens together. If you ever want to compare notes, Sabrina and I would love that, and the AHA version stays ready.
 
 Julius`,
     },

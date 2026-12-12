@@ -53,12 +53,12 @@ export const inspiredLearningAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in October 2026 (the first email says so).",
     "Confirm who got the October email. This plan writes to Jill Baumann (Head of School / Director of Operations); Aya Parry is Co-Founder and Director of Finance and Administration and may own the TEFA billing question.",
     "Their tour booking, 15-minute call booking and pre-tour parent and student applications run on SDS (enroll.withsds.com/ila). SDS's own site only says \"Launching Soon\". Check whether it's a vendor they're tied to (or their own build) before pitching to replace it; the snapshot lists it in the tool stack.",
     "The first email says a TEFA family \"may\" pay from two places. The site doesn't state the TEFA amount, so it doesn't claim a family's share; confirm you're comfortable with that line.",
     "The PayPal button on every page is for donations only, so it's left out of the tool stack.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: An ordered waitlist with automatic offers",
   ],
@@ -251,17 +251,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the October email, one detail from the snapshot, one proof number",
-      subject: "TEFA families at Inspired",
+      purpose: "Acknowledge October, say what the handwritten note's card held (their demo and snapshot, both linked), how it walks families through their four admissions steps with TEFA billing we'd set up, and one question about 2027–28 tours",
+      subject: "My note about This Golden Hour",
       body: `Hi Jill,
 
-I mailed you a handwritten note last week with a card for Inspired. It has a QR code for the demo I set up for you (I first wrote about it in October) and a one-page snapshot of what a family sees on your site today, from booking a tour to paying tuition.
+I first emailed you in October. Last week I mailed a handwritten note too, with a card holding two things I made for Inspired:
 
-One thing stood out: Inspired now accepts TEFA funds, and tuition is $12,970 or $1,297 a month, so a TEFA family may pay from two places.
+Your own version of MudKitchen, set up for Inspired: {demo link}
+A one-page look at Inspired from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+It walks each family through your four steps, from the tour to enrollment paperwork, and we'd set it up so a TEFA family sees what their account covers and pays only the rest.
 
-Want me to send the snapshot link here too?
+Would something like this help as you tour families for 2027–28?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -269,12 +272,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her path from Texas A&M and Nortel to mentoring grades 6–12 and the community she built, then the letter's own question about running a school for young teens",
       body: `Hi Jill,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Inspired version: the homepage, the enrollment checklist and billing a parent sees, and your admin view.
+I enjoyed reading your path to Inspired: electrical engineering at Texas A&M, Nortel, then eight years mentoring students in grades 6–12. Inspired, built for self-efficacy and resilience in young teens, is a lovely place for that path to lead.
 
-{loom link}
+In my note I asked what you've learned about running a school for that age. I'd love to hear one thing.
 
 Julius`,
     },
@@ -282,7 +285,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where the school is, about Passion Project Nights and the badges, no pitch",
       where: "Instagram (inspiredlearningacademy) or Facebook (InspiredLearningAcademy)",
       body: "Hi Jill, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Passion Project Nights and 60+ badges designed by students is a lovely idea.",
     },
@@ -290,14 +293,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: two small Texas schools swapping notes and a walk through her version, with an easy way out and a Monday-or-Friday (remote days) question",
       body: `Hi Jill,
 
-Here's the snapshot, no reply needed:
+Two small Texas schools should probably know each other. Sabrina and I would love 15 minutes with you, no slides, to swap notes and walk you through the Inspired version, from a tour booking to enrollment paperwork. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or a Friday, your remote days, be easier?
 
 Julius`,
     },
@@ -305,12 +306,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing 2027–28 tours bring the families looking for the community she built; the door stays open with Sabrina",
       body: `Hi Jill,
 
-I'll leave it here so I'm not cluttering your inbox. The Inspired version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Rather than write again, I'll end with a wish: that your 2027–28 tours bring you families looking for exactly the kind of community you couldn't find when you started Inspired.
 
-Good luck with the 2027–28 tours.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Inspired version stays ready.
 
 Julius`,
     },

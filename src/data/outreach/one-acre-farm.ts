@@ -49,9 +49,9 @@ export const oneAcreFarmOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in July (the first email says so).",
     "Find Catherine Ward's email on her site's Contact page; the CRM has no contact.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "Re-count the tour form's required questions before sending (29 on Nov 22; the first email names the number).",
   ],
   snapshot: {
@@ -252,17 +252,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the July email, one detail from the snapshot, one proof number",
-      subject: "Farm School tour applications",
+      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how both pods and every enrollment step sit on their own site, and one question about next year's pods",
+      subject: "My note about backyard chickens",
       body: `Hi Catherine,
 
-I mailed you a handwritten note last week with a card for One Acre Farm. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in July) and a one-page snapshot of what a family sees on your site today, from the tour form to the $395 monthly payments.
+Since my email in July, I've mailed you a handwritten note about backyard chickens, and its card held two things I made for One Acre Farm:
 
-One thing stood out: before a tour, families fill in a Google Form with 29 required questions, one per child, then wait for you to find a slot.
+Your own version of MudKitchen, set up for One Acre Farm: {demo link}
+A one-page look at Farm School enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, an outdoor microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+It puts both Farm School pods and their tuition on your own site, then takes accepted families through the agreement, waiver, deposit and monthly payments in one place.
 
-Want me to send the snapshot link here too?
+Would that help as you plan next year's pods?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -270,12 +273,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: her Community Impact line about learning away from a table, then the letter's mentoring question made easy",
       body: `Hi Catherine,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the One Acre Farm version: both Farm School pods, what a parent sees for tuition, and your admin view.
+I loved your line to Community Impact: "let's not think that everything has to be done at a table or in a chair." It could hang on the wall of any outdoor school.
 
-{loom link}
+What's the first thing you tell someone who wants to start their own One Acre Farm?
 
 Julius`,
     },
@@ -283,7 +286,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello on Facebook about the Elementary pod, no pitch",
       where: "Facebook (OneAcreFarmTX)",
       body: "Hi Catherine, I'm Julius. I run Sage Field, an outdoor microschool up in Round Rock. Loved reading about the farm jobs and nature journaling in your Elementary pod.",
     },
@@ -291,14 +294,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius, Sabrina, Catherine and Nicole, no slides: swap notes and walk through their version, with an easy way out and a timing question away from the pod days",
       body: `Hi Catherine,
 
-Here's the snapshot, no reply needed:
+From one outdoor school to another, Sabrina and I would love 15 minutes with you and Nicole, no slides. We'd swap notes on running a small school and walk you through the One Acre Farm version, from a tour request to the first monthly payment. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or a Tuesday morning work better, before the pod days?
 
 Julius`,
     },
@@ -306,12 +307,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for full pods and her thousand One Acre Farms; the door stays open",
       body: `Hi Catherine,
 
-I'll leave it here so I'm not cluttering your inbox. The One Acre Farm version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+My wish for One Acre Farm is that the pods stay full and the thousand One Acre Farms keep growing, one backyard chicken class at a time.
 
-Good luck with the spring tours.
+If you ever want to compare notes, Sabrina and I would love that, and your One Acre Farm version stays ready.
 
 Julius`,
     },

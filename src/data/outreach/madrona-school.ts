@@ -56,12 +56,12 @@ export const madronaSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Madrona already runs Blackbaud (myschoolapp) for its inquiry form, online application, parent portal and Tuition Management. It's a 27-year-old Waldorf school, larger than our usual microschool; pitch it as fewer tools for families, not as a first system.",
     "Blackbaud also runs their tuition assistance assessment (Blackbaud Financial Aid Management). MudKitchen doesn't assess financial need, so don't pitch replacing that part.",
     "Don't promise families they'd avoid a processing fee: card payments through Stripe carry fees too, depending on how the school sets it up.",
     "Writing to Toni Loiacano, Head of School. Meredith Cartwright is listed as Administrative Assistant & Enrollment Coordinator; switch to her if admissions is hers.",
     "Instagram (@madronaschool) is linked from the home page but wasn't opened; check it's active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "9tDZ5RkdWyIKLVq6hmpi4w",
@@ -289,17 +289,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about the signed tuition contract, then who's asking and one proof number",
-      subject: "tuition contracts at Madrona",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how families get one login from inquiry to monthly tuition, and one question about next fall",
+      subject: "My note about handwork",
       body: `Hi Toni,
 
-I mailed you a handwritten note last week with a card for Madrona.
+Last week I mailed Madrona a handwritten note about handwork, with a card holding two things I made for you:
 
-I was reading your tuition page. The enrollment fee goes in with a signed tuition contract to hold a seat, and tuition runs monthly through Blackbaud Tuition Management, which adds its own $56 fee each year.
+Your own version of MudKitchen, set up for Madrona: {demo link}
+A one-page look at Madrona from a parent's side, starting with what you already do well: {snapshot link}
 
-Are those contracts still signed and returned to the office, or do families sign them online now?
+It gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as families start looking at Madrona for next fall?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -307,12 +310,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Toni can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: what she wrote about handwork, then the letter's own question about going from architecture to running a school",
       body: `Hi Toni,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Madrona and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the contract and enrollment fee in one checklist, and the billing page families would pay from.
+What you wrote about handwork, students working through boredom and frustration on projects that take months, is a rare kind of patience to teach.
 
-{loom link}
+I'd still love to hear how you went from designing school buildings to running a school.
 
 Julius`,
     },
@@ -320,7 +323,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Madrona is, with no pitch",
+      purpose: "Say hello where Madrona posts, about the Lantern Walk, no pitch",
       where: "Instagram (@madronaschool, linked from the home page)",
       body: "Hi Toni, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love that the Lantern Walk goes around the pond at Battle Point Park.",
     },
@@ -328,14 +331,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question (Pacific time)",
       body: `Hi Toni,
 
-I also put together a one-page snapshot of what a family sees on your site today, from booking a tour to signing the contract and paying. No reply needed:
+Twenty-seven years of Waldorf education on Bainbridge Island holds a lot of wisdom, and Sabrina and I would love to hear some of it.
 
-{snapshot link}
+Could we have 15 minutes, no slides? We'd swap notes on running a school and walk you through the Madrona version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon, Pacific time, work better?
 
 Julius`,
     },
@@ -343,12 +346,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the families who tour Madrona, in her handwork theme; the door stays open",
       body: `Hi Toni,
 
-I'll leave it here so I'm not cluttering your inbox. The Madrona version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Before I go quiet, a wish: that every family who tours Madrona finds the patience and handwork you wrote about, and stays for years.
 
-Enjoy the festivals this winter.
+If you ever want to compare notes, Sabrina and I would be glad to, and your Madrona version stays ready.
 
 Julius`,
     },

@@ -66,7 +66,6 @@ export const paradiseEarthAcademyOutreach: OutreachPlan = {
     "Confirm the earlier email went out in July (the first email says so).",
     "Confirm the recipient: Melissa Alexander is Founder & CEO; Espi Ramirez is School Director and may own admissions.",
     "Uses School Cues for inquiries and tuition: the snapshot pitches replacing it. ESA payments come through ClassWallet, which we work alongside, not replace.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Several locations in one account",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",

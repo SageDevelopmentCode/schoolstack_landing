@@ -82,7 +82,6 @@ export const coastalSageMontessoriOutreach: OutreachPlan = {
     "The site is built by Nido Marketing (\"Powered by Nido Marketing\") and its forms and tour booking run on LeadConnector (GoHighLevel). Their agency may own the website and lead follow-up, so lead with enrollment, tuition and the parent side, with the website as optional.",
     "Coastal Sage offers need-based financial aid with an annual application. MudKitchen doesn't assess financial need, so don't pitch replacing that part.",
     "Instagram (@coastalsagemontessori) and Facebook are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "gZsvysb5uWOssOJNpt9vPw",

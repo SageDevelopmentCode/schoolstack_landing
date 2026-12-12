@@ -57,13 +57,13 @@ export const kinderAcademyPrepSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Kimberly Lind is confirmed as Owner, Operator and Principal on the school's own site and both Prenda listings. The site shows a phone number only (no email address), so check the CRM email is hers before sending.",
     "Uses Prenda's Microschool listing: decide whether to pitch replacing it. The school is \"powered by Prenda\" and TEFA runs through the Prenda listing, so pitch alongside Prenda (registrations, the PreK and tutoring side, family billing), not instead of it.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Confirm how TEFA tuition reaches the school through Prenda before offering to track it next to Direct Pay families.",
     "Brightwheel may also be where families get daily updates and pay; the site only shows it for registration. Don't claim more about how they use it than the snapshot says.",
-    "The demo shows details the site doesn't today: Summer 2026 camps (June–July, $245/week, now past), a 10-student cap, Extended Day 1:00–4:00 PM (the site says Extended PlayDate 1:30–3:30), a contact form and an email address, and two placeholder testimonials. Decide whether to update the demo before recording the Loom.",
-    "The demo's admin and parent views use generic tuition numbers; the site states no microschool or PreK 4 price. Check what the billing tab shows before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo shows details the site doesn't today: Summer 2026 camps (June–July, $245/week, now past), a 10-student cap, Extended Day 1:00–4:00 PM (the site says Extended PlayDate 1:30–3:30), a contact form and an email address, and two placeholder testimonials. Decide whether to update the demo before sending the first email (it links the demo).",
+    "The demo's admin and parent views use generic tuition numbers; the site states no microschool or PreK 4 price. Check what the billing tab shows before sending the first email (it links the demo).",
   ],
   snapshot: {
     token: "wQ5p_knY4WwOOJd8M2ckAQ",
@@ -263,15 +263,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "After the handwritten letter: mention the note, then one real question about families split between Prenda and Brightwheel, and one proof number",
-      subject: "A note from down the road",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one sign-up covers every KAPS program with Prenda kept for TEFA, and one question about the second year",
+      subject: "My note from down the road",
       body: `Hi Kimberly,
 
-I mailed you a handwritten note last week from Round Rock. In case the card got buried: I was reading the KAPS site and your Prenda pages. The microschool has two listings, one marked TEFA accepted and one for Direct Pay, while PreK 4, Mother's Day Out, tutoring and Extended PlayDate all register through Brightwheel.
+The handwritten note I mailed you from Round Rock last week came with a card holding two things I made for KAPS:
 
-How do you keep track of a family that ends up in both?
+Your own version of MudKitchen, set up for KAPS: {demo link}
+A one-page look at KAPS from a parent's side, starting with what you already do well: {snapshot link}
 
-I ask because I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+It gives every program, from the microschool to PreK 4, Mother's Day Out and tutoring, one sign-up on your site and one inbox, with Prenda staying where TEFA needs it.
+
+Would something like this help as KAPS heads into its second year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool just down the road in Round Rock, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -279,14 +284,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the Prenda-and-Brightwheel question a one-word reply, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her line about not being done with education and her grandchild, then an easy question about the first year",
       body: `Hi Kimberly,
 
-Picking up my question about families who end up in both Prenda and Brightwheel. A one-word answer is plenty: Brightwheel, a spreadsheet, or it hardly comes up? I built MudKitchen myself, so I'm always curious how other schools do it.
+Your line about starting KAPS not because you were done with education, but because you weren't, has stayed with me.
 
-If it's easier to see, here's a 60-second video of the KAPS version, with a family's inquiry landing in your admin inbox, the enrollment checklist they finish online, and the page where they'd see and pay tuition.
-
-{loom link}
+How has the first year with your learners been so far?
 
 Julius`,
     },
@@ -294,7 +297,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is active, with no pitch",
+      purpose: "Say hello on Facebook about the 30-plus learning stations, no pitch",
       where: "Facebook (the school's page, linked from its home page)",
       body: "Hi Kimberly, I'm Julius. I run Sage Field, a small microschool in Round Rock. Loved reading about the 30-plus learning stations at KAPS.",
     },
@@ -302,14 +305,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (the shorter 8:00–1:00 day), no reply needed, plus Rooted Meadows",
+      purpose: "Coffee in person with Julius and Sabrina (Georgetown is close), no slides, with an easy way out and an after-school-or-Friday question",
       body: `Hi Kimberly,
 
-I also made a one-page snapshot of KAPS from a parent's side, from finding a program to registering and paying. It starts with what you already do well, like the 8:00 to 1:00 day for families who don't want a seven-hour school day. No reply needed.
+Georgetown is close enough that Sabrina and I would love to buy you a coffee.
 
-{snapshot link}
+No slides: we'd swap notes on running a small school and walk you through the KAPS version on a laptop. If it isn't for you, we'd still be glad to know a neighbor.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would an afternoon after the school day be easier, or a Friday?
 
 Julius`,
     },
@@ -317,12 +320,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes now that TEFA is set up and enrollment is open, an offer to compare notes with Julius and Sabrina down the road, demo and snapshot stay up",
+      purpose: "A goodbye wish for KAPS's second year with TEFA set up; the door stays open just down the road",
       body: `Hi Kimberly,
 
-This is my last note, so I'm not crowding your inbox. With TEFA set up and enrollment open, I hope KAPS fills every seat.
+I won't keep writing, but I didn't want to go without a wish for KAPS.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. We're only down the road. The KAPS demo and snapshot stay up either way.
+With TEFA set up and your first year underway, I hope next year fills every seat. If you ever want that coffee, Sabrina and I are only down the road, and your KAPS version stays ready.
 
 Julius`,
     },

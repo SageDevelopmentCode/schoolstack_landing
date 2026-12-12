@@ -51,12 +51,12 @@ export const littleSprigsTampaOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
-    "The school on the site is The Homeschool Village; Little Sprigs of Tampa is its twice-monthly family meetup group. The emails say The Homeschool Village. The demo is framed around Little Sprigs meetups (hero, form and CTAs): decide whether to reframe it around the microschool before recording the Loom.",
-    "The demo says the microschool serves ages 5–11 (from the 2024 Location page); the Admissions page now says ages 7–14 for 2026–27. Check the demo before recording the Loom.",
-    "The demo's admin and parent views use generic data; check the tuition shown matches $850 a month before recording the Loom.",
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
+    "The school on the site is The Homeschool Village; Little Sprigs of Tampa is its twice-monthly family meetup group. The emails say The Homeschool Village. The demo is framed around Little Sprigs meetups (hero, form and CTAs): decide whether to reframe it around the microschool before sending the first email (it links the demo).",
+    "The demo says the microschool serves ages 5–11 (from the 2024 Location page); the Admissions page now says ages 7–14 for 2026–27. Check the demo before sending the first email (it links the demo).",
+    "The demo's admin and parent views use generic data; check the tuition shown matches $850 a month before sending the first email (it links the demo).",
     "Charlene Favorite is the only person named as running the school (Team page). Confirm the CRM address reaches her.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "HOgf5pmnp0kJzObWKPCjdg",
@@ -259,17 +259,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about how Step Up families pay, then who's asking and why",
-      subject: "A letter for the Homeschool Village",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show tuition, semester fees and Step Up's share on one bill, and one question about next year's pods",
+      subject: "My note about the Homeschool Village",
       body: `Hi Charlene,
 
-I mailed you a handwritten note last week with a card for The Homeschool Village.
+Inside the handwritten note I mailed you last week was a card with two things I made for The Homeschool Village:
 
-Your admissions page lists $850 a month for 2026–27, plus $325 and $75 each semester, and says you now accept Step Up for Students. The payments page sends families to a Donorbox page for tuition and registration fees.
+Your own version of MudKitchen, set up for your school: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-Do Step Up families pay through that same page, or is their share tracked some other way?
+We'd set it up so every bill shows tuition and semester fees, with Step Up's share next to the family's own.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX, and billing like that is why I built MudKitchen, the software we run it on.
+Would something like this help as you plan next year's pods?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -277,14 +280,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the Step Up question a one-word reply, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the milestone she cherishes from her Team page, then a friendly question about the garden",
       body: `Hi Charlene,
 
-Picking up my question about Step Up for Students. A one-word answer is plenty: the same Donorbox page, a spreadsheet, or another way? I built MudKitchen myself, so I'm always curious how other schools do it.
+On your Team page you call founding Florida's first African-centered microschool a milestone you cherish every day. Reading about the small pods, the garden-to-table days and the outdoor labs, I can see why.
 
-If it's easier to see, here's a 60-second video of The Homeschool Village version, with a family's inquiry landing in your admin, the enrollment checklist with the contract and registration fee, and the page where they pay tuition.
-
-{loom link}
+What's growing in the garden this season?
 
 Julius`,
     },
@@ -292,7 +293,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello on the Little Sprigs Facebook page about bread and family-style meals, no pitch",
       where: "Facebook (the Little Sprigs of Tampa page, named on the Little Sprigs page of their site)",
       body: "Hi Charlene, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading that your kids bake bread from scratch and eat family style.",
     },
@@ -300,14 +301,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (every 2026–27 cost is listed), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a weekday-or-weekend question",
       body: `Hi Charlene,
 
-I also made a one-page snapshot of The Homeschool Village from a parent's side, from the inquiry form to paying tuition. It starts with what you already do well, like listing every 2026–27 cost, from the deposit to each semester fee. No reply needed.
+Could Sabrina and I borrow 15 minutes of your time, no slides? We'd swap notes on running a small school and walk you through your version, from a family's inquiry to their first tuition payment. If it isn't for you, we'll still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a weekday or a weekend be easier for you?
 
 Julius`,
     },
@@ -315,12 +314,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the rest of 2026–27 in the garden and at Scout Park, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for full pods and fresh bread at the family table; the door stays open",
       body: `Hi Charlene,
 
-This is my last note, so I'm not crowding your inbox. I hope the rest of 2026–27 is a good one, out in the garden and the woods at Scout Park.
+Before I go quiet, a wish for The Homeschool Village: full pods all year, and plenty of fresh bread at the family-style table.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Homeschool Village demo and snapshot stay up either way.
+Whenever you'd like to compare notes, Sabrina and I are glad to, and your version stays ready.
 
 Julius`,
     },

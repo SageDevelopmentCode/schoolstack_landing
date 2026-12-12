@@ -48,11 +48,11 @@ export const bookHooksSchoolhouseOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "Book Hooks already runs on Spark Your School: application, payment plans (card, check, ACH) and parent and student communication, plus home-day assignments (Lara described it on the podcast). It's a school platform like ours; pitch only if they want everything in one place.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). TEFA payments go through Odyssey; MudKitchen works alongside it.",
     "Book Hooks is a TEFA homeschool tutoring vendor, so its families use the homeschool TEFA amount, not the $10,474 private-school amount. The plan quotes no TEFA figure.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "hTMTISvwlAOdeBA4lZZzew",
@@ -202,17 +202,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the tuition-only-in-Spark detail, one proof number, offer the snapshot",
-      subject: "Explorers and Adventurers tuition",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how it brings Explorers and Adventurers together on her own site, and one question about next year's enrollment",
+      subject: "My note about Christmas pyramids",
       body: `Hi Lara,
 
-I mailed you a handwritten note last week with a card for Book Hooks. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+I first emailed you in May, and last week mailed a handwritten note about your students' German Christmas pyramids, with a card holding two things I made for Book Hooks:
 
-One thing stood out: your site doesn't list tuition. The $5,500 and the $500 registration fee only show up in the Spark application, under different names than Explorers and Adventurers.
+Your own version of MudKitchen, set up for Book Hooks: {demo link}
+A one-page look at Book Hooks from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+It brings Explorers and Adventurers together on your own site, from the first meeting with you through the application and registration fee.
 
-Want me to send the snapshot link here too?
+Would something like this help as Book Hooks heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -220,12 +223,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her 37 years of teaching and the 2023 opening, then the letter's own question about the first group of nine",
       body: `Hi Lara,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Book Hooks version: a meeting request landing in your admin inbox, the enrollment checklist with the $500 registration fee, and the billing page a family would see.
+Thirty-seven years of teaching mixed-age rooms, and then opening your own schoolhouse in 2023, is a story I love.
 
-{loom link}
+In my note I asked how Book Hooks has grown since that first group of nine. How many are in the schoolhouse now?
 
 Julius`,
     },
@@ -233,7 +236,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Book Hooks is, with no pitch",
+      purpose: "Say hello on Facebook about the books and Power Hour workshops, no pitch",
       where: "Facebook (linked in the site footer)",
       body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. A schoolhouse built around books and Power Hour thinking workshops is a lovely idea.",
     },
@@ -241,14 +244,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (two Christian hybrid programs on their own days), then 15 minutes with Julius and Sabrina, no slides; a Friday or an afternoon after class",
       body: `Hi Lara,
 
-Here's the snapshot, no reply needed:
+Explorers on Mondays and Wednesdays, Adventurers on Tuesdays and Thursdays: Sabrina and I like how simply you've laid out the week.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through the Book Hooks version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Friday work, or an afternoon after class?
 
 Julius`,
     },
@@ -256,10 +259,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for more projects like the Christmas pyramids; the door stays open",
       body: `Hi Lara,
 
-I'll leave it here so I'm not cluttering your inbox. The Book Hooks version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to the schoolhouse with a wish.
+
+I hope Book Hooks keeps filling with projects like those Christmas pyramids, and with families who love them as much as I did hearing about them. If you ever want to compare notes, Sabrina and I would be glad to, and your Book Hooks version stays ready.
 
 Julius`,
     },

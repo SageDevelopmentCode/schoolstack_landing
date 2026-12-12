@@ -50,12 +50,12 @@ export const invictusLeanderOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "TEFA payments go through Odyssey. MudKitchen works alongside it; don't pitch replacing it.",
     "Invictus is an Acton Academy. Many Actons use Acton-network tools (e.g. Journey Tracker) for learner progress; we only pitch enrollment, billing and family communication.",
     "The TEFA math assumes a TEFA family pays the full $14,685; confirm Invictus doesn't adjust tuition for TEFA families.",
     "Instagram (@invictusleander) and Facebook are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "p8ipTwHyZFZ61ZaYGZHSvA",
@@ -239,17 +239,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then the TEFA math as a why-now question, then who's asking and one proof number",
-      subject: "TEFA at Invictus",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show TEFA's share and the family's monthly share on one bill, and one question about next year's enrollment",
+      subject: "My note about your Acton story",
       body: `Hi Sarah,
 
-I mailed you a handwritten note last week with a card for Invictus.
+My handwritten note from up the road last week had a card with two things I made for Invictus:
 
-Your tuition page says TEFA families can put up to $10,000 toward tuition. TEA set it at $10,474 for private schools this year, so on $14,685 a TEFA family still owes about $4,211, next to your $1,335 monthly plan.
+Your own version of MudKitchen, set up for Invictus: {demo link}
+A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you split the monthly payments when part of the year comes through Odyssey?
+We'd set it up so a TEFA family sees what TEFA covers and their own monthly share on one bill, with the sibling discount applied and autopay for their part.
 
-I ask because I run Sage Field, a small outdoor microschool up the road in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Invictus plans next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -257,12 +260,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Sarah can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: her nephew's Acton story from the About page, then a friendly question about what she brought from it",
       body: `Hi Sarah,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Invictus and recorded a 60-second walkthrough: an audition landing in your admin inbox, the enrollment fee in one checklist, and the billing page families would pay from.
+Your story about your nephew stayed with me: years in Texas classrooms and at Huntington, then watching him flourish at an Acton and knowing you wanted that for your own community.
 
-{loom link}
+What did you see at his Acton that you most wanted to bring to Invictus?
 
 Julius`,
     },
@@ -270,22 +273,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Invictus is, with no pitch",
+      purpose: "Say hello where Invictus posts, about Sarah's Acton story, no pitch",
       where: "Instagram (@invictusleander, linked from the site) or Facebook",
-      body: "Hi Sarah, I'm Julius. I run Sage Field, a small outdoor microschool up the road in Round Rock. I like the Spark Studio session recaps on your blog.",
+      body: "Hi Sarah, I'm Julius from Sage Field, a small outdoor school up the road in Round Rock. Loved reading how your nephew's Acton led you to start Invictus. Cheering you on.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Coffee in person with Julius and Sabrina (Leander area), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Sarah,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the audition form to paying each month. No reply needed:
+You're close enough that Sabrina and I would love to meet you for coffee, no slides. We'd trade notes on running a small school and show you the Invictus version, from an audition to the first monthly payment. If it isn't for you, we'd still be glad to know a neighbor.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon work better for you?
 
 Julius`,
     },
@@ -293,12 +294,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish built on her nephew's Acton story; the coffee offer and her version stay open",
       body: `Hi Sarah,
 
-I'll leave it here so I'm not cluttering your inbox. The Invictus version of MudKitchen and the snapshot stay up if you ever want them, and the coffee offer stands.
+I'll end my notes with a wish: that the families who audition this year find at Invictus what your nephew found at his Acton.
 
-Enjoy the break between sessions.
+The coffee with Sabrina and me stands whenever you'd like it, and your version stays ready.
 
 Julius`,
     },

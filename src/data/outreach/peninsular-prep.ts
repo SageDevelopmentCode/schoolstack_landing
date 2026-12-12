@@ -56,11 +56,11 @@ export const peninsularPrepOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Pen Prep is larger than our usual school (about 140 students, K–8, 15+ teachers) and already runs FACTS for inquiries, applications, the family portal and billing, plus Homeroom for camps and after-school. MudKitchen would be replacing an SIS here; decide whether that's worth pitching before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Here it's Step Up (FES-EO direct pay, UA and PEP reimbursement); MudKitchen works alongside Step Up and doesn't replace it.",
     "We'd build: Monthly billing for clubs, after-care or add-on classes. Homeroom handles this well for them today; only pitch it as part of one login.",
     "Instagram (peninsular_prep) and Facebook (peninsularprep) are linked from the site footer.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "qCvsozYQE463zNeiFAc4jg",
@@ -259,17 +259,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about Step Up reimbursement on monthly installments, then who's asking and one proof number",
-      subject: "UA reimbursement at Pen Prep",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing with receipts and one family login, and one question about 2027–28 applications",
+      subject: "My note about your learning pod",
       body: `Hi Angela,
 
-I mailed you a handwritten note last week with a card for Pen Prep.
+When I sent you a handwritten note last week about Conversations with GIPR, I tucked in a card with two things I made for Pen Prep:
 
-Your FAQ says Pen Prep takes FES-EO as direct pay but UA and PEP as reimbursement, and tuition runs in 10 monthly installments.
+Your own version of MudKitchen, set up for Pen Prep: {demo link}
+A one-page look at Pen Prep from a parent's side, starting with what you already do well: {snapshot link}
 
-How do those UA and PEP families get the receipts they need to claim each payment back from Step Up?
+We'd set it up so each Step Up family sees what's paid directly and what they pay, with a receipt for every installment, and tuition, after-school and camps share one family login.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help while 2027–28 applications are open?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -277,12 +280,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the learning pod in her home growing into Pen Prep, then the letter's own question about the bigger space",
       body: `Hi Angela,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Pen Prep and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the enrollment checklist, and the billing page a scholarship family would pay from.
+I keep thinking about how Pen Prep started: a few friends learning together in your home during the pandemic. By last year that pod had grown to about 90 elementary students and almost 50 in the Middle Division.
 
-{loom link}
+How has the bigger space been treating you this year?
 
 Julius`,
     },
@@ -290,7 +293,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Pen Prep is, with no pitch",
+      purpose: "Say hello where Pen Prep is, about archery and agriculture in the Mariner week, no pitch",
       where: "Instagram (@peninsular_prep) or Facebook (peninsularprep), both linked from the site",
       body: "Hi Angela, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I like that archery and agriculture are part of the Mariner week.",
     },
@@ -298,14 +301,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides, framed as learning from a bigger school, with an easy way out and a morning-or-evening question",
       body: `Hi Angela,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first inquiry to paying tuition. A couple of the FAQ's policy links now land on the home page. No reply needed:
+A K–8 school the size of Pen Prep has things to teach a small one like ours. Sabrina and I would love 15 minutes with you, no slides, to swap notes and walk you through the Pen Prep version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an evening be easier for you?
 
 Julius`,
     },
@@ -313,12 +314,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing Pen Prep keeps the feel of the first learning pod; the door stays open with Sabrina",
       body: `Hi Angela,
 
-I'll leave it here so I'm not cluttering your inbox. The Pen Prep version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll let you get back to Pen Prep after this, with a wish: that the school keeps the feel of that first learning pod in its bigger home.
 
-Good luck with 2027–28 admissions.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Pen Prep version stays ready.
 
 Julius`,
     },

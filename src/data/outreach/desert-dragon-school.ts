@@ -44,12 +44,12 @@ export const desertDragonSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds).",
     "Desert Dragon is a KaiPod Partner School and Annie is in the KaiPod and VELA Founders Networks, so KaiPod may supply some tools. ESA (ClassWallet) and the STOs are work-alongside, not replaced.",
     "The CRM website is desertdragonlearning.com, which shows a Squarespace \"Coming Soon\" page; the live site is desertdragonlearning.org. If you want, add a \"One small thing\" aside about the .com.",
     "Desert Dragon's 2025 report on GuideStar (from its Form 990) says enrollment grew from 5 to 11 students but the school still struggles to keep up with costs, partly because some families' ESA funds arrived late. It's growth, not a closing notice, so the plan goes ahead; don't quote the report to Annie.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "bqHHA0BvW8kEDGWqm6-69Q",
@@ -241,17 +241,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking plans, quarters and ESA, then who's asking and one proof number",
-      subject: "The note I sent Desert Dragon",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how families pick a plan and pay their way with ESA shown, and one question about next year's enrollment",
+      subject: "My note about City High",
       body: `Hi Annie,
 
-I mailed you a handwritten note last week with a card for Desert Dragon.
+I mailed you a handwritten note from Round Rock last week, and tucked in a card with two things I made for Desert Dragon:
 
-Your enrollment page lists full-time and part-time plans, paid by the year, the quarter or monthly, with ESA through ClassWallet or STO scholarships for full-time students.
+Your own version of MudKitchen, set up for Desert Dragon: {demo link}
+A one-page look at Desert Dragon from a parent's side, starting with what you already do well: {snapshot link}
 
-With that mix, how do you keep track of what each family still owes?
+Families pick full-time or part-time and pay by the year, quarter or month on their own, and we'd set it up so ESA families see their share next to ClassWallet's.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Desert Dragon plans next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -259,14 +262,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the what-each-family-owes question a one-word reply, one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her City High years from Who We Are, then the letter's own question about the first elementary group",
       body: `Hi Annie,
 
-Coming back to my question about what each family owes. A one-word answer is plenty: a spreadsheet, ClassWallet, or mostly in your head? I built MudKitchen myself, so I'm always curious how other schools do it.
+Your Who We Are page has stayed with me. Ten years teaching English at City High, a school already doing things differently, and you still saw the need for another way.
 
-If it's easier to see, here's a 60-second video of the Desert Dragon version. It shows a tour request landing in your admin inbox, the enrollment checklist with the $200 materials fee, and the billing page with yearly, quarterly or monthly plans.
-
-{loom link}
+How is your first elementary group settling in?
 
 Julius`,
     },
@@ -274,7 +275,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Desert Dragon is, with no pitch",
+      purpose: "Say hello where Desert Dragon posts, about the passion projects, no pitch",
       where: "Instagram (desertdragonlearning)",
       body: "Hi Annie, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Passion projects presented every December and May is a lovely tradition.",
     },
@@ -282,14 +283,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot from a parent's side, opening with a strength (ESA and STO options explained), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a before-9:30-or-after-3:00 question",
       body: `Hi Annie,
 
-I also made a one-page snapshot of Desert Dragon from a parent's side, from finding a price to paying tuition. It starts with what you already do well, like explaining ESA and STO scholarships right on the enrollment page. No reply needed:
+Building a neuroaffirming, trauma-informed school from the ground up takes a lot, and Sabrina and I would love to hear how it's going.
 
-{snapshot link}
+We'd like 15 minutes with you, no slides: swap notes on running a small school and walk you through the Desert Dragon version. If it isn't for you, no harm done.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would before 9:30 or after 3:00 suit you better?
 
 Julius`,
     },
@@ -297,12 +298,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the first elementary group, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the first elementary group and next passion projects; the door stays open",
       body: `Hi Annie,
 
-This is my last note, so I'm not crowding your inbox. I hope your first group of elementary schoolers has a wonderful year at Desert Dragon.
+Here's my wish for Desert Dragon: a wonderful year for your first elementary group, and the best passion projects yet in May.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Desert Dragon demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Desert Dragon version stays ready.
 
 Julius`,
     },

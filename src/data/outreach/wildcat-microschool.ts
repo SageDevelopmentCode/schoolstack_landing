@@ -67,13 +67,13 @@ export const wildcatMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May 2026",
     "Heather Long is named as the founder only in the Josiah Bartlett Center profile (Dec 2023); the site lists her as one of three educators. Confirm she's still the right person to write to.",
     "Nothing on the site is newer than the 2025-2026 calendar (last day May 29, 2026) and the April 2025 newsletter, though the waitlist form still takes responses. Confirm Wildcat is running in 2026–27 before sending.",
     "Wildcat was a tuition-free Prenda pod in 2023–24 (Bartlett Center). Families may use Prenda's tools for enrollment and school days, so decide how hard to pitch enrollment and billing.",
     "The site publishes no tuition, ages or schedule, so the demo's billing step is a product preview; keep the Loom honest about that.",
     "The High School Planning Form page calls an AI API from the browser with no key, so it likely can't build a plan (not tested, and left out of the snapshot). Mention it only if Heather asks.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "jIAgZxfuzBOjL1-3Nd_psQ",
@@ -288,17 +288,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, one detail from the snapshot, one proof number",
-      subject: "Wildcat's waitlist form",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how one form and one inbox serve every family, and one question about next year; the too-playful line fits a forest school",
+      subject: "My note about independent learners",
       body: `Hi Heather,
 
-I mailed you a handwritten note last week with a card for Wildcat. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today, from the contact page to the calendar.
+I first emailed you in May, and last week mailed a handwritten note with a card holding two things for Wildcat:
 
-One thing stood out: the waitlist is a Google Form that asks families to fill out a new form for each child, next to a separate contact form.
+Your own version of MudKitchen, set up for Wildcat: {demo link}
+A one-page look at Wildcat from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen.
+It gives families one form for a question or a waitlist request, one inbox for you, and one checklist when a spot opens.
 
-Want me to send the snapshot link here too?
+Would that help as Wildcat looks ahead to next year?
+
+My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -306,12 +309,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: four learners in 2021 to 22, with a robotics team and a forest classroom, then the letter's own question about how Wildcat has changed",
       body: `Hi Heather,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Wildcat version: a waitlist question landing in your admin, the enrollment checklist and the page a parent sees.
+Four learners in December 2021, then 22 by the 2023–24 school year, with a forest classroom, Pumaville and a robotics team along the way. That's a lot of independent learners in the making.
 
-{loom link}
+I'd love to hear how Wildcat has changed since those first four, even in a line.
 
 Julius`,
     },
@@ -319,7 +322,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where the school is, about Pumaville, no pitch",
       where: "Facebook or LinkedIn (Heather Long; the site links no social accounts)",
       body: "Hi Heather, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Pumaville in your forest classroom, with acorns for currency, is a lovely bit of civics.",
     },
@@ -327,14 +330,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: two outdoor schools swapping notes and a walk through her version, with an easy way out and a Monday-or-after-school question",
       body: `Hi Heather,
 
-Here's the snapshot, no reply needed:
+Sabrina and I run an outdoor school too, so a forest classroom in New Hampshire is the kind of thing we love hearing about. We'd love 15 minutes with you, no slides, to swap notes and walk you through the Wildcat version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or an afternoon after school be easier?
 
 Julius`,
     },
@@ -342,12 +343,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing her the independent learners she hopes for; the door stays open with Sabrina",
       body: `Hi Heather,
 
-I'll leave it here so I'm not cluttering your inbox. The Wildcat version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop here, with a wish for Wildcat: a forest full of the independent learners you told the Bartlett Center you want to see most.
 
-Enjoy the forest classroom this winter.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Wildcat version stays ready.
 
 Julius`,
     },

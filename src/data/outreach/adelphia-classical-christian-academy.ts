@@ -44,11 +44,11 @@ export const adelphiaClassicalChristianAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: An ordered waitlist with automatic offers.",
     "Adelphia is larger than most of our schools: K–12, grade-level classes up to 16, a board, an admissions director and several staff. No school software showed on the site.",
     "The Founders page lists the principal's term as 2020–2026 and names no current principal. Tiffany (Admissions Director, board member) owns the waitlist question; the Board President could be an alternative.",
     "Adelphia doesn't take charter funds or state funding (FAQ), so the plan doesn't mention funding programs.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "Jj95SDEMzQcNsIwvpfYTtw",
@@ -216,17 +216,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking a waitlist fed by mailed registration packets, then who's asking and one proof number",
-      subject: "Tiffany, my letter to Adelphia",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up online applications and an ordered waitlist across grades, and one question about next year's enrollment",
+      subject: "My note about your Latin scores",
       body: `Hi Tiffany,
 
-I mailed you a handwritten note last week with a card for Adelphia.
+The handwritten note I mailed you last week, about Adelphia's Latin scores, came with a card holding two things I made for you:
 
-Your home page shows most 2026–27 grades on a waitlist, and new families request the registration packet through the contact form, then mail it back.
+Your own version of MudKitchen, set up for Adelphia: {demo link}
+A one-page look at Adelphia's admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-When a seat opens, how do you keep track of which waitlisted family is next for that grade?
+We'd set it up so families apply online, see which grades are open or waitlisted, and are offered seats in turn, with every family in one admissions inbox for you.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Adelphia heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -234,14 +237,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the waitlist question a one-word reply, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: how Adelphia grew from a group of families in 2014 to an accredited K–12, then the letter's own question about how families find them",
       body: `Hi Tiffany,
 
-Picking up my question about the waitlist. A one-word answer is plenty: a spreadsheet, a paper list, or the order the $50 waitlist fees came in? I built MudKitchen myself, so I'm always curious how other schools handle it.
+I keep coming back to how Adelphia began: a group of families in 2014, and now a K–12 program with CLSA and WASC accreditation. That's a lot of growth to be proud of.
 
-If it's easier to see, here's a 60-second video of the Adelphia version, with a tour request coming in, the Statement of Faith on the enrollment checklist, and sibling pricing.
-
-{loom link}
+In my note I wondered how families usually find you, with so many grades on a waitlist. I'd love to hear, even in a line.
 
 Julius`,
     },
@@ -249,7 +250,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Adelphia is, with no pitch",
+      purpose: "Say hello where Adelphia is, celebrating the Latin scores, no pitch",
       where: "Facebook or LinkedIn (search for Adelphia Classical Christian Academy)",
       body: "Hi Tiffany, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Fifteen perfect National Latin Exam scores is something to be proud of.",
     },
@@ -257,14 +258,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (accreditation and UC A–G courses), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides: swap notes and walk through the Adelphia version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Tiffany,
 
-I also made a one-page snapshot of Adelphia from a parent's side, from booking a tour to working out tuition. It starts with what you already do well, like putting your CLSA and WASC accreditation and UC A–G courses up front. No reply needed:
+Sabrina and I would love to meet you, 15 minutes and no slides. We'd swap notes on running a small school and walk you through the Adelphia version, from a tour request to a waitlisted family being offered a seat. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Is a morning or an afternoon easier for you?
 
 Julius`,
     },
@@ -272,12 +271,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the rest of the year and the Latin students, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A kind goodbye with a wish for the Latin students; the door stays open with Sabrina",
       body: `Hi Tiffany,
 
-This is my last note, so I'm not crowding your inbox. I hope the rest of the year goes well, and that your Latin students keep adding to those 15 perfect scores.
+I'll leave your inbox in peace after this one, with a wish for the spring: that your Latin students add a few more perfect scores to the fifteen.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Adelphia demo and snapshot stay up either way.
+If you ever want to compare notes on running a school, Sabrina and I are a reply away, and your Adelphia version stays ready.
 
 Julius`,
     },

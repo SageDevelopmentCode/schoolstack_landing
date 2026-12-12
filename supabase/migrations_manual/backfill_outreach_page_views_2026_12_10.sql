@@ -1,6 +1,9 @@
 -- Date: 2026-12-10 — Backfill /admin/research interaction history from the Discord alerts received
 -- before opens were saved (📮 Letter QR scanned / 🧭 Demo opened). Times are as Discord showed them,
--- in America/Chicago. Needs supabase/migrations/20261186_outreach_page_views.sql first.
+-- in America/Chicago. Needs add_outreach_page_views_2026_12_10.sql first
+-- (supabase/migrations/20261186_outreach_page_views.sql on local/CI).
+-- outreach_page_views_cta_events_2026_12_10.sql can run before or after this insert:
+-- these rows use kind/via values the original checks already allow.
 -- Safe to run twice: rows that already exist (same slug, kind, time) are skipped.
 
 insert into public.outreach_page_views (demo_slug, kind, via, occurred_at, source)

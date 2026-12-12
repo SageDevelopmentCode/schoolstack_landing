@@ -80,14 +80,16 @@ ask before rewriting it.
    `first` (0) · `follow-1` (3, the question made tiny to answer + the Loom) · `social` (5, no pitch, under
    200 characters) · `follow-2` (8, the snapshot or proof, opening with a strength) · `close` (20, a warm
    goodbye and an offer to compare notes). Each step must add something new; follow the "Follow-ups that
-   get replies" rules in reference.md and the Bright Minds model sequence. The first email
+   get replies" rules in reference.md (letter plans: the "Letter sequence" and its approved examples). The first email
    names MudKitchen once, as what Julius built and runs Sage Field on (no link; the footer has the site). Only the first
    email has a subject; follow-ups reply in the thread. Use `{loom link}` where Julius will paste a Loom
-   URL and `{snapshot link}` (re-contact, below); no other `{…}` placeholders. If the plan has a
-   `letter` (or one is being written for this school), the first email mentions the handwritten note
-   in one clause, and its subject points at the letter, not a product topic ("The note from Round
-   Rock"); add the slug to `WARM_SEQUENCE_SLUGS` in `outreach-plans.test.ts` (reference.md, "When the
-   school also gets a handwritten letter").
+   URL, `{snapshot link}` (re-contact, below) and `{demo link}` (letter plans); no other `{…}`
+   placeholders. If the plan has a `letter` (or one is being written for this school), write the
+   **letter sequence** instead (reference.md, "When the school also gets a handwritten letter" and
+   "Letter sequence"): the first email says what the note's card held, links their demo and snapshot,
+   says how it helps and asks one question about their goal, never about a gap; the subject points at
+   the note plus something only they'd recognise ("My note about the fort"). Check it with
+   `scripts/outreach/check-letter-sequences.ts <slug>`; `outreach-plans.test.ts` applies the same rules.
 
 6b. **Re-contact mode** (the CRM status is Contacted or later, or the user says the school was emailed
    before): the school already got a hand-sent email, usually with their demo link, and didn't reply.

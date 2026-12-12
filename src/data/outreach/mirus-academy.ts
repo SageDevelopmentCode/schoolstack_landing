@@ -54,11 +54,11 @@ export const mirusAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). TEFA payments go through Odyssey; MudKitchen works alongside it.",
     "Mirus is a high school (grades 8–12), unlike most of our schools. The demo uses grade groups rather than K–8 programs.",
     "Both founders get every step; Scott is the Business Administrator, so you could switch billing follow-ups to him alone.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "pPHnlyMrPs3MN80AxYlALw",
@@ -242,17 +242,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the TEFA two-payer detail, one proof number, offer the snapshot",
-      subject: "TEFA families at Mirus",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show TEFA's share next to all six payment plans, and one question about next year's students",
+      subject: "My note about starting in 2006",
       body: `Hi Laura and Scott,
 
-I mailed you a handwritten note last week with a card for Mirus. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+I first emailed you both in May, and last week a handwritten note followed, with a card holding two things I made for Mirus:
 
-One thing stood out: at $19,120 tuition and $10,474 from TEFA, a TEFA family still owes about $8,646, across six payment plans that are only in a PDF.
+Your own version of MudKitchen, set up for Mirus: {demo link}
+A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+We'd set it up so TEFA families see the state's share and their own on one bill, choosing from all six of your payment plans when they enroll.
 
-Want me to send the snapshot link here too?
+Would something like this help as Mirus enrolls next year's students?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -260,12 +263,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the \"never heard the term micro-school\" line, then the letter's own question about staying small",
       body: `Hi Laura and Scott,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Mirus version: an admissions meeting request landing in your admin inbox, the enrollment checklist, and the billing page a TEFA family would see.
+I smiled at the line on your Microschools page: when you started Mirus in 2006, you'd never heard the term "micro-school." You were doing it before it had a name, and you've kept it at 25 to 30 students ever since.
 
-{loom link}
+What has kept you at that size all this time?
 
 Julius`,
     },
@@ -273,7 +276,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Mirus is, with no pitch",
+      purpose: "Say hello where Mirus is, celebrating twenty years, with no pitch",
       where: "Facebook or Instagram (linked from the Social Media page)",
       body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Twenty years of a small high school in Old Town Katy is something to be proud of.",
     },
@@ -281,14 +284,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina for both founders, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Laura and Scott,
 
-Here's the snapshot, no reply needed:
+You've been running a microschool far longer than we have, so Sabrina and I would love 15 minutes with you both, no slides. We'd swap notes on running a small school and walk you through the Mirus version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon suit you two better?
 
 Julius`,
     },
@@ -296,12 +297,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for Mirus's 20th year, staying the size they love; the door stays open",
       body: `Hi Laura and Scott,
 
-I'll leave it here so I'm not cluttering your inbox. The Mirus version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Happy 20th year to Mirus. I hope it stays exactly the size you love for twenty more.
 
-Happy 20th year.
+If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
 Julius`,
     },

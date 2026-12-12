@@ -44,11 +44,11 @@ export const bmfMicroschoolsOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). ESA payments go through ClassWallet; MudKitchen works alongside it.",
     "Enrollment forms run through Spark Your School; ask what they use before pitching enrollment as new.",
     "This is one organization (one office and director) running four academies and a virtual option, not a multi-site network; the demo treats the academies as programs.",
     "The CRM already has an email on file; check it's Tiffany's or the microschools office address.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "KwyACAtlINXzYukBgDNJPA",
@@ -226,17 +226,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking ESA payments across the academies (with the not-found tour link as a helpful aside), then who's asking and one proof number",
-      subject: "Tiffany, the card I mailed",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it keeps every family across the academies in one place with ESA shown, and one question about next year's microschools",
+      subject: "My note about the community meals",
       body: `Hi Tiffany,
 
-I mailed you a handwritten note last week with a card for Purpose Academies.
+My handwritten note last week, about your students' community meals, had a card with two things I made for Purpose Academies:
 
-Your site says ESA can cover tuition in full, and Outschool classes go through ClassWallet too. One small thing: the "Schedule your tour today!" link on your home page opens a page that isn't found.
+Your own version of MudKitchen, set up for Purpose Academies: {demo link}
+A one-page look at Purpose Academies from a parent's side, starting with what you already do well: {snapshot link}
 
-With four academies and a virtual option, how do you keep track of whose ESA payments have come through each quarter?
+It keeps every family across Moore, King, Love and Hamer in one place, and we'd set it up so each family sees what ESA covers on their own billing page.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as you fill next year's microschools of 10 to 12?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -244,14 +247,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the ESA-tracking question a one-word reply, one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her line on Michael Horn's podcast, then the letter's own question about the cooking",
       body: `Hi Tiffany,
 
-Coming back to my ESA question, made smaller. A one-word answer is plenty: a spreadsheet, ClassWallet itself, or your office team? I built MudKitchen myself, so I'm always curious how other schools do it.
+Since my note, I've thought more about what you said on Michael Horn's podcast, that microschool kids become participants in their education instead of bystanders. Students cooking free meals for their neighbors is exactly that.
 
-If it's easier to see, here's a 60-second video of the Purpose Academies version. It shows a tour request landing in your admin inbox tagged by academy, the enrollment checklist, and the billing page an ESA family would see.
-
-{loom link}
+How have they taken to the cooking?
 
 Julius`,
     },
@@ -259,7 +260,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Purpose Academies is, with no pitch",
+      purpose: "Say hello where Purpose Academies posts, celebrating the community meals, no pitch",
       where: "Facebook or Instagram (linked from the site's Social Media section)",
       body: "Hi Tiffany, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Students cooking free meals for their neighbors is purpose in action.",
     },
@@ -267,14 +268,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot from a parent's side, opening with a strength (10–12 students and one coach per microschool), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Tiffany,
 
-I also made a one-page snapshot of Purpose Academies from a parent's side, from booking a tour to paying with ESA. It starts with what you already do well, like how clearly you describe 10–12 students and one coach in each microschool. No reply needed:
+Directing four academies and a virtual community is a big job, and Sabrina and I would love to hear about it.
 
-{snapshot link}
+Could we have 15 minutes, no slides? We'd swap notes on running small schools and walk you through the Purpose Academies version. If it isn't for you, we'd still be glad we met.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a morning or an afternoon be easier?
 
 Julius`,
     },
@@ -282,12 +283,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the Living on Purpose meal project, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the Living on Purpose meals; the door stays open",
       body: `Hi Tiffany,
 
-This is my last note, so I'll leave your inbox in peace. I hope the Living on Purpose meals keep reaching more of your neighbors, with your students doing the cooking.
+Rather than keep writing, I'll end with a wish: that the Living on Purpose meals keep reaching more of your neighbors, with your students doing the cooking.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Purpose Academies demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are glad to, and your Purpose Academies version stays ready.
 
 Julius`,
     },

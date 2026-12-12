@@ -48,10 +48,10 @@ export const springRiverSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so), and who it went to.",
     "Confirm Carrie is the right person: she leads program development; Tammy Gordon (Administrative Coordinator) runs scheduling and communication systems.",
     "Uses FACTS for applications, tuition payments and financial aid: decide whether to pitch replacing it or working alongside it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
   ],
@@ -240,17 +240,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "The card I mailed Spring River",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how camp and class sign-ups would sit next to tuition, one question about next summer's camps, and the too-playful line",
+      subject: "My note about those first parks",
       body: `Hi Carrie,
 
-I mailed you a handwritten note last week with a card for Spring River. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from the tuition table to camp sign-ups.
+Since my email in June, I've mailed you a handwritten note whose card held two things I made for you:
 
-One thing stood out: for Kitchen to Market, Spring River families are billed through FACTS and other homeschool families get a QuickBooks invoice, with Step Up on top.
+Your own version of MudKitchen, set up for Spring River: {demo link}
+A one-page look at Spring River from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen.
+With you leading summer camp, we'd set it up so camp and class sign-ups, with sibling discounts and Step Up, sit next to tuition in one place.
 
-Want me to send the snapshot link here too?
+Would something like this help as Spring River plans next summer's camps?
+
+My fiancée Sabrina and I were both told as kids we were too playful, which is why Sage Field, our Round Rock microschool, is outdoors. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -258,14 +261,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: Spring River's start in the parks and its move outdoors, then the letter's own question about the land",
       body: `Hi Carrie,
 
-If you'd like the snapshot link by email, from the tuition table to camp sign-ups, a yes is plenty and I'll send it.
+I love that Spring River started in 2014 as friends meeting in local parks, and moved every class outdoors in 2020 when space ran short. Growing from that circle of friends to over 180 students is something to be proud of.
 
-Or if it's easier to see than read about, here's a 60-second video of the Spring River version, with your 4-Day, 2-Day and Forest School pathways, the application, and what a parent sees for tuition.
-
-{loom link}
+Has the search for a permanent home turned up a place you love yet?
 
 Julius`,
     },
@@ -273,7 +274,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where Spring River posts, about Kitchen to Market, no pitch",
       where: "Instagram or Facebook (springriverjax)",
       body: "Hi Carrie, I'm Julius. I run Sage Field, a microschool in Round Rock, TX. Kitchen to Market ending at a real Sunday market is a lovely idea.",
     },
@@ -281,14 +282,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (camp prices with family discounts), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and an early-or-late-week question",
       body: `Hi Carrie,
 
-Here's the one-page snapshot I made of Spring River from a parent's side, from the tuition table to camp sign-ups. It starts with what you already do well, like weekly camp prices with a sibling discount. No reply needed:
+Between the high school, the Two-Day program, summer camp and your Culinary Arts class, your weeks must be full.
 
-{snapshot link}
+If you can spare 15 minutes, Sabrina and I would love to swap notes on running a small school and walk you through the Spring River version, no slides. If it isn't for you, we'd still be glad we met.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Is early in the week or later in the week easier?
 
 Julius`,
     },
@@ -296,12 +297,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the search for a permanent home, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the land of its own after a decade in borrowed spaces; the door stays open",
       body: `Hi Carrie,
 
-This is my last note, so I'm not crowding your inbox. After a decade in borrowed spaces, I hope Spring River finds the land for its permanent home soon.
+After a decade in borrowed spaces, my wish for Spring River is the land it's looking for, and a first class taught there.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Spring River demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I would be glad to, and your Spring River version stays ready.
 
 Julius`,
     },

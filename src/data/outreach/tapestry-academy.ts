@@ -51,14 +51,14 @@ export const tapestryAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Candace is listed as Owner / Director on the Staff page and as \"Ms. Candi\" on the Enrollment page; Bear Lehenbauer is co-owner. Confirm Candace is the right recipient and that the CRM address reaches her.",
     "Candace also mentors other microschool founders on Step Up for Students and runs Microschool Florida (Consulting page). Decide whether that changes the pitch (she may be a referral partner more than a customer).",
     "K–8 academics run on Prenda (FAQ, Online Hybrid page). We work alongside it; don't pitch replacing it.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
-    "The demo says Homeschool Commons is for ages 5–18; their site says 5–16. Check the demo before recording the Loom.",
-    "The demo's admin and parent views use generic data; check the tuition shown matches the $19,500 / $10,000 sheet before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo says Homeschool Commons is for ages 5–18; their site says 5–16. Check the demo before sending the first email (it links the demo).",
+    "The demo's admin and parent views use generic data; check the tuition shown matches the $19,500 / $10,000 sheet before sending the first email (it links the demo).",
   ],
   snapshot: {
     token: "DpDyDE1JFtNa1xJi4tCmdw",
@@ -275,17 +275,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about how Step Up funds get matched to registrations, then who's asking and why",
-      subject: "Step Up funds at Tapestry",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing and put classes in the same family login, and one question about Homeschool Commons' first year",
+      subject: "My note to Boca Raton",
       body: `Hi Candace,
 
-I mailed you a handwritten note last week with a card for Tapestry.
+I sent a handwritten note to Boca Raton last week, and the card inside held two things I made for Tapestry:
 
-Your scholarships page asks Step Up families to register on your site with a coupon code, then send EMA funds in pieces like $2,000 and $500 until they match the price, so your team can compare funds to registrations.
+Your own version of MudKitchen, set up for Tapestry: {demo link}
+A one-page look at Tapestry from a parent's side, starting with what you already do well: {snapshot link}
 
-Does that matching happen by hand each month, across the microschool, Commons and Science Club?
+We'd set it up so each Step Up family's bill shows what the scholarship covers and what they owe, with Homeschool Commons and clubs in the same family login as the microschool.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX, and billing like that is why I built MudKitchen, the software we run it on.
+Would something like this help as Homeschool Commons grows through its first year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -293,12 +296,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: Microschool Florida and her list of 200+ microschools, then the letter's own question about Homeschool Commons",
       body: `Hi Candace,
 
-I set up a version of MudKitchen for Tapestry and recorded a 60-second walkthrough: a family reaching out from your homepage, the enrollment checklist they get after your yes, and the page where they pay tuition.
+Starting Microschool Florida and building a list of more than 200 Florida microschools is a generous thing to do for families and for other founders.
 
-{loom link}
+In my note I asked how the first months of Homeschool Commons are going. I'd love to hear, even in a line.
 
 Julius`,
     },
@@ -306,7 +309,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where she is, about Boca Buddies at Science Olympiad, no pitch",
       where: "LinkedIn (Candace Lehenbauer, linked from the Enrollment page)",
       body: "Hi Candace, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. Loved reading that Boca Buddies has sent kids to Science Olympiad at FAU since 2015.",
     },
@@ -314,14 +317,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Sage Field and Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes with someone who's helped many founders and walk through her version, with an easy way out and a this-week-or-next question",
       body: `Hi Candace,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the interest form to tuition and Step Up. No reply needed:
+You've spent years helping other Florida founders, so Sabrina and I would love to hear what you've learned. We'd love 15 minutes with you, no slides, to swap notes and walk you through the Tapestry version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-For context, Sage Field went from 0 to 35 students in under 3 months on MudKitchen, and Rooted Meadows, a K–8 school in Idaho, opened on it this August.
+Would this week or next be easier?
 
 Julius`,
     },
@@ -329,12 +330,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A kind goodbye wishing Homeschool Commons a first year that families ask to repeat; the door stays open with Sabrina",
       body: `Hi Candace,
 
-I'll leave it here so I'm not cluttering your inbox. The Tapestry version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll leave you to Tapestry after this, with a wish: that Homeschool Commons ends its first year in May with families asking for a second.
 
-Good luck with the first year of Homeschool Commons at the Boys & Girls Club.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Tapestry version stays ready.
 
 Julius`,
     },

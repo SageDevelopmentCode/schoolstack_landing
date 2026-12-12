@@ -29,7 +29,12 @@ export async function POST(request: Request) {
   const admin = createAdminClient();
   try {
     if (event.kind === "demo_step_reached") {
-      await recordDemoStepReached(admin, { slug: event.slug, step: event.step, stepCount: event.stepCount });
+      await recordDemoStepReached(admin, {
+        slug: event.slug,
+        step: event.step,
+        stepCount: event.stepCount,
+        visitId: event.visitId,
+      });
     } else {
       await recordOutreachPageView(admin, { slug: event.slug, kind: event.kind, via: event.via });
     }

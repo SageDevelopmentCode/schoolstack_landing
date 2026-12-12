@@ -57,13 +57,13 @@ export const honeycombCottageSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Find a name before sending: the site names no director, only \"Mrs. McDonald\" (7th grade teacher) and Julene Humes (founder of Abella, who still guides them). A CFE Fund listing reportedly names a Susan Merle McDonald for a \"Honeycomb Cottage Homeschooling Cooperative\", but the page wouldn't load, so it's unconfirmed. Swap \"Honeycomb team\" in every step for a first name once you have one.",
     "The site lists only a contact form and a phone number; there's no email address. Use the contact form or find an address on their social pages.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Confirm we'd set up UFA and Carson Smith billing per family before sending the snapshot.",
     "We'd build: An ordered waitlist with automatic offers. Confirm before sending the snapshot.",
     "The site spells it \"Carston Smith\"; the emails use the program's real name, Carson Smith.",
     "No Instagram or Facebook is linked from the site; find their page before the social step, or skip it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "OUuUxbELp1H-CdkiYtENWg",
@@ -282,17 +282,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then why now: becoming a UFA and Carson Smith vendor while families pay first and get reimbursed",
-      subject: "UFA vendor status at Honeycomb",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up UFA and Carson Smith billing next to monthly tuition, and one question about becoming a vendor",
+      subject: "My note about carrying Abella forward",
       body: `Hi Honeycomb team,
 
-I mailed you a handwritten note last week with a card for Honeycomb.
+Last week I sent a handwritten note to Honeycomb about carrying Abella forward, and its card held two things I made for you:
 
-Your Classes page says families pay the $320 monthly tuition to you and get reimbursed through OpenEd or Utah Fits All, and that Honeycomb is becoming a UFA and Carson Smith vendor this year.
+Your own version of MudKitchen, set up for Honeycomb: {demo link}
+A one-page look at Honeycomb from a parent's side, starting with what you already do well: {snapshot link}
 
-Once that goes through, will some families' tuition come from the program while others still pay you directly?
+We'd set it up so families paying through UFA or Carson Smith see what the program covers, and everyone else pays the $320 on the 1st by autopay.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help as Honeycomb becomes a UFA and Carson Smith vendor?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -300,12 +303,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: their head, heart and hands way of running the school, then the letter's own question about taking it over",
       body: `Hi Honeycomb team,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Honeycomb and recorded a 60-second walkthrough: a registration questionnaire landing in your admin inbox, the one-year commitment and fees in one checklist, and the billing page families would pay from.
+I loved how your About page describes running the school: the Board as the head, teachers as the heart, and parent volunteers as the hands. It's a lovely way to carry 21 years of Abella forward.
 
-{loom link}
+What was it like taking the school over in 2022? A sentence or two would be wonderful.
 
 Julius`,
     },
@@ -313,22 +316,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Honeycomb is, with no pitch",
+      purpose: "Say hello where Honeycomb posts, about their head, heart and hands, no pitch",
       where: "Facebook or Instagram (none linked from the site; find their page first)",
-      body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love that Honeycomb opens each year with a Sunflower Bridge Ceremony.",
+      body: "Hi, I'm Julius from Sage Field, an outdoor school in Round Rock, Texas. The board as the head, teachers as the heart and parents as the hands is such a lovely way to run a school.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, for whoever looks after enrollment and tuition, with an easy way out and a day outside their Tuesday-to-Thursday week",
       body: `Hi Honeycomb team,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the questionnaire and waiting list to paying tuition. No reply needed:
+With the board, teachers and parents sharing the work, it may be easiest to look at your version together. Sabrina and I would love 15 minutes with whoever looks after enrollment and tuition, no slides, to swap notes on running a small school and walk you through it. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Monday or a Friday be easier?
 
 Julius`,
     },
@@ -336,12 +337,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a smooth move to UFA and Carson Smith and many more years of Abella's legacy; the door stays open",
       body: `Hi Honeycomb team,
 
-I'll leave it here so I'm not cluttering your inbox. The Honeycomb version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Before I go quiet, one wish: that becoming a UFA and Carson Smith vendor goes smoothly, and that Honeycomb keeps Abella's 21 years growing for many more.
 
-Enjoy the festivals this winter.
+If you ever want to compare notes, Sabrina and I are glad to, and your Honeycomb version stays ready.
 
 Julius`,
     },

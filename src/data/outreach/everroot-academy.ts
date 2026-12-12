@@ -50,13 +50,13 @@ export const everrootAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Uses KaiPod's Jotform: decide whether to pitch replacing it (the contact form runs on kaipodlearning.jotform.com and the home page links to KaiPod; the CRM lists EverRoot as a partner microschool).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
     "Step Up funding runs through Step Up's own system. MudKitchen works alongside it; don't pitch replacing it.",
     "EverRoot opened in August 2026 and is small. Keep the pitch to enrollment, discounts and billing; it's early for a full website rebuild pitch.",
     "Instagram (@everrootacademy), Facebook and the founder's LinkedIn and YouTube are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "5gAvPm2Zn31OPBli9IYtiw",
@@ -245,17 +245,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about stacking discounts, proration and Step Up, then who's asking and one proof number",
-      subject: "discounts at EverRoot",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up their discounts and Step Up billing, and one question about EverRoot's second year",
+      subject: "My note about your first year",
       body: `Hi Katelynn,
 
-I mailed you a handwritten note last week with a card for EverRoot.
+Inside my handwritten note last week was a card with two things I made for EverRoot:
 
-I was reading your enrollment page. A military family with two kids could have the sibling, military and founding-family discounts, a prorated January start and Step Up funding all on one bill.
+Your own version of MudKitchen, set up for EverRoot: {demo link}
+A one-page look at EverRoot from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you work out what a family like that owes?
+We'd set it up so sibling, military and founding-family discounts apply on their own, and Step Up families see their share and Step Up's side by side.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as EverRoot heads into its second year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
 
 Julius`,
     },
@@ -263,12 +266,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Katelynn can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: why she started EverRoot (one consistent program for kids who move), then the letter's own question about the first few months",
       body: `Hi Katelynn,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for EverRoot and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, enrollment in one checklist, and the billing page families would pay from.
+What stays with me about EverRoot is the reason behind it: a child who moves, or who doesn't fit a traditional school, still gets one consistent program wherever they land. That's a gift to those families.
 
-{loom link}
+How have the first few months gone?
 
 Julius`,
     },
@@ -284,14 +287,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, kept small for a first year, with an easy way out and an early-or-late question",
       body: `Hi Katelynn,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first call to paying tuition. No reply needed:
+A first year is a full one, so I'll keep this offer small: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and walk you through your EverRoot version, from a discovery call to a Step Up family's first bill. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would early or late in the day work better?
 
 Julius`,
     },
@@ -299,12 +300,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish that EverRoot stays the constant for families who move; the door stays open with Sabrina",
       body: `Hi Katelynn,
 
-I'll leave it here so I'm not cluttering your inbox. The EverRoot version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll end with a hope for EverRoot: that every family who moves this year finds you right there with them, the one thing that stays the same in a new town.
 
-Good luck with the January starts.
+If you ever want to compare notes, Sabrina and I would love that, and your EverRoot version stays ready.
 
 Julius`,
     },

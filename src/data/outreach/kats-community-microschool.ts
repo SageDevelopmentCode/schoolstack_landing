@@ -69,12 +69,13 @@ export const katsCommunityMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Prenda's listing for Kat's shows no 2026–27 term (\"not available for the selected school year\"), while her own site still says Enroll Now and the calendar starts Aug 3, 2026. Confirm the school is open and enrolling before sending; if it isn't, switch this plan to doNotEmail.",
     "Kathleen Graves is named on the site as Founder & Lead Guide; the CRM contact is K.L. Graves. Check the CRM address against the one in her site's Let's Talk section before sending.",
     "Prenda provides the curriculum and helps with AZ ESA enrollment, and may handle part of enrollment or ESA billing itself. We work alongside Prenda; don't pitch replacing it.",
     "Uses Prenda's Prenda microschool page: decide whether to pitch replacing it (it's Prenda's listing, so most likely keep it and only point families to her own site).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds). Confirm what we'd set up for an ESA-funded Prenda school before sending the snapshot.",
-    "The demo's parent billing step is titled \"Families manage ESA enrollment\"; check what the parent billing tab shows before recording the Loom so it doesn't show tuition she doesn't charge.",
+    "The demo's parent billing step is titled \"Families manage ESA enrollment\"; check what the parent billing tab shows before sending the first email (it links the demo) so it doesn't show tuition she doesn't charge.",
     "The site's testimonial and calendar menus read like starter content from her web builder (The Free Website Guys); none of it is used in the emails.",
     "Confirm Rooted Meadows opened on MudKitchen this August before sending step 4.",
   ],
@@ -292,17 +293,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "One real question about how she tracks each family from first message through AZ ESA, then who's asking and one proof number",
-      subject: "A note from Round Rock, Kathleen",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how her ESA steps sit on each family's checklist, and one question about filling her ten seats",
+      subject: "My note about building Kat's",
       body: `Hi Kathleen,
 
-I mailed you a handwritten note last week with a card for Kat's.
+Last week I wrote you a note by hand, with a card holding two things I made for Kat's:
 
-I was reading your site. Enroll Now, Reserve a Seat and Schedule a Visit all lead to your email and phone, and the FAQ says you'll personally walk each family through AZ ESA enrollment.
+Your own version of MudKitchen, set up for Kat's: {demo link}
+A one-page look at Kat's from a parent's side, starting with what you already do well: {snapshot link}
 
-With up to ten families, how do you keep track of where each one is between that first message, their ESA approval and the first day?
+With you walking each family through AZ ESA yourself, it puts your ESA steps on each family's enrollment checklist, so they can see what's done and what's next between your conversations.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as you fill your ten seats for next year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -310,14 +314,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the question about tracking families through AZ ESA a one-word reply, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her Meet your guide story (homeschooling her own two kids), then a friendly question about the year",
       body: `Hi Kathleen,
 
-Picking up my question about families moving through AZ ESA. A one-word answer is plenty: a notebook, a spreadsheet, or your texts and email? I built MudKitchen myself, so I'm always curious how other schools do it.
+Homeschooling your own two kids through fifth grade, then building a school so more Phoenix families have that choice, is a lovely way to start one.
 
-If it's easier to see, here's a 60-second video of the Kat's version, with a family's visit request landing in your admin inbox, then the enrollment checklist they finish once you accept them.
-
-{loom link}
+What's been the best part of this year at Kat's for you?
 
 Julius`,
     },
@@ -325,7 +327,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Kathleen is, with no pitch",
+      purpose: "Say hello on LinkedIn about Kat's four pillars, no pitch",
       where: "LinkedIn (linked from Meet your guide on her site)",
       body: "Hi Kathleen, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Enjoyed reading about Kat's four pillars, especially Conquer and Create.",
     },
@@ -333,14 +335,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (tuition-free for most Arizona families through AZ ESA), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and an after-school-or-Saturday question",
       body: `Hi Kathleen,
 
-I also made a one-page snapshot of Kat's from a parent's side, from Reserve a Seat to the school calendar. It starts with what you already do well, like explaining up front that AZ ESA can make Kat's tuition-free for most Arizona families. No reply needed.
+Sabrina and I would love to meet you, if you have 15 minutes.
 
-{snapshot link}
+No slides: we'd swap notes on running a small school and walk you through the Kat's version, from a family's first message to their first day. If it isn't for you, we'd still be glad we met.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Is after school or a Saturday easier for you?
 
 Julius`,
     },
@@ -348,12 +350,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for her 3rd–6th graders, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish that her ten seats fill with families like hers; the door stays open",
       body: `Hi Kathleen,
 
-This is my last note, so I'm not crowding your inbox. I hope the year goes well for you and your 3rd to 6th graders in Phoenix.
+My wish for Kat's is that your ten seats fill with families who find what you went looking for for your own kids.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Kat's demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Kat's version stays ready.
 
 Julius`,
     },

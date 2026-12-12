@@ -50,10 +50,10 @@ export const actonAcademyPittsburghOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Ronnie and Meghan Esposito are both listed as founders; the site points families to a call with \"the Founder\" (him, per the FAQ video). Confirm Ronnie is the right recipient and find his address on the site or in the CRM.",
     "The snapshot cites public pages that aren't in the site menu (/application-9048, /tour-calendar, /enrollment-payment, /thankyou-enrollment, /tuition-calculator). Open them once more and decide whether to keep those cards.",
-    "The demo's admin and parent views use generic data; check the tuition shown there matches $11,500 before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo's admin and parent views use generic data; check the tuition shown there matches $11,500 before sending the first email (it links the demo).",
   ],
   snapshot: {
     token: "X_CUNW6KR1jye3p16BYPOA",
@@ -261,17 +261,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention the handwritten note, then their own five-step process, one proof number, and a permission ask to send their version",
-      subject: "Acton Pittsburgh's five steps",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it follows a family through their five steps, and one question about Launchpad opening in 2027",
+      subject: "My note about the commute",
       body: `Hi Ronnie,
 
-I mailed you a handwritten note last week with a card for Acton Pittsburgh.
+A week ago I mailed you a handwritten note about the podcast on your drive to work, with a card holding two things I made for Acton Pittsburgh:
 
-Your Book a Call page lays out five steps for a family: a call, a campus tour, the application form, a learner's visit, then the enrollment decision.
+Your own version of MudKitchen, set up for Acton Pittsburgh: {demo link}
+A one-page look at Acton Pittsburgh from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, and built MudKitchen to track every family through steps like that, then through enrollment and tuition. We grew from 0 to 35 students in under 3 months on it.
+It follows each family through your five steps, from the first call to the learner's visit, then on into enrollment and tuition for every studio.
 
-The QR code on the card opens a version I set up for Acton Pittsburgh with your studios and the $11,500 tuition in it. Want me to send the link here too?
+Would something like this help as Launchpad opens in 2027?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -279,12 +282,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so they don't have to click around",
+      purpose: "Warmth, no ask about gaps: the podcast story from the Team page, then the letter's own Launchpad question made easy",
       body: `Hi Ronnie,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Acton Pittsburgh version: a family reaching out from your homepage, the enrollment checklist they get after your yes, and the tuition page they pay from.
+I still smile at the picture of you finishing a podcast on the way to work, then listening to more episodes just to find out which school David Osborne's kids went to.
 
-{loom link}
+In my note I asked how Launchpad is coming together. Are your Middle School learners excited to be the first ones up?
 
 Julius`,
     },
@@ -292,7 +295,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello on Facebook about the Middle School apprenticeships, no pitch",
       where: "Facebook (ActonPittsburgh)",
       body: "Hi Ronnie, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading that your middle schoolers apprentice inside local businesses.",
     },
@@ -300,14 +303,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (Middle School apprenticeships), then 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Ronnie,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the first call to enrollment. No reply needed:
+Sabrina and I love that your Middle School learners spend one to three weeks inside a local business.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides: swap notes on running a small school, and walk you through the Acton Pittsburgh version from the first call to the enrollment decision. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon suit you better?
 
 Julius`,
     },
@@ -315,12 +318,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for Launchpad's first learners; the door stays open with Sabrina",
       body: `Hi Ronnie,
 
-I'll leave it here so I'm not cluttering your inbox. The Acton Pittsburgh version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll let you get back to the studios after this one.
 
-Good luck getting Launchpad ready for 2027.
+I hope Launchpad opens in 2027 with a room full of learners who came up through your own Middle School. If you ever want to compare notes, Sabrina and I are a reply away, and your Acton Pittsburgh version stays ready.
 
 Julius`,
     },

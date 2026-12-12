@@ -47,11 +47,11 @@ export const micahsMissionSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Confirm Micah's is open and enrolling for 2026–27: the site has no current-year dates, and its latest dated items are from 2024.",
     "Confirm the greeting: she signs \"Dr. Em\" on the site; \"Hi Emily\" may need to be \"Hi Dr. Harber Williams\".",
     "The sponsorship page is a memorial fund for a former student: never mention it beyond \"Sponsor a Student\".",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
   ],
   snapshot: {
@@ -240,17 +240,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, one detail from the snapshot, one proof number",
-      subject: "A short note for Micah's Mission",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up grants and sponsorships to come off a student's tuition, and one question about their goal of fully funding every student who needs it",
+      subject: "My note to Vicksburg",
       body: `Hi Emily,
 
-I mailed you a handwritten note last week with a card for Micah's Mission. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from finding tuition to paying it.
+Since my email in June, I've mailed you a handwritten note to Vicksburg, with a card holding two things I made for Micah's Mission:
 
-One thing stood out: Sponsor a Student uses the same $5,000 semesters as tuition, and your goal is for every student to be fully funded. The site doesn't say how a gift reaches a family's bill.
+Your own version of MudKitchen, set up for Micah's Mission: {demo link}
+A one-page look at Micah's from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+Families apply online and pay by semester or month, and we'd set it up so a grant or sponsorship comes off a student's tuition before the family sees their bill.
 
-Want me to send the snapshot link here too?
+Would that help as Micah's works toward fully funding every student who needs it?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -258,14 +261,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her years as a Lead Special Education Teacher and why she started Micah's in 2017, then the letter's own question about how Micah's has grown",
       body: `Hi Emily,
 
-I'm happy to send the Micah's Mission snapshot here too, the one page on what a family sees from finding tuition to paying it. A yes is plenty.
+Six years as a Lead Special Education Teacher, then starting Micah's in 2017 for homeschooled children who needed extra support. It's no surprise WJTV picked you from more than 150 women.
 
-If it's easier to see than read about, here's a 60-second video of the Micah's Mission version, with the homepage, what a parent sees for enrollment and tuition, and your admin view.
-
-{loom link}
+In my note I asked how Micah's has grown since then. I'd still love to hear, even a line or two.
 
 Julius`,
     },
@@ -273,7 +274,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where she is, about the coffee truck and the pre-work skills program, no pitch",
       where: "Facebook (micahsmissionschool)",
       body: "Hi Emily, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. I enjoyed reading about the Safe Harbor Sips coffee truck and your pre-work skills program.",
     },
@@ -281,14 +282,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (the goal of fully funding every student who needs it), no reply needed, plus Rooted Meadows",
+      purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through her version, with an easy way out and a before-or-after-lunch question",
       body: `Hi Emily,
 
-Here's the snapshot I made of Micah's Mission from a parent's side. It starts with what you already do well, like your goal, as a 501(c)3, of fully funding every student who needs it. No reply needed.
+A school kept small on purpose, with seven microschool seats and 15 hybrid seats, is something Sabrina and I would love to hear more about. We'd like 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Micah's Mission version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would before or after lunch be easier?
 
 Julius`,
     },
@@ -296,12 +295,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes toward fully funding every student, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A kind goodbye wishing Micah's closer every year to fully funding every student who needs it; the door stays open with Sabrina",
       body: `Hi Emily,
 
-This is my last note, so I'm not crowding your inbox. I hope this year brings Micah's Mission closer to fully funding every student who needs it.
+I'll leave your inbox alone after this, with a wish: that every year brings Micah's closer to fully funding each student who needs it.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Micah's Mission demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are a reply away, and your Micah's Mission version stays ready.
 
 Julius`,
     },

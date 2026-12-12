@@ -73,8 +73,7 @@ export const piedmontForestSchoolOutreach: OutreachPlan = {
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "The ALC uses Prism for learning portfolios and the site takes donations through Donorbox. We work alongside both; don't pitch replacing them.",
     "PFS is a 501(c)3 nonprofit with a Board of Directors, not a for-profit microschool. Keep the tone peer-to-peer, not founder-to-founder.",
-    "The demo's testimonials are placeholders and the ALC card says \"Enrollment details TBD\"; check the demo before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo's testimonials are placeholders and the ALC card says \"Enrollment details TBD\"; check the demo before sending the first email (it links the demo).",
   ],
   snapshot: {
     token: "NbfFQQNsF1Scb97jxOhI1g",

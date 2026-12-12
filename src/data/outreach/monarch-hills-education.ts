@@ -48,10 +48,10 @@ export const monarchHillsEducationOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
     "Confirm the recipient: the site names no founder or director. Cat Placencia is Board President; Hali Anaya is the first educator listed. Send to whoever got the June email.",
     "Uses Brightwheel (waitlist, enrollment forms and contracts): decide whether to pitch replacing it. It may also handle their billing and messages.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "h6nMN2hWEa-Fmv9BGhvkzw",
@@ -249,17 +249,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note and the June email, one snapshot detail, one proof number",
-      subject: "Cat, the letter from Round Rock",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up the waitlist, forms, tuition and gatherings in one place, and one question about next year's enrollment",
+      subject: "My note about your Fridays",
       body: `Hi Cat,
 
-I mailed you a handwritten note last week with a card for Monarch Hills. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from finding tuition to paying it.
+In June I emailed you about Monarch Hills, and last week mailed a handwritten note about your Fridays, with a card holding two things I made for you:
 
-One thing stood out: Join Our Waitlist asks a new family to create a Brightwheel account before they can add their name, and the Tuition page still shows 2025–2026.
+Your own version of MudKitchen, set up for Monarch Hills: {demo link}
+A one-page look at Monarch Hills from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so families join the waitlist from your site, then find forms, tuition and every gathering in one place.
 
-Want me to send the snapshot link here too?
+Would that help with next year's enrollment?
+
+My fiancée Sabrina and I were told growing up we were too playful, so our school, Sage Field in Round Rock, Texas, is built around time outside. I built MudKitchen to run it.
 
 Julius`,
     },
@@ -267,14 +270,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word yes, add one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: time outside as the main event and the Cal Poly interns, then the letter's Friday question made playful",
       body: `Hi Cat,
 
-I'm happy to send the Monarch Hills snapshot here too, the one page on what a family sees, from finding tuition to paying it. A yes is plenty. Sage Field is an outdoor school too, so I'm always curious how other outdoor programs run things.
+I love that Monarch Hills treats time outside as the main part of the day, not just recess, and that Cal Poly interns let the children go deep in smaller groups.
 
-If it's easier to see, here's a 60-second video of the Monarch Hills version, with the homepage, what a parent sees for enrollment and tuition, and the admin view.
-
-{loom link}
+Of all the Friday spots around San Luis Obispo, which one do the kids love most?
 
 Julius`,
     },
@@ -282,22 +283,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where Monarch Hills posts, about the Friday off-site days, no pitch",
       where: "Instagram (monarch_hills_slo) or Facebook (monarch.hills.slo)",
-      body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Love the Friday adventure days on the SLO trails.",
+      body: "Hi, I'm Julius from Sage Field, an outdoor school in Round Rock, Texas. Fridays off-site at a new spot around San Luis Obispo each week sounds like a wonderful way to learn.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (smaller groups with Cal Poly interns), no reply needed, plus Rooted Meadows",
+      purpose: "Offer a 15-minute video call with Julius and Sabrina, no slides, like the board's own Zoom meetings, with an easy way out and an evening-or-weekend question",
       body: `Hi Cat,
 
-Here's the snapshot I made of Monarch Hills from a parent's side. It starts with what you already do well, like the Cal Poly interns who let children work in smaller groups. No reply needed.
+Your board meets by Zoom, so a video call may be easiest: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small outdoor program and walk you through your Monarch Hills version, from the waitlist to a family's monthly tuition. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a weekday evening or a weekend be easier?
 
 Julius`,
     },
@@ -305,12 +304,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the Friday off-site days around San Luis Obispo, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the Friday spots and outdoor days that are more than recess; the door stays open with Sabrina",
       body: `Hi Cat,
 
-This is my last note, so I'm not crowding your inbox. I hope the Friday off-site days keep finding good spots around San Luis Obispo this year.
+I hope Monarch Hills keeps finding new Friday spots around San Luis Obispo, and that every child gets the outdoor days you describe, much more than recess.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Monarch Hills demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I would love to, and your Monarch Hills version stays ready.
 
 Julius`,
     },

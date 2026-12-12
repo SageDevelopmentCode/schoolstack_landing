@@ -44,13 +44,13 @@ export const downToEarthHomeschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "Step Up direct pay runs through Step Up's EMA marketplace. MudKitchen works alongside it; don't pitch replacing it.",
     "Down to Earth is a one-day-a-week homeschool co-op (not a school), run by two directors. Keep the pitch small: applications, the three payments and family messages.",
     "Don't promise families they'd avoid a card fee: card payments through Stripe carry fees too, depending on how the co-op sets it up.",
     "Writing to Elena Mazzella; Kelsey Morosini is the other director. The FAQ spells Elena's surname \"Mazzelladibosco\".",
     "Instagram (@downtoearthhomeschool) and Facebook (downtoearthcoop) are linked from the site but weren't opened; check one is active before the social step.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "_gIZKjXP0cMp9cywnpxBTA",
@@ -235,17 +235,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about tracking Step Up and direct payments, then who's asking and one proof number",
-      subject: "Step Up at Down to Earth",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd keep applications, the three payments and messages to both directors in one place next to Step Up, and one question about next year's applications",
+      subject: "My note about Friday park days",
       body: `Hi Elena,
 
-I mailed you a handwritten note last week with a card for Down to Earth.
+Last week's handwritten note about your Friday park days had a card tucked in with two things I made for Down to Earth:
 
-I was reading your 2026/2027 program page. Families pay $3,500 in three installments by check, cash or Step Up direct pay, and anyone who pays you directly gets an invoice for Step Up after the final payment.
+Your own version of MudKitchen, set up for your co-op: {demo link}
+A one-page look at Down to Earth from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you keep track of who's paid through the EMA and who's waiting on an invoice?
+We'd set it up so applications, the three tuition payments and messages to you and Kelsey sit in one place, right alongside Step Up's direct pay.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would that help when applications open for next year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -253,12 +256,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo, so Elena can see it without clicking around",
+      purpose: "Warmth, no ask about gaps: her bio's curiosity and love for learning, seen in moms meeting all summer, then an easy question about Friday park days",
       body: `Hi Elena,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Down to Earth and recorded a 60-second walkthrough: an application landing in your admin inbox, the waiver and enrollment fee in one checklist, and the billing page families would pay from.
+Your bio says your teaching leans on curiosity, thoughtful questions and a deep love for learning. You can feel that in a co-op where the moms keep meeting through the summer.
 
-{loom link}
+Where is everyone's favorite spot for Friday park days?
 
 Julius`,
     },
@@ -266,7 +269,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Down to Earth is, with no pitch",
+      purpose: "Say hello where the co-op posts, about the summer park days, no pitch",
       where: "Instagram (@downtoearthhomeschool, linked from the site) or Facebook (downtoearthcoop)",
       body: "Hi Elena, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. I like that your Friday park days keep going all summer.",
     },
@@ -274,14 +277,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "15 minutes with Julius and Sabrina for both directors, no slides: swap notes and walk through their version, with an easy way out and a Tuesday-or-Thursday question that avoids their Mondays and Fridays",
       body: `Hi Elena,
 
-I also put together a one-page snapshot of what a family sees on your site today, from applying to paying each installment. No reply needed:
+If you and Kelsey ever have 15 minutes, Sabrina and I would love to meet you both, no slides. We'd swap notes on running a small program and walk you through the Down to Earth version, from an application to the last tuition payment. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a Tuesday or a Thursday suit you better?
 
 Julius`,
     },
@@ -289,12 +290,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for a full year of Mondays at Dan Witt Park and Fridays outside; the door stays open for both directors",
       body: `Hi Elena,
 
-I'll leave it here so I'm not cluttering your inbox. The Down to Earth version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+Here's my wish for Down to Earth: a full year of Mondays at Dan Witt Park and Fridays outside together, with every family you hoped for.
 
-Enjoy the Christmas break.
+If you and Kelsey ever want to compare notes, Sabrina and I would love that, and your version stays ready.
 
 Julius`,
     },

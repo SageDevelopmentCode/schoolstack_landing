@@ -53,8 +53,8 @@ export const zoeLearningHouseOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in June (the first email says so).",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
     "We'd build: Weekly learning plans for home days",
     "The Zoe demo has their interest form and 1–5 day options, not the visit or Child Visit Day steps. Don't claim it does.",
@@ -269,15 +269,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the June email, give a new reason (the snapshot), one proof number",
-      subject: "Emily, a note from Texas",
+      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how home-day plans would sit in each family's login, and one question about next year's sign-ups",
+      subject: "My handwritten note to Algiers",
       body: `Hi Emily,
 
-I mailed you a handwritten note last week with a card for Zoe. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in June) and a one-page snapshot of what a family sees on your site today, from the interest form to the Child Visit Day to paying tuition.
+After my email in June, I mailed you a handwritten note last week, with a card holding two things I made for Zoe:
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+Your own version of MudKitchen, set up for Zoe: {demo link}
+A one-page look at Zoe from a parent's side, starting with what you already do well: {snapshot link}
 
-Want me to send the snapshot link here too?
+It gives each family one login for their days, the calendar and photos, and we'd set it up so each week's learning plan for home days sits right there too.
+
+Would something like this help as families sign up for next year at Zoe?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -285,14 +290,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her homeschool and teaching story from the About page, then a friendly question about Zoe days",
       body: `Hi Emily,
 
-Happy to send the snapshot link here whenever it's useful. A yes is plenty.
+Growing up homeschooled, then teaching for 15 years in public, international and museum settings, you've seen both sides, and Zoe feels like the best of each.
 
-If it's easier to see than read about, here's a 60-second video of the Zoe version. I built MudKitchen myself and set this one up with your interest form and your 1-to-5-day options.
-
-{loom link}
+What do your students look forward to most on their days at Zoe?
 
 Julius`,
     },
@@ -300,7 +303,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello where Zoe posts, about nature study and gardening, no pitch",
       where: "Instagram or Facebook",
       body: "Hi Emily, I'm Julius. I run Sage Field, a microschool in Round Rock, TX. I've enjoyed reading about the nature study and gardening at Zoe.",
     },
@@ -308,14 +311,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (Weekly Learning Plans for home days), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina (an outdoor school too), no slides, with an easy way out and a before-or-after-school question",
       body: `Hi Emily,
 
-Here's the one-page snapshot I made of Zoe from a parent's side, from the interest form to the Child Visit Day to paying tuition. It starts with what you already do well, like the Weekly Learning Plans families take home. No reply needed:
+Since Sabrina and I run an outdoor school too, Zoe's daily nature study and gardening caught our eye.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides: swap notes on running a small school and walk you through the Zoe version. If it isn't for you, we'd still be glad we met.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would before school or after school work better?
 
 Julius`,
     },
@@ -323,12 +326,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the garden and nature study, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish in Zoe's own words (the freedom of homeschool with the community of a school); the door stays open",
       body: `Hi Emily,
 
-This is my last note, so I'm not crowding your inbox. I hope the garden and the daily nature study have a wonderful spring at Zoe.
+One wish for Zoe before I go: that it keeps being the balance you describe, the freedom of homeschool with the community of a school, for many more New Orleans families.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Zoe demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I would love that, and your Zoe version stays ready.
 
 Julius`,
     },

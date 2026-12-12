@@ -68,7 +68,6 @@ export const brightMindsFutureLeadersOutreach: OutreachPlan = {
     "We'd build: An ordered waitlist with automatic offers.",
     "Bright Minds is a one-teacher school (Angela is founder and teacher), so keep the pitch about saving her time.",
     "The site doesn't mention TEFA; the plan doesn't raise it.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "1ld3lZJQdGyLQroQ7SOcMQ",

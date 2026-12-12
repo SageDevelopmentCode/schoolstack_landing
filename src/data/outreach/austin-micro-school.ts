@@ -59,12 +59,12 @@ export const austinMicroSchoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in August 2026",
     "Matthew McCrea is the only co-founder named on the Our Team page; confirm he's the right person to write to.",
-    "The demo shows three parent testimonials (Sarah M., David & Priya K., Jennifer L.) that aren't on the school's site, whose only quote is from Juliet, a current parent. Swap or remove them before recording the Loom.",
-    "The demo lists the Remote Program as offered; the site says \"Coming for 26/27\", delivered with The Talent School. Update the demo before recording the Loom.",
+    "The demo shows three parent testimonials (Sarah M., David & Priya K., Jennifer L.) that aren't on the school's site, whose only quote is from Juliet, a current parent. Swap or remove them before sending the first email (it links the demo).",
+    "The demo lists the Remote Program as offered; the site says \"Coming for 26/27\", delivered with The Talent School. Update the demo before sending the first email (it links the demo).",
     "Matthew's team built their own Math Coach Chrome extension (privacy page, Oct 25, 2026), so expect a technical reader; keep claims plain.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Calendar that syncs to Google or Apple calendars",
   ],
@@ -264,19 +264,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then re-intro: acknowledge the August email, give a new reason (the snapshot), one proof number",
-      subject: "The note I mailed Matthew",
+      purpose: "Acknowledge August, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up TEFA billing next to tours and Day Passes, and one question about next year's enrollment",
+      subject: "My note from up the road",
       body: `Hi Matthew,
 
-I mailed you a handwritten note last week with a card for Austin Micro.
+I first emailed you in August, and last week mailed a handwritten note from up the road, with a card holding two things for Austin Micro:
 
-I first wrote in August about a version of MudKitchen I set up for you. Since then I put together a one-page snapshot of what a family sees on your site today, from booking a tour to paying tuition.
+Your own version of MudKitchen, set up for Austin Micro: {demo link}
+A one-page look at Austin Micro from a parent's side, starting with what you already do well: {snapshot link}
 
-One thing stood out: you accept TEFA funds, and with Full-Time at 10 auto-drafted payments of $1,800, a TEFA family pays from two places, the state account and their own.
+We'd set it up so a TEFA family sees the state's share and their own payment side by side, with tours, Day Passes and enrollment in one place for you.
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+Would that help as Austin Micro grows through next year's rolling admissions?
 
-Want me to send the snapshot?
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -284,14 +285,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word yes, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the Project Block post (garden water samples, share-outs), then the letter's own question about six-week Cycles",
       body: `Hi Matthew,
 
-The snapshot offer still stands, and a yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle TEFA alongside auto-draft.
+Your Project Block post has stayed with me, especially the garden water samples and the share-outs at the end, sometimes with families in the room. Afternoons like that are a big part of our days at Sage Field too.
 
-If it's easier than clicking around, here's a 60-second video of the Austin Micro version, with a tour inquiry coming in, the enrollment checklist, and the billing page a parent sees.
-
-{loom link}
+How did you land on six weeks for each Cycle?
 
 Julius`,
     },
@@ -299,7 +298,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where the school is, about the SystemsGo rocket launch, no pitch",
       where: "Instagram (austinmicro) or Facebook (austinmicroschool)",
       body: "Hi Matthew, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. A SystemsGo rocket launch for your middle schoolers sounds like a great way to end the year.",
     },
@@ -307,14 +306,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (online tour booking, then a free Day Pass), no reply needed, plus Rooted Meadows",
+      purpose: "Austin-area: offer coffee in person with Julius and Sabrina, no slides, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Matthew,
 
-Here's the snapshot of Austin Micro from a parent's side, from booking a tour to paying tuition. It starts with what you already do well, like online tour booking followed by a free Day Pass. No reply needed:
+Since we're only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and show you the Austin Micro version. If it isn't for you, we'd still be glad to know a school nearby.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a weekday morning or a Saturday work better?
 
 Julius`,
     },
@@ -322,12 +319,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the four open roles and the SystemsGo rocket launch, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A kind goodbye wishing them great hires and a clean SystemsGo launch; the door stays open with Sabrina",
       body: `Hi Matthew,
 
-This is my last note, so I'm not crowding your inbox. I hope the four open roles fill with great people, and that the SystemsGo rocket launch in April goes well.
+I'll stop here, with two wishes for the spring: great people in all four roles you're hiring for, and a clean launch for your middle schoolers' SystemsGo rocket.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Austin Micro demo and snapshot stay up either way.
+If coffee ever sounds good, Sabrina and I are a reply away, and your Austin Micro version stays ready.
 
 Julius`,
     },

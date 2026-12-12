@@ -44,11 +44,11 @@ export const giftedCollectiveMicroschoolOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds).",
     "The microschool is one program of The Gifted Collective, which also runs classes, parent nights, testing, tutoring and Saturday enrichment. The pitch is the microschool's enrollment and billing.",
     "Arizona ESA (ClassWallet) is work-alongside; we don't replace it.",
     "The CRM has a contact email on file; check it's the general inquiries address or Adam's before sending.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "GOLTieQlw1ryR7PVkqnclg",
@@ -251,19 +251,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about monthly tuition against quarterly ESA, then who's asking and one proof number, plus a broken-link aside",
-      subject: "Monthly tuition and ESA",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the ESA share and the family's own month by month, and one question about next year's families",
+      subject: "My note about your two academies",
       body: `Hi Adam,
 
-I mailed you a handwritten note last week with a card for the Gifted Microschool.
+The handwritten note I mailed you last week came with a card holding two things I made for the Gifted Microschool:
 
-Your enrollment page bills tuition monthly from August to May, while ESA pays quarterly and ClassWallet charges can be added to the family's share.
+Your own version of MudKitchen, set up for your microschool: {demo link}
+A one-page look at the Gifted Microschool from a parent's side, starting with what you already do well: {snapshot link}
 
-How do you keep each family's ESA share and their own share straight from month to month?
+We'd set it up so each family sees the quarterly ESA share and their own monthly share side by side, alongside ClassWallet.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as families apply to both academies for next year?
 
-One small thing: one "applied for the microschool" link on the enrollment page opens a page that isn't found.
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -271,12 +272,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: his AAGT article on opening Arizona's first Gifted Microschool, then the letter's own question about two academies",
       body: `Hi Adam,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for the Gifted Microschool and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the registration fee, and a family's monthly tuition paid by card or bank.
+Opening Arizona's first Gifted Microschool after more than 20 years in public education, so you could do what's best for gifted and twice-exceptional kids, took real courage.
 
-{loom link}
+I'd still love to hear what you've learned from running Advanced Learners and Unique Learners side by side.
 
 Julius`,
     },
@@ -284,7 +285,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello with no pitch",
+      purpose: "Say hello where The Gifted Collective posts, about Learning Binders, no pitch",
       where: "Facebook (The Gifted Collective)",
       body: "Hi Adam, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Learning Binders instead of grades is a lovely way to show kids their own progress.",
     },
@@ -292,14 +293,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-2:30 question",
       body: `Hi Adam,
 
-I also put together a one-page snapshot of what a family sees on your site today, from the application to paying tuition. No reply needed:
+Two academies, one for advanced learners and one for twice-exceptional kids, is a rare thing for a small school to offer.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small school and walk you through your version. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Is a Friday easier, or an afternoon after 2:30?
 
 Julius`,
     },
@@ -307,10 +308,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish in his own words about what's best for gifted and 2e kids; the door stays open",
       body: `Hi Adam,
 
-I'll leave it here so I'm not cluttering your inbox. The Gifted Microschool version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+One wish before I go: that the Gifted Microschool keeps being the place where gifted and twice-exceptional kids get what's best for them, as you wrote.
+
+If you ever want to compare notes, Sabrina and I would be glad to, and your version stays ready.
 
 Julius`,
     },

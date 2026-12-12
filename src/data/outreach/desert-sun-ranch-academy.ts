@@ -44,11 +44,11 @@ export const desertSunRanchAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Two co-founders: the email greets both (\"Hi Julie and Jaclyn,\"). Send it to the school's admin address on the site.",
     "The site doesn't mention ESA or any funding program; the plan doesn't raise it.",
     "KaiPod Learning posted Desert Sun Ranch's teaching jobs (2025–26), so it's likely a KaiPod partner school and KaiPod may supply some tools. No KaiPod form is on the site.",
     "GreatSchools lists the school as K–5; the school's own site says K–8. The plan follows the site.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "OXMYcG-c7KTr8XwaYNCSKw",
@@ -212,17 +212,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about quarterly bills and fees, tied to their own words on transparency, then who's asking and one proof number",
-      subject: "Quarterly tuition at Desert Sun Ranch",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one family page for quarterly tuition and fees fits their promise of transparency, and one question about next year's enrollment",
+      subject: "My note about the ranch",
       body: `Hi Julie and Jaclyn,
 
-I mailed you a handwritten note last week with a card for Desert Sun Ranch.
+My handwritten note last week, about the OT in your classroom, came with a card holding two things I made for Desert Sun Ranch:
 
-Your About page says you want less bureaucracy and clear communication for families. Tuition is billed quarterly, with a $500 enrollment fee and a $300 technology fee on top.
+Your own version of MudKitchen, set up for Desert Sun Ranch: {demo link}
+A one-page look at Desert Sun Ranch from a parent's side, starting with what you already do well: {snapshot link}
 
-How do families see what they owe each quarter and what's already paid?
+It gives each family one place to see quarterly tuition, fees and what's paid, which fits your promise of clear communication without the red tape.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as you head into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -230,12 +233,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the OT in the classroom all day, then the letter's own question about animals and therapy in a typical day",
       body: `Hi Julie and Jaclyn,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Desert Sun Ranch and recorded a 60-second walkthrough: an inquiry landing in your admin inbox, the enrollment checklist with the $500 fee, and a family's quarterly bill paid by card or bank.
+A school co-founded by an occupational therapist, with the OT working next to the lead instructor all day, is something I wish more families could find.
 
-{loom link}
+In my note I asked how the animals and the therapy fit into a typical day. Which part of the day do the kids love most?
 
 Julius`,
     },
@@ -243,7 +246,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Desert Sun Ranch is, with no pitch",
+      purpose: "Say hello on Instagram about the OT and the animals, no pitch",
       where: "Instagram (desert_sun_ranch_academy)",
       body: "Hi Julie and Jaclyn, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. An OT in the classroom all day, plus animals to care for, is a lovely combination.",
     },
@@ -251,14 +254,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (a ranch where kids care for animals), then 15 minutes with Julius and Sabrina, no slides; a morning or after school",
       body: `Hi Julie and Jaclyn,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to paying tuition. No reply needed:
+Since Sabrina and I run an outdoor school, a ranch where kids care for animals caught our eye.
 
-{snapshot link}
+We'd love 15 minutes with you both, no slides: swap notes on running a small school, and walk you through the Desert Sun Ranch version from a first inquiry to a family's quarterly bill. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or after school be easier?
 
 Julius`,
     },
@@ -266,10 +269,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish in their own words (families as partners, no red tape); the door stays open",
       body: `Hi Julie and Jaclyn,
 
-I'll leave it here so I'm not cluttering your inbox. The Desert Sun Ranch version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop writing here, with one wish for the ranch.
+
+I hope Desert Sun Ranch keeps being a place where therapy, animals and learning share the same day, and where every family feels like a partner. If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
 Julius`,
     },

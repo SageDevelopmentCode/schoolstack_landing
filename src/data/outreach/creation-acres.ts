@@ -53,11 +53,11 @@ export const creationAcresOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in July (the first email says so).",
     "Confirm the founder's first name (Jasmine); the Meet the Team page shows only \"Jasmine W.\".",
     "Their information request form runs on Playground, childcare software that can also bill families and message them. Check whether they already bill or message through it before sending; the pay and updates cards only describe what the website shows.",
-    "The demo still says a $75 registration fee, \"Fall 2026 Launch\" for the hybrid and \"Spring 2026 Nanoschool\"; the site now says $150 per family and Spring 2027. Update the demo before recording the Loom.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
+    "The demo still says a $75 registration fee, \"Fall 2026 Launch\" for the hybrid and \"Spring 2026 Nanoschool\"; the site now says $150 per family and Spring 2027. Update the demo before sending the first email (it links the demo).",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
   ],
@@ -262,17 +262,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the July email, one detail from the snapshot, one proof number",
-      subject: "A note from Texas, Jasmine",
+      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up scholarship billing for the microschool and hybrid, and one question about 2027–28 applications",
+      subject: "My note about the farm campus",
       body: `Hi Jasmine,
 
-I mailed you a handwritten note last week with a card for Creation Acres. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in July) and a one-page snapshot of what a family sees on your site today, from the first inquiry to paying tuition.
+Last week's handwritten note about the farm campus followed my email in July, and its card held two things I made for Creation Acres:
 
-One thing stood out: you're an NCSEAA Direct Payment School, and with tuition from $11,190, a scholarship family can pay from two places, NCSEAA and their own account.
+Your own version of MudKitchen, set up for Creation Acres: {demo link}
+A one-page look at Creation Acres from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock. We went from 0 to 35 students in under 3 months on MudKitchen.
+We'd set it up so Opportunity Scholarship and ESA+ families see what their scholarship covers and pay only what's left, in the microschool and the hybrid alike.
 
-Want me to send the snapshot link here too?
+Would that help as 2027–28 applications come in?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -280,14 +283,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the snapshot offer a one-word reply (a yes), one human line, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: what she told the Charlotte Weekly about never planning to open a school, then the letter's own question about the farm campus",
       body: `Hi Jasmine,
 
-I'm happy to send the snapshot link here too, so it's one tap away instead of a QR code. A yes is plenty. I built MudKitchen myself, so I'm always curious how other schools handle scholarship families.
+I keep thinking about what you told the Charlotte Weekly: you hadn't planned to open a school, but what you were doing with your own children felt like a blessing, and you wanted it for more families. From a 1945 house in Mint Hill to 19.9 acres is a lovely way to share it.
 
-If it's easier to see, here's a 60-second video of the Creation Acres version. It walks through the homepage, the enrollment checklist and billing a parent sees, and your admin view.
-
-{loom link}
+Has the farm campus started to take shape yet?
 
 Julius`,
     },
@@ -295,22 +296,20 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where the school is, with no pitch",
+      purpose: "Say hello where Creation Acres posts, celebrating the rezoning, no pitch",
       where: "Instagram or Facebook (creationacres)",
-      body: "Hi Jasmine, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Gardens, chickens and 20 acres of farmland for the hybrid sounds wonderful.",
+      body: "Hi Jasmine, I'm Julius from Sage Field, an outdoor school in Round Rock. Congratulations on the Allen Black Road rezoning. A farm campus that keeps the land in Mint Hill is wonderful news.",
     },
     {
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot from a parent's side, opening with a strength (scholarship families are welcomed), no reply needed, plus Rooted Meadows",
+      purpose: "Their welcome for scholarship families, then 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Jasmine,
 
-Here's the snapshot of Creation Acres from a parent's side, from the first inquiry to paying tuition. It starts with what you already do well, like how clearly the site welcomes Opportunity Scholarship and ESA+ families. No reply needed:
+Scholarship families get such a warm welcome on your site, and that's the part Sabrina and I would most like to hear about. We'd love 15 minutes with you, no slides, to swap notes on running a small school and show you how a scholarship family would go from information request to enrolled in your version. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Is a weekday morning or afternoon easier?
 
 Julius`,
     },
@@ -318,12 +317,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for the move to the Allen Black Road farm, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the Allen Black Road farm campus, in her own words about legacy; the door stays open with Sabrina",
       body: `Hi Jasmine,
 
-This is my last note, so I'm not crowding your inbox during 2027–28 admissions. I hope the move to the Allen Black Road farm comes together well.
+My wish for Creation Acres is simple: that the farm on Allen Black Road becomes the campus you described to the commissioners, a legacy that stays in Mint Hill.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Creation Acres demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I would love to, and your Creation Acres version stays ready.
 
 Julius`,
     },

@@ -48,11 +48,11 @@ export const spyrjaAcademyNewBraunfelsOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Confirm the earlier email went out in May (the first email says so).",
     "Spyrja serves 6th–12th grade with a high school diploma track; the demo uses middle grades and high school as its two programs.",
     "Spyrja started as a KaiPod Catalyst founding school (2023); it may still use KaiPod tools the site doesn't show.",
     "Spyrja is WASC-accredited and in its third year, so it may now qualify for TEFA, but the site doesn't mention TEFA. Don't raise it unless they do.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "V6zI8wWKmaNr80CIILbKzA",
@@ -223,17 +223,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Re-intro after the handwritten letter: mention the note and the May email, the two tuition prices, one proof number, offer the snapshot",
-      subject: "Spyrja's 2026–27 tuition",
+      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how enrollment forms, the fee and tuition sit in one place while he teaches, and one question about next year's enrollment",
+      subject: "My note about WASC",
       body: `Hi Jourdan,
 
-I mailed you a handwritten note last week with a card for Spyrja. It has a QR code for the version of MudKitchen I set up for you (I first wrote about it in May) and a one-page snapshot of what a family sees on your site today.
+You may remember my email in May; last week I followed it with a handwritten note about Spyrja's WASC accreditation and a card holding two things:
 
-One thing stood out: your FAQ says full-time high school is $13,500, while the 2026–27 tuition sheet says $14,500, and the sheet is only an image.
+Your own version of MudKitchen, set up for Spyrja: {demo link}
+A one-page look at Spyrja from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+With you still teaching every day, it keeps enrollment forms, the $250 registration fee and each family's tuition in one place, so families can finish enrolling between your classes.
 
-Want me to send the snapshot link here too?
+Would something like this help as Spyrja heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -241,12 +244,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: his road from teaching since 2009 to KaiPod Catalyst to WASC, then the letter's own accreditation question made easy",
       body: `Hi Jourdan,
 
-In case it's easier than clicking around, I recorded a 60-second walkthrough of the Spyrja version: a visit request landing in your admin inbox, the enrollment checklist with the $250 fee, and the billing page a family would see.
+You've been in the classroom since 2009, opened Spyrja through KaiPod's Catalyst program, and had WASC accreditation two years later. That's quite a run.
 
-{loom link}
+In my note I asked what the accreditation process was like. What surprised you most about it?
 
 Julius`,
     },
@@ -254,7 +257,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Spyrja is, with no pitch",
+      purpose: "Say hello on Facebook or Instagram about the Pancake Breakfasts and Friday service, no pitch",
       where: "Facebook or Instagram (@sanewbraunfels)",
       body: "Hi, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Three years of Pancake Breakfasts and Friday service projects is great to see.",
     },
@@ -262,14 +265,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "What we admire (nine weeks on, three off), then 15 minutes with Julius and Sabrina, no slides; a three-week break or a weekday afternoon",
       body: `Hi Jourdan,
 
-Here's the snapshot, no reply needed:
+Nine weeks on and three off is a rhythm Sabrina and I find really interesting for older kids.
 
-{snapshot link}
+We'd love 15 minutes with you, no slides: swap notes on running a small Texas school, and walk you through the Spyrja version from a visit to a family's first tuition bill. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would one of your three-week breaks be easier, or a weekday afternoon?
 
 Julius`,
     },
@@ -277,10 +280,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the next Pancake Breakfast and the Friday service projects; the door stays open",
       body: `Hi Jourdan,
 
-I'll leave it here so I'm not cluttering your inbox. The Spyrja version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll sign off here with a wish for Spyrja.
+
+I hope next year's Pancake Breakfast is the biggest yet, and that your students keep showing up for their Friday service projects the way they have. If you ever want to compare notes, Sabrina and I would be glad to, and your Spyrja version stays ready.
 
 Julius`,
     },

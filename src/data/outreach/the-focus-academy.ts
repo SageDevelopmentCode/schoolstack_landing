@@ -45,12 +45,12 @@ export const theFocusAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "The CRM row has no website. The school's site is https://www.thefocusacademy.org/ (title \"The FOCUS Academy | twice-exceptional | Memphis, TN\"); add it to the CRM.",
     "The CRM has no contact email and the site lists only a general school inbox (Contact page). Type the address in the send screen and confirm it reaches Karolyn.",
     "Unclear whether FOCUS opened this fall or is still pre-launch: the homepage says \"a new microschool opening\" and \"accepting applications for the 2026–27 school year\". The first email works either way; adjust the close if it hasn't opened.",
     "The Founder's Bio includes family details; none of it is used. Keep it that way.",
     "We'd build: Weekly learning plans for home days",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "hiZXPAN7fWZchsJRAC39JA",
@@ -243,17 +243,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Their own options and tuition, the gap after the contact form, then the Sage Field proof and a permission ask",
-      subject: "My handwritten note to FOCUS",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it takes a family from first conversation to tuition in one place, and one question about next year's enrollment",
+      subject: "My note about FOCUS in Memphis",
       body: `Hi Karolyn,
 
-I mailed you a handwritten note last week with a card for FOCUS.
+The handwritten note I sent you last week had a card with two things I made for FOCUS:
 
-The FOCUS homepage lays out both options plainly: four days at $15,728 or two at $9,909, 8:30 to 2:30, for homeschooled middle school boys. From there families start with the contact form, and the site doesn't say what comes after.
+Your own version of MudKitchen, set up for FOCUS: {demo link}
+A one-page look at FOCUS from a parent's side, starting with what you already do well: {snapshot link}
 
-I run Sage Field, a microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it. I set up a version for FOCUS with your 4-Day and 2-Day options, from the first conversation to tuition; the card opens it.
+It takes a family from the first conversation on your site through the enrollment agreement to their 4-Day or 2-Day tuition, all in one place.
 
-Want me to send the link too?
+Would something like this help as FOCUS heads into next year's enrollment?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -261,14 +264,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the link offer a one-word reply (a yes is plenty), then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her path as a nurse in education and her November blog post, then the letter's own question about getting FOCUS started",
       body: `Hi Karolyn,
 
-If you'd like the link to the FOCUS version by email too, a yes is plenty.
+Twelve years as a nurse working in education, and now a school built for twice-exceptional boys. That path makes a lot of sense, and your post on supporting a neurodivergent child through November was full of practical care.
 
-If it's easier to see than read about, here's a 60-second video of it, from a family starting a conversation on your homepage to the checklist after your yes and paying for the 4-Day or 2-Day option. I built MudKitchen myself and set this one up around your two options.
-
-{loom link}
+How has getting FOCUS started gone?
 
 Julius`,
     },
@@ -276,7 +277,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she posts, with no pitch",
+      purpose: "Say hello on Instagram about her November blog post, with no pitch",
       where: "Instagram (@thef0cusacademy, linked from the site footer)",
       body: "Hi Karolyn, I'm Julius. I run Sage Field, a small microschool in Round Rock, TX. Enjoyed your post on helping neurodivergent kids through a hard November.",
     },
@@ -284,14 +285,12 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (an individualized learning plan for each student), no reply needed, plus Rooted Meadows",
+      purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-evening question",
       body: `Hi Karolyn,
 
-I also made a one-page snapshot of FOCUS from a parent's side, from the contact form to tuition and home days. It starts with what you already do well, like the individualized learning plan each boy gets. No reply needed:
+Sabrina and I would love to hear how FOCUS is coming together, over 15 minutes and no slides. We'd swap notes on starting a small school and walk you through the FOCUS version, from a family's first message to their tuition plan. If it isn't for you, we'd still be glad we met.
 
-{snapshot link}
-
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a weekday morning or an evening be easier?
 
 Julius`,
     },
@@ -299,12 +298,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes that FOCUS fills with the boys it was built for, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the boys FOCUS was built for; the door stays open",
       body: `Hi Karolyn,
 
-This is my last note, so I'm not crowding your inbox. I hope FOCUS fills with the twice-exceptional boys it was built for.
+I hope FOCUS fills with the twice-exceptional boys it was built for, each with a plan that fits him.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The FOCUS demo and snapshot stay up either way.
+If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
 Julius`,
     },

@@ -5,15 +5,13 @@ import type {
   OutreachPageViewKind,
   OutreachPageViewVia,
 } from "@/lib/admin-crm/research-types";
+import { reportOperationalError } from "@/lib/operational-errors";
 import { fetchAllPostgrestRows } from "@/lib/supabase/fetch-all-rows";
 
 const TABLE = "outreach_page_views";
 
 /** A repeat beacon for the same page within this window is the same visit (or someone spamming the route). */
 export const PAGE_VIEW_REPEAT_WINDOW_MS = 60 * 1000;
-
-/** Demo steps reached within this window are one visit: the furthest step updates one row. */
-export const DEMO_VISIT_WINDOW_MS = 30 * 60 * 1000;
 
 export const OUTREACH_PAGE_VIEW_KINDS: readonly OutreachPageViewKind[] = [
   "snapshot_opened",
@@ -67,47 +65,66 @@ export async function recordOutreachPageView(
   return "recorded";
 }
 
+type DemoVisitRow = { id: string; step: number | null };
+
+type DemoStepView = { slug: string; step: number; stepCount: number; visitId: string };
+
 /**
- * Saves how far a school got through its demo's steps. One row per visit: within
- * {@link DEMO_VISIT_WINDOW_MS} a further step moves the same row on; an earlier one is ignored.
+ * Saves how far one demo walkthrough got. `visitId` is one tab's visit: a further step
+ * moves that row on and refreshes its time; a different id is a new row, even for the same school.
+ * An earlier step for the same visit is ignored.
  */
 export async function recordDemoStepReached(
   supabase: SupabaseClient,
-  view: { slug: string; step: number; stepCount: number },
+  view: DemoStepView,
   now = new Date(),
 ): Promise<"recorded" | "advanced" | "unchanged"> {
-  const since = new Date(now.getTime() - DEMO_VISIT_WINDOW_MS).toISOString();
-  const recent = await supabase
-    .from(TABLE)
-    .select("id, step")
-    .eq("demo_slug", view.slug)
-    .eq("kind", "demo_step_reached")
-    .gte("occurred_at", since)
-    .order("occurred_at", { ascending: false })
-    .limit(1);
-  if (recent.error) throw new Error(recent.error.message);
-  const last = (recent.data ?? [])[0] as { id: string; step: number | null } | undefined;
-
-  if (last) {
-    if ((last.step ?? 0) >= view.step) return "unchanged";
-    const { error } = await supabase
-      .from(TABLE)
-      .update({ step: view.step, step_count: view.stepCount, occurred_at: now.toISOString() })
-      .eq("id", last.id);
-    if (error) throw new Error(error.message);
-    return "advanced";
-  }
+  const last = await loadDemoVisit(supabase, view);
+  if (last) return advanceDemoVisit(supabase, last, view, now);
 
   const { error } = await supabase.from(TABLE).insert({
     demo_slug: view.slug,
     kind: "demo_step_reached",
     via: "demo",
+    visit_id: view.visitId,
     step: view.step,
     step_count: view.stepCount,
     occurred_at: now.toISOString(),
   });
+  if (!error) return "recorded";
+  // Two beacons for a new visit can both miss the row and insert. The unique visit id keeps one row.
+  if (error.code !== "23505") throw new Error(error.message);
+
+  const raced = await loadDemoVisit(supabase, view);
+  if (!raced) throw new Error(error.message);
+  return advanceDemoVisit(supabase, raced, view, now);
+}
+
+async function loadDemoVisit(supabase: SupabaseClient, view: DemoStepView): Promise<DemoVisitRow | undefined> {
+  const recent = await supabase
+    .from(TABLE)
+    .select("id, step")
+    .eq("visit_id", view.visitId)
+    .eq("demo_slug", view.slug)
+    .eq("kind", "demo_step_reached")
+    .limit(1);
+  if (recent.error) throw new Error(recent.error.message);
+  return (recent.data ?? [])[0] as DemoVisitRow | undefined;
+}
+
+async function advanceDemoVisit(
+  supabase: SupabaseClient,
+  last: DemoVisitRow,
+  view: DemoStepView,
+  now: Date,
+): Promise<"advanced" | "unchanged"> {
+  if ((last.step ?? 0) >= view.step) return "unchanged";
+  const { error } = await supabase
+    .from(TABLE)
+    .update({ step: view.step, step_count: view.stepCount, occurred_at: now.toISOString() })
+    .eq("id", last.id);
   if (error) throw new Error(error.message);
-  return "recorded";
+  return "advanced";
 }
 
 /** Every saved event, grouped by demo slug (newest first). Unknown kinds / vias are dropped. */
@@ -135,9 +152,10 @@ export function groupPageViews(rows: PageViewRow[]): Record<string, OutreachPage
 }
 
 /**
- * Snapshot / demo events for /admin/research. Never fails the workspace: if the table is missing
- * (migration not applied yet) or the read fails, it logs and returns no history. Before
- * 20261187_outreach_cta_events.sql the step columns don't exist, so it retries without them.
+ * Snapshot / demo events for /admin/research. The workspace still loads if the table is missing
+ * (migration not applied yet) or both reads fail: the final failure is reported and the history
+ * comes back empty. Before 20261187_outreach_cta_events.sql the step columns don't exist, so it
+ * retries without them. That first miss stays quiet; only a failure of both reads is reported.
  */
 export async function listOutreachPageViews(supabase: SupabaseClient): Promise<Record<string, OutreachPageView[]>> {
   const read = (withSteps: boolean) =>
@@ -159,7 +177,19 @@ export async function listOutreachPageViews(supabase: SupabaseClient): Promise<R
     }
     return groupPageViews(rows);
   } catch (error) {
-    console.error("[admin/research] couldn't load outreach page views", error);
+    const message = error instanceof Error ? error.message : "Couldn't load outreach page views";
+    try {
+      await reportOperationalError({
+        supabase,
+        surface: "platform_admin",
+        operation: "admin.research.list_outreach_page_views",
+        error: message,
+        actor: { type: "system" },
+        cause: error,
+      });
+    } catch {
+      // Reporting must not turn a soft history miss into a workspace failure.
+    }
     return {};
   }
 }

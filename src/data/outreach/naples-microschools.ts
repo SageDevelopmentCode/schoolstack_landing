@@ -51,14 +51,14 @@ export const naplesMicroschoolsOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "The greeting uses \"Dr. Dee\", the name she uses on her own Calendly pages and the Team page. Confirm the CRM address reaches her (the site's general inbox may go to staff). Leyla is listed as Assistant Head of Schools on the homepage and takes camp registrations; she's the fallback for billing.",
     "The financial policy quoted in the first email sits inside the Day Camps registration form (still labelled 2025 Farm Summer Camp). It describes school-year quarterly invoices, so it reads as the school-wide policy, but confirm before sending.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds)",
     "We'd build: Monthly billing for clubs, after-care or add-on classes",
     "No Facebook, Instagram or LinkedIn is linked from the site and none turned up in search. Find a profile for step 3 or skip it.",
-    "The demo's admin and parent views use generic data; check the tuition shown matches $9,200 a year / $2,300 a quarter (NatureQuest) before recording the Loom.",
+    "The demo's admin and parent views use generic data; check the tuition shown matches $9,200 a year / $2,300 a quarter (NatureQuest) before sending the first email (it links the demo).",
     "The school is openly Christian (faith acknowledgement on the waitlist form, Biblical Devotion course). Nothing in the sequence touches it; keep it that way.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "nT53duK4bA6Lp65eThDHxA",
@@ -265,17 +265,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "One real question about how a quarterly invoice paid partly through EMA and partly by card is tracked, then who's asking and why",
-      subject: "Dr. Dee, the card I mailed",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd split each quarterly invoice between Step Up and the family, and one question about rolling enrollment",
+      subject: "My note about the wiggles",
       body: `Hi Dr. Dee,
 
-I mailed you a handwritten note last week with a card for Naples MicroSchools.
+Last week's note about kids who have the wiggles had a card with two things I made for NMS:
 
-The financial policy on your registration form says families get a quarterly invoice by email and have two days to pay it, through Step Up's EMA or by card, and pay out of pocket whatever the scholarship doesn't cover.
+Your own version of MudKitchen, set up for Naples MicroSchools: {demo link}
+A one-page look at NMS from a parent's side, starting with what you already do well: {snapshot link}
 
-When a $2,300 NatureQuest invoice is part EMA and part card, how do you keep track of what's still owed?
+We'd set it up so each quarterly invoice shows the Step Up share and the family's share, and families pay their part from one login.
 
-I ask because I run Sage Field, a microschool in Round Rock, TX, and billing like that is why I built MudKitchen, the software we run it on.
+Would that help as families keep joining through the year?
+
+My fiancée Sabrina and I were both told we were too playful as kids. Now we run Sage Field, an outdoor microschool in Round Rock, Texas, built around play, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -283,14 +286,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Make the EMA-and-card invoice question a one-word reply, then the 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: her line to Southwest Florida Family about doing something better, then the letter's own farm question made playful",
       body: `Hi Dr. Dee,
 
-Picking up my question about invoices that are part EMA, part card. A one-word answer is plenty: a spreadsheet, QuickBooks, or checking EMA by hand? I built MudKitchen myself, so I'm always curious how other schools do it.
+I keep coming back to what you told Southwest Florida Family: your kids were doing well in public school, "but if you can do something better, then you should."
 
-If it's easier to see than read about, here's a 60-second video of the Naples MicroSchools version, from a family requesting a discovery call to the checklist after the farm tour and quarterly tuition.
-
-{loom link}
+In my note I asked how the farm fits into your week. Does gathering eggs still turn into a math lesson?
 
 Julius`,
     },
@@ -298,7 +299,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where she is, with no pitch",
+      purpose: "Say hello about Verbal Gerbil, tutoring with pets on the farm, no pitch",
       where: "Facebook or Instagram (none linked from the site; find the Naples MicroSchools page first)",
       body: "Hi Dr. Dee, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Loved reading about Verbal Gerbil, tutoring with pets on the farm.",
     },
@@ -306,14 +307,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "The snapshot, opening with a strength (a price for every program), no reply needed, plus Rooted Meadows",
+      purpose: "What we admire (a working farm as a classroom), then 15 minutes with Julius and Sabrina, no slides; a morning or an afternoon",
       body: `Hi Dr. Dee,
 
-I also made a one-page snapshot of Naples MicroSchools from a parent's side, from the discovery call to the quarterly invoice. It starts with what you already do well, like a clear price for every program. No reply needed:
+A 2.5-acre working farm as a classroom is close to our hearts, since Sage Field is an outdoor school too.
 
-{snapshot link}
+Sabrina and I would love 15 minutes with you, no slides: swap notes on running a small school, and walk you through the NMS version from a discovery call to a quarterly invoice. If it isn't for you, we'd still be glad we met.
 
-If a second example helps, Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August on MudKitchen.
+Would a morning or an afternoon be easier?
 
 Julius`,
     },
@@ -321,12 +322,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "A warm goodbye: good wishes for 2026–27 on the farm and the NatureQuest bucket list, an offer to compare notes with Julius and Sabrina, demo and snapshot stay up",
+      purpose: "A goodbye wish for the NatureQuest bucket list and the farm; the door stays open",
       body: `Hi Dr. Dee,
 
-This is my last note, so I'm not crowding your inbox. I hope 2026–27 on the farm is a wonderful year, NatureQuest bucket list and all.
+I'll leave you to the farm after this one.
 
-If you ever want to compare notes on running a small school, Sabrina (my fiancée, who runs Sage Field with me) and I would love that, no software talk. The Naples MicroSchools demo and snapshot stay up either way.
+I hope the NatureQuest bucket list keeps getting checked off, from the Naples Zoo to Corkscrew Swamp, and that Selah's Farmhouse stays full of kids with the wiggles. If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
 Julius`,
     },

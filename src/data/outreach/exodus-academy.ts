@@ -44,6 +44,7 @@ export const exodusAcademyOutreach: OutreachPlan = {
     },
   ],
   checkBeforeSending: [
+    "Letter sequence (Dec 12 2026): the first email links their demo and snapshot directly, as the letter's card did. Open both with ?preview=1 before sending.",
     "Existing platform: Exodus uses QuickSchools for its parent portal (agreements, and the lunch button), and the handbook names Classe365. Pitching MudKitchen means replacing it; decide whether to lead with that.",
     "Bigger than most: SCISA lists enrollment of 47 (K5–12), plus Genesis Kids; about 10 staff on the team page.",
     "The home page says Exodus is \"fully accredited\" by SCISA, but SCISA's member listing says \"Currently Working on Accreditation\" and \"Not Yet Accredited\". The demo says \"SCISA member\". Don't raise it in the email; mention it privately only if it comes up.",
@@ -51,7 +52,6 @@ export const exodusAcademyOutreach: OutreachPlan = {
     "We'd build: Monthly billing for clubs, after-care or add-on classes.",
     "We'd build: Billing part of tuition to a funding program (TEFA, ESA, charter funds).",
     "The home page shows an Education Scholarship Trust Fund approved-provider badge (South Carolina); ESTF is work-alongside.",
-    "Confirm Rooted Meadows opened on MudKitchen before sending step 4.",
   ],
   snapshot: {
     token: "2Iw2B7g89JFEhpcLobVSaA",
@@ -255,17 +255,20 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Mention last week's handwritten note, then one real question about weekly tuition, after-school and lunch being paid in different places, then who's asking and one proof number",
-      subject: "Weekly payments at Exodus",
+      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how weekly tuition, after-school and lunch would land on one statement for Jakeb's books, and one question about year-round enrollment",
+      subject: "My note about the envelopes",
       body: `Hi Meg and Jakeb,
 
-I mailed you a handwritten note last week with a card for Exodus.
+Along with last week's handwritten note about the Envelope Challenge, I mailed you both a card holding two things I made for Exodus:
 
-Your handbook has tuition paid weekly, after-school billed by the week, and lunch ordered on the website by each Sunday, with a late fee after one missed week.
+Your own version of MudKitchen, set up for Exodus: {demo link}
+A one-page look at Exodus from a parent's side, starting with what you already do well: {snapshot link}
 
-Do families see all of that in one place, or does it come from a few?
+We'd set it up so weekly tuition, after-school and lunch land on one statement families pay automatically, with every balance in one place for Jakeb.
 
-I ask because I run Sage Field, a small outdoor microschool in Round Rock, TX. We went from 0 to 35 students in under 3 months on MudKitchen, the system I built to run it.
+Would something like this help as Exodus keeps welcoming new students through the year?
+
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
 
 Julius`,
     },
@@ -273,12 +276,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Walkthrough: a 60-second Loom of their demo",
+      purpose: "Warmth, no ask about gaps: the 1–200 Envelope Challenge, then the letter's own question as an easy either-or",
       body: `Hi Meg and Jakeb,
 
-In case it's easier to see than describe, I set up a version of MudKitchen for Exodus and recorded a 60-second walkthrough: a tour request landing in your admin inbox, the enrollment checklist with the financial agreement and handbook, and a family paying by card or bank on autopay.
+The 1–200 Envelope Challenge is such a fitting way to build an outdoor campus: a little at a time, with the whole Exodus family pitching in, three years after you opened.
 
-{loom link}
+What are the students most excited about: the swings, the soccer space or lunch outside?
 
 Julius`,
     },
@@ -286,7 +289,7 @@ Julius`,
       id: "social",
       kind: "social",
       businessDay: 5,
-      purpose: "Say hello where Exodus is, with no pitch",
+      purpose: "Say hello where Exodus posts, about the outdoor campus, no pitch",
       where: "Facebook (exodusacademy24)",
       body: "Hi Meg and Jakeb, I'm Julius. I run Sage Field, a small outdoor microschool in Round Rock, TX. Hammocks and a covered lunch spot sound like a wonderful outdoor campus.",
     },
@@ -294,14 +297,14 @@ Julius`,
       id: "follow-2",
       kind: "email",
       businessDay: 8,
-      purpose: "Send the snapshot (no reply needed) plus the Rooted Meadows proof",
+      purpose: "Offer 15 minutes with Julius and Sabrina (a couple running a school too), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Meg and Jakeb,
 
-I also put together a one-page snapshot of what a family sees on your site today, from finding a price to paying tuition. No reply needed:
+Sabrina and I run our school together too, so we'd love 15 minutes with you both, no slides.
 
-{snapshot link}
+We'd swap notes on running a small school and walk you through the Exodus version, from a new family's first visit to their weekly payments. If it isn't for you, we'd still be glad we met.
 
-One more data point: Rooted Meadows, a K–8 school in Rigby, Idaho, opened this August with enrollment, tuition and their parent portal on MudKitchen.
+Would a morning or an afternoon work better for you two?
 
 Julius`,
     },
@@ -309,10 +312,12 @@ Julius`,
       id: "close",
       kind: "email",
       businessDay: 20,
-      purpose: "An honest close; the demo and snapshot stay up",
+      purpose: "A goodbye wish for the envelopes and the covered lunch spot; the door stays open",
       body: `Hi Meg and Jakeb,
 
-I'll leave it here so I'm not cluttering your inbox. The Exodus version of MudKitchen and the snapshot stay up if you ever want them. Just reply and I'll resend the links.
+I'll stop here with a wish: that every envelope fills, and the first lunch under the new covered spot comes soon.
+
+If you ever want to compare notes, Sabrina and I are a reply away, and your Exodus version stays ready.
 
 Julius`,
     },
