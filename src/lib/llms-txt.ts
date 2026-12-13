@@ -3,6 +3,7 @@ import { COMPARE_PATH, COMPARE_RIVAL_IDS, comparePath, compareSummary, rivalComp
 import { FEATURES } from "@/lib/marketing/features";
 import { FEATURES_PATH, featurePath } from "@/lib/marketing/features/paths";
 import { MARKETING_FREE_TOOLS } from "@/lib/marketing/free-tools";
+import { PRICING_PATH, PRICING_SUMMARY } from "@/lib/marketing/pricing";
 import { ENTITY_DISAMBIGUATION, ENTITY_SUMMARY, FOUNDERS, MUDKITCHEN_CONTACT, SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Link = { title: string; path: string; description?: string };
@@ -38,6 +39,7 @@ export function buildLlmsTxt({ blogPosts = [] }: { blogPosts?: { slug: string; t
   const product: Link[] = [
     { title: "Home", path: "/", description: "What MudKitchen is and who it's for" },
     { title: "All features", path: FEATURES_PATH, description: "Every feature, by role (admins, families, staff)" },
+    { title: "Pricing", path: PRICING_PATH, description: "Plans and monthly prices by school size" },
     ...FEATURES.map((f) => ({ title: f.name, path: featurePath(f.slug), description: f.oneLiner })),
   ];
 
@@ -59,11 +61,14 @@ export function buildLlmsTxt({ blogPosts = [] }: { blogPosts?: { slug: string; t
     { title: "Privacy policy", path: "/privacy" },
   ];
 
+  const pricing = ["## Pricing", "", PRICING_SUMMARY, "", `Full details: ${SITE_URL}${PRICING_PATH}`].join("\n");
+
   const faq = ["## FAQ", "", ...HOME_FAQ.flatMap((f) => [`### ${f.question}`, "", f.answer, ""])].join("\n").trimEnd();
 
   return [
     intro,
     section("Product", product),
+    pricing,
     section("Comparisons", compare),
     section("Free tools for microschool founders", tools),
     ...(blogPosts.length ? [section("Blog", blogPosts.map((p) => ({ title: p.title, path: `/blog/${p.slug}` })))] : []),

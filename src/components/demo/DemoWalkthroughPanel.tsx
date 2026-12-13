@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, CalendarCheck, MousePointerClick } from "lucide-react";
+import { ArrowLeft, CalendarCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import SchoolDemoWordmark, {
@@ -117,34 +117,6 @@ export function DemoStepProgress({
   );
 }
 
-function DemoWalkthroughHint() {
-  return (
-    <div className="relative mb-6 mt-1 px-1">
-      <div
-        className="flex items-start gap-2.5 rounded-md bg-[var(--sf-butter)] p-3 shadow-[0_14px_30px_-16px_rgba(43,36,29,0.5)]"
-        style={{ rotate: "-1deg" }}
-      >
-        <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-white ring-2 ring-[var(--sf-ink)]">
-          <MousePointerClick
-            className="h-4 w-4 text-[var(--sf-ink)]"
-            strokeWidth={2.4}
-            aria-hidden
-          />
-        </span>
-        <p className="pt-1 text-[13px] font-bold leading-snug text-[var(--sf-ink)]">
-          Click each step below to walk through the flow.
-        </p>
-      </div>
-      <p
-        className="sf-hand mt-2 rotate-[-2deg] text-right text-lg leading-none text-[var(--sf-forest)]"
-        aria-hidden="true"
-      >
-        psst — it&apos;s interactive. click around!
-      </p>
-    </div>
-  );
-}
-
 export default function DemoWalkthroughPanel({
   schoolName,
   schoolLogo,
@@ -166,9 +138,6 @@ export default function DemoWalkthroughPanel({
             {schoolName}
           </h1>
           <DemoCoBrandCard schoolLogo={schoolLogo} className="mt-5" />
-          <div className="mt-5">
-            <DemoStepProgress activeStep={activeStep} total={steps.length} />
-          </div>
           {onBook && !bookActive ? (
             <button
               type="button"
@@ -182,8 +151,6 @@ export default function DemoWalkthroughPanel({
           ) : null}
           {snapshotHref ? <DemoSnapshotLink href={snapshotHref} className={onBook && !bookActive ? "mt-3" : "mt-5"} /> : null}
         </header>
-
-        <DemoWalkthroughHint />
 
         <div className="flex-1">
           <DemoWalkthroughStepList

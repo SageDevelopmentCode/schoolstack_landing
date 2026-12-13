@@ -1,6 +1,7 @@
 import type { ActivitySurface } from "@/lib/activity-log";
 import {
   type ClientOperationalErrorPayload,
+  DEMO_PREVIEW_ORGANIZATION_ID,
   parseOperationalError,
   reportClientOperationalError,
   reportParentPortalOperationalError,
@@ -36,7 +37,11 @@ export async function reportPortalOperationalError(
     return;
   }
 
-  if (!payload.organizationId || !shouldReportPortalClientError(err, responseStatus)) {
+  if (
+    !payload.organizationId ||
+    payload.organizationId === DEMO_PREVIEW_ORGANIZATION_ID ||
+    !shouldReportPortalClientError(err, responseStatus)
+  ) {
     return;
   }
 

@@ -20,6 +20,15 @@ export function parseMeetingLink(value: unknown): string | null {
   }
 }
 
+/**
+ * The standing video-call link for every demo (DEMO_MEETING_LINK, e.g. a reusable Google Meet
+ * room). When set, the booking confirmation and its calendar invite carry it straight away;
+ * when unset, the link is sent by hand from /admin/demo-requests as before.
+ */
+export function defaultDemoMeetingLink(): string | null {
+  return parseMeetingLink(process.env.DEMO_MEETING_LINK);
+}
+
 /** The booking fields the meeting-link email needs, or null when the id is unknown. */
 export async function loadDemoRequestForMeetingLink(
   admin: AdminClient,

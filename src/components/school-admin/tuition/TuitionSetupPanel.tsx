@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, Loader2, X } from "lucide-react";
@@ -105,6 +106,8 @@ export default function TuitionSetupPanel({
   onRefresh,
 }: TuitionSetupPanelProps) {
   const { theme } = useSchoolAdminStoryTheme();
+  // Marketing demos: syncing is a demo-only toast (no network).
+  const preview = useTuitionPreviewData();
   const [syncLoading, setSyncLoading] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -134,6 +137,11 @@ export default function TuitionSetupPanel({
   );
 
   const handleSyncAssignments = async () => {
+    if (preview) {
+      preview.demoOnlySave("Tuition assignments synced");
+      onSwitchToFamilies();
+      return;
+    }
     setActionError(null);
     setSyncLoading(true);
     try {

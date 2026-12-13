@@ -7,10 +7,20 @@ import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme
 
 type DemoSchedulerSkeletonProps =
   | { appearance?: "story"; storyTheme: ParentThemeTokens }
-  | { appearance: "garden"; storyTheme?: ParentThemeTokens; frame?: DemoSchedulerGardenFrame };
+  | {
+      appearance: "garden";
+      storyTheme?: ParentThemeTokens;
+      frame?: DemoSchedulerGardenFrame;
+      title?: string;
+      subtitle?: string;
+    };
 
 export function DemoSchedulerSkeleton(props: DemoSchedulerSkeletonProps) {
-  if (props.appearance === "garden") return <DemoSchedulerGardenSkeleton frame={props.frame} />;
+  if (props.appearance === "garden") {
+    return (
+      <DemoSchedulerGardenSkeleton frame={props.frame} title={props.title} subtitle={props.subtitle} />
+    );
+  }
   const { storyTheme } = props;
   const borderColor = storyTheme.line;
 

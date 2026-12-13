@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  billableDueDatesForAssignment,
   buildInstallmentSchedule,
   canUseExtendedPaymentSchedule,
   filterPaymentPlansForBillingStart,
@@ -158,6 +159,54 @@ describe("payment plan filtering for late enrollment", () => {
       ),
       true,
     );
+  });
+});
+
+describe("billableDueDatesForAssignment", () => {
+  const ratePlanStart = "2026-09-01";
+  const ratePlanEnd = "2027-05-31";
+
+  it("skips the start month when the first charge is the next month", () => {
+    const dates = billableDueDatesForAssignment({
+      installmentCount: 9,
+      billingDayOfMonth: 1,
+      billingStart: "2026-12-08",
+      ratePlanStart,
+      ratePlanEnd,
+    });
+    assert.deepEqual(dates, [
+      "2027-01-01",
+      "2027-02-01",
+      "2027-03-01",
+      "2027-04-01",
+      "2027-05-01",
+    ]);
+  });
+
+  it("keeps the full plan count for a September start", () => {
+    const dates = billableDueDatesForAssignment({
+      installmentCount: 9,
+      billingDayOfMonth: 1,
+      billingStart: "2026-09-01",
+      ratePlanStart,
+      ratePlanEnd,
+    });
+    assert.equal(dates.length, 9);
+    assert.equal(dates[0], "2026-09-01");
+    assert.equal(dates[8], "2027-05-01");
+  });
+
+  it("counts December when billing already starts on the billing day", () => {
+    const dates = billableDueDatesForAssignment({
+      installmentCount: 9,
+      billingDayOfMonth: 1,
+      billingStart: "2026-12-01",
+      ratePlanStart,
+      ratePlanEnd,
+    });
+    assert.equal(dates.length, 6);
+    assert.equal(dates[0], "2026-12-01");
+    assert.equal(dates[5], "2027-05-01");
   });
 });
 

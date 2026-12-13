@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, X } from "lucide-react";
@@ -78,6 +79,8 @@ export default function TuitionKpiBreakdownPanel({
   const { theme } = useSchoolAdminStoryTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
   const supabase = useMemo(() => createClient(), []);
+  // Marketing demos build the breakdown from the demo's own charges (no network).
+  const preview = useTuitionPreviewData();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [breakdown, setBreakdown] = useState<TuitionKpiBreakdown | null>(null);
@@ -111,10 +114,13 @@ export default function TuitionKpiBreakdownPanel({
       }
     });
 
-    void getTuitionKpiBreakdown(supabase, organizationId, kind, {
+    const breakdownOptions = {
       outstandingPeriod: kind === "outstanding" ? outstandingPeriod : undefined,
       schoolYearBounds: kind === "outstanding" ? schoolYearBounds : undefined,
-    })
+    };
+    void (preview
+      ? Promise.resolve(preview.kpiBreakdown(kind, breakdownOptions))
+      : getTuitionKpiBreakdown(supabase, organizationId, kind, breakdownOptions))
       .then((result) => {
         if (cancelled) return;
         setBreakdown(result);
@@ -140,7 +146,7 @@ export default function TuitionKpiBreakdownPanel({
     return () => {
       cancelled = true;
     };
-  }, [kind, open, organizationId, outstandingPeriod, schoolYearBounds, supabase]);
+  }, [kind, open, organizationId, outstandingPeriod, preview, schoolYearBounds, supabase]);
 
   const title = kind ? tuitionKpiBreakdownTitle(kind) : "Breakdown";
   const outstandingSubtitle =

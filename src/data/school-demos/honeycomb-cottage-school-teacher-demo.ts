@@ -3,8 +3,8 @@ export {
 } from "./honeycomb-cottage-school-admin-demo";
 
 export const HONEYCOMB_COTTAGE_SCHOOL_TEACHER_OFFICE = "Honeycomb Cottage School";
-export const HONEYCOMB_COTTAGE_SCHOOL_TEACHER_ACCENT = "#2F5D5B";
-export const HONEYCOMB_COTTAGE_SCHOOL_TEACHER_ACCENT_HOVER = "#3B7371";
+export const HONEYCOMB_COTTAGE_SCHOOL_TEACHER_ACCENT = "#2B6E6C";
+export const HONEYCOMB_COTTAGE_SCHOOL_TEACHER_ACCENT_HOVER = "#358583";
 
 export const HONEYCOMB_COTTAGE_SCHOOL_TEACHER_PROGRAM_LABELS: Record<string, string> = {
   early_childhood: "Early Childhood (Pre-K & K)",

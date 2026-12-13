@@ -7,18 +7,31 @@ import {
   resolveAdminNavChildHref,
   schoolAdminPath,
 } from "@/lib/organization-settings/admin-routes";
+import type { OrganizationPlan } from "@/lib/organization-settings/plans";
 import {
-  isFreePlanAdminPathOpen,
-  isFreePlanNavChildOpen,
+  isPlanAdminPathOpen,
+  isPlanNavChildOpen,
 } from "@/lib/school-admin/free-plan-upgrade";
 
 /*
- * Pure helpers behind the admin Garden sidebar: active detection, free-plan
- * locks, count badges (Messages, Staff hours), roll-ups for closed groups and
+ * Pure helpers behind the admin Garden sidebar: active detection, capped-plan
+ * locks (Starter), count badges (Messages, Staff hours), roll-ups for closed groups and
  * the "Find a page" search index. No React, so it is unit tested.
  */
 
 export type AdminNavGroup = { label: string; items: AdminNavItem[] };
+
+/**
+ * Which plan's locks the sidebar shows. `false` / `"custom"`: nothing locked.
+ * `true` is the Free plan (kept for older callers).
+ */
+export type AdminNavLockMode = boolean | OrganizationPlan;
+
+export function adminNavLockedPlan(mode: AdminNavLockMode): OrganizationPlan | null {
+  if (mode === true) return "free";
+  if (mode === false || mode === "custom") return null;
+  return mode;
+}
 
 export type AdminSidebarCounts = {
   messagesUnread: number;
@@ -72,48 +85,55 @@ export function firstOpenAdminChildHref(
   slug: string,
   parentFeature: string,
   navChildren: AdminNavChildItem[],
+  plan: OrganizationPlan = "free",
 ): string | null {
   for (const child of navChildren) {
     if (child.children?.length) {
-      const nested = firstOpenAdminChildHref(slug, parentFeature, child.children);
+      const nested = firstOpenAdminChildHref(slug, parentFeature, child.children, plan);
       if (nested) return nested;
       continue;
     }
-    if (isFreePlanNavChildOpen(parentFeature, child)) {
+    if (isPlanNavChildOpen(plan, parentFeature, child)) {
       return resolveAdminNavChildHref(slug, parentFeature, child);
     }
   }
   return null;
 }
 
-/** Where a top-level row links (first open child on the free plan). */
+/** Where a top-level row links (first open child on a capped plan). */
 export function adminNavItemHref(
   slug: string,
   item: AdminNavItem,
-  lockedMode: boolean,
+  lockedMode: AdminNavLockMode,
 ): string {
   if (!item.children?.length) return schoolAdminPath(slug, item.key);
+  const plan = adminNavLockedPlan(lockedMode);
   return (
-    (lockedMode ? firstOpenAdminChildHref(slug, item.key, item.children) : null) ??
+    (plan ? firstOpenAdminChildHref(slug, item.key, item.children, plan) : null) ??
     getFirstAdminNavChildPath(slug, item.key, item.children) ??
     schoolAdminPath(slug, item.key)
   );
 }
 
-export function isAdminNavItemLocked(item: AdminNavItem, lockedMode: boolean): boolean {
-  if (!lockedMode) return false;
+export function isAdminNavItemLocked(
+  item: AdminNavItem,
+  lockedMode: AdminNavLockMode,
+): boolean {
+  const plan = adminNavLockedPlan(lockedMode);
+  if (!plan) return false;
   const hasOpenChild = item.children?.some((child) =>
-    isFreePlanNavChildOpen(item.key, child),
+    isPlanNavChildOpen(plan, item.key, child),
   );
-  return !isFreePlanAdminPathOpen(item.key) && !hasOpenChild;
+  return !isPlanAdminPathOpen(plan, item.key) && !hasOpenChild;
 }
 
 export function isAdminNavChildLocked(
   parentFeature: string,
   child: AdminNavChildItem,
-  lockedMode: boolean,
+  lockedMode: AdminNavLockMode,
 ): boolean {
-  return lockedMode && !isFreePlanNavChildOpen(parentFeature, child);
+  const plan = adminNavLockedPlan(lockedMode);
+  return plan !== null && !isPlanNavChildOpen(plan, parentFeature, child);
 }
 
 export function isMessagesNavChild(child: Pick<AdminNavChildItem, "key" | "routeFeature">): boolean {
@@ -169,7 +189,7 @@ export function adminNavChildBadge(
   parentFeature: string,
   child: AdminNavChildItem,
   counts: AdminSidebarCounts,
-  lockedMode = false,
+  lockedMode: AdminNavLockMode = false,
 ): AdminNavCountBadge | null {
   if (child.children?.length) return null;
   if (isAdminNavChildLocked(parentFeature, child, lockedMode)) return null;
@@ -191,7 +211,7 @@ export function adminNavChildBadge(
 export function adminNavLeafItemBadge(
   item: AdminNavItem,
   counts: AdminSidebarCounts,
-  lockedMode = false,
+  lockedMode: AdminNavLockMode = false,
 ): AdminNavCountBadge | null {
   if (item.children?.length) return null;
   if (isAdminNavItemLocked(item, lockedMode)) return null;
@@ -205,7 +225,7 @@ export function adminNavLeafItemBadge(
 export function adminNavTotalBadge(
   navGroups: AdminNavGroup[],
   counts: AdminSidebarCounts,
-  lockedMode = false,
+  lockedMode: AdminNavLockMode = false,
 ): AdminNavCountBadge | null {
   const total = navGroups
     .flatMap((group) => group.items)
@@ -217,7 +237,7 @@ function sumChildBadges(
   parentFeature: string,
   navChildren: AdminNavChildItem[],
   counts: AdminSidebarCounts,
-  lockedMode: boolean,
+  lockedMode: AdminNavLockMode,
 ): number {
   let total = 0;
   for (const child of navChildren) {
@@ -235,7 +255,7 @@ export function adminNavRollUpBadge(
   parentFeature: string,
   navChildren: AdminNavChildItem[] | undefined,
   counts: AdminSidebarCounts,
-  lockedMode = false,
+  lockedMode: AdminNavLockMode = false,
 ): AdminNavCountBadge | null {
   if (!navChildren?.length) return null;
   const total = sumChildBadges(parentFeature, navChildren, counts, lockedMode);
@@ -247,7 +267,7 @@ export function adminNavRollUpBadge(
 export function adminNavItemBadge(
   item: AdminNavItem,
   counts: AdminSidebarCounts,
-  lockedMode = false,
+  lockedMode: AdminNavLockMode = false,
 ): AdminNavCountBadge | null {
   if (item.children?.length) {
     return adminNavRollUpBadge(item.key, item.children, counts, lockedMode);
@@ -276,7 +296,7 @@ export function flattenAdminNavForSearch(
     lockedMode = false,
     includeHome = false,
     counts,
-  }: { lockedMode?: boolean; includeHome?: boolean; counts: AdminSidebarCounts },
+  }: { lockedMode?: AdminNavLockMode; includeHome?: boolean; counts: AdminSidebarCounts },
 ): AdminNavSearchEntry[] {
   const entries: AdminNavSearchEntry[] = [];
   if (includeHome) {

@@ -151,6 +151,7 @@ export default function GetStartedDemoFlow({
     detectBrowserTimezone(SCHEDULER_TIMEZONE),
   );
   const [booking, setBooking] = useState<DemoSchedulerBooking | null>(null);
+  const [meetingLink, setMeetingLink] = useState<string | null>(null);
   const [availabilitySlots, setAvailabilitySlots] = useState<
     Record<string, string[]>
   >({});
@@ -317,6 +318,7 @@ export default function GetStartedDemoFlow({
         ok?: boolean;
         error?: string;
         code?: string;
+        meetingLink?: string | null;
       };
 
       if (!res.ok) {
@@ -333,6 +335,7 @@ export default function GetStartedDemoFlow({
 
       clearPartialBookingDraft();
       markLeadCaptured();
+      setMeetingLink(data.meetingLink ?? null);
       setBooking(selected);
       goToStep(2);
       scrollAfterStepChange();
@@ -470,6 +473,7 @@ export default function GetStartedDemoFlow({
               schoolName={form.schoolName}
               roleLabel={roleLabel}
               booking={booking}
+              meetingLink={meetingLink}
               headingAs={introHeadingAs}
               appearance={garden ? "garden" : "story"}
             />

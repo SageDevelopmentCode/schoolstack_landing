@@ -84,7 +84,7 @@ export default function AdminSidebarPanel({
 }: AdminSidebarPanelProps) {
   const { C } = useSchoolAdminStoryTheme();
   const isFree = plan === "free";
-  const lockedMode = Boolean(onLockedFeature);
+  const lockedMode = onLockedFeature ? plan : false;
 
   /* Logo (unchanged rules: MudKitchen logo for free schools without one). */
   const { logo } = branding;
@@ -264,14 +264,15 @@ export default function AdminSidebarPanel({
         openPortalLinksInNewTab={openPortalLinksInNewTab}
         previewMode={previewMode}
         onToggleExpand={onToggleExpand}
-        onLockedSelect={onLockedFeature}
+        // The MudKitchen Account pages open on every paid plan.
+        onLockedSelect={isFree ? onLockedFeature : undefined}
       />
     </SidebarNavProvider>
   );
 }
 
 /**
- * Free schools: the school's name card with a "Free plan" chip that opens the
+ * Starter (`free`) schools: the school's name card with a "Starter plan" chip that opens the
  * unlock popup with the full-plan pitch. Collapsed, just the logo + a dot.
  */
 function FreePlanSidebarHeader({
@@ -315,7 +316,7 @@ function FreePlanSidebarHeader({
             aria-hidden
             className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-[var(--sf-butter)] ring-2 ring-white"
           />
-          <span className="sr-only">Free plan</span>
+          <span className="sr-only">Starter plan</span>
         </span>
       </div>
     );
@@ -354,7 +355,7 @@ function FreePlanSidebarHeader({
             className={`group mt-2 flex w-full items-center gap-2 rounded-[12px] bg-[var(--sf-butter)]/70 px-2.5 py-1.5 text-left transition-colors hover:bg-[var(--sf-butter)] ${G_FOCUS} focus-visible:ring-offset-0`}
           >
             <span aria-hidden className="text-[13px]">🌱</span>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-extrabold text-[var(--sf-ink)]">Free plan</span>
+            <span className="min-w-0 flex-1 truncate text-[12px] font-extrabold text-[var(--sf-ink)]">Starter plan</span>
             <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-extrabold text-[var(--sf-ink)]/65 group-hover:text-[var(--sf-ink)]">
               Upgrade
               <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -363,7 +364,7 @@ function FreePlanSidebarHeader({
         ) : (
           <span className="mt-2 flex items-center gap-2 rounded-[12px] bg-[var(--sf-butter)]/70 px-2.5 py-1.5 text-[12px] font-extrabold text-[var(--sf-ink)]">
             <span aria-hidden>🌱</span>
-            Free plan
+            Starter plan
           </span>
         )}
       </div>

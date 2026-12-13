@@ -448,8 +448,12 @@ function demoChecklistField(
  * completions line up item for item. Ids are stable so demo instances can
  * point at them.
  */
+/** The checklist's payment item, when a school's fee differs from the generic $150. */
+export type DemoEnrollmentChecklistFee = { title: string; label: string; amountCents: number };
+
 export function buildDemoEnrollmentChecklistItems(
   schoolName = resolveDemoSchoolName(),
+  { fee: feeOverride }: { fee?: DemoEnrollmentChecklistFee | null } = {},
 ): EnrollmentChecklistItem[] {
   const policies = createBlankChecklistItem("document_sign", "Program Description & Key Policies");
   policies.document = buildProgramPoliciesDocument(schoolName);
@@ -555,10 +559,10 @@ export function buildDemoEnrollmentChecklistItems(
     ],
   };
 
-  const fee = createBlankChecklistItem("payment", "Pay Registration Fee");
+  const fee = createBlankChecklistItem("payment", feeOverride?.title ?? "Pay Registration Fee");
   fee.payment = {
-    label: "Registration fee",
-    amountCents: 15000,
+    label: feeOverride?.label ?? "Registration fee",
+    amountCents: feeOverride?.amountCents ?? 15000,
   };
 
   const items = [
@@ -679,8 +683,9 @@ export function buildDemoEnrollmentChecklistTickFrames(
 export function buildDemoRequiredEnrollmentChecklist(
   childId: DemoEnrollmentChecklistChildId,
   schoolName?: string,
+  fee?: DemoEnrollmentChecklistFee | null,
 ): { items: EnrollmentChecklistItem[]; completions: boolean[] } {
-  const all = buildDemoEnrollmentChecklistItems(schoolName);
+  const all = buildDemoEnrollmentChecklistItems(schoolName, { fee });
   const target = DEMO_ENROLLMENT_CHECKLIST_COMPLETIONS[childId];
   const kept = all.flatMap((item, index) => (item.required ? [{ item, done: target[index] === true }] : []));
   return {

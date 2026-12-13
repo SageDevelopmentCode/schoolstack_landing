@@ -12,9 +12,14 @@ import {
   resolveAdminNavChildHref,
   schoolAdminPath,
 } from "@/lib/organization-settings/admin-routes";
-import type { OrganizationPlan } from "@/lib/organization-settings/plans";
+import {
+  isCappedOrganizationPlan,
+  type OrganizationPlan,
+} from "@/lib/organization-settings/plans";
 import {
   FREE_PLAN_UPGRADE_QUERY,
+  planUpgradeLandingPath,
+  planUpgradeOffer,
   resolveFreePlanUpgradeTarget,
 } from "@/lib/school-admin/free-plan-upgrade";
 import { getFreePlanPitch } from "@/lib/school-admin/free-plan-upgrade-pitches";
@@ -56,6 +61,7 @@ import {
   isStaffHoursNavChild,
   isSubmissionsNavChild,
   type AdminNavGroup,
+  type AdminNavLockMode,
 } from "@/lib/school-admin/admin-sidebar-nav";
 import { useMessagesUnreadCount } from "@/lib/messages/use-messages-unread-count";
 import { useSchoolPortalOptions } from "@/lib/auth/use-school-portal-options";
@@ -136,7 +142,7 @@ const NAV_COUNT_TOAST_COPY: Record<
 function findAdminNavCountTargets(
   slug: string,
   navGroups: AdminNavGroup[],
-  lockedMode: boolean,
+  lockedMode: AdminNavLockMode,
 ): Record<AdminNavCountKey, NavCountTarget | null> {
   const targets: Record<AdminNavCountKey, NavCountTarget | null> = {
     staffHoursPending: null,
@@ -200,8 +206,11 @@ function SchoolAdminBaselineInner({
   const { C, theme: storyTheme } = useSchoolAdminStoryTheme();
 
   const searchParams = useSearchParams();
-  const upgradeFromUrl =
-    plan === "free" ? searchParams.get(FREE_PLAN_UPGRADE_QUERY) : null;
+  // Starter (the `free` plan) locks features and offers an upgrade.
+  const cappedPlan = isCappedOrganizationPlan(plan);
+  const upgradeFromUrl = cappedPlan
+    ? searchParams.get(FREE_PLAN_UPGRADE_QUERY)
+    : null;
   const [pickedUpgradeLabel, setPickedUpgradeLabel] = useState<string | null>(null);
   const upgradeLabel = pickedUpgradeLabel ?? upgradeFromUrl;
 
@@ -216,20 +225,19 @@ function SchoolAdminBaselineInner({
     [features.admin, features.feature_nav?.admin, plan],
   );
 
-  const upgradePitch = useMemo(
-    () =>
-      getFreePlanPitch(
-        upgradeLabel ? resolveFreePlanUpgradeTarget(navGroups, upgradeLabel) : null,
-      ),
+  const upgradePitchKey = useMemo(
+    () => (upgradeLabel ? resolveFreePlanUpgradeTarget(navGroups, upgradeLabel) : null),
     [navGroups, upgradeLabel],
   );
+  const upgradePitch = useMemo(() => getFreePlanPitch(upgradePitchKey), [upgradePitchKey]);
+  const upgradeOffer = useMemo(() => planUpgradeOffer(plan), [plan]);
 
   const closeUpgrade = useCallback(() => {
     setPickedUpgradeLabel(null);
     if (upgradeFromUrl) {
-      router.replace(schoolAdminPath(slug, "home"));
+      router.replace(planUpgradeLandingPath(slug, plan));
     }
-  }, [router, slug, upgradeFromUrl]);
+  }, [plan, router, slug, upgradeFromUrl]);
 
   const {
     expanded: sidebarExpanded,
@@ -275,7 +283,7 @@ function SchoolAdminBaselineInner({
   );
 
   /* "Needs you" badges: Staff hours requests, applications, committee join requests, bulletin posts to review. */
-  const lockedMode = plan === "free";
+  const lockedMode: AdminNavLockMode = cappedPlan ? plan : false;
   const navTargets = useMemo(
     () => findAdminNavCountTargets(slug, navGroups, lockedMode),
     [lockedMode, navGroups, slug],
@@ -452,7 +460,7 @@ function SchoolAdminBaselineInner({
             needsCounts={needsCounts}
             fridayBranchParentPortalPaused={fridayBranchParentPortalPaused}
             plan={plan}
-            onLockedFeature={plan === "free" ? onLockedFeature : undefined}
+            onLockedFeature={cappedPlan ? onLockedFeature : undefined}
             searchFocusToken={searchFocusToken}
             onRequestSearch={requestSidebarSearch}
             animateWidth={sidebarReady}
@@ -491,15 +499,17 @@ function SchoolAdminBaselineInner({
             openPortalLinksInNewTab={openPortalLinksInNewTab}
             previewMode={previewMode}
             fridayBranchParentPortalPaused={fridayBranchParentPortalPaused}
-            onLockedFeature={plan === "free" ? onLockedFeature : undefined}
+            onLockedFeature={cappedPlan ? onLockedFeature : undefined}
             plan={plan}
           />
 
-          {plan === "free" ? (
+          {cappedPlan ? (
             <FreePlanUpgradeDialog
               open={Boolean(upgradeLabel)}
               featureLabel={upgradeLabel ?? ""}
               pitch={upgradePitch}
+              plan={plan}
+              offer={upgradeOffer}
               schoolName={schoolName}
               slug={slug}
               userName={userProfile?.displayName ?? ""}
@@ -545,7 +555,10 @@ function SchoolAdminBaselineInner({
             >
               <AdminNavCountsProvider value={navCounts}>
                 <AdminNotificationsPanelProvider onOpenNotifications={openNotifications}>
-                  <FreePlanUpgradeProvider value={plan === "free" ? onLockedFeature : null}>
+                  <FreePlanUpgradeProvider
+                    value={cappedPlan ? onLockedFeature : null}
+                    plan={cappedPlan ? plan : null}
+                  >
                     <AdminPageContentShell>{children}</AdminPageContentShell>
                   </FreePlanUpgradeProvider>
                 </AdminNotificationsPanelProvider>

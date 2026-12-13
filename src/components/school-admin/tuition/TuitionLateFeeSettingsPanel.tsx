@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { GardenLoadError } from "@/components/school-admin/garden/kit";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Trash2 } from "lucide-react";
@@ -123,6 +124,8 @@ export default function TuitionLateFeeSettingsPanel({
   branding,
 }: TuitionLateFeeSettingsPanelProps) {
   const C = useMemo(() => buildAdminThemeTokens(branding), [branding]);
+  // Marketing demos keep late-fee settings locally (no network).
+  const preview = useTuitionPreviewData();
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -154,6 +157,10 @@ export default function TuitionLateFeeSettingsPanel({
   }, [matchingOverride, resolved.lateFeeDayOfMonth, overrideYear, overrideMonth]);
 
   const loadData = useCallback(async () => {
+    if (preview) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const [settingsResponse, overridesResponse] = await Promise.all([
@@ -191,7 +198,7 @@ export default function TuitionLateFeeSettingsPanel({
     } finally {
       setLoading(false);
     }
-  }, [organizationId]);
+  }, [organizationId, preview]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -200,6 +207,10 @@ export default function TuitionLateFeeSettingsPanel({
   }, [loadData]);
 
   const handleSaveSettings = async () => {
+    if (preview) {
+      adminToast.success("Late fee settings saved");
+      return;
+    }
     setSaving(true);
     try {
       const response = await fetch("/api/tuition/org-settings", {
@@ -238,6 +249,24 @@ export default function TuitionLateFeeSettingsPanel({
       return;
     }
 
+    if (preview) {
+      const now = new Date().toISOString();
+      setOverrides((current) => [
+        ...current.filter((row) => !(row.year === year && row.month === month)),
+        {
+          id: `demo-override-${year}-${month}`,
+          organizationId,
+          year,
+          month,
+          lateFeeDayOfMonth,
+          createdAt: now,
+          updatedAt: now,
+        },
+      ]);
+      adminToast.success("Month override saved");
+      return;
+    }
+
     try {
       const response = await fetch("/api/tuition/late-fee-overrides", {
         method: "POST",
@@ -269,6 +298,11 @@ export default function TuitionLateFeeSettingsPanel({
   };
 
   const handleDeleteOverride = async (overrideId: string) => {
+    if (preview) {
+      setOverrides((current) => current.filter((row) => row.id !== overrideId));
+      adminToast.success("Override removed");
+      return;
+    }
     try {
       const response = await fetch(
         `/api/tuition/late-fee-overrides?organizationId=${organizationId}&overrideId=${overrideId}`,

@@ -10,6 +10,21 @@ type UseMessageRealtimeOptions = {
   onConnectionChange?: (connected: boolean) => void;
 };
 
+let topicSeq = 0;
+
+/**
+ * A fresh topic per subscription. `supabase.channel(topic)` returns the existing channel when
+ * one with that topic is registered, so two providers for the same school mounted at once
+ * (Android Stripe return: `stripe-checkout` replaces itself with a second `parent/[slug]`
+ * layout above the first) got the first one's joined channel and `.on('postgres_changes')`
+ * threw. A shared channel would also be torn down by whichever provider unmounts first.
+ * The topic name is arbitrary for postgres_changes; the filter does the routing.
+ */
+export function messageRealtimeTopic(organizationId: string): string {
+  topicSeq += 1;
+  return `portal-messages:${organizationId}:${topicSeq}`;
+}
+
 export function useMessageRealtime({
   organizationId,
   enabled = true,
@@ -30,7 +45,7 @@ export function useMessageRealtime({
 
     const supabase = getSupabaseClient();
     const channel = supabase
-      .channel(`portal-messages:${organizationId}`)
+      .channel(messageRealtimeTopic(organizationId))
       .on(
         'postgres_changes',
         {

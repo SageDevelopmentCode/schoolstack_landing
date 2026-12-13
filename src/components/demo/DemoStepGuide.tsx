@@ -10,6 +10,11 @@ interface Props {
   /** "Step 3 of 9 · Admin view" */
   stepLabel: string;
   title: string;
+  /**
+   * "corner" (desktop, lg+): on the preview frame's bottom-right corner, in the gutter around it.
+   * "bar" (below lg, where that gutter is too thin): a round button in the mobile step bar.
+   */
+  placement?: "corner" | "bar";
 }
 
 const FOCUS =
@@ -39,7 +44,7 @@ function inertOutside(layer: HTMLElement): HTMLElement[] {
  * The step's tip, out of the way until asked: a lightbulb in the corner of the preview
  * opens a bottom sheet (dark overlay) with what they're looking at and one thing to try.
  */
-export default function DemoStepGuide({ guide, stepLabel, title }: Props) {
+export default function DemoStepGuide({ guide, stepLabel, title, placement = "corner" }: Props) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const titleId = useId();
@@ -96,6 +101,12 @@ export default function DemoStepGuide({ guide, stepLabel, title }: Props) {
 
   return (
     <>
+      {/*
+        Corner: on the preview frame's bottom-right corner, mostly in the gutter around it, so
+        it never covers a drawer's Save button or a message box's Send button inside the demo.
+        Keep in step with DemoPreviewFrame's lg padding (pb-10, px-8). Below lg the gutter is
+        too thin, so the mobile step bar carries the "bar" button instead.
+      */}
       <motion.button
         ref={bulbRef}
         type="button"
@@ -103,13 +114,17 @@ export default function DemoStepGuide({ guide, stepLabel, title }: Props) {
         initial={reduce ? false : { opacity: 0, scale: 0.6 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={reduce ? { duration: 0 } : { type: "spring", damping: 16, stiffness: 320, delay: 0.5 }}
-        className={`absolute bottom-7 right-5 z-10 grid h-11 w-11 place-items-center rounded-full border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none sm:bottom-9 sm:right-8 lg:bottom-14 lg:right-12 ${FOCUS}`}
+        className={`${
+          placement === "bar"
+            ? "relative h-9 w-9 shrink-0 lg:hidden"
+            : "absolute bottom-[18px] right-2.5 z-10 hidden h-11 w-11 lg:grid"
+        } grid place-items-center rounded-full border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none ${FOCUS}`}
         aria-label="Tip for this step"
         aria-haspopup="dialog"
         aria-expanded={open}
-        data-testid="demo-step-guide"
+        data-testid={placement === "bar" ? "demo-step-guide-bar" : "demo-step-guide"}
       >
-        <Lightbulb className="h-5 w-5" strokeWidth={2.4} aria-hidden />
+        <Lightbulb className={placement === "bar" ? "h-4 w-4" : "h-5 w-5"} strokeWidth={2.4} aria-hidden />
       </motion.button>
 
       <AnimatePresence>

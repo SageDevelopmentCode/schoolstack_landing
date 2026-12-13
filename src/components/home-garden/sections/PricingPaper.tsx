@@ -6,7 +6,15 @@ import { Magnetic, Reveal } from "@/components/garden/motion";
 import StarRating from "@/components/garden/StarRating";
 import { Tape, Tick, btnButter, btnOutline, btnPop } from "@/components/garden/ui";
 import { TUITION_RATING } from "@/lib/marketing/social-proof";
+import { FOUNDING_OFFER_OPEN, HOME_PRICING_COPY, PRICING_PATH, PRICING_PLANS, formatPrice, fromPrice, fromPriceToday, showsFoundingPrice } from "@/lib/marketing/pricing";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { HOME_COMPARE_COPY } from "@/components/compare-garden/compare-copy";
+import { COMPARE_PATH, comparePath } from "@/lib/marketing/compare";
+import { RIVALS } from "@/lib/marketing/features/rivals";
 import SectionIntro from "../SectionIntro";
+
+const PLAN_TINTS = { starter: "bg-white", plus: "bg-[var(--sf-butter)]", premium: "bg-[var(--sf-lav)]" } as const;
 
 const STICKER_TINTS = ["bg-[var(--sf-butter)]", "bg-[var(--sf-mint)]", "bg-[var(--sf-sky)]", "bg-[var(--sf-lav)]", "bg-[var(--sf-peach)]", "bg-white"];
 
@@ -20,19 +28,58 @@ export default function PricingPaper() {
             lead={PRICING_COPY.headlineLead}
             accent={PRICING_COPY.headlineAccent}
             squiggle="var(--sf-butter)"
-            body={<p>{PRICING_COPY.body}</p>}
+            body={<p>{HOME_PRICING_COPY.body}</p>}
           />
           <Reveal className="mx-auto mt-16 max-w-5xl" y={60}>
             <div className="sf-paper relative grid overflow-hidden rounded-[36px] border-2 border-[var(--sf-ink)] shadow-[0_12px_0_0_var(--sf-ink)] lg:grid-cols-[1.2fr_0.8fr]">
               <Tape color="var(--sf-mint)" className="-top-1 left-12 w-28 -rotate-3" />
               <div className="p-8 sm:p-12">
-                <h3 className="sf-display text-5xl leading-none text-[var(--sf-ink)]">{PRICING_COPY.planLabel}</h3>
-                <p className="mt-3 max-w-sm text-lg text-[var(--sf-soft)]">{PRICING_COPY.planBody}</p>
-                <ul className="mt-8 grid gap-3.5 sm:grid-cols-1">
-                  {PRICING_COPY.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-[17px] font-bold text-[var(--sf-ink)]">
-                      <Tick fill="var(--sf-mint)" />
-                      {f}
+                <ul className="grid gap-4">
+                  {PRICING_PLANS.map((plan) => {
+                    const from = fromPriceToday(plan);
+                    const founding = showsFoundingPrice(plan);
+                    return (
+                      <li
+                        key={plan.id}
+                        className={`flex flex-col gap-3 rounded-[24px] border-2 border-[var(--sf-ink)] p-5 shadow-[0_4px_0_0_var(--sf-ink)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${PLAN_TINTS[plan.id]}`}
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <h3 className="sf-display text-[1.7rem] leading-none text-[var(--sf-ink)]">{plan.name}</h3>
+                            {plan.badge ? (
+                              <span className="rounded-full border-2 border-[var(--sf-ink)] bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold text-[var(--sf-ink)]">
+                                ⭐ {plan.badge}
+                              </span>
+                            ) : null}
+                          </div>
+                          <p className="mt-1.5 max-w-sm text-[15px] leading-snug text-[var(--sf-ink)]/75">{plan.tagline}</p>
+                        </div>
+                        <p className="shrink-0 whitespace-nowrap text-[var(--sf-ink)]">
+                          {plan.flat ? null : <span className="mr-1 text-sm font-extrabold text-[var(--sf-soft)]">{HOME_PRICING_COPY.from}</span>}
+                          {founding ? (
+                            <span className="mr-1.5 text-lg font-extrabold text-[var(--sf-soft)]">
+                              <span className="sr-only">{HOME_PRICING_COPY.standardPrice} </span>
+                              <s className="decoration-2">{formatPrice(fromPrice(plan))}</s>
+                            </span>
+                          ) : null}
+                          <span className="sf-display text-[2.2rem] leading-none">{formatPrice(from)}</span>
+                          <span className="text-base font-extrabold text-[var(--sf-soft)]">{HOME_PRICING_COPY.perMonth}</span>
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {FOUNDING_OFFER_OPEN ? (
+                  <p className="mt-5 rounded-2xl border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] px-4 py-3 text-[15px] font-extrabold leading-snug text-[var(--sf-ink)]">
+                    <span aria-hidden="true">🌼 </span>
+                    {HOME_PRICING_COPY.foundingNote}
+                  </p>
+                ) : null}
+                <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                  {HOME_PRICING_COPY.promises.map((promise) => (
+                    <li key={promise} className="flex items-center gap-2 text-[16px] font-extrabold text-[var(--sf-ink)]">
+                      <Tick className="h-6 w-6" fill="var(--sf-mint)" />
+                      {promise}
                     </li>
                   ))}
                 </ul>
@@ -47,7 +94,9 @@ export default function PricingPaper() {
                       {PRICING_COPY.cta}
                     </a>
                   </Magnetic>
-                  <span className="text-sm font-bold text-[var(--sf-soft)]">{PRICING_COPY.ctaNote}</span>
+                  <a href={PRICING_PATH} className={btnOutline}>
+                    {HOME_PRICING_COPY.seeAll}
+                  </a>
                 </div>
               </div>
               <div className="relative flex flex-col justify-center gap-4 border-t-2 border-dashed border-[var(--sf-ink)]/20 bg-[var(--sf-forest)] p-8 text-[var(--sf-cream)] sm:p-12 lg:border-l-2 lg:border-t-0">
@@ -62,6 +111,33 @@ export default function PricingPaper() {
               </div>
             </div>
           </Reveal>
+
+          {/* How we compare: every rival's comparison page, one tap away. */}
+          <nav aria-label="Comparisons" className="mx-auto mt-12 max-w-5xl">
+            <p className="text-center text-[16px] font-extrabold text-[var(--sf-ink)]">{HOME_COMPARE_COPY.lead}</p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-2.5">
+              {RIVALS.map((rival, i) => (
+                <li key={rival.id}>
+                  <Link
+                    href={comparePath(rival.id)}
+                    className="inline-block rounded-full border-2 border-[var(--sf-ink)] bg-white px-4 py-1.5 text-[15px] font-extrabold text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)] transition-transform duration-300 hover:-translate-y-0.5 hover:!rotate-0 focus-visible:!rotate-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/30"
+                    style={{ rotate: `${i % 2 ? 1.5 : -1.5}deg` }}
+                  >
+                    {rival.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href={COMPARE_PATH}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sf-forest)] px-4 py-1.5 text-[15px] font-extrabold text-[var(--sf-cream)] shadow-[0_3px_0_0_var(--sf-forest-deep)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/30"
+                >
+                  {HOME_COMPARE_COPY.all}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
       </section>
 

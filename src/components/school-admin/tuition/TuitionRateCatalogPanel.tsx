@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Loader2, Pencil, Plus, Save, Trash2 } from "lucide-react";
@@ -146,6 +147,8 @@ export default function TuitionRateCatalogPanel({
   const { theme } = useSchoolAdminStoryTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
   const supabase = useMemo(() => createClient(), []);
+  // Marketing demos: saving payment options is a demo-only toast (no network).
+  const preview = useTuitionPreviewData();
   const reducedMotion = useReducedMotion() ?? false;
   const selectedPlanIdRef = useRef<string | null>(selectedPlanId);
 
@@ -339,6 +342,10 @@ export default function TuitionRateCatalogPanel({
     if (!activePlan || !isPaymentOptionsDirty) return;
     if (annualAmountCents <= 0) {
       setError("Rate plan has no valid default tuition tier.");
+      return;
+    }
+    if (preview) {
+      preview.demoOnlySave("Payment options saved");
       return;
     }
     setSavingPlan(true);

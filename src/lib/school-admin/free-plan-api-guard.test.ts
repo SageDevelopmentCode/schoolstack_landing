@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { classifySchoolAdminApiPath } from "./free-plan-api-guard";
+import {
+  classifySchoolAdminApiPath,
+  isPlanApiPathOpen,
+  planFeatureDeniedMessage,
+} from "./free-plan-api-guard";
 
 function walk(dir: string): string[] {
   const found: string[] = [];
@@ -65,7 +69,7 @@ describe("school admin API plan gates", () => {
       classifySchoolAdminApiPath(
         "/api/school-admin/friday-branch/classes/[classId]/send-roster",
       ),
-      { feature: "my_school" },
+      { feature: "my_school", subtab: "friday_branch" },
     );
     assert.deepEqual(
       classifySchoolAdminApiPath("/api/school-admin/messages/broadcast"),
@@ -77,19 +81,19 @@ describe("school admin API plan gates", () => {
   it("maps slug-scoped my_school, photos, bulletin, and open newsletters paths", () => {
     assert.deepEqual(
       classifySchoolAdminApiPath("/api/school/demo/staff"),
-      { feature: "my_school" },
+      { feature: "my_school", subtab: "staff" },
     );
     assert.deepEqual(
       classifySchoolAdminApiPath("/api/school/demo/staff/[staffMemberId]"),
-      { feature: "my_school" },
+      { feature: "my_school", subtab: "staff" },
     );
     assert.deepEqual(
       classifySchoolAdminApiPath("/api/school/demo/classrooms"),
-      { feature: "my_school" },
+      { feature: "my_school", subtab: "classrooms" },
     );
     assert.deepEqual(
       classifySchoolAdminApiPath("/api/school/demo/students/[studentId]/health"),
-      { feature: "my_school" },
+      { feature: "my_school", subtab: "students" },
     );
     assert.deepEqual(
       classifySchoolAdminApiPath("/api/school/demo/gallery"),
@@ -111,5 +115,43 @@ describe("school admin API plan gates", () => {
       classifySchoolAdminApiPath("/api/school/demo/newsletters/editions/[editionId]/publish"),
       "open",
     );
+  });
+});
+
+describe("plan-level API gates", () => {
+  function gate(pathname: string) {
+    const result = classifySchoolAdminApiPath(pathname);
+    assert.ok(result && result !== "open", `${pathname} should be a feature gate`);
+    return result;
+  }
+
+  function open(plan: "free" | "custom", pathname: string, method = "GET") {
+    return isPlanApiPathOpen(plan, gate(pathname), pathname, method);
+  }
+
+  it("names every My School route's page so a capped plan can gate it", () => {
+    const roots = [
+      path.join(process.cwd(), "src/app/api/school-admin"),
+      path.join(process.cwd(), "src/app/api/school"),
+    ];
+    for (const root of roots) {
+      for (const url of walk(root).map(routeUrl)) {
+        const result = classifySchoolAdminApiPath(url);
+        if (!result || result === "open" || result.feature !== "my_school") continue;
+        assert.ok(result.subtab, `${url} has no My School page`);
+      }
+    }
+  });
+
+  it("keeps Starter out of every My School route", () => {
+    assert.equal(open("free", "/api/school-admin/students"), false);
+    assert.equal(open("free", "/api/school-admin/tuition/families"), false);
+    assert.equal(open("free", "/api/school/demo/classrooms"), false);
+    assert.equal(open("free", "/api/school-admin/admissions/x"), true);
+  });
+
+  it("leaves Plus alone and names the plan in the denial", () => {
+    assert.equal(open("custom", "/api/school-admin/attendance"), true);
+    assert.equal(planFeatureDeniedMessage("free"), "This isn't included on the Starter plan.");
   });
 });

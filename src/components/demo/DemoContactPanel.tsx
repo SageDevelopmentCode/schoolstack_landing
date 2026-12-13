@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, Video } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import SchoolDemoWordmark, {
@@ -21,10 +21,10 @@ import PublicFormHoneypotField from "@/components/public-forms/PublicFormHoneypo
 import {
   Arrow,
   Draw,
-  Pill,
   Squiggle,
   Tape,
   Tick,
+  btnOutline,
   btnPop,
 } from "@/components/garden/ui";
 import { PUBLIC_FORM_HONEYPOT_FIELD } from "@/lib/public-forms/honeypot";
@@ -116,12 +116,7 @@ function ContactPanelPage({
           </span>
         </div>
 
-        <div className="mt-6">
-          <Pill tint="clay">
-            <span aria-hidden="true">🌱</span> MudKitchen concept demo
-          </Pill>
-        </div>
-        <h2 className="sf-display mt-4 max-w-[15ch] text-[2.75rem] leading-[0.95] text-[var(--sf-ink)] sm:text-6xl">
+        <h2 className="sf-display mt-6 max-w-[15ch] text-[2.75rem] leading-[0.95] text-[var(--sf-ink)] sm:text-6xl">
           {lead}
           {accent ? (
             <>
@@ -161,7 +156,16 @@ function NotebookCard({ children }: { children: ReactNode }) {
   );
 }
 
-function SuccessCard({ title, message }: { title: string; message: string }) {
+function SuccessCard({
+  title,
+  message,
+  link,
+}: {
+  title: string;
+  message: string;
+  /** e.g. the meeting link, shown as a button under the message. */
+  link?: { href: string; label: string } | null;
+}) {
   return (
     <div
       className="rounded-[28px] border-2 border-[var(--sf-ink)] bg-[var(--sf-mint)] px-6 py-9 text-center shadow-[0_8px_0_0_var(--sf-ink)]"
@@ -176,6 +180,17 @@ function SuccessCard({ title, message }: { title: string; message: string }) {
       <p className="mt-2 text-[15px] leading-relaxed text-[var(--sf-ink)]/80">
         {message}
       </p>
+      {link ? (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${btnOutline} mt-6 !px-6 !py-3 text-[15px]`}
+        >
+          <Video className="h-4 w-4" aria-hidden />
+          {link.label}
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -345,6 +360,7 @@ export function WalkthroughBookingForm({
   const [school, setSchool] = useState(schoolName);
   const [email, setEmail] = useState("");
   const [booking, setBooking] = useState<DemoSchedulerBooking | null>(null);
+  const [meetingLink, setMeetingLink] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [availabilitySlots, setAvailabilitySlots] = useState<Record<string, string[]>>({});
@@ -360,6 +376,8 @@ export function WalkthroughBookingForm({
     school.trim().length > 0 &&
     email.trim().length > 0 &&
     EMAIL_RE.test(email.trim());
+  // The picker and its skeleton show "Pick a time" themselves; the error and empty states don't.
+  const pickerReady = !availabilityError && Object.keys(availabilitySlots).length > 0;
 
   useEffect(() => {
     let cancelled = false;
@@ -418,13 +436,18 @@ export function WalkthroughBookingForm({
         }),
       });
 
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        meetingLink?: string | null;
+      };
 
       if (!res.ok) {
         setSubmitError(data.error ?? "Something went wrong");
         return;
       }
 
+      setMeetingLink(data.meetingLink ?? null);
       setBooking(selected);
       onBooked?.(selected);
     } catch {
@@ -435,10 +458,16 @@ export function WalkthroughBookingForm({
   };
 
   if (booking) {
-    const successMessage = form.successMessage
+    const successMessage = (meetingLink ? form.successMessageWithLink : form.successMessage)
       .replace("{date}", formatSelectedDate(booking.date))
       .replace("{time}", booking.time);
-    return <SuccessCard title={form.successTitle} message={successMessage} />;
+    return (
+      <SuccessCard
+        title={form.successTitle}
+        message={successMessage}
+        link={meetingLink ? { href: meetingLink, label: form.joinLabel } : null}
+      />
+    );
   }
 
   return (
@@ -491,18 +520,23 @@ export function WalkthroughBookingForm({
         </p>
       ) : null}
 
-      <div className="mb-4 mt-6 border-t-2 border-dashed border-[var(--sf-ink)]/15 pt-5 md:mt-8 md:pt-7">
-        <h3 className="sf-display text-[1.75rem] leading-[1.05] text-[var(--sf-ink)]">
-          {scheduler.heading}
-        </h3>
-        <p className="mt-1.5 text-sm font-semibold text-[var(--sf-soft)]">
-          {scheduler.subheading}
-        </p>
-      </div>
-
-      <div>
+      {/* The picker sits straight on this card; its own title row is "Pick a time". */}
+      <div className="mt-6 border-t-2 border-dashed border-[var(--sf-ink)]/15 pt-5 md:mt-8 md:pt-7">
+        {availabilityLoading || pickerReady ? null : (
+          <div className="mb-4">
+            <h3 className="sf-display text-[1.75rem] leading-none text-[var(--sf-ink)]">
+              {scheduler.heading}
+            </h3>
+            <p className="mt-2 text-sm text-[var(--sf-soft)]">{scheduler.subheading}</p>
+          </div>
+        )}
         {availabilityLoading ? (
-          <DemoSchedulerSkeleton appearance="garden" frame="flat-on-phone" />
+          <DemoSchedulerSkeleton
+            appearance="garden"
+            frame="flat"
+            title={scheduler.heading}
+            subtitle={scheduler.subheading}
+          />
         ) : availabilityError ? (
           <div className="flex items-center justify-center px-6 py-24 text-center text-sm font-bold text-[var(--sf-clay-deep)]">
             {availabilityError}
@@ -519,8 +553,11 @@ export function WalkthroughBookingForm({
             isSubmitting={isSubmitting}
             confirmDisabled={!canBook}
             appearance="garden"
-            frame="flat-on-phone"
+            frame="flat"
             titleAs="h3"
+            gardenTitle={scheduler.heading}
+            gardenSubtitle={scheduler.subheading}
+            calendarHint="Pick a date, then a time, then press Confirm."
             displayTimezone={displayTimezone}
             onDisplayTimezoneChange={setDisplayTimezone}
           />

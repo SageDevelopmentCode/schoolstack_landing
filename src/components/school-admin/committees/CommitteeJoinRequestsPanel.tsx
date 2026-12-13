@@ -15,6 +15,7 @@ import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import { adminToast, formatActionError } from "@/lib/school-admin/admin-toast";
 import { staggerContainer, staggerItem } from "@/components/school-admin/committees/committee-motion";
+import { useCommitteePreviewData } from "@/components/school-admin/committees/committee-preview-data";
 
 type CommitteeJoinRequestsPanelProps = {
   organizationId: string;
@@ -69,6 +70,8 @@ export default function CommitteeJoinRequestsPanel({
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const reducedMotion = useReducedMotion() ?? false;
+  // Marketing demos: fixture requests, no request.
+  const preview = useCommitteePreviewData();
 
   const applyRequestsResponse = useCallback(
     (
@@ -109,6 +112,17 @@ export default function CommitteeJoinRequestsPanel({
   }, [applyRequestsResponse, committeeDutyRoles, committeeId, organizationId]);
 
   useEffect(() => {
+    if (preview) {
+      queueMicrotask(() => {
+        applyRequestsResponse(
+          preview.joinRequests.filter(
+            (request) => request.status === "pending" && (!committeeId || request.committeeId === committeeId),
+          ),
+        );
+        setLoading(false);
+      });
+      return;
+    }
     let cancelled = false;
     (async () => {
       setLoading(true);
@@ -147,7 +161,7 @@ export default function CommitteeJoinRequestsPanel({
     return () => {
       cancelled = true;
     };
-  }, [applyRequestsResponse, committeeDutyRoles, committeeId, organizationId, reloadNonce]);
+  }, [applyRequestsResponse, committeeDutyRoles, committeeId, organizationId, preview, reloadNonce]);
 
   const resolveDutyRoles = useCallback(
     (request: CommitteeJoinRequest): CommitteeDutyRoleSummary[] => {
@@ -161,6 +175,18 @@ export default function CommitteeJoinRequestsPanel({
     const errorId = `committee-join-${request.id}-error`;
     const requesterName = getCommitteeJoinRequestDisplayName(request);
     const memberRole = memberRoles[request.id] ?? "member";
+    if (preview) {
+      const dutyRoleId = assignDutyRoleIds[request.id] || null;
+      const dutyRoleTitle = resolveDutyRoles(request).find((role) => role.id === dutyRoleId)?.title;
+      adminToast.success(`${requesterName} joined${request.committeeName ? ` ${request.committeeName}` : ""}.`, {
+        id: `committee-join-${request.id}`,
+        description: `Added as ${COMMITTEE_ROLE_LABELS[memberRole] ?? memberRole}${
+          dutyRoleTitle ? ` · ${dutyRoleTitle}` : ""
+        }. They can open the committee workspace now.`,
+      });
+      preview.resolveJoinRequest(request, "approved", memberRole, dutyRoleId);
+      return;
+    }
     setActingId(request.id);
     try {
       const selectedDutyRoleId = assignDutyRoleIds[request.id] ?? "";
@@ -208,6 +234,14 @@ export default function CommitteeJoinRequestsPanel({
   const handleDecline = async (request: CommitteeJoinRequest) => {
     const errorId = `committee-join-${request.id}-error`;
     const requesterName = getCommitteeJoinRequestDisplayName(request);
+    if (preview) {
+      adminToast.success(`Declined ${requesterName}'s request.`, {
+        id: `committee-join-${request.id}`,
+        description: "They weren't added to the committee.",
+      });
+      preview.resolveJoinRequest(request, "declined", "member", null);
+      return;
+    }
     setActingId(request.id);
     try {
       const res = await fetch(

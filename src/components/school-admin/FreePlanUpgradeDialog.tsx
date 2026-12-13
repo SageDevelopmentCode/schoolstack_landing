@@ -25,7 +25,12 @@ import { detectBrowserTimezone } from "@/lib/marketing/demo-timezone-options";
 import { SCHEDULER_TIMEZONE } from "@/lib/demo-scheduler";
 import { formatDemoWhenInTimezone } from "@/lib/demo-scheduler-timezone";
 import { PUBLIC_FORM_HONEYPOT_FIELD } from "@/lib/public-forms/honeypot";
-import { FREE_PLAN_FULL_PLAN_LABEL } from "@/lib/school-admin/free-plan-upgrade";
+import type { OrganizationPlan } from "@/lib/organization-settings/plans";
+import {
+  FREE_PLAN_FULL_PLAN_LABEL,
+  ORGANIZATION_PLAN_NAMES,
+  type PlanUpgradeOffer,
+} from "@/lib/school-admin/free-plan-upgrade";
 import {
   FREE_PLAN_REPLACED_TOOLS,
   FREE_PLAN_UPGRADE_THEME,
@@ -37,6 +42,10 @@ type FreePlanUpgradeDialogProps = {
   open: boolean;
   featureLabel: string;
   pitch: FreePlanPitch;
+  /** The school's current plan (Starter, stored as `free`). */
+  plan?: OrganizationPlan;
+  /** The cheapest plan that unlocks this feature. */
+  offer?: PlanUpgradeOffer | null;
   schoolName: string;
   slug: string;
   userName: string;
@@ -75,6 +84,8 @@ export default function FreePlanUpgradeDialog({
   open,
   featureLabel,
   pitch,
+  plan = "free",
+  offer = null,
   schoolName,
   slug,
   userName,
@@ -225,7 +236,9 @@ export default function FreePlanUpgradeDialog({
           schoolName,
           role: "running",
           priorities: ["full"],
-          prepNotes: `Upgrade request for ${featureLabel} from free school ${slug}.`,
+          prepNotes: `Upgrade request for ${featureLabel}${
+            offer ? ` (${offer.name} plan)` : ""
+          } from ${ORGANIZATION_PLAN_NAMES[plan]} plan school ${slug}.`,
           scheduledDate: selected.date,
           scheduledTime: selected.time,
           timezone: selected.displayTimezone,
@@ -315,6 +328,17 @@ export default function FreePlanUpgradeDialog({
                         </button>
                         <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_160px]">
                           <div className="min-w-0 pr-10 sm:pr-0">
+                            {offer ? (
+                              <p
+                                className="m-0 mb-3 inline-flex flex-wrap items-center gap-x-1.5 rounded-full border-[1.5px] border-[var(--sf-ink)]/15 bg-white/85 px-3 py-1 text-[12.5px] font-extrabold text-[var(--sf-ink)]"
+                                data-testid="free-plan-upgrade-offer"
+                              >
+                                <span className="text-[var(--sf-soft)]">Included in</span>
+                                <span>{offer.name}</span>
+                                <span aria-hidden className="text-[var(--sf-ink)]/30">·</span>
+                                <span className="text-[var(--sf-clay)]">{offer.price}</span>
+                              </p>
+                            ) : null}
                             <h2
                               id={titleId}
                               className="sf-display m-0 text-[2rem] leading-[0.98] text-[var(--sf-ink)] sm:text-[2.55rem]"
@@ -470,7 +494,9 @@ export default function FreePlanUpgradeDialog({
                         ) : null}
                         {!previewMode && !userName.trim() ? (
                           <p className="m-0 mt-3 text-sm font-semibold text-[var(--sf-soft)]">
-                            Add your name on Home first so we know who we&rsquo;re meeting.
+                            {plan === "free"
+                              ? "Add your name on Home first so we know who we’re meeting."
+                              : "Use “Need help?” in the sidebar and we’ll find a time with you."}
                           </p>
                         ) : null}
                         {previewMode ? (

@@ -5,10 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const PHRASES = [
   "MudKitchen",
-  "parent enrollment",
-  "family updates",
-  "a home parents open",
-  "tuition in one place",
+  "online applications",
+  "tour booking",
+  "family newsletters",
 ] as const;
 
 /** Time before the next crossfade, including the 0.9s fade. */
@@ -31,13 +30,13 @@ export default function TryFreeHeadline() {
 
   return (
     <h1 className="sf-display mt-5 text-[2.6rem] leading-[0.95] text-[var(--sf-ink)] sm:text-6xl">
-      <span className="sr-only">Try MudKitchen for free</span>
+      <span className="sr-only">Start MudKitchen today</span>
       <span aria-hidden="true" className="grid">
         {/* Invisible sizers: the cell always takes the tallest phrase's height,
             so the copy and form below never move as the phrase changes. */}
         {PHRASES.map((sizer) => (
           <span key={`sizer-${sizer}`} className="invisible col-start-1 row-start-1">
-            Try <span>{sizer}</span> <span className="whitespace-nowrap">for free</span>
+            Start <span>{sizer}</span> <span className="whitespace-nowrap">today</span>
           </span>
         ))}
         <AnimatePresence initial={false}>
@@ -49,9 +48,9 @@ export default function TryFreeHeadline() {
             exit={{ opacity: 0 }}
             transition={FADE}
           >
-            Try{" "}
+            Start{" "}
             <span className="text-[var(--sf-clay)]">{phrase}</span>{" "}
-            <span className="whitespace-nowrap">for free</span>
+            <span className="whitespace-nowrap">today</span>
           </motion.span>
         </AnimatePresence>
       </span>

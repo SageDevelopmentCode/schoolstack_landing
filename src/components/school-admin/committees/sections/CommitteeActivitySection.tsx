@@ -10,6 +10,7 @@ import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import { formatActionError } from "@/lib/school-admin/admin-toast";
 import { GardenLoadError } from "@/components/school-admin/dashboard/garden/shared";
+import { useCommitteePreviewData } from "@/components/school-admin/committees/committee-preview-data";
 
 export default function CommitteeActivitySection({
   organizationId,
@@ -26,8 +27,18 @@ export default function CommitteeActivitySection({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
+  // Marketing demos: the committee's activity comes from fixtures, not the API.
+  const preview = useCommitteePreviewData();
 
   useEffect(() => {
+    if (preview) {
+      queueMicrotask(() => {
+        setItems(preview.activityByCommitteeId[committeeId] ?? []);
+        setError(null);
+        setLoading(false);
+      });
+      return;
+    }
     let cancelled = false;
 
     queueMicrotask(() => void (async () => {
@@ -68,7 +79,7 @@ export default function CommitteeActivitySection({
     return () => {
       cancelled = true;
     };
-  }, [organizationId, committeeId, slug, nonce]);
+  }, [organizationId, committeeId, slug, nonce, preview]);
 
   return (
     <CommitteeWorkspaceSectionFrame width="wide">

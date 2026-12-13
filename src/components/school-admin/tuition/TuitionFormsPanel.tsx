@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { Loader2, Plus } from "lucide-react";
 import FormsDocumentsWorkspace from "@/components/school-admin/forms-documents/FormsDocumentsWorkspace";
@@ -55,6 +56,9 @@ export default function TuitionFormsPanel({
   onFamiliesChanged,
 }: TuitionFormsPanelProps) {
   const { theme } = useSchoolAdminStoryTheme();
+  // Marketing demos show the demo's tuition agreement, read-only (no network).
+  const preview = useTuitionPreviewData();
+  const previewForms = preview?.forms;
   const [data, setData] = useState<TuitionFormsPanelData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,7 +67,9 @@ export default function TuitionFormsPanel({
     setLoading(true);
     setError(null);
     try {
-      const nextData = await fetchTuitionFormsPanelData(organizationId);
+      const nextData: TuitionFormsPanelData = previewForms
+        ? { ...previewForms, classroomOptions: [], staffMemberId: null }
+        : await fetchTuitionFormsPanelData(organizationId);
       setData(nextData);
     } catch (loadError) {
       const message =
@@ -77,7 +83,7 @@ export default function TuitionFormsPanel({
     } finally {
       setLoading(false);
     }
-  }, [organizationId]);
+  }, [organizationId, previewForms]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -128,6 +134,7 @@ export default function TuitionFormsPanel({
           initialResponsesByFormId={data.responsesByFormId}
           classroomOptions={data.classroomOptions}
           category="tuition"
+          previewMode={Boolean(preview)}
           audienceMode="families_only"
           syncUrl={false}
           showCreatorFilter={false}

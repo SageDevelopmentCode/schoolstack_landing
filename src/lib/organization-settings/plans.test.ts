@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { DEFAULT_FEATURES } from "./catalog";
 import {
   applyPlanToFeatures,
+  isCappedOrganizationPlan,
   isMissingOrganizationPlanColumnError,
   parseOrganizationPlan,
 } from "./plans";
@@ -66,8 +67,10 @@ describe("parseOrganizationPlan", () => {
     assert.equal(parseOrganizationPlan(undefined), "custom");
     assert.equal(parseOrganizationPlan(null), "custom");
     assert.equal(parseOrganizationPlan("nope"), "custom");
+    assert.equal(parseOrganizationPlan("Essentials"), "custom");
     assert.equal(parseOrganizationPlan("custom"), "custom");
     assert.equal(parseOrganizationPlan("free"), "free");
+    assert.equal(parseOrganizationPlan("essentials"), "custom");
   });
 });
 
@@ -147,5 +150,12 @@ describe("applyPlanToFeatures", () => {
       "admin.my_school",
       "admin.schedule",
     ]);
+  });
+});
+
+describe("isCappedOrganizationPlan", () => {
+  it("caps Starter (free) and not Plus (custom)", () => {
+    assert.equal(isCappedOrganizationPlan("free"), true);
+    assert.equal(isCappedOrganizationPlan("custom"), false);
   });
 });

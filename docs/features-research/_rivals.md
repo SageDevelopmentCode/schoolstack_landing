@@ -63,3 +63,21 @@ Caveat: most "best microschool software" lists we found are lead-generation blog
 ## Notes for other feature pages
 - All three rivals are childcare- or Montessori-first. The honest contrast is "built for daycare/preschool, not a K–8 microschool run by its founder". Don't claim they "can't" do things we haven't checked.
 - Brightwheel and Playground don't publish prices, so tables should say "Quote only" rather than guessing. Transparent Classroom is the only one with a public number.
+
+## December 2026 additions: SchoolCues, Sycamore, Gradelink
+
+Added Dec 13, 2026, after looking at Sycamore's comparison hub (sycamoreleaf.com/compare). That hub compares Sycamore with FACTS, Veracross, Blackbaud, Alma, Gradelink and SchoolCues. We borrowed its idea of an at-a-glance scorecard, but none of its cells: they are Sycamore's claims about other companies, and some are already stale (it lists SchoolCues at "$75/mo flat", while SchoolCues' own site now has microschool plans from $39 a month).
+
+The three new rivals get full `/compare/<id>` pages and a column in the `/compare` scorecard. They are **not** columns on `/features/*` pages, which keep the three above (`FEATURE_PAGE_RIVALS` in `src/lib/marketing/features/rivals.ts`), so those tables stay readable on a phone.
+
+| Rival | Why it's in |
+|---|---|
+| **SchoolCues** | Now our closest direct competitor. Since November it has a dedicated microschool page and a microschool price list (Connect / Manage / Unify, 1–30 students), so a founder comparing us is likely to land on it. |
+| **Sycamore School** | Independent K-12 software that names microschools as a fit, publishes a full price ($4 per student a month, $2,500 onboarding, 18-month minimum), and runs the comparison hub founders find when they search. It's in our `/pricing` cost bars. |
+| **Gradelink** | A long-running SIS for small private schools, with published starting prices. The usual pick for a microschool that wants gradebooks and transcripts first. |
+
+Research for every comparison row, each from the company's own site only: `rival-schoolcues.md`, `rival-sycamore.md`, `rival-gradelink.md`. Scorecard facts for the November three: `scorecard-existing-rivals.md`. The scorecard data lives in `src/lib/marketing/compare-scorecard.ts`.
+
+Evidence notes:
+- **SchoolCues** plans drive many "partial" marks: admissions, online enrollment and the website are Unify only; attendance, health and the gradebook start at Manage. The values say which plan, so a row can be flipped to yes if we ever compare its top plan only. Card fees are now published (3% + 30¢; bank 0.8%, $0.50 to $5). No staff time clock anywhere on its site or help center.
+- **Sycamore**'s training site (academy.sycamoreleaf.com) publishes course and lesson titles, but lesson bodies need a login, so some "yes" cells rest on a lesson title. `rival-sycamore.md` says which. Its website product is separate: "average is $9K" upfront plus "$200 hosting" a month (sycamoreleaf.com/solutions/school-websites).

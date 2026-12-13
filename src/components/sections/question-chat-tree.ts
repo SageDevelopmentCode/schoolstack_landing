@@ -10,7 +10,7 @@ export type QuestionChatAction = {
 
 export const QUESTION_CHAT_ACTIONS: readonly QuestionChatAction[] = [
   { id: "demo", label: "Book a demo", href: GET_STARTED_PAGE_PATH },
-  { id: "try", label: "Try it free", href: TRY_FREE_PATH },
+  { id: "try", label: "Start on Starter", href: TRY_FREE_PATH },
 ];
 
 const DEMO_ACTION = QUESTION_CHAT_ACTIONS.filter((action) => action.id === "demo");
@@ -28,7 +28,7 @@ export const QUESTION_CHAT_GREETING =
   "Hi. Pick a question and I’ll point you to the next step.";
 
 export const QUESTION_CHAT_COVERED =
-  "You’ve covered the basics. When you’re ready, book a walkthrough or try a free dashboard.";
+  "You’ve covered the basics. When you’re ready, book a walkthrough or start on Starter.";
 
 export const QUESTION_CHAT_STARTERS = [
   "what-is",
@@ -82,7 +82,7 @@ export const QUESTION_CHAT_NODES: Record<string, QuestionChatNode> = {
     id: "get-started",
     question: "How do we get started?",
     answer:
-      "Start a free dashboard and look around, or book a 30-minute walkthrough of your school.",
+      "Sign up for Starter and set up admissions yourself, or book a 30-minute walkthrough of your school.",
     followUpIds: ["setup-1", "setup-2", "setup-3"],
     actions: [...TRY_ACTION, ...DEMO_ACTION],
   }),

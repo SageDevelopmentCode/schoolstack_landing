@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import * as walkthroughs from "./walkthrough-placeholder";
 import type { DemoWalkthroughStep } from "./walkthrough-placeholder";
@@ -29,4 +31,94 @@ describe("demo walkthroughs", () => {
       assert.equal(new Set(ids).size, ids.length, `duplicate ids: ${ids.join(", ")}`);
     });
   }
+});
+
+/**
+ * Product tours (DemoRoute mode "tour"): shared with a school, so no booking shortcuts; they may
+ * end on one "Ready for next steps?" contact step.
+ */
+const tours = Object.entries(walkthroughs).filter(
+  (entry): entry is [string, DemoWalkthroughStep[]] =>
+    entry[0].endsWith("TourWalkthrough") && Array.isArray(entry[1]),
+);
+
+describe("demo product tours", () => {
+  it("exports tours to check", () => {
+    assert.ok(tours.length > 0);
+  });
+
+  for (const [name, steps] of tours) {
+    it(`${name} has at most one contact step, and only last`, () => {
+      const contact = steps.flatMap((step, index) => (step.preview === "contact" ? [index] : []));
+      assert.ok(contact.length <= 1, `${contact.length} contact steps`);
+      if (contact.length === 1) assert.equal(contact[0], steps.length - 1);
+    });
+
+    it(`${name} ends its tour on a phone step and every phone step has screenshots`, () => {
+      const tourSteps = steps.at(-1)?.preview === "contact" ? steps.slice(0, -1) : steps;
+      assert.equal(tourSteps.at(-1)?.preview, "phone");
+      for (const step of steps.filter((s) => s.preview === "phone")) {
+        assert.ok((step.phoneScreens?.length ?? 0) > 0, `${step.id} has no phoneScreens`);
+        for (const screen of step.phoneScreens ?? []) {
+          assert.ok(screen.src.startsWith("/images/"), `${step.id}: ${screen.src}`);
+          assert.ok(screen.title && screen.alt, `${step.id}: ${screen.src} needs title and alt`);
+        }
+      }
+    });
+
+    it(`${name} has unique step ids`, () => {
+      const ids = steps.map((step) => step.id);
+      assert.equal(new Set(ids).size, ids.length, `duplicate ids: ${ids.join(", ")}`);
+    });
+  }
+});
+
+const words = (text: string) => text.trim().split(/\s+/).length;
+
+describe("Honeycomb Cottage School tour", () => {
+  const steps = walkthroughs.honeycombCottageSchoolTourWalkthrough;
+
+  it("has 15 steps: the family, volunteering, teacher and admin apps, then next steps", () => {
+    assert.equal(steps.length, 15);
+    assert.deepEqual(
+      [steps[14].id, steps[14].preview, steps[14].contactPanelVariant ?? "schedule"],
+      ["get-in-touch", "contact", "schedule"],
+    );
+    assert.deepEqual(
+      steps.slice(10, 14).map((step) => [step.id, step.preview, step.phoneApp]),
+      [
+        ["family-app", "phone", "parent"],
+        ["volunteer-app", "phone", "parent"],
+        ["teacher-app", "phone", "teacher"],
+        ["admin-app", "phone", "admin"],
+      ],
+    );
+    assert.equal(steps.filter((s) => s.preview === "phone").length, 4);
+  });
+
+  it("keeps store badges on the last step only", () => {
+    assert.deepEqual(
+      steps.filter((step) => step.phoneStoreBadges).map((step) => step.id),
+      ["admin-app"],
+    );
+  });
+
+  it("keeps step text short: one sentence of 16 words or fewer, no talking points", () => {
+    for (const step of steps) {
+      assert.equal(step.talkingPoint, undefined, `${step.id} has a talkingPoint`);
+      assert.ok(words(step.description) <= 16, `${step.id}: ${words(step.description)} words`);
+      assert.equal(step.description.match(/[.!?](\s|$)/g)?.length ?? 0, 1, `${step.id}: one sentence`);
+    }
+  });
+
+  it("keeps every screenshot on disk, once", () => {
+    const srcs = new Set<string>();
+    for (const step of steps.filter((s) => s.preview === "phone")) {
+      for (const screen of step.phoneScreens ?? []) {
+        assert.ok(fs.existsSync(path.join(process.cwd(), "public", screen.src)), `missing ${screen.src}`);
+        assert.ok(!srcs.has(screen.src), `${screen.src} is used twice`);
+        srcs.add(screen.src);
+      }
+    }
+  });
 });

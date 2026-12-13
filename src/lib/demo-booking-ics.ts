@@ -15,6 +15,16 @@ function icsUtc(d: Date): string {
   return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
 }
 
+/** The event title for every way a demo lands in a calendar (.ics, Google, Outlook). */
+export const DEMO_EVENT_TITLE = `${SITE_NAME} demo`;
+
+/** The event notes, shared by the .ics and the add-to-calendar links. */
+export function demoBookingEventDescription(schoolName: string, meetingLink: string | null): string {
+  return meetingLink
+    ? `Join the call: ${meetingLink}\n\nA ${DEMO_CALL_MINUTES}-minute walkthrough of ${SITE_NAME} for ${schoolName}.`
+    : `A ${DEMO_CALL_MINUTES}-minute walkthrough of ${SITE_NAME} for ${schoolName}.\n\nWe'll email your meeting link 24 hours before the call.`;
+}
+
 export type DemoBookingIcsInput = {
   /** demo_requests.id: keeps the UID stable so a later invite updates the same event. */
   id: string;
@@ -22,6 +32,11 @@ export type DemoBookingIcsInput = {
   scheduledTime: string;
   schoolName: string;
   meetingLink?: string | null;
+  /**
+   * Calendar apps replace an event only when SEQUENCE goes up. Defaults to 1 with a link and
+   * 0 without; a link sent by hand later passes a higher one so it replaces the first invite.
+   */
+  sequence?: number;
 };
 
 /**
@@ -37,10 +52,7 @@ export function buildDemoBookingIcs(
   if (!start) return null;
   const end = new Date(start.getTime() + DEMO_CALL_MINUTES * 60_000);
   const link = input.meetingLink?.trim() || null;
-
-  const description = link
-    ? `Join the call: ${link}\n\nA ${DEMO_CALL_MINUTES}-minute walkthrough of ${SITE_NAME} for ${input.schoolName}.`
-    : `A ${DEMO_CALL_MINUTES}-minute walkthrough of ${SITE_NAME} for ${input.schoolName}.\n\nWe'll email your meeting link 24 hours before the call.`;
+  const description = demoBookingEventDescription(input.schoolName, link);
 
   const lines = [
     "BEGIN:VCALENDAR",
@@ -50,12 +62,11 @@ export function buildDemoBookingIcs(
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     `UID:demo-${input.id}@mudkitchen`,
-    // Bumped once the meeting link is added so calendar apps replace the first copy.
-    `SEQUENCE:${link ? 1 : 0}`,
+    `SEQUENCE:${input.sequence ?? (link ? 1 : 0)}`,
     `DTSTAMP:${icsUtc(now)}`,
     `DTSTART:${icsUtc(start)}`,
     `DTEND:${icsUtc(end)}`,
-    `SUMMARY:${escapeIcsText(`${SITE_NAME} demo`)}`,
+    `SUMMARY:${escapeIcsText(DEMO_EVENT_TITLE)}`,
     `DESCRIPTION:${escapeIcsText(description)}`,
   ];
   if (link) {

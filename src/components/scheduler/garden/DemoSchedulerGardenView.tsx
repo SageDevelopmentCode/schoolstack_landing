@@ -171,17 +171,36 @@ export type DemoSchedulerGardenViewProps = {
   calendarHint?: string;
   /** See {@link DemoSchedulerGardenFrame}. */
   frame?: DemoSchedulerGardenFrame;
+  /** Replaces "Choose a date & time", e.g. when the page's own heading is the picker's. */
+  title?: string;
+  /** Replaces the line under the title. */
+  subtitle?: string;
 };
 
 /**
  * "card" (default): the picker is its own bordered index card.
  * "flat-on-phone": below `md` it drops its border, shadow, title and side padding so it sits
  * straight inside a card that already frames it (no card inside a card on a phone).
+ * "flat": at every width it sits straight on the card that frames it, with no frame of its
+ * own; its title row (title, subtitle, timezone) is the section's heading.
  */
-export type DemoSchedulerGardenFrame = "card" | "flat-on-phone";
+export type DemoSchedulerGardenFrame = "card" | "flat-on-phone" | "flat";
 
-/** Classes for each part of the picker, by frame. Wider screens always get the card. */
+/** Classes for each part of the picker, by frame. */
 function frameClasses(frame: DemoSchedulerGardenFrame) {
+  if (frame === "flat") {
+    return {
+      root: "flex min-w-0 flex-col text-[var(--sf-ink)]",
+      header: "flex flex-col gap-4 pb-2 sm:flex-row sm:items-end sm:justify-between",
+      title: "min-w-0",
+      calendar: "min-w-0 py-5 lg:pr-7",
+      timesDesktop:
+        "hidden min-w-0 self-start overflow-hidden rounded-[24px] bg-[var(--sf-cream)]/70 lg:mt-5 lg:block",
+      timesMobile: "w-full overflow-hidden rounded-[24px] bg-[var(--sf-cream)]/70 lg:hidden",
+      footer:
+        "mt-5 flex flex-col gap-4 border-t-2 border-dashed border-[var(--sf-ink)]/15 pt-5 sm:flex-row sm:items-center sm:justify-between",
+    };
+  }
   const flat = frame === "flat-on-phone";
   return {
     root: `flex min-h-[500px] min-w-0 flex-col overflow-hidden rounded-[28px] border-2 border-[var(--sf-ink)] bg-white text-[var(--sf-ink)] shadow-[0_8px_0_0_var(--sf-ink)]${
@@ -192,6 +211,8 @@ function frameClasses(frame: DemoSchedulerGardenFrame) {
     }`,
     title: flat ? "min-w-0 max-md:hidden" : "min-w-0",
     calendar: `min-w-0 p-5 md:px-7 md:py-6${flat ? " max-md:px-0" : ""}`,
+    timesDesktop:
+      "hidden min-w-0 border-l-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-cream)]/60 lg:block",
     timesMobile: `w-full overflow-hidden border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-cream)]/60 lg:hidden${
       flat ? " max-md:-mx-1 max-md:w-auto max-md:rounded-2xl max-md:border-t-0" : ""
     }`,
@@ -232,6 +253,8 @@ export default function DemoSchedulerGardenView({
   confirmDisabled = false,
   calendarHint = copy.calendarHint,
   frame = "card",
+  title = copy.schedulerTitle,
+  subtitle = copy.schedulerSubtitle,
 }: DemoSchedulerGardenViewProps) {
   const reduce = useReducedMotion();
   const cls = frameClasses(frame);
@@ -259,9 +282,9 @@ export default function DemoSchedulerGardenView({
       <header className={cls.header}>
         <div className={cls.title}>
           <Title className="sf-display text-[1.75rem] leading-none text-[var(--sf-ink)]">
-            {copy.schedulerTitle}
+            {title}
           </Title>
-          <p className="mt-2 text-sm text-[var(--sf-soft)]">{copy.schedulerSubtitle}</p>
+          <p className="mt-2 text-sm text-[var(--sf-soft)]">{subtitle}</p>
         </div>
         <div className="w-full shrink-0 sm:max-w-[250px]">
           <DemoTimezoneSelect
@@ -327,7 +350,7 @@ export default function DemoSchedulerGardenView({
           </div>
         </div>
 
-        <div className="hidden min-w-0 border-l-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-cream)]/60 lg:block">
+        <div className={cls.timesDesktop}>
           <TimesPane {...timesProps} />
         </div>
 
@@ -388,7 +411,16 @@ export default function DemoSchedulerGardenView({
 }
 
 /** Loading state with the same frame and layout as the Garden scheduler. */
-export function DemoSchedulerGardenSkeleton({ frame = "card" }: { frame?: DemoSchedulerGardenFrame } = {}) {
+export function DemoSchedulerGardenSkeleton({
+  frame = "card",
+  title,
+  subtitle,
+}: {
+  frame?: DemoSchedulerGardenFrame;
+  /** With "flat", the real title row shows while times load. */
+  title?: string;
+  subtitle?: string;
+} = {}) {
   const block = "animate-pulse rounded-lg bg-[var(--sf-ink)]/[0.07] motion-reduce:animate-none";
   const cls = frameClasses(frame);
   return (
@@ -399,10 +431,17 @@ export function DemoSchedulerGardenSkeleton({ frame = "card" }: { frame?: DemoSc
       aria-label="Loading available times"
     >
       <div className={`${cls.header} justify-between`}>
-        <div className={`flex-1 space-y-2.5${frame === "flat-on-phone" ? " max-md:hidden" : ""}`}>
-          <div className={`${block} h-7 w-56`} />
-          <div className={`${block} h-3.5 w-64 max-w-full`} />
-        </div>
+        {frame === "flat" && title ? (
+          <div className="min-w-0 flex-1">
+            <p className="sf-display text-[1.75rem] leading-none text-[var(--sf-ink)]">{title}</p>
+            {subtitle ? <p className="mt-2 text-sm text-[var(--sf-soft)]">{subtitle}</p> : null}
+          </div>
+        ) : (
+          <div className={`flex-1 space-y-2.5${frame === "flat-on-phone" ? " max-md:hidden" : ""}`}>
+            <div className={`${block} h-7 w-56`} />
+            <div className={`${block} h-3.5 w-64 max-w-full`} />
+          </div>
+        )}
         <div className="w-full space-y-2 sm:max-w-[250px]">
           <div className={`${block} h-3 w-24`} />
           <div className={`${block} h-11 w-full !rounded-full`} />
@@ -421,7 +460,7 @@ export function DemoSchedulerGardenSkeleton({ frame = "card" }: { frame?: DemoSc
             ))}
           </div>
         </div>
-        <div className="hidden space-y-3 border-l-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-cream)]/60 p-6 lg:block">
+        <div className={`${cls.timesDesktop} space-y-3 p-6`}>
           <div className={`${block} h-5 w-40`} />
           <div className={`${block} h-3 w-28`} />
           <div className="grid grid-cols-2 gap-2.5 pt-3">
@@ -431,7 +470,13 @@ export function DemoSchedulerGardenSkeleton({ frame = "card" }: { frame?: DemoSc
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-4 border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-paper)] px-5 py-5 sm:px-7">
+      <div
+        className={
+          frame === "flat"
+            ? cls.footer
+            : "flex items-center justify-between gap-4 border-t-2 border-dashed border-[var(--sf-ink)]/15 bg-[var(--sf-paper)] px-5 py-5 sm:px-7"
+        }
+      >
         <div className={`${block} h-4 w-56`} />
         <div className={`${block} h-11 w-28 !rounded-full`} />
       </div>

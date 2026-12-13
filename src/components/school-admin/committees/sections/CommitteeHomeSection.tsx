@@ -11,6 +11,7 @@ import CommitteeActivityFeed from "@/components/school-admin/committees/Committe
 import CommitteeActivityFeedSkeleton from "@/components/school-admin/committees/CommitteeActivityFeedSkeleton";
 import CommitteeWorkspaceSectionFrame from "@/components/school-admin/committees/CommitteeWorkspaceSectionFrame";
 import { useIsGardenCommittee } from "@/components/school-admin/committees/committee-surface";
+import { useCommitteePreviewData } from "@/components/school-admin/committees/committee-preview-data";
 import GardenCommitteeHome from "@/components/school-admin/committees/sections/garden/GardenCommitteeHome";
 import type { CommitteeActivityItem } from "@/lib/committees/activity-feed";
 import type { Committee, CommitteeWorkspaceSection } from "@/lib/committees/types";
@@ -23,13 +24,15 @@ const QUICK_LINKS = [
   { section: "messages" as const, label: "Messages", icon: MessageCircle, accent: "gold" as const },
 ];
 
+const NO_ACTIVITY: CommitteeActivityItem[] = [];
+
 export default function CommitteeHomeSection({
   committee,
   theme,
   organizationId,
   schoolSlug,
   activitySurface = "admin",
-  initialActivityItems,
+  initialActivityItems: initialActivityItemsProp,
   onNavigate,
 }: {
   committee: Committee;
@@ -40,6 +43,10 @@ export default function CommitteeHomeSection({
   initialActivityItems?: CommitteeActivityItem[];
   onNavigate: (section: CommitteeWorkspaceSection) => void;
 }) {
+  // Marketing demos pass fixture activity through context (no request).
+  const preview = useCommitteePreviewData();
+  const initialActivityItems =
+    initialActivityItemsProp ?? (preview ? (preview.activityByCommitteeId[committee.id] ?? NO_ACTIVITY) : undefined);
   const upcomingEvents = committee.events.slice(0, 3);
   const urgentTasks = committee.tasks.filter((task) => task.status !== "done").slice(0, 4);
   const leaders = committee.members.filter((member) => member.role === "lead");

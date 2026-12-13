@@ -1,3 +1,5 @@
+import type { OrganizationPlan } from "@/lib/organization-settings/plans";
+
 export type ScheduleTabId =
   | "overview"
   | "tours"
@@ -31,7 +33,16 @@ export const FREE_PLAN_LOCKED_SCHEDULE_TABS: readonly ScheduleTabId[] = [
   "shadow",
 ];
 
-/** Tab from `?tab=`; a locked tab (free plan) falls back to Tours & interviews. */
+const NO_LOCKED_SCHEDULE_TABS: readonly ScheduleTabId[] = [];
+
+export function lockedScheduleTabsForPlan(
+  plan: OrganizationPlan | null | undefined,
+): readonly ScheduleTabId[] {
+  if (plan === "free") return FREE_PLAN_LOCKED_SCHEDULE_TABS;
+  return NO_LOCKED_SCHEDULE_TABS;
+}
+
+/** Tab from `?tab=`; a locked tab (capped plan) falls back to Tours & interviews. */
 export function parseScheduleTab(
   value: string | null,
   lockedTabs: readonly ScheduleTabId[] = [],

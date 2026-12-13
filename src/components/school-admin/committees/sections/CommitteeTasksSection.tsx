@@ -28,6 +28,7 @@ import type { CommitteesApiNamespace } from "@/components/portal-committees/Port
 import { committeesApiBaseForPortal } from "@/lib/committees/committees-api-base";
 import { staggerContainer, staggerItem } from "@/components/school-admin/committees/committee-motion";
 import { useCommitteeNotify, useIsGardenCommittee } from "@/components/school-admin/committees/committee-surface";
+import { useCommitteePreviewData } from "@/components/school-admin/committees/committee-preview-data";
 import GardenCommitteeTasks from "@/components/school-admin/committees/sections/garden/GardenCommitteeTasks";
 
 const COLUMNS: CommitteeTaskStatus[] = ["open", "claimed", "in_progress", "done"];
@@ -109,6 +110,8 @@ export default function CommitteeTasksSection({
   const deepLinkHandledRef = useRef(false);
   const garden = useIsGardenCommittee();
   const notify = useCommitteeNotify();
+  // Marketing demos: the board changes on screen only (no save, no notices).
+  const preview = useCommitteePreviewData();
 
   const taskGroups = committee.config.taskGroups ?? [{ id: "general", label: "General" }];
 
@@ -170,8 +173,36 @@ export default function CommitteeTasksSection({
     setPendingPanelState(null);
   };
 
+  const savePreviewTask = (data: CommitteeTaskFormData) => {
+    const title = data.title.trim();
+    const assigneeId = data.assigneeMemberId ?? undefined;
+    const fields: Omit<CommitteeTask, "id"> = {
+      title,
+      description: data.description.trim() || undefined,
+      group: data.group,
+      status: data.status,
+      assigneeId,
+      assigneeName: committee.members.find((member) => member.id === assigneeId)?.name,
+      dueDate: data.dueDate || undefined,
+    };
+    const tasks =
+      panelState?.mode === "edit" && selectedTask
+        ? committee.tasks.map((task) => (task.id === selectedTask.id ? { ...task, ...fields } : task))
+        : [...committee.tasks, { id: `preview-task-${Date.now()}`, ...fields }];
+    onCommitteeChange({ ...committee, tasks });
+    notify.success(panelState?.mode === "edit" ? "Task updated" : "Task added", {
+      description: `“${title}” is in ${TASK_STATUS_LABELS[data.status]}.`,
+      id: "committee-task-save",
+    });
+    closePanel();
+  };
+
   const handleSave = async (data: CommitteeTaskFormData) => {
     if (readOnly) return;
+    if (preview) {
+      savePreviewTask(data);
+      return;
+    }
     setSaving(true);
     const previousAssigneeMemberId = selectedTask?.assigneeId ?? null;
     let savedTaskId: string | null = null;
@@ -276,6 +307,12 @@ export default function CommitteeTasksSection({
 
   const handleDelete = async () => {
     if (!selectedTask || readOnly) return;
+    if (preview) {
+      onCommitteeChange({ ...committee, tasks: committee.tasks.filter((task) => task.id !== selectedTask.id) });
+      closePanel();
+      notify.success("Task deleted", { description: `“${selectedTask.title}” was removed.` });
+      return;
+    }
     setSaving(true);
     try {
       await deleteTask(supabase, selectedTask.id);

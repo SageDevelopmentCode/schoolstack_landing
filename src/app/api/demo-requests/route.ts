@@ -7,6 +7,7 @@ import { reportOperationalError } from "@/lib/operational-errors";
 import { apiError } from "@/lib/api/route-errors";
 import { notifyDemoBooking } from "@/lib/discord";
 import { sendDemoBookingConfirmation } from "@/lib/emails";
+import { defaultDemoMeetingLink } from "@/lib/admin/demo-meeting-link";
 import {
   enforcePublicFormSubmission,
   shouldNotifyPublicFormProtectionFailure,
@@ -386,8 +387,12 @@ export async function POST(request: Request) {
     });
   }
 
+  // The standing call link, when one is set: it goes in the confirmation and its invite,
+  // so the visitor has it straight away instead of a hand-sent email the day before.
+  const meetingLink = defaultDemoMeetingLink();
+  let meetingLinkSent = false;
   try {
-    await sendDemoBookingConfirmation({
+    const confirmation = await sendDemoBookingConfirmation({
       id: demoRequestId,
       name,
       email,
@@ -397,7 +402,9 @@ export async function POST(request: Request) {
       scheduledDate,
       scheduledTime,
       visitorTimezone: timezone,
+      meetingLink,
     });
+    meetingLinkSent = Boolean(meetingLink && confirmation.sent);
   } catch (err) {
     void logNotificationFailure(admin, {
       operation: "demo_booking_confirmation_email",
@@ -406,5 +413,20 @@ export async function POST(request: Request) {
     });
   }
 
-  return NextResponse.json({ ok: true });
+  if (meetingLinkSent) {
+    // Shows as sent in /admin/demo-requests, the same as a link sent by hand.
+    const { error: linkError } = await admin
+      .from("demo_requests")
+      .update({ meeting_link: meetingLink, meeting_link_sent_at: new Date().toISOString() })
+      .eq("id", demoRequestId);
+    if (linkError) {
+      void logNotificationFailure(admin, {
+        operation: "demo_booking_meeting_link_save",
+        error: linkError,
+        metadata: { email, schoolName },
+      });
+    }
+  }
+
+  return NextResponse.json({ ok: true, meetingLink });
 }

@@ -192,7 +192,7 @@ export const honeycombCottageSchoolOutreach: OutreachPlan = {
       {
         area: "updates",
         gap: "The festival pages still show 2024–25 dates",
-        saw: "Festivals & Events lists Martinmas on Thu, Nov 07 at Highland Glen Park, and its page shows Nov 07, 2024 with \"Registration is Closed\". The 2026–2027 calendar puts Martinmas on November 11.",
+        saw: "Festivals & Events lists Martinmas on Thu, Nov 07 at Highland Glen Park, and its page shows Nov 07, 2024 with \"Registration is Closed\". The 2026–2027 calendar puts Martinmas on November 19.",
         impact: "A new family reading the festivals page sees last year's dates and closed sign-ups.",
         source: "Honeycomb Cottage School Festivals & Events page",
         url: "https://www.honeycombcottageschool.com/festivals-events",

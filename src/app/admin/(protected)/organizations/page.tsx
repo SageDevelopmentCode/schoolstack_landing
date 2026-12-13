@@ -24,6 +24,11 @@ import { parseAdmissionsOrgSettings } from "@/lib/admissions/admissions-org-sett
 import { mergeFeatures } from "@/lib/organization-settings/merge";
 import { isParentPortalEnabled } from "@/lib/organization-settings/parent-routes";
 import {
+  ORGANIZATION_PLANS,
+  parseOrganizationPlan,
+  type OrganizationPlan,
+} from "@/lib/organization-settings/plans";
+import {
   isPublicTourEnabled,
   parsePublicTourPageSettings,
 } from "@/lib/admissions/public-tour-settings";
@@ -78,7 +83,7 @@ function settingsEditorViewForTab(
   return "overview";
 }
 
-type OrganizationPlanValue = "free" | "custom";
+type OrganizationPlanValue = OrganizationPlan;
 
 type Organization = {
   id: string;
@@ -93,7 +98,7 @@ type Organization = {
 };
 
 function organizationPlan(org: Organization): OrganizationPlanValue {
-  return org.plan === "free" ? "free" : "custom";
+  return parseOrganizationPlan(org.plan);
 }
 
 const STATUSES: OrganizationStatus[] = [
@@ -283,7 +288,9 @@ export default function AdminOrganizationsPage() {
   const planColumnReady =
     organizations.length > 0 &&
     organizations.every(
-      (org) => org.plan === "free" || org.plan === "custom",
+      (org) =>
+        typeof org.plan === "string" &&
+        (ORGANIZATION_PLANS as readonly string[]).includes(org.plan),
     );
 
   const filtered = organizations.filter(
@@ -483,12 +490,12 @@ export default function AdminOrganizationsPage() {
                     className="w-full"
                     aria-label="Organization plan"
                   >
-                    <option value="free">Free</option>
-                    <option value="custom">Custom</option>
+                    <option value="free">Starter (free)</option>
+                    <option value="custom">Plus / Premium (custom)</option>
                   </AdminSelect>
                   <span className="block text-[11px] text-admin-faint">
                     {planColumnReady
-                      ? "Custom unlocks the default features. Status stays as it is."
+                      ? "Starter opens admissions, the schedule and newsletters. Custom unlocks everything (Plus and Premium). Status stays as it is."
                       : "Plan column is not in the database yet."}
                   </span>
                 </label>

@@ -43,6 +43,7 @@ export default function ScaledParentDemoPreview({
   demoSlug = "athena-microacademy",
   initialParentTab = "enrollment",
   parentEnrollmentVariant,
+  interactivePayment = false,
   billingChildIds,
   tuitionOverride,
   initialCommitteeId,
@@ -56,6 +57,8 @@ export default function ScaledParentDemoPreview({
   tuition?: DemoWalkthroughTuition | null;
   initialParentTab?: DemoWalkthroughParentTab;
   parentEnrollmentVariant?: "prototype";
+  /** Enrollment step: stop on the registration fee and let the visitor pay. */
+  interactivePayment?: boolean;
   billingChildIds?: readonly ("emma" | "jake" | "liam")[];
   tuitionOverride?: DemoTuitionOverride | null;
   initialCommitteeId?: string;
@@ -128,7 +131,11 @@ export default function ScaledParentDemoPreview({
       <DemoScaledCanvas>
         {loadedDemo?.kind === "garden" && gardenDemos ? (
           initialParentTab === "enrollment" ? (
-            <gardenDemos.LazyDemoParentEnrollmentChecklist demoSlug={demoSlug} family={family} />
+            <gardenDemos.LazyDemoParentEnrollmentChecklist
+              demoSlug={demoSlug}
+              family={family}
+              interactivePayment={interactivePayment}
+            />
           ) : (
             <gardenDemos.LazyDemoParentGardenPortal
               demoSlug={demoSlug}

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import SchoolAdminModalShell from "@/components/school-admin/ui/SchoolAdminModalShell";
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { useSchoolAdminStoryTheme } from "@/components/school-admin/SchoolAdminStoryShell";
 import AdminButton from "@/components/school-admin/ui/story/AdminButton";
 import { parentThemeToAdminCompat } from "@/lib/organization-settings/parent-theme";
@@ -40,6 +41,7 @@ export default function TuitionRateCatalogAssignModal({
 }: TuitionRateCatalogAssignModalProps) {
   const { theme } = useSchoolAdminStoryTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
+  const preview = useTuitionPreviewData();
 
   const catalogOptions = useMemo(
     () =>
@@ -58,6 +60,17 @@ export default function TuitionRateCatalogAssignModal({
   const handleAssign = async () => {
     if (!selectedPlanId) {
       setError("Select a rate catalog.");
+      return;
+    }
+
+    if (preview) {
+      preview.assign(
+        { enrollmentId, studentName, programId, programName, status: "enrolled" },
+        selectedPlanId,
+      );
+      adminToast.success("Tuition assigned");
+      onAssigned();
+      onClose();
       return;
     }
 

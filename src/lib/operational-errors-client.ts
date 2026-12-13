@@ -85,9 +85,16 @@ export function isUnexpectedOperationalError(err: unknown): boolean {
   return false;
 }
 
+/**
+ * The marketing demos' organization (`DEMO_PORTAL_ORG_ID` in data/school-demos). Errors there
+ * come from preview pages that should never reach the API, so they are not reported.
+ */
+export const DEMO_PREVIEW_ORGANIZATION_ID = "demo-org";
+
 export async function reportClientOperationalError(
   payload: ClientOperationalErrorPayload,
 ): Promise<void> {
+  if (payload.organizationId === DEMO_PREVIEW_ORGANIZATION_ID) return;
   try {
     await fetch("/api/school-admin/operational-errors", {
       method: "POST",

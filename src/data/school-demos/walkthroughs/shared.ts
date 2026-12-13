@@ -66,7 +66,16 @@ export type DemoWalkthroughPreview =
   | "parent"
   | "teacher"
   | "contact"
-  | "mobile";
+  | "mobile"
+  | "phone";
+
+/** One real app screenshot on a `preview: "phone"` step (iPhone, 1206×2622). */
+export interface DemoPhoneScreen {
+  src: string;
+  /** Short screen name, shown as a chip: "Calendar". */
+  title: string;
+  alt: string;
+}
 
 export interface DemoWalkthroughStep {
   id: string;
@@ -75,6 +84,8 @@ export interface DemoWalkthroughStep {
   talkingPoint?: string;
   previewHint?: string;
   previewHintDelayMs?: number;
+  /** Overrides the step card's "try this" line (for steps a school's demo makes interactive). */
+  tryThis?: string;
   preview?: DemoWalkthroughPreview;
   scrollTarget?: "top" | "form";
   initialAdmissionsTab?: DemoWalkthroughAdmissionsTab;
@@ -108,7 +119,15 @@ export interface DemoWalkthroughStep {
   openSendAugustSignupModal?: boolean;
   openSendAugustSignupModalDelayMs?: number;
   openArchiveCommitteeModal?: boolean;
+  /** Parent enrollment step: stop on the registration fee and let the visitor pay (no checkout). */
+  interactivePayment?: boolean;
   contactPanelVariant?: "schedule" | "feedback";
+  /** `preview: "phone"`: real screenshots of the school's app, in order. */
+  phoneScreens?: DemoPhoneScreen[];
+  /** `preview: "phone"`: whose app it is (names the carousel and tints the backdrop). */
+  phoneApp?: "parent" | "teacher" | "admin";
+  /** `preview: "phone"`: show the App Store / Google Play badges (the last phone step). */
+  phoneStoreBadges?: boolean;
   icon: DemoWalkthroughIcon;
 }
 

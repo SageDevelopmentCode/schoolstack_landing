@@ -23,6 +23,8 @@ type GetStartedConfirmationProps = {
   headingAs?: "h1" | "h2";
   /** "garden" needs a `.sf-garden` ancestor. */
   appearance?: "story" | "garden";
+  /** The standing call link, when the booking came back with one (DEMO_MEETING_LINK). */
+  meetingLink?: string | null;
 };
 
 export default function GetStartedConfirmation({
@@ -32,8 +34,12 @@ export default function GetStartedConfirmation({
   booking,
   headingAs = "h1",
   appearance = "story",
+  meetingLink = null,
 }: GetStartedConfirmationProps) {
   const school = schoolName.trim() || "your school";
+  const emailNote = meetingLink
+    ? "We sent a confirmation with your meeting link and a calendar invite to your email."
+    : "We sent a confirmation and calendar invite to your email. We'll email your meeting link 24 hours before the call.";
 
   const visitorWhen =
     booking &&
@@ -68,7 +74,7 @@ export default function GetStartedConfirmation({
             {roleLabel ? ` — ${roleLabel}.` : "."}
           </p>
           <p className="mx-auto mt-2 max-w-[44ch] text-[15px] leading-relaxed text-[var(--sf-soft)]">
-            We sent a confirmation and calendar invite to your email. We&apos;ll email your meeting link 24 hours before the call.
+            {emailNote}
           </p>
         </div>
 
@@ -85,10 +91,22 @@ export default function GetStartedConfirmation({
                 </p>
               ) : null}
             </div>
-            <p className="flex items-center justify-center gap-2 border-t-2 border-dashed border-[var(--sf-ink)]/20 px-6 py-3 text-[13px] font-bold text-[var(--sf-forest)]">
-              <Video size={15} aria-hidden />
-              20-minute video call
-            </p>
+            {meetingLink ? (
+              <a
+                href={meetingLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 border-t-2 border-dashed border-[var(--sf-ink)]/20 px-6 py-3 text-[13px] font-bold text-[var(--sf-forest)] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+              >
+                <Video size={15} aria-hidden />
+                20-minute video call · Open the meeting link
+              </a>
+            ) : (
+              <p className="flex items-center justify-center gap-2 border-t-2 border-dashed border-[var(--sf-ink)]/20 px-6 py-3 text-[13px] font-bold text-[var(--sf-forest)]">
+                <Video size={15} aria-hidden />
+                20-minute video call
+              </p>
+            )}
           </div>
         ) : null}
 
@@ -148,7 +166,21 @@ export default function GetStartedConfirmation({
         className="mx-auto mb-4 max-w-[44ch] text-[14px] leading-relaxed"
         style={{ color: theme.muted, fontFamily: theme.fontBody }}
       >
-        We sent a confirmation and calendar invite to your email. We&apos;ll email your meeting link 24 hours before the call.
+        {emailNote}
+        {meetingLink ? (
+          <>
+            {" "}
+            <a
+              href={meetingLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4"
+              style={{ color: theme.ink }}
+            >
+              Open the meeting link
+            </a>
+          </>
+        ) : null}
       </p>
 
       {booking && visitorWhen ? (

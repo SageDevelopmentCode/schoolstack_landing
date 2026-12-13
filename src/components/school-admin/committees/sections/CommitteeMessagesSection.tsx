@@ -26,6 +26,7 @@ import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import { committeeOperationalSurface } from "@/components/school-admin/committees/CommitteeAttributionLabel";
 import { useCommitteeNotify, useIsGardenCommittee } from "@/components/school-admin/committees/committee-surface";
 import GardenCommitteeMessages from "@/components/school-admin/committees/sections/garden/GardenCommitteeMessages";
+import { useCommitteePreviewData } from "@/components/school-admin/committees/committee-preview-data";
 
 function isOwnCommitteeMessage(
   msg: CommitteeMessage,
@@ -159,6 +160,7 @@ export default function CommitteeMessagesSection({
   const bottomRef = useRef<HTMLDivElement>(null);
   const garden = useIsGardenCommittee();
   const notify = useCommitteeNotify();
+  const preview = useCommitteePreviewData();
   /** Garden: id of the message this person just sent (drives the "Sent" line). */
   const [lastSentId, setLastSentId] = useState<string | null>(null);
 
@@ -170,11 +172,36 @@ export default function CommitteeMessagesSection({
     if (!text.trim() && files.length === 0) return;
     setSending(true);
     try {
-      const newMessage = await postCommitteeMessageViaApi(messagesApiBase, committee.id, {
-        organizationId,
-        body: text.trim(),
-        files,
-      });
+      // Marketing demos: the message only joins the thread on screen.
+      // Keep chosen files on that local message (blob URLs) so a file-only
+      // send still shows the attachment. Leave the URLs for the session —
+      // the message lives on parent committee state across section changes.
+      const newMessage: CommitteeMessage = preview
+        ? {
+            id: `preview-message-${committee.messages.length + 1}`,
+            senderId: "",
+            senderName: preview.adminName,
+            senderRole: "admin",
+            text: text.trim(),
+            time: "",
+            createdAt: new Date().toISOString(),
+            ...(files.length > 0
+              ? {
+                  attachments: files.map((file) => ({
+                    id: `preview-attachment-${crypto.randomUUID()}`,
+                    fileName: file.name,
+                    mimeType: file.type || null,
+                    sizeBytes: file.size,
+                    url: URL.createObjectURL(file),
+                  })),
+                }
+              : {}),
+          }
+        : await postCommitteeMessageViaApi(messagesApiBase, committee.id, {
+            organizationId,
+            body: text.trim(),
+            files,
+          });
       setText("");
       setFiles([]);
       onCommitteeChange({

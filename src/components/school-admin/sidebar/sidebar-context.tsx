@@ -1,7 +1,10 @@
 "use client";
 
 import { createContext, useContext, type MouseEvent } from "react";
-import type { AdminSidebarCounts } from "@/lib/school-admin/admin-sidebar-nav";
+import type {
+  AdminNavLockMode,
+  AdminSidebarCounts,
+} from "@/lib/school-admin/admin-sidebar-nav";
 
 /*
  * Everything the sidebar rows need, shared by the desktop aside and the
@@ -13,8 +16,8 @@ export type SidebarNavContextValue = {
   pathname: string;
   isExpanded: boolean;
   counts: AdminSidebarCounts;
-  /** Free plan: locked rows open the upgrade dialog instead of navigating. */
-  lockedMode: boolean;
+  /** Capped plan (Starter): locked rows open the upgrade dialog instead of navigating. */
+  lockedMode: AdminNavLockMode;
   onLockedSelect?: (label: string) => void;
   fridayBranchParentPortalPaused: boolean;
   openParents: Record<string, boolean>;

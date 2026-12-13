@@ -23,7 +23,7 @@ export function LazyDemoParentEnrollmentChecklist({
 }) {
   const config = schoolParentDemoConfigs[demoSlug];
   if (!config) return null;
-  return <DemoParentEnrollmentChecklist config={config} {...props} />;
+  return <DemoParentEnrollmentChecklist config={config} demoSlug={demoSlug} {...props} />;
 }
 
 /** Walkthrough Home / step 6: the real Garden parent portal for a shared demo school. */

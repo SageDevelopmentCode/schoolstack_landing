@@ -56,6 +56,13 @@ const PREVIEW_LOADERS = {
   observation: () => import("@/components/demo/ScaledObservationDemoPreview"),
 } as const;
 
+/** The pill under a phone step's screenshots, by whose app it is. */
+const PHONE_APP_LABELS = {
+  parent: "The family app",
+  teacher: "The teacher app",
+  admin: "The admin app",
+} as const;
+
 function PreviewLoading({ variant }: { variant: keyof typeof PREVIEW_LOADERS }) {
   return (
     <DemoPreviewFrame variant={variant}>
@@ -135,6 +142,8 @@ interface Props {
   story?: DemoWalkthroughStory | null;
   /** Server action: who the handwritten letter went to (only asked for `?via=letter`). */
   loadLetterGreeting?: (slug: string) => Promise<DemoWalkthroughLetter | null>;
+  /** "tour": a shared product tour, with no booking or snapshot links (see DemoRoute.mode). */
+  mode?: "tour";
 }
 
 /**
@@ -186,7 +195,9 @@ function SchoolDemoShellInner({
   steps,
   story = null,
   loadLetterGreeting,
+  mode,
 }: Props) {
+  const isTour = mode === "tour";
   prefetchWebsiteOnce(config.slug);
   const [activeStep, setActiveStep] = useState(0);
   const [demoTuitionOverride, setDemoTuitionOverride] =
@@ -204,7 +215,7 @@ function SchoolDemoShellInner({
   // Set once they've opened their snapshot on this device. `from=demo` stops the
   // snapshot sending a second Discord alert for the same visit.
   const snapshotPath = useSnapshotLink(config.slug);
-  const snapshotHref = snapshotPath ? `${snapshotPath}?from=demo` : null;
+  const snapshotHref = snapshotPath && !isTour ? `${snapshotPath}?from=demo` : null;
   // Tells Julius (Discord) the school opened its demo, and where from (`?via=` from the snapshot).
   const openedVia = useOpenedVia();
   useViewBeacon({
@@ -240,9 +251,11 @@ function SchoolDemoShellInner({
   );
 
   // A way to book from any step, not only the last one.
-  const bookStepIndex = steps.findIndex(
-    (step) => step.preview === "contact" && (step.contactPanelVariant ?? "schedule") === "schedule",
-  );
+  const bookStepIndex = isTour
+    ? -1
+    : steps.findIndex(
+        (step) => step.preview === "contact" && (step.contactPanelVariant ?? "schedule") === "schedule",
+      );
   const handleBook = useCallback(() => {
     if (bookStepIndex < 0) return;
     sendOutreachEvent({ slug: config.slug, kind: "book_opened", via: "demo" });
@@ -332,6 +345,17 @@ function SchoolDemoShellInner({
         preview={activePreview}
         onBook={onBook}
         bookActive={bookActive}
+        tip={
+          stepGuide?.tryThis ? (
+            <DemoStepGuide
+              key={`guide-bar-${steps[activeStep].id}`}
+              placement="bar"
+              guide={stepGuide}
+              stepLabel={`Step ${activeStep + 1} of ${steps.length} · ${DEMO_PREVIEW_ROLES[activePreview].label}`}
+              title={steps[activeStep].title}
+            />
+          ) : null
+        }
       />
       <DemoWalkthroughPanel
         schoolName={schoolName}
@@ -408,6 +432,7 @@ function SchoolDemoShellInner({
             demoSlug={config.slug}
             initialParentTab={steps[activeStep].initialParentTab ?? "enrollment"}
             parentEnrollmentVariant={steps[activeStep].parentEnrollmentVariant}
+            interactivePayment={steps[activeStep].interactivePayment}
             billingChildIds={steps[activeStep].billingChildIds}
             initialCommitteeId={steps[activeStep].initialCommitteeId}
             initialCommitteeSection={steps[activeStep].initialCommitteeSection}
@@ -434,6 +459,14 @@ function SchoolDemoShellInner({
             }}
             family={story?.family}
             tuition={story?.tuition}
+          />
+        ) : activePreview === "phone" ? (
+          <ScaledMobileAppPreview
+            key={steps[activeStep].id}
+            variant="phone"
+            screens={steps[activeStep].phoneScreens}
+            label={PHONE_APP_LABELS[steps[activeStep].phoneApp ?? "parent"]}
+            showStoreBadges={steps[activeStep].phoneStoreBadges ?? false}
           />
         ) : activePreview === "application" ? (
           <ScaledApplicationDemoPreview

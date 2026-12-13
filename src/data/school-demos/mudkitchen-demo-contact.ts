@@ -24,6 +24,10 @@ export const mudkitchenDemoContact = {
     successTitle: "You're booked.",
     successMessage:
       "We'll see you on {date} at {time} Central (CT). We'll email your meeting link 24 hours before.",
+    /** When the booking came back with the standing call link (DEMO_MEETING_LINK). */
+    successMessageWithLink:
+      "We'll see you on {date} at {time} Central (CT). Your meeting link is in your confirmation email and calendar invite, and right here.",
+    joinLabel: "Open the meeting link",
   },
   feedback: {
     heading: "Got any questions or comments?",

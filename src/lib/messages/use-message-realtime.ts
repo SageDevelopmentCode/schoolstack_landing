@@ -11,6 +11,19 @@ type UseMessageRealtimeOptions = {
   onConnectionChange?: (connected: boolean) => void;
 };
 
+let topicSeq = 0;
+
+/**
+ * A fresh topic per subscription. `supabase.channel(topic)` returns the existing channel when
+ * one with that topic is registered, so two subscribers for the same school at once got the
+ * first one's joined channel and `.on("postgres_changes")` threw (seen on mobile).
+ * The topic name is arbitrary for postgres_changes; the filter does the routing.
+ */
+function messageRealtimeTopic(organizationId: string): string {
+  topicSeq += 1;
+  return `portal-messages:${organizationId}:${topicSeq}`;
+}
+
 export function useMessageRealtime({
   organizationId,
   enabled = true,
@@ -23,7 +36,7 @@ export function useMessageRealtime({
 
     const supabase = createClient();
     const channel = supabase
-      .channel(`portal-messages:${organizationId}`)
+      .channel(messageRealtimeTopic(organizationId))
       .on(
         "postgres_changes",
         {

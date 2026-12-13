@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { defaultWebsiteDemoConfig } from "@/data/school-demos/default";
@@ -37,6 +37,40 @@ const STICKY_NAV_HEIGHT = 88;
 const NAV_SECTION_TARGETS = ["programs", "welcome", "form", "faq"] as const;
 const WIDE_FRAME_PX = 1024;
 
+/** What a school's bespoke `renderMain` gets to drive the shared shell. */
+export interface WebsiteMainApi {
+  config: SchoolWebsiteDemoConfig;
+  /** Attach to the hero section: the sticky nav and floating CTA appear once it scrolls away. */
+  heroRef: RefObject<HTMLElement | null>;
+  scrollContainerRef: RefObject<HTMLDivElement | null>;
+  /** Smooth-scrolls the site to `#sectionId`, below the sticky nav. */
+  scrollToSection: (sectionId: string, offset?: number) => boolean;
+  scrollToForm: () => boolean;
+  scrollToTop: () => boolean;
+  /** True when the site frame is at least 1024px wide. */
+  isWide: boolean;
+  /** For a hero that renders its own `SiteNavBar`. */
+  activeNav: number;
+  onNavLinkClick: (index: number) => void;
+  /** The primary CTA (the inquiry form, or the booking call when the tour overrides it). */
+  onCtaClick: () => void;
+  /** True when the nav links open pages (`siteNav`): pass to a hero's own `SiteNavBar` as `pageMenu`. */
+  pageNav: boolean;
+}
+
+/** A site whose nav links open pages instead of scrolling to sections. */
+export interface WebsiteSiteNav {
+  /** The open page's index in `hero.navLinks`. */
+  activeIndex: number;
+  /** Opens page `index` (index 0 is home). The shell then jumps to the top. */
+  onSelect: (index: number) => void;
+}
+
+/** Renders a school's `renderMain` (a component, so the refs are only handed over, never read in render). */
+function MainSlot({ render, ...api }: WebsiteMainApi & { render: (api: WebsiteMainApi) => ReactNode }) {
+  return <>{render(api)}</>;
+}
+
 interface Props {
   disableTour?: boolean;
   standalone?: boolean;
@@ -44,6 +78,15 @@ interface Props {
   config?: SchoolWebsiteDemoConfig;
   scrollRequest?: { target: "top" | "form"; nonce: number } | null;
   onDiscoveryCallClick?: () => void;
+  /**
+   * Replaces the hero-to-photo-strip sections with a school's own layout. The scroll
+   * container, sticky nav, floating CTA, enroll form, FAQ and footer stay shared.
+   */
+  renderMain?: (api: WebsiteMainApi) => ReactNode;
+  /** Section ids for the nav links, in order, when `renderMain` uses its own sections. */
+  navSectionTargets?: readonly string[];
+  /** Nav and footer links open pages (with `renderMain` swapping the page) instead of scrolling. */
+  siteNav?: WebsiteSiteNav;
 }
 
 export default function WebsiteDashboardDemo({
@@ -52,6 +95,9 @@ export default function WebsiteDashboardDemo({
   config = defaultWebsiteDemoConfig,
   scrollRequest,
   onDiscoveryCallClick,
+  renderMain,
+  navSectionTargets = NAV_SECTION_TARGETS,
+  siteNav,
 }: Props) {
   const [showStickyNav, setShowStickyNav] = useState(false);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
@@ -61,6 +107,10 @@ export default function WebsiteDashboardDemo({
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const formSectionRef = useRef<HTMLElement>(null);
+  const navTargetsRef = useRef(navSectionTargets);
+  useEffect(() => {
+    navTargetsRef.current = navSectionTargets;
+  }, [navSectionTargets]);
 
   const { hero } = config;
   const sections = {
@@ -105,13 +155,45 @@ export default function WebsiteDashboardDemo({
     else scrollToForm();
   };
 
+  // With pages, a section another page holds is on the home page: go there, then scroll.
+  const pendingSectionRef = useRef<string | null>(null);
+  const siteNavPage = siteNav?.activeIndex;
+  useEffect(() => {
+    const id = pendingSectionRef.current;
+    if (!id) return;
+    pendingSectionRef.current = null;
+    const frame = requestAnimationFrame(() => scrollToSection(id));
+    return () => cancelAnimationFrame(frame);
+  }, [siteNavPage, scrollToSection]);
+
+  const scrollToSectionAnyPage = (sectionId: string) => {
+    if (scrollToSection(sectionId) || !siteNav || siteNav.activeIndex === 0) return;
+    pendingSectionRef.current = sectionId;
+    siteNav.onSelect(0);
+  };
+
   const handleSecondaryCtaClick = () => {
-    scrollToSection(hero.secondaryCtaTarget ?? (config.signatureSection ? "signature" : "programs"));
+    scrollToSectionAnyPage(hero.secondaryCtaTarget ?? (config.signatureSection ? "signature" : "programs"));
   };
 
   const handleNavLinkClick = (index: number) => {
-    scrollToSection(NAV_SECTION_TARGETS[index] ?? "programs");
+    if (siteNav) {
+      const samePage = index === siteNav.activeIndex;
+      siteNav.onSelect(index);
+      // A new page starts at its top; the same page glides back up.
+      scrollContainerRef.current?.scrollTo({ top: 0, behavior: samePage ? "smooth" : "instant" });
+      return;
+    }
+    scrollToSection(navSectionTargets[index] ?? "programs");
   };
+  // With pages, the logo goes home.
+  const handleLogoClick = siteNav
+    ? () => {
+        handleNavLinkClick(0);
+        return true;
+      }
+    : scrollToTop;
+  const navActive = siteNav ? siteNav.activeIndex : activeNav;
 
   useEffect(() => {
     if (!scrollRequest) return;
@@ -155,7 +237,7 @@ export default function WebsiteDashboardDemo({
 
       let current = -1;
       let currentTop = -1;
-      NAV_SECTION_TARGETS.forEach((id, i) => {
+      navTargetsRef.current.forEach((id, i) => {
         const section = container.querySelector<HTMLElement>(`#${id}`);
         if (!section) return;
         const top = section.offsetTop;
@@ -195,50 +277,70 @@ export default function WebsiteDashboardDemo({
               >
                 <SiteNavBar
                   config={config}
-                  activeNav={activeNav}
+                  activeNav={navActive}
                   onNavLinkClick={handleNavLinkClick}
                   onCtaClick={handleDiscoveryCallClick}
-                  onScrollToTop={scrollToTop}
+                  onScrollToTop={handleLogoClick}
                   elevated
+                  pageMenu={siteNav != null}
                 />
               </motion.header>
             ) : null}
           </AnimatePresence>
         </div>
 
-        <SiteHero
-          config={config}
-          heroRef={heroSectionRef}
-          scrollContainerRef={scrollContainerRef}
-          isWide={isWide}
-          activeNav={activeNav}
-          onNavLinkClick={handleNavLinkClick}
-          onCtaClick={handleDiscoveryCallClick}
-          onSecondaryCtaClick={handleSecondaryCtaClick}
-          onScrollToTop={scrollToTop}
-        />
-        <SiteStats stats={config.stats} />
-        <SiteWelcomeBento welcome={config.welcome} />
-        <SiteMarquee items={config.marquee} />
-        {config.signatureSection ? (
-          <SignatureSection section={config.signatureSection} onCtaClick={handleDiscoveryCallClick} />
-        ) : null}
-        <SitePrograms programs={config.programs} onCtaClick={handleDiscoveryCallClick} />
-        {sections.showMosaic ? <SiteGallery images={config.mosaicImages} /> : null}
-        <SiteDayTimeline timeline={config.timeline} />
-        <SiteQuote quote={config.quote} />
-        <SiteStory socialProof={config.socialProof} />
-        {sections.showFounder ? <SiteFounder founder={config.founder} /> : null}
-        <SitePillars pillars={config.pillars} />
-        {sections.showParallax ? (
-          <SitePhotoBand
-            parallax={config.parallax}
+        {renderMain ? (
+          <MainSlot
+            render={renderMain}
+            config={config}
+            heroRef={heroSectionRef}
+            scrollContainerRef={scrollContainerRef}
+            scrollToSection={scrollToSection}
+            scrollToForm={scrollToForm}
+            scrollToTop={handleLogoClick}
+            isWide={isWide}
+            activeNav={navActive}
+            onNavLinkClick={handleNavLinkClick}
             onCtaClick={handleDiscoveryCallClick}
-            onSecondaryCtaClick={handleSecondaryCtaClick}
+            pageNav={siteNav != null}
           />
-        ) : null}
-        {sections.showStrip ? <SitePhotoStrip images={config.stripImages} /> : null}
-        <SiteEnroll form={config.form} formRef={formSectionRef} onExplorePrograms={() => scrollToSection("programs")} />
+        ) : (
+          <>
+            <SiteHero
+              config={config}
+              heroRef={heroSectionRef}
+              scrollContainerRef={scrollContainerRef}
+              isWide={isWide}
+              activeNav={activeNav}
+              onNavLinkClick={handleNavLinkClick}
+              onCtaClick={handleDiscoveryCallClick}
+              onSecondaryCtaClick={handleSecondaryCtaClick}
+              onScrollToTop={scrollToTop}
+            />
+            <SiteStats stats={config.stats} />
+            <SiteWelcomeBento welcome={config.welcome} />
+            <SiteMarquee items={config.marquee} />
+            {config.signatureSection ? (
+              <SignatureSection section={config.signatureSection} onCtaClick={handleDiscoveryCallClick} />
+            ) : null}
+            <SitePrograms programs={config.programs} onCtaClick={handleDiscoveryCallClick} />
+            {sections.showMosaic ? <SiteGallery images={config.mosaicImages} /> : null}
+            <SiteDayTimeline timeline={config.timeline} />
+            <SiteQuote quote={config.quote} />
+            <SiteStory socialProof={config.socialProof} />
+            {sections.showFounder ? <SiteFounder founder={config.founder} /> : null}
+            <SitePillars pillars={config.pillars} />
+            {sections.showParallax ? (
+              <SitePhotoBand
+                parallax={config.parallax}
+                onCtaClick={handleDiscoveryCallClick}
+                onSecondaryCtaClick={handleSecondaryCtaClick}
+              />
+            ) : null}
+            {sections.showStrip ? <SitePhotoStrip images={config.stripImages} /> : null}
+          </>
+        )}
+        <SiteEnroll form={config.form} formRef={formSectionRef} onExplorePrograms={() => scrollToSectionAnyPage("programs")} />
         <SiteFaq faq={config.faq} ctaLabel={hero.navCta} onCtaClick={handleDiscoveryCallClick} />
         {sections.showClosingCta ? (
           <SiteClosing

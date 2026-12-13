@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 import { BuilderSectionIntro } from "@/components/school-admin/admissions/builder-question-card";
@@ -94,9 +95,14 @@ export default function TuitionSetupWizard({
 }: TuitionSetupWizardProps) {
   const C = useMemo(() => buildAdminThemeTokens(branding), [branding]);
   const supabase = useMemo(() => createClient(), []);
+  // Marketing demos: programs and plans come from the demo, and nothing is saved.
+  const preview = useTuitionPreviewData();
+  const previewPrograms = preview?.programs;
+  const previewRatePlans = preview?.ratePlans;
+  const demoOnlySave = preview?.demoOnlySave;
   const isModal = layout === "modal";
   const isEditMode = Boolean(editRatePlanId);
-  const shouldSaveDraft = !isEditMode;
+  const shouldSaveDraft = !isEditMode && !preview;
   const initialPlanId = editRatePlanId ?? draftRatePlanId ?? null;
 
   const [stepIndex, setStepIndex] = useState(() =>
@@ -197,7 +203,7 @@ export default function TuitionSetupWizard({
     void (async () => {
       setLoadingPrograms(true);
       try {
-        const rows = await listProgramsDetailed(supabase, organizationId);
+        const rows = previewPrograms ?? (await listProgramsDetailed(supabase, organizationId));
         setPrograms(rows);
         if (!initialPlanId && rows[0]) {
           setProgramId((current) => current || rows[0].id);
@@ -209,21 +215,23 @@ export default function TuitionSetupWizard({
         setLoadingPrograms(false);
       }
     })();
-  }, [organizationId, supabase, initialPlanId]);
+  }, [organizationId, supabase, initialPlanId, previewPrograms]);
 
   useEffect(() => {
     if (!initialPlanId) return;
     void (async () => {
       setLoadingPlan(true);
       try {
-        const plan = await getRatePlanWithDetails(supabase, initialPlanId);
+        const plan = previewRatePlans
+          ? (previewRatePlans.find((row) => row.id === initialPlanId) ?? null)
+          : await getRatePlanWithDetails(supabase, initialPlanId);
         if (!plan) return;
         applyPlanToState(plan);
       } finally {
         setLoadingPlan(false);
       }
     })();
-  }, [initialPlanId, supabase, applyPlanToState]);
+  }, [initialPlanId, supabase, applyPlanToState, previewRatePlans]);
 
   useEffect(() => {
     if (loadingPrograms || loadingPlan) return;
@@ -442,6 +450,16 @@ export default function TuitionSetupWizard({
     const validationError = validateStep();
     if (validationError) {
       setError(validationError);
+      return;
+    }
+
+    if (demoOnlySave) {
+      demoOnlySave(isEditMode ? "Rate plan updated" : "Rate plan activated");
+      setActivated(true);
+      setSavedFormSnapshot(currentFormSnapshot);
+      window.setTimeout(() => {
+        onComplete();
+      }, 1200);
       return;
     }
 

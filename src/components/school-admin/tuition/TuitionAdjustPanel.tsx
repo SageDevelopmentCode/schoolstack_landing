@@ -26,6 +26,7 @@ import type { AdjustmentType, TuitionAdjustment, TuitionCharge } from "@/lib/tui
 import type { OrganizationBranding } from "@/lib/organization-settings/types";
 import TuitionAdjustmentReasonSelect from "@/components/school-admin/tuition/TuitionAdjustmentReasonSelect";
 import TuitionAdjustmentReasonsModal from "@/components/school-admin/tuition/TuitionAdjustmentReasonsModal";
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import SchoolAdminSelect from "@/components/school-admin/ui/SchoolAdminSelect";
 import { adminToast, formatActionError } from "@/lib/school-admin/admin-toast";
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
@@ -87,10 +88,17 @@ export default function TuitionAdjustPanel({
   branding,
   onClose,
   onSaved,
-  previewSnapshot,
+  previewSnapshot: previewSnapshotProp,
   layout = "overlay",
 }: TuitionAdjustPanelProps) {
   void branding;
+  // Marketing demos: the walkthrough's adjust step passes a snapshot; the interactive demo
+  // reads one from its tuition preview data and saves there (no network).
+  const preview = useTuitionPreviewData();
+  const previewSnapshot = useMemo(
+    () => previewSnapshotProp ?? (preview && open && assignmentId ? preview.adjustSnapshot(assignmentId) : undefined),
+    [assignmentId, open, preview, previewSnapshotProp],
+  );
   const { theme } = useSchoolAdminStoryTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
   const supabase = useMemo(() => createClient(), []);
@@ -262,7 +270,22 @@ export default function TuitionAdjustPanel({
     reasonForUi.trim().length > 0;
 
   const handleSave = async () => {
-    if (!canSave || previewSnapshot) return;
+    if (!canSave) return;
+    if (preview && !previewSnapshotProp) {
+      preview.saveAdjustment({
+        assignmentId,
+        adjustmentType: adjustType,
+        valuePercent: adjustType === "percent_discount" ? percentValue : null,
+        valueCents:
+          adjustType === "fixed_discount" || adjustType === "custom_amount" ? amountCents : null,
+        reason: reasonForUi,
+        adjustedInstallmentCents: adjustedPerInstallment,
+      });
+      adminToast.success("Adjustment saved");
+      onSaved();
+      return;
+    }
+    if (previewSnapshot) return;
 
     setSaving(true);
     try {
@@ -312,6 +335,7 @@ export default function TuitionAdjustPanel({
   const handleReasonsSaved = (savedReasons: string[]) => {
     const previousReasons = effectiveReasonOptions;
     setReasonOptions(savedReasons);
+    preview?.setReasonOptions(savedReasons);
 
     const addedReasons = savedReasons.filter(
       (savedReason) => !previousReasons.includes(savedReason),
@@ -645,7 +669,7 @@ export default function TuitionAdjustPanel({
               </AdminButton>
               <AdminButton
                 theme={theme}
-                disabled={saving || !canSave || Boolean(previewSnapshot)}
+                disabled={saving || !canSave || Boolean(previewSnapshotProp)}
                 onClick={() => void handleSave()}
               >
                 {saving ? "Saving…" : "Apply adjustment"}
