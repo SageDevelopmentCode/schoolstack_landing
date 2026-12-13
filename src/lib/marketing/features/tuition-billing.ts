@@ -141,7 +141,7 @@ export const tuitionBilling: Feature = {
         "transparent-classroom": { value: "Stripe fees plus Onespot's 0.3%", mark: "partial", source: ONESPOT_FEES },
         schoolcues: { value: "School chooses; shown before paying", mark: "yes", source: { label: "SchoolCues: Late Fees, Reminders and Your Payment Policy", url: "https://help.schoolcues.com/administrators/finance/payment-policy" } },
         sycamore: { value: "Published; school picks who pays", mark: "yes", source: { label: "Sycamore: Pricing", url: "https://sycamoreleaf.com/pricing/" } },
-        gradelink: { value: "Card 3% + $0.32; can pass on", mark: "yes" },
+        gradelink: { value: "Card 3% + $0.32; can pass on", mark: "yes", source: { label: "Gradelink: Pricing | Build Your SIS Plan", url: "https://gradelink.com/pricing-calculator/" } },
       },
     },
     {

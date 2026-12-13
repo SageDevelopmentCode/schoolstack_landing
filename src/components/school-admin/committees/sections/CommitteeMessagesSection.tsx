@@ -173,6 +173,9 @@ export default function CommitteeMessagesSection({
     setSending(true);
     try {
       // Marketing demos: the message only joins the thread on screen.
+      // Keep chosen files on that local message (blob URLs) so a file-only
+      // send still shows the attachment. Leave the URLs for the session —
+      // the message lives on parent committee state across section changes.
       const newMessage: CommitteeMessage = preview
         ? {
             id: `preview-message-${committee.messages.length + 1}`,
@@ -182,6 +185,17 @@ export default function CommitteeMessagesSection({
             text: text.trim(),
             time: "",
             createdAt: new Date().toISOString(),
+            ...(files.length > 0
+              ? {
+                  attachments: files.map((file) => ({
+                    id: `preview-attachment-${crypto.randomUUID()}`,
+                    fileName: file.name,
+                    mimeType: file.type || null,
+                    sizeBytes: file.size,
+                    url: URL.createObjectURL(file),
+                  })),
+                }
+              : {}),
           }
         : await postCommitteeMessageViaApi(messagesApiBase, committee.id, {
             organizationId,

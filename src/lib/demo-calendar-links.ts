@@ -33,13 +33,18 @@ function isoUtc(d: Date): string {
 /**
  * One-click "add to calendar" links for a booked demo. The times are UTC, so each calendar
  * shows the call in the person's own timezone, at the same instant as the attached .ics.
- * Returns null when the slot can't be parsed.
+ *
+ * Returns null when there is no meeting link yet, or when the slot can't be parsed. These
+ * template links can't carry the event's UID, so an event saved from one could never be
+ * updated by the invite that later brings the link. Until then, only the .ics (stable UID)
+ * is offered.
  */
 export function demoCalendarLinks(input: DemoCalendarLinkInput): DemoCalendarLinks | null {
+  const link = input.meetingLink?.trim() || null;
+  if (!link) return null;
   const start = demoCanonicalSlotToInstant(input.scheduledDate, input.scheduledTime);
   if (!start) return null;
   const end = new Date(start.getTime() + DEMO_CALL_MINUTES * 60_000);
-  const link = input.meetingLink?.trim() || null;
   const details = demoBookingEventDescription(input.schoolName, link);
 
   const google = new URLSearchParams({
@@ -47,8 +52,8 @@ export function demoCalendarLinks(input: DemoCalendarLinkInput): DemoCalendarLin
     text: DEMO_EVENT_TITLE,
     dates: `${googleUtc(start)}/${googleUtc(end)}`,
     details,
+    location: link,
   });
-  if (link) google.set("location", link);
 
   const outlook = new URLSearchParams({
     path: "/calendar/action/compose",
@@ -57,8 +62,8 @@ export function demoCalendarLinks(input: DemoCalendarLinkInput): DemoCalendarLin
     startdt: isoUtc(start),
     enddt: isoUtc(end),
     body: details,
+    location: link,
   });
-  if (link) outlook.set("location", link);
 
   return {
     google: `https://calendar.google.com/calendar/render?${google.toString()}`,

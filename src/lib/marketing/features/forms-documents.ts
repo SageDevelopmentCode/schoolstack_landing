@@ -185,7 +185,7 @@ export const formsDocuments: Feature = {
         "transparent-classroom": { value: "Unconfirmed", mark: "unknown", source: TC_OVERVIEW },
         schoolcues: { value: "Yes, in the app or web", mark: "yes", source: { label: "SchoolCues: Paperless School Forms and Docs", url: "https://www.schoolcues.com/forms-and-documents-for-school-management-system-and-parent" } },
         sycamore: { value: "Complete forms in the Parent App", mark: "yes", source: { label: "Sycamore: Spreadsheets vs Sycamore", url: "https://sycamoreleaf.com/compare/spreadsheets-vs-sycamore/" } },
-        gradelink: { value: "EnrollMe from any device (add-on)", mark: "partial" },
+        gradelink: { value: "EnrollMe from any device (add-on)", mark: "partial", source: { label: "Gradelink: Pricing | Build Your SIS Plan", url: "https://gradelink.com/pricing-calculator/" } },
       },
     },
   ],

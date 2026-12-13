@@ -91,7 +91,7 @@ export const schoolWebsite: Feature = {
         "transparent-classroom": { value: "Not listed", mark: "unknown", source: TC_PRICING },
         schoolcues: { value: "Unify only; you build from blocks", mark: "partial", source: { label: "SchoolCues: Set Up Your School", url: "https://help.schoolcues.com/administrators/getting-started/set-up-your-school" } },
         sycamore: { value: "Yes, separate paid product", mark: "yes", source: { label: "Sycamore: School Websites", url: "https://sycamoreleaf.com/solutions/school-websites/" } },
-        gradelink: { value: "Paid: $997 setup + $77/mo", mark: "partial" },
+        gradelink: { value: "Paid: $997 setup + $77/mo", mark: "partial", source: { label: "Gradelink: Pricing | Build Your SIS Plan", url: "https://gradelink.com/pricing-calculator/" } },
       },
     },
     {
@@ -104,7 +104,7 @@ export const schoolWebsite: Feature = {
         "transparent-classroom": { value: "Not listed", mark: "unknown", source: TC_PRICING },
         schoolcues: { value: "Unify only; theme from school color", mark: "partial", source: { label: "SchoolCues: School Website Builder for Schools", url: "https://www.schoolcues.com/school-website" } },
         sycamore: { value: "Design aligned to your brand", mark: "yes", source: { label: "Sycamore: School Websites", url: "https://sycamoreleaf.com/solutions/school-websites/" } },
-        gradelink: { value: "Yes, custom design", mark: "yes" },
+        gradelink: { value: "Yes, custom design", mark: "yes", source: { label: "Gradelink: School Website Design | Custom School and Church Websites", url: "https://gradelink.com/school-website-design/" } },
       },
     },
     {
@@ -117,7 +117,7 @@ export const schoolWebsite: Feature = {
         "transparent-classroom": { value: "Application form you embed on your own site", mark: "partial", source: TC_APPS },
         schoolcues: { value: "Unify only; inquiry button", mark: "partial", source: { label: "SchoolCues: School Website Builder for Schools", url: "https://www.schoolcues.com/school-website" } },
         sycamore: { value: "Admissions integration; custom work quoted", mark: "partial", source: { label: "Sycamore: School Websites", url: "https://sycamoreleaf.com/solutions/school-websites/" } },
-        gradelink: { value: "EnrollMe link (paid add-on)", mark: "partial" },
+        gradelink: { value: "EnrollMe link (paid add-on)", mark: "partial", source: { label: "Gradelink: Pricing | Build Your SIS Plan", url: "https://gradelink.com/pricing-calculator/" } },
       },
     },
     {
@@ -143,7 +143,7 @@ export const schoolWebsite: Feature = {
         "transparent-classroom": { value: "Montessori records", source: TC_PRICING },
         schoolcues: { value: "Every kind of K-12 school", source: { label: "SchoolCues: About SchoolCues", url: "https://www.schoolcues.com/about" } },
         sycamore: { value: "Independent K-12 schools", source: { label: "Sycamore: Sycamore School (K-12 SIS)", url: "https://sycamoreleaf.com/products/sycamore-school/" } },
-        gradelink: { value: "Private, charter and faith-based schools" },
+        gradelink: { value: "Private, charter and faith-based schools", source: { label: "Gradelink: School Website Design | Custom School and Church Websites", url: "https://gradelink.com/school-website-design/" } },
       },
     },
   ],

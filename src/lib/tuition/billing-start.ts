@@ -223,3 +223,36 @@ export function buildInstallmentSchedule(
   }
   return schedule;
 }
+
+/**
+ * Due dates this assignment will actually charge. The first date follows
+ * `buildInstallmentSchedule` (a start after the billing day moves to the next
+ * month). Late joiners are then capped from that first due date through the
+ * school-year end; early joiners keep the full plan count.
+ */
+export function billableDueDatesForAssignment(input: {
+  installmentCount: number;
+  billingDayOfMonth: number | null;
+  billingStart: string;
+  ratePlanStart: string | null;
+  ratePlanEnd: string | null;
+}): string[] {
+  const schedule = buildInstallmentSchedule(
+    {
+      installmentCount: input.installmentCount,
+      billingDayOfMonth: input.billingDayOfMonth,
+    },
+    input.billingStart,
+  );
+  const firstDueDate = schedule[0]?.dueDate;
+  if (!firstDueDate) return [];
+
+  const maxInstallments = maxInstallmentsForBillingStart(
+    input.ratePlanStart,
+    input.ratePlanEnd,
+    firstDueDate,
+  );
+  const dates = schedule.map((row) => row.dueDate);
+  if (maxInstallments == null) return dates;
+  return dates.slice(0, maxInstallments);
+}

@@ -23,7 +23,7 @@ import {
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import { getRuntimeSiteUrl, SITE_NAME } from "@/lib/site";
 import { SCHEDULER_TIMEZONE } from "@/lib/demo-scheduler";
-import { formatDemoWhenInTimezone } from "@/lib/demo-scheduler-timezone";
+import { demoCanonicalSlotToInstant, formatDemoWhenInTimezone } from "@/lib/demo-scheduler-timezone";
 import { DEMO_CALL_MINUTES, demoBookingIcsAttachments } from "@/lib/demo-booking-ics";
 import { demoCalendarLinks } from "@/lib/demo-calendar-links";
 import {
@@ -145,15 +145,24 @@ function demoMeetingLinkRow(link: string): GardenTicketRow {
   };
 }
 
-/** Add-to-calendar pills, or nothing when the slot can't be read. */
+/**
+ * Add-to-calendar pills once there is a meeting link. Before that, only the attached invite:
+ * its stable UID lets the meeting-link email's invite update the same event, which an event
+ * saved from a Google or Outlook link can't be. Nothing when the slot can't be read.
+ */
 function demoCalendarLinksHtml(payload: {
   scheduledDate: string;
   scheduledTime: string;
   schoolName: string;
   meetingLink?: string | null;
 }): string {
+  if (!demoCanonicalSlotToInstant(payload.scheduledDate, payload.scheduledTime)) return "";
   const links = demoCalendarLinks(payload);
-  if (!links) return "";
+  if (!links) {
+    return gardenParagraph(
+      "To add the demo to your calendar, open the invite attached to this email. When we send your meeting link, its invite updates that same event.",
+    );
+  }
   return gardenCalendarLinks({
     ...links,
     otherNote: "Using Apple Calendar or another app? Open the invite attached to this email.",
@@ -317,7 +326,7 @@ export function buildDemoMeetingLinkHtml(payload: DemoMeetingLinkEmailPayload): 
       ${gardenButton({ label: "Join the demo", href: link })}
       ${demoCalendarLinksHtml({ ...payload, meetingLink: link })}
       ${gardenParagraph(
-        "The updated calendar invite is attached with the link included. If the time no longer works, just reply to this email and we'll find another one.",
+        "Already added the demo from the invite we sent when you booked? Open the invite attached here and it updates that event with the link, so there's no need to add it again. If the time no longer works, just reply to this email and we'll find another one.",
       )}
       ${gardenSignOff()}
     `,

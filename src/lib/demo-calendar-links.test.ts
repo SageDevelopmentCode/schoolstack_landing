@@ -28,6 +28,7 @@ describe("demoCalendarLinks", () => {
       scheduledDate: "2026-06-20",
       scheduledTime: "10:00 AM",
       schoolName: "Oak Grove",
+      meetingLink: MEET,
     });
     assert.ok(links);
     // 10:00 AM CDT is 15:00 UTC.
@@ -55,22 +56,29 @@ describe("demoCalendarLinks", () => {
     }
   });
 
-  it("leaves out the location until there is a link", () => {
-    const links = demoCalendarLinks({
-      scheduledDate: "2026-12-16",
-      scheduledTime: "10:00 AM",
-      schoolName: "Oak Grove",
-      meetingLink: "  ",
-    });
-    assert.ok(links);
-    assert.equal(params(links.google).get("location"), null);
-    assert.equal(params(links.outlook).get("location"), null);
-    assert.ok((params(links.google).get("details") ?? "").includes("We'll email your meeting link"));
+  it("returns null until there is a link, so no event is saved that the later invite can't update", () => {
+    for (const meetingLink of [undefined, null, "", "  "]) {
+      assert.equal(
+        demoCalendarLinks({
+          scheduledDate: "2026-12-16",
+          scheduledTime: "10:00 AM",
+          schoolName: "Oak Grove",
+          meetingLink,
+        }),
+        null,
+        String(meetingLink),
+      );
+    }
   });
 
   it("returns null for a slot it can't read", () => {
     assert.equal(
-      demoCalendarLinks({ scheduledDate: "2026-12-16", scheduledTime: "soon", schoolName: "X" }),
+      demoCalendarLinks({
+        scheduledDate: "2026-12-16",
+        scheduledTime: "soon",
+        schoolName: "X",
+        meetingLink: MEET,
+      }),
       null,
     );
   });

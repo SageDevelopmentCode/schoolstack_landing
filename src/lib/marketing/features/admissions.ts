@@ -105,7 +105,7 @@ export const admissions: Feature = {
         "transparent-classroom": { value: "Online applications", mark: "yes", source: TC_APPS },
         schoolcues: { value: "Unify only; resumes on same device", mark: "partial", source: { label: "SchoolCues: Run Admissions", url: "https://help.schoolcues.com/administrators/admissions/admissions" } },
         sycamore: { value: "Online applications", mark: "yes", source: { label: "Sycamore: Sycamore School (K-12 SIS)", url: "https://sycamoreleaf.com/products/sycamore-school/" } },
-        gradelink: { value: "Paid add-on (EnrollMe)", mark: "partial" },
+        gradelink: { value: "Paid add-on (EnrollMe)", mark: "partial", source: { label: "Gradelink: Pricing | Build Your SIS Plan", url: "https://gradelink.com/pricing-calculator/" } },
       },
     },
     {

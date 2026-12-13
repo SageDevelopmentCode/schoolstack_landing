@@ -55,7 +55,10 @@ describe("rival comparisons", () => {
     for (const page of FEATURES) {
       for (const row of page.comparison) {
         for (const rival of RIVALS) {
-          assert.ok(row.rivals[rival.id]?.value.trim(), `${page.slug} / ${row.label} / ${rival.id}`);
+          const cell = row.rivals[rival.id];
+          assert.ok(cell?.value.trim(), `${page.slug} / ${row.label} / ${rival.id}`);
+          assert.ok(cell.source?.label.trim(), `${page.slug} / ${row.label} / ${rival.id} needs a source`);
+          assert.ok(cell.source?.url.trim(), `${page.slug} / ${row.label} / ${rival.id} needs a source`);
         }
       }
     }

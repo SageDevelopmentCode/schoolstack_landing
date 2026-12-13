@@ -14,6 +14,7 @@ import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition
 import { GDialog } from "@/components/school-parent/garden/GDialog";
 import { gBtnOutlineSm, gBtnPopSm } from "@/components/school-parent/garden/ui";
 import {
+  billableDueDatesForAssignment,
   filterPaymentPlansForBillingStart,
   maxInstallmentsForBillingStart,
 } from "@/lib/tuition/billing-start";
@@ -350,12 +351,16 @@ export default function TuitionAssignmentModal({
   const selectedCatalog = ratePlans.find((plan) => plan.id === ratePlanId) ?? null;
   const selectedTier = selectedCatalog?.tiers.find((tier) => tier.id === rateTierId) ?? null;
   const selectedSchedule = paymentPlans.find((plan) => plan.id === paymentPlanId) ?? null;
-  const maxInstallments = billingStart
-    ? maxInstallmentsForBillingStart(ratePlanEffectiveStart, ratePlanEffectiveEnd, billingStart)
-    : null;
-  const installmentCount = selectedSchedule
-    ? Math.min(selectedSchedule.installmentCount, maxInstallments ?? selectedSchedule.installmentCount)
-    : 0;
+  const installmentCount =
+    selectedSchedule && billingStart
+      ? billableDueDatesForAssignment({
+          installmentCount: selectedSchedule.installmentCount,
+          billingDayOfMonth: selectedSchedule.billingDayOfMonth,
+          billingStart,
+          ratePlanStart: ratePlanEffectiveStart,
+          ratePlanEnd: ratePlanEffectiveEnd,
+        }).length
+      : 0;
   const perPaymentCents =
     selectedTier && selectedSchedule
       ? Math.round(selectedTier.amountCents / Math.max(1, selectedSchedule.installmentCount))
