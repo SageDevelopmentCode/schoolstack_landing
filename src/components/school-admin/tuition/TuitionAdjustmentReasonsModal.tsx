@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import SchoolAdminModalShell from "@/components/school-admin/ui/SchoolAdminModalShell";
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { adminToast, formatActionError } from "@/lib/school-admin/admin-toast";
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import {
@@ -42,6 +43,8 @@ export default function TuitionAdjustmentReasonsModal({
   onClose,
   onSaved,
 }: TuitionAdjustmentReasonsModalProps) {
+  // Marketing demos keep edited reasons locally (no network).
+  const preview = useTuitionPreviewData();
   const [draftReasons, setDraftReasons] = useState<string[]>(reasons);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -80,6 +83,13 @@ export default function TuitionAdjustmentReasonsModal({
     const validation = sanitizeAdjustmentReasonDraft(draftReasons);
     if (!validation.ok) {
       setError(validation.error);
+      return;
+    }
+
+    if (preview) {
+      adminToast.success("Adjustment reasons saved");
+      onSaved(validation.reasons);
+      onClose();
       return;
     }
 

@@ -8,6 +8,10 @@ import ApplicationRadioInput from "@/components/admissions/ApplicationRadioInput
 import ApplicationStepNotice from "@/components/admissions/ApplicationStepNotice";
 import PaymentMethodSelectionModal from "@/components/admissions/PaymentMethodSelectionModal";
 import PaymentFeeBreakdownList from "@/components/admissions/PaymentFeeBreakdownList";
+import {
+  DEMO_PAYMENT_PROCESSING_MS,
+  useEnrollmentChecklistDemoPayment,
+} from "@/components/admissions/enrollment-checklist-demo-payment";
 import TypedSignatureField, {
   parseStoredSignerName,
 } from "@/components/admissions/TypedSignatureField";
@@ -1511,6 +1515,9 @@ function PaymentPanel({
   combinedPaymentCandidates?: CombinedEnrollmentPaymentCandidate[];
 }) {
   const isLive = mode === "live";
+  // Marketing demos: a preview checklist that takes a pretend payment (no checkout).
+  const demoPayment = useEnrollmentChecklistDemoPayment();
+  const isDemoPayable = !isLive && demoPayment != null;
   const isCompleted = instanceStatus === "completed" || instancePaymentStatus === "paid";
   const payment = item.payment;
   const amount = formatFeeAmount(payment?.amountCents ?? 0);
@@ -1518,6 +1525,26 @@ function PaymentPanel({
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [combinedPaymentModalOpen, setCombinedPaymentModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  // Demo autoplay: Pay presses itself (a short press, then the popup).
+  const [autoPressing, setAutoPressing] = useState(false);
+  const autoOpenAfterMs = isDemoPayable && !isCompleted ? demoPayment.autoOpenAfterMs : undefined;
+  const claimAutoOpen = demoPayment?.claimAutoOpen;
+  useEffect(() => {
+    if (autoOpenAfterMs == null) return undefined;
+    let openTimer = 0;
+    const pressTimer = window.setTimeout(() => {
+      if (claimAutoOpen && !claimAutoOpen()) return;
+      setAutoPressing(true);
+      openTimer = window.setTimeout(() => {
+        setAutoPressing(false);
+        setPaymentModalOpen(true);
+      }, 220);
+    }, autoOpenAfterMs);
+    return () => {
+      window.clearTimeout(pressTimer);
+      window.clearTimeout(openTimer);
+    };
+  }, [autoOpenAfterMs, claimAutoOpen]);
   const [error, setError] = useState<string | null>(null);
   const errorContext = buildErrorContext(organizationId, applicationId, instanceId);
   const showCombinedOption = combinedPaymentCandidates.length >= 2;
@@ -1540,6 +1567,15 @@ function PaymentPanel({
   );
 
   async function handleConfirmPayment(method: CheckoutPaymentMethod) {
+    if (isDemoPayable && !isCompleted) {
+      setSubmitting(true);
+      window.setTimeout(() => {
+        setSubmitting(false);
+        setPaymentModalOpen(false);
+        demoPayment.onPaid(item.id, method);
+      }, DEMO_PAYMENT_PROCESSING_MS);
+      return;
+    }
     if (!isLive || !instanceId || isCompleted) return;
 
     setSubmitting(true);
@@ -1630,7 +1666,7 @@ function PaymentPanel({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-demo-payment-panel={isDemoPayable || undefined}>
       <h2 className={G_PANEL_TITLE}>
         {payment?.label || item.label}
       </h2>
@@ -1661,12 +1697,12 @@ function PaymentPanel({
       ) : null}
       <button
         type="button"
-        disabled={!isLive || submitting || isCompleted}
+        disabled={(!isLive && !isDemoPayable) || submitting || isCompleted}
         onClick={() => setPaymentModalOpen(true)}
-        className={G_PANEL_PRIMARY}
+        className={`${G_PANEL_PRIMARY} ${autoPressing ? "translate-y-[2px] !shadow-none" : ""}`}
       >
         {isCompleted ? "Paid" : submitting ? "Redirecting…" : `Pay ${amount}`}
-        {!isLive ? " (preview)" : ""}
+        {!isLive && !isDemoPayable ? " (preview)" : ""}
       </button>
 
       <PaymentMethodSelectionModal

@@ -16,7 +16,7 @@ import { GIFT_CARD_PAGE_COPY } from "@/lib/marketing/gift-card-offer";
 import { FEATURES_INDEX_COPY } from "@/lib/marketing/features/features-copy";
 
 /** Bump after re-exporting any card: crawlers cache previews by image URL. */
-export const OG_VERSION = "3";
+export const OG_VERSION = "4";
 
 export const LINK_PREVIEW_SIZE = { width: 1200, height: 630 } as const;
 
@@ -77,12 +77,12 @@ export const LINK_PREVIEW_CARDS: LinkPreviewCard[] = [
   },
   {
     id: "try",
-    title: "Try for free",
+    title: "Start on Starter",
     paths: ["/try"],
-    lead: "Try MudKitchen",
-    accent: "for free",
-    sub: "Create a free MudKitchen school dashboard.",
-    alt: "Try MudKitchen for free",
+    lead: "Start MudKitchen",
+    accent: "today",
+    sub: "Online applications, tours and newsletters on Starter.",
+    alt: "Start MudKitchen today",
   },
   {
     id: "about",

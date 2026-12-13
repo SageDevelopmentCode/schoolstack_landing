@@ -8,8 +8,8 @@ import {
   type OrganizationPlan,
 } from "@/lib/organization-settings/plans";
 import type { OrganizationFeatures } from "@/lib/organization-settings/types";
-import { FREE_PLAN_LOCKED_SCHEDULE_TABS } from "@/components/school-admin/schedule/schedule-tabs";
-import { isFreePlanAdminPathOpen } from "@/lib/school-admin/free-plan-upgrade";
+import { lockedScheduleTabsForPlan } from "@/components/school-admin/schedule/schedule-tabs";
+import { isPlanAdminPathOpen } from "@/lib/school-admin/free-plan-upgrade";
 import { admissionsGuides } from "./help-center/guides/admissions";
 import { bulletinPhotosGuides } from "./help-center/guides/bulletin-photos";
 import { communicationGuides } from "./help-center/guides/communication";
@@ -95,13 +95,13 @@ function isGuideEnabled(
   if (required.adminPath) {
     const { feature, subtab, tab } = required.adminPath;
     if (!isAdminNavPathEnabled(features, feature, subtab)) return false;
-    if (plan === "free") {
-      // Free schools only see guides for screens they can open.
-      if (!isFreePlanAdminPathOpen(feature, subtab)) return false;
+    if (plan !== "custom") {
+      // Capped plans only see guides for screens they can open.
+      if (!isPlanAdminPathOpen(plan, feature, subtab)) return false;
       if (
         feature === "schedule" &&
         tab &&
-        (FREE_PLAN_LOCKED_SCHEDULE_TABS as readonly string[]).includes(tab)
+        (lockedScheduleTabsForPlan(plan) as readonly string[]).includes(tab)
       ) {
         return false;
       }

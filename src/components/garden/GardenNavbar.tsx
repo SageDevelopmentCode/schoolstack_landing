@@ -53,7 +53,7 @@ export default function GardenNavbar({
   return (
     <header className="fixed inset-x-0 top-0 z-[200] px-3 pt-3 sm:px-5">
       <div
-        className={`mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 rounded-full px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 ${
+        className={`mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 rounded-full px-4 xl:gap-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 ${
           solid
             ? "border-2 border-[var(--sf-ink)]/10 bg-[var(--sf-paper)]/90 shadow-[0_18px_40px_-28px_rgba(43,36,29,0.55)] backdrop-blur-md"
             : "border-2 border-transparent bg-transparent"
@@ -75,19 +75,19 @@ export default function GardenNavbar({
           <span className="sf-display text-xl tracking-tight text-[var(--sf-ink)] md:text-[22px]">MudKitchen</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {MARKETING_NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="rounded-full px-4 py-2 text-[15px] font-bold text-[var(--sf-ink)]/70 transition-colors hover:bg-[var(--sf-butter)]/60 hover:text-[var(--sf-ink)] focus-visible:bg-[var(--sf-butter)]/60 focus-visible:outline-none"
+              className="rounded-full px-2.5 py-2 text-[14px] font-bold xl:px-4 xl:text-[15px] text-[var(--sf-ink)]/70 transition-colors hover:bg-[var(--sf-butter)]/60 hover:text-[var(--sf-ink)] focus-visible:bg-[var(--sf-butter)]/60 focus-visible:outline-none"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
             href={bookDemoHref}
             onClick={onBookDemoClick}
@@ -100,15 +100,15 @@ export default function GardenNavbar({
             aria-label={NAV_CTA_LABEL}
             className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--sf-clay)] px-5 text-sm font-extrabold text-white shadow-[0_4px_0_0_var(--sf-clay-deep)] transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_var(--sf-clay-deep)] active:translate-y-0.5 active:shadow-[0_1px_0_0_var(--sf-clay-deep)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-clay)]/35"
           >
-            <span className="lg:hidden">{NAV_CTA_SHORT_LABEL}</span>
-            <span className="hidden lg:inline">{NAV_CTA_LABEL}</span>
+            <span className="xl:hidden">{NAV_CTA_SHORT_LABEL}</span>
+            <span className="hidden xl:inline">{NAV_CTA_LABEL}</span>
             <ArrowRight size={14} aria-hidden />
           </Link>
         </div>
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--sf-ink)] shadow-[0_3px_0_0_rgba(43,36,29,0.15)] md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--sf-ink)] shadow-[0_3px_0_0_rgba(43,36,29,0.15)] lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="garden-mobile-menu"
@@ -123,7 +123,7 @@ export default function GardenNavbar({
           id="garden-mobile-menu"
           aria-label="Mobile navigation"
           data-lenis-prevent
-          className="mx-auto mt-2 max-w-[1280px] rounded-[28px] border-2 border-[var(--sf-ink)]/10 bg-[var(--sf-paper)] px-5 pb-5 pt-2 shadow-[0_24px_50px_-30px_rgba(43,36,29,0.6)] md:hidden"
+          className="mx-auto mt-2 max-w-[1280px] rounded-[28px] border-2 border-[var(--sf-ink)]/10 bg-[var(--sf-paper)] px-5 pb-5 pt-2 shadow-[0_24px_50px_-30px_rgba(43,36,29,0.6)] lg:hidden"
         >
           {MARKETING_NAV_LINKS.map((link) => (
             <a

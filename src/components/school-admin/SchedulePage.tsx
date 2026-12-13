@@ -10,8 +10,8 @@ import ScheduleEventPermissionsTab from "@/components/school-admin/schedule/Sche
 import SchoolEventsTab from "@/components/school-admin/schedule/SchoolEventsTab";
 import ScheduleVisitLoadingPanel from "@/components/school-admin/schedule/ScheduleVisitLoadingPanel";
 import {
-  FREE_PLAN_LOCKED_SCHEDULE_TABS,
   SCHEDULE_TABS,
+  lockedScheduleTabsForPlan,
   type ScheduleTabId,
 } from "@/components/school-admin/schedule/schedule-tabs";
 import { useScheduleModel } from "@/components/school-admin/schedule/useScheduleModel";
@@ -21,9 +21,11 @@ import { GCard, GChip } from "@/components/school-parent/garden/ui";
 import type { SchedulePageMeta } from "@/lib/school-admin/schedule-page-meta";
 import type { OrganizationBranding } from "@/lib/organization-settings/types";
 import { FREE_PLAN_SCHEDULE_UPGRADE_LABELS } from "@/lib/school-admin/free-plan-upgrade";
-import { useFreePlanUpgrade } from "@/lib/school-admin/free-plan-upgrade-context";
+import {
+  useFreePlanUpgrade,
+  useLockedPlan,
+} from "@/lib/school-admin/free-plan-upgrade-context";
 
-const NO_LOCKED_TABS: readonly ScheduleTabId[] = [];
 
 type SchedulePageProps = {
   organizationId: string;
@@ -44,9 +46,10 @@ export default function SchedulePage({
   visitsDeferred = false,
 }: SchedulePageProps) {
   const { theme, C } = useSchoolAdminStoryTheme();
-  // Free plan: only Tours & interviews and All visits open; the rest show a lock.
+  // Starter (the `free` plan) opens only Tours & interviews and All visits.
   const openUpgrade = useFreePlanUpgrade();
-  const lockedTabs = openUpgrade ? FREE_PLAN_LOCKED_SCHEDULE_TABS : NO_LOCKED_TABS;
+  const lockedPlan = useLockedPlan();
+  const lockedTabs = lockedScheduleTabsForPlan(openUpgrade ? lockedPlan : null);
   const model = useScheduleModel({ organizationId, initialMeta, lockedTabs });
   const { activeTab, visitedTabs, refreshToken } = model;
 

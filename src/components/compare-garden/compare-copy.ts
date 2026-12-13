@@ -1,13 +1,19 @@
 /** Copy for /compare and /compare/[rival]. Facts come from compare.ts (the feature comparison data). */
 
+/** The "how we compare" strip under the home page pricing. */
+export const HOME_COMPARE_COPY = {
+  lead: "Weighing your options? See MudKitchen vs",
+  all: "All comparisons",
+} as const;
+
 export const COMPARE_INDEX_COPY = {
-  seoTitle: "Microschool software compared: MudKitchen vs Brightwheel and more",
+  seoTitle: "Microschool software compared: MudKitchen vs SchoolCues, Brightwheel and more",
   seoDescription:
-    "How MudKitchen compares with Brightwheel, Playground and Transparent Classroom for running a microschool, feature by feature, with a source for every claim.",
+    "How MudKitchen compares with SchoolCues, Sycamore, Gradelink, Brightwheel, Playground and Transparent Classroom for running a microschool, feature by feature, with a source for every claim.",
   note: "side by side ↓",
   headlineLead: "Microschool software,",
   headlineAccent: "compared honestly.",
-  body: "Most school software is built for childcare centers or Montessori schools. Here's how MudKitchen lines up against the platforms microschool founders ask us about, feature by feature, with a link to the source behind every claim about another product.",
+  body: "Most school software is built for childcare centers, Montessori schools or bigger K-12 schools. Here's how MudKitchen lines up against the platforms microschool founders ask us about, feature by feature, with a link to the source behind every claim about another product.",
   cardCta: "See the full comparison",
   tallyYes: "clearly offers",
   tallyPartial: "partly offers",

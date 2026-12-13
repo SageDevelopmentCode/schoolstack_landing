@@ -11,6 +11,19 @@ import type {
 import type { DemoTuitionOverride } from "@/data/school-demos/tuition-override";
 
 const ROOTED_MEADOWS_SLUG = "rooted-meadows";
+/** Schools with committee fixtures for the real Garden Committees page (DemoAdminGardenCommittees). */
+const GARDEN_COMMITTEES_DEMO_SLUGS = new Set(["honeycomb-cottage-school"]);
+
+/** Admin pages that render a real Garden page on fixtures, other than Admissions. */
+type GardenAdminPage = "tuition" | "committees";
+
+const GARDEN_PAGE_LOADERS: Record<
+  GardenAdminPage,
+  () => Promise<{ default: ComponentType<{ demoSlug: string }> }>
+> = {
+  tuition: () => import("@/components/demo/shared/DemoAdminGardenTuition"),
+  committees: () => import("@/components/demo/shared/DemoAdminGardenCommittees"),
+};
 
 type AdminDemoComponent = ComponentType<Record<string, unknown>>;
 
@@ -113,6 +126,18 @@ export default function ScaledAdminDemoPreview({
     Record<string, unknown>
   > | null>(null);
   const isRootedMeadows = demoSlug === ROOTED_MEADOWS_SLUG;
+  // Tuition and Committees steps of the shared schools show the real Garden admin pages too.
+  const gardenPage: GardenAdminPage | null = isRootedMeadows
+    ? null
+    : initialAdminPage === "myschool" && initialMySchoolTab === "tuition"
+      ? "tuition"
+      : initialAdminPage === "committees" && GARDEN_COMMITTEES_DEMO_SLUGS.has(demoSlug)
+        ? "committees"
+        : null;
+  const [GardenPage, setGardenPage] = useState<{
+    page: GardenAdminPage;
+    Component: ComponentType<{ demoSlug: string }>;
+  } | null>(null);
   // Admissions steps of the shared schools show the real Garden admin portal.
   const useGardenAdmissions =
     !isRootedMeadows &&
@@ -120,6 +145,18 @@ export default function ScaledAdminDemoPreview({
     (initialAdmissionsTab === "submissions" || initialSelectedLeadId != null);
 
   useEffect(() => {
+    if (!gardenPage) return;
+    let cancelled = false;
+    void GARDEN_PAGE_LOADERS[gardenPage]().then((mod) => {
+      if (!cancelled) setGardenPage({ page: gardenPage, Component: mod.default });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [gardenPage]);
+
+  useEffect(() => {
+    if (gardenPage) return;
     let cancelled = false;
     void loadAdminDemo(demoSlug, useGardenAdmissions).then(async (loaded) => {
       if (cancelled) return;
@@ -149,7 +186,7 @@ export default function ScaledAdminDemoPreview({
     return () => {
       cancelled = true;
     };
-  }, [demoSlug, useGardenAdmissions]);
+  }, [demoSlug, gardenPage, useGardenAdmissions]);
 
 
   const demoProps = {
@@ -195,7 +232,11 @@ export default function ScaledAdminDemoPreview({
   return (
     <DemoPreviewFrame variant="admin">
       <DemoScaledCanvas>
-        {loadedDemo?.kind === "garden-admissions" &&
+        {gardenPage && GardenPage?.page === gardenPage ? (
+          <GardenPage.Component key={`${demoSlug}-${gardenPage}`} demoSlug={demoSlug} />
+        ) : null}
+        {!gardenPage &&
+        loadedDemo?.kind === "garden-admissions" &&
         useGardenAdmissions &&
         GardenAdmissions ? (
           <GardenAdmissions
@@ -210,10 +251,10 @@ export default function ScaledAdminDemoPreview({
             interactive={!autoSendEnrollmentLink}
           />
         ) : null}
-        {loadedDemo?.kind === "shared" && !useGardenAdmissions && SharedAdmin ? (
+        {!gardenPage && loadedDemo?.kind === "shared" && !useGardenAdmissions && SharedAdmin ? (
           <SharedAdmin demoSlug={demoSlug} {...demoProps} />
         ) : null}
-        {loadedDemo?.kind === "custom" ? (
+        {!gardenPage && loadedDemo?.kind === "custom" ? (
           <loadedDemo.Component {...demoProps} />
         ) : null}
       </DemoScaledCanvas>

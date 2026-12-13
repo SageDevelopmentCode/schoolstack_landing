@@ -5,6 +5,9 @@ import { Tape } from "@/components/garden/ui";
 import TryFreeHeadline from "@/components/try/TryFreeHeadline";
 import TryFreeSchoolForm from "@/components/try/TryFreeSchoolForm";
 import TryProofStrip from "@/components/try/TryProofStrip";
+import { formatPrice, getPlan } from "@/lib/marketing/pricing";
+
+const STARTER = getPlan("starter");
 
 /**
  * /try in Garden (Calm): one centred column. The headline, then the signup
@@ -18,6 +21,7 @@ export default function TryGardenPage() {
         <div className="mx-auto w-full max-w-lg">
           <TryFreeHeadline />
           <p className="mt-5 text-lg leading-relaxed text-[var(--sf-soft)]">
+            {`Starter is ${formatPrice(STARTER.prices.small as number)} a month for applications, tours and newsletters.`}{" "}
             Tell us your name, school and email. We&apos;ll send a 6-digit code to this
             page, then open your dashboard.
           </p>

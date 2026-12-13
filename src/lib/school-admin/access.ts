@@ -96,6 +96,7 @@ export async function requireSchoolAdminUser(
     const denial = await freePlanSchoolAdminApiDenial({
       organizationId,
       pathname: new URL(request.url).pathname,
+      method: request.method,
     });
     if (denial) {
       throw new SchoolAdminAuthError(denial, "forbidden", 403);

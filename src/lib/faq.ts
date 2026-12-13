@@ -1,3 +1,5 @@
+import { PRICING_SHORT_SUMMARY } from "@/lib/marketing/pricing";
+
 export type FaqItem = {
   question: string;
   answer: string;
@@ -23,6 +25,10 @@ export const HOME_FAQ: FaqItem[] = [
     question: "Does MudKitchen include a school website and enrollment?",
     answer:
       "Yes. MudKitchen includes a branded public school website with programs, team profiles, FAQs, and enrollment pathways. Families can apply, submit health information and emergency contacts, upload documents, and complete registration — all connected to your admin dashboard, tuition setup, and parent portal.",
+  },
+  {
+    question: "How much does MudKitchen cost?",
+    answer: `${PRICING_SHORT_SUMMARY} Full details: trymudkitchen.com/pricing.`,
   },
   {
     question: "How do I get started or book a demo?",

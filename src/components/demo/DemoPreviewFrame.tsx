@@ -10,7 +10,8 @@ export type DemoPreviewVariant =
   | "parent"
   | "teacher"
   | "contact"
-  | "mobile";
+  | "mobile"
+  | "phone";
 
 /**
  * Whose view each preview is, with its Garden tints (home page role colours:
@@ -65,6 +66,12 @@ export const DEMO_PREVIEW_ROLES: Record<
     bar: "bg-[var(--sf-mint)]/80",
   },
   mobile: {
+    label: "Mobile app",
+    short: "App",
+    wash: "bg-[var(--sf-lav)]/50",
+    bar: "bg-[var(--sf-lav)]/80",
+  },
+  phone: {
     label: "Mobile app",
     short: "App",
     wash: "bg-[var(--sf-lav)]/50",

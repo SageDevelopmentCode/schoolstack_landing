@@ -89,6 +89,7 @@ import { homeworkHubConfig } from "@/data/school-demos/homework-hub";
 import { homeworkHubWalkthroughPlaceholder } from "@/data/school-demos/walkthroughs/homework-hub";
 import { honeycombCottageSchoolConfig } from "@/data/school-demos/honeycomb-cottage-school";
 import { honeycombCottageSchoolWalkthroughPlaceholder } from "@/data/school-demos/walkthroughs/honeycomb-cottage-school";
+import { honeycombCottageSchoolTourWalkthrough } from "@/data/school-demos/walkthroughs/honeycomb-cottage-school-tour";
 import { igniteMicroschoolConfig } from "@/data/school-demos/ignite-microschool";
 import { igniteMicroschoolWalkthroughPlaceholder } from "@/data/school-demos/walkthroughs/ignite-microschool";
 import { innerFireAcademyConfig } from "@/data/school-demos/inner-fire-academy";
@@ -192,6 +193,11 @@ export type DemoRoute = {
   description: string;
   config: SchoolWebsiteDemoConfig;
   steps: DemoWalkthroughStep[];
+  /**
+   * "tour": a product tour to share, not outreach. No booking step or button, no snapshot link,
+   * no letter greeting. The route key may differ from `config.slug` (it reuses that school's demo).
+   */
+  mode?: "tour";
 };
 
 export const DEMO_ROUTES: Record<string, DemoRoute> = {
@@ -506,6 +512,15 @@ export const DEMO_ROUTES: Record<string, DemoRoute> = {
       "A private website redesign concept for Honeycomb Cottage School, a Waldorf-inspired hybrid homeschool in Lehi, Utah.",
     config: honeycombCottageSchoolConfig,
     steps: honeycombCottageSchoolWalkthroughPlaceholder,
+  },
+  "honeycomb-tour": {
+    schoolName: "Honeycomb Cottage School",
+    title: "Honeycomb Cottage School · A MudKitchen tour",
+    description:
+      "A private tour of MudKitchen set up for Honeycomb Cottage School: their website, admissions, enrollment, tuition, committees, classrooms and the mobile apps.",
+    config: honeycombCottageSchoolConfig,
+    steps: honeycombCottageSchoolTourWalkthrough,
+    mode: "tour",
   },
   "ignite-microschool": {
     schoolName: "Ignite Microschool",

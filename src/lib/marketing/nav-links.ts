@@ -2,6 +2,7 @@
 export const MARKETING_NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Features", href: "/features" },
-  { label: "Customers", href: "/customers" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Compare", href: "/compare" },
   { label: "Blog", href: "/blog" },
 ] as const;

@@ -12,6 +12,7 @@ import { COMPARE_RIVAL_IDS, comparePath, compareSummary, rivalComparison } from 
 import { FEATURES_PATH } from "@/lib/marketing/features/paths";
 import { COMPARE_INDEX_COPY as C } from "./compare-copy";
 import { TallyChips } from "./TallyChips";
+import CompareScorecard from "./CompareScorecard";
 
 const CARD_TINTS = ["bg-[var(--sf-sky)]", "bg-[var(--sf-mint)]", "bg-[var(--sf-lav)]"];
 
@@ -73,6 +74,7 @@ export default function CompareIndexPage() {
           </Link>
         </p>
       </section>
+      <CompareScorecard />
       <GardenBookDemo />
     </HomeGardenShell>
   );

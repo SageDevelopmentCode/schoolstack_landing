@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  PLUS_OFFER,
   freePlanLockedUpgradeLabel,
   freePlanUpgradePath,
   isFreePlanAdminPathOpen,
+  planUpgradeOffer,
   resolveFreePlanUpgradeTarget,
 } from "./free-plan-upgrade";
 import { buildAdminNavGroups } from "@/lib/organization-settings/admin-nav";
@@ -118,5 +120,17 @@ describe("free plan upgrade pitches", () => {
         assert.ok(tool in FREE_PLAN_REPLACED_TOOLS, `${key} replaces ${tool}`);
       }
     }
+  });
+});
+
+describe("which plan unlocks a locked feature", () => {
+  it("points every lock on Starter to Plus", () => {
+    assert.equal(planUpgradeOffer("free"), PLUS_OFFER);
+    assert.equal(PLUS_OFFER.name, "Plus");
+    assert.equal(PLUS_OFFER.price, "from $119/mo");
+  });
+
+  it("offers nothing on Plus", () => {
+    assert.equal(planUpgradeOffer("custom"), null);
   });
 });

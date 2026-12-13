@@ -25,6 +25,19 @@ import { getRuntimeSiteUrl, SITE_NAME } from "@/lib/site";
 import { SCHEDULER_TIMEZONE } from "@/lib/demo-scheduler";
 import { formatDemoWhenInTimezone } from "@/lib/demo-scheduler-timezone";
 import { DEMO_CALL_MINUTES, demoBookingIcsAttachments } from "@/lib/demo-booking-ics";
+import { demoCalendarLinks } from "@/lib/demo-calendar-links";
+import {
+  composeGardenEmail,
+  gardenButton,
+  gardenCalendarLinks,
+  gardenEyebrow,
+  gardenHeading,
+  gardenNote,
+  gardenParagraph,
+  gardenSignOff,
+  gardenTicket,
+  type GardenTicketRow,
+} from "@/lib/email-garden-layout";
 import type { SchoolVisitEmailDetailRow } from "@/lib/school-admin/school-profile/school-visit-email-details";
 import type {
   OutboundEmailAudience,
@@ -99,11 +112,12 @@ function firstName(name: string): string {
   return escapeHtml(name.split(" ")[0] || name);
 }
 
-function formatDemoBookingWhenHtml(payload: {
+/** The visitor's local time as the big line, and Central (our scheduling time) under it when it differs. */
+function demoBookingWhenRow(payload: {
   scheduledDate: string;
   scheduledTime: string;
   visitorTimezone?: string;
-}): string {
+}): GardenTicketRow {
   const canonicalWhen = `${escapeHtml(formatSelectedDate(payload.scheduledDate))} at ${escapeHtml(payload.scheduledTime)} CT`;
   const visitorTz = payload.visitorTimezone?.trim() || SCHEDULER_TIMEZONE;
   const visitorWhen = formatDemoWhenInTimezone(
@@ -113,10 +127,37 @@ function formatDemoBookingWhenHtml(payload: {
   );
 
   if (!visitorWhen || visitorTz === SCHEDULER_TIMEZONE) {
-    return canonicalWhen;
+    return { label: "When", valueHtml: canonicalWhen, large: true };
   }
+  return {
+    label: "When",
+    valueHtml: escapeHtml(visitorWhen),
+    noteHtml: `${canonicalWhen} (our scheduling time)`,
+    large: true,
+  };
+}
 
-  return `${escapeHtml(visitorWhen)}<br/>${canonicalWhen} <span style="color:#6b7280;">(our scheduling time)</span>`;
+function demoMeetingLinkRow(link: string): GardenTicketRow {
+  const safeLink = escapeHtml(link);
+  return {
+    label: "Meeting link",
+    valueHtml: `<a href="${safeLink}" style="color:#2B241D;text-decoration:underline;word-break:break-all;">${safeLink}</a>`,
+  };
+}
+
+/** Add-to-calendar pills, or nothing when the slot can't be read. */
+function demoCalendarLinksHtml(payload: {
+  scheduledDate: string;
+  scheduledTime: string;
+  schoolName: string;
+  meetingLink?: string | null;
+}): string {
+  const links = demoCalendarLinks(payload);
+  if (!links) return "";
+  return gardenCalendarLinks({
+    ...links,
+    otherNote: "Using Apple Calendar or another app? Open the invite attached to this email.",
+  });
 }
 
 export function buildDemoBookingConfirmationHtml(payload: {
@@ -126,35 +167,39 @@ export function buildDemoBookingConfirmationHtml(payload: {
   scheduledDate: string;
   scheduledTime: string;
   visitorTimezone?: string;
+  /** The standing call link (DEMO_MEETING_LINK); without it the link follows by hand. */
+  meetingLink?: string | null;
 }): string {
-  const when = formatDemoBookingWhenHtml(payload);
-  const detailRows = [
-    // `when` is assembled from escaped parts (it holds a <br/> for two timezones).
-    { label: "When", value: "", valueHtml: when },
-    { label: "Length", value: `${DEMO_CALL_MINUTES}-minute video call` },
-    { label: "School / program", value: payload.schoolName },
+  const link = payload.meetingLink?.trim() || null;
+  const rows: GardenTicketRow[] = [
+    demoBookingWhenRow(payload),
+    { label: "Length", valueHtml: `${DEMO_CALL_MINUTES}-minute video call` },
+    { label: "School / program", valueHtml: escapeHtml(payload.schoolName) },
   ];
   if (payload.roleLabel?.trim()) {
-    detailRows.push({
-      label: "Where you are today",
-      value: payload.roleLabel.trim(),
-    });
+    rows.push({ label: "Where you are today", valueHtml: escapeHtml(payload.roleLabel.trim()) });
   }
+  if (link) rows.push(demoMeetingLinkRow(link));
 
-  return composeEmail({
-    preheader: "Your demo is confirmed. We'll email your meeting link 24 hours before.",
+  return composeGardenEmail({
+    preheader: link
+      ? "Your demo is confirmed. Your meeting link is inside."
+      : "Your demo is confirmed. We'll email your meeting link 24 hours before.",
     contentHtml: `
-      ${emailBadge("Demo Confirmed")}
-      ${emailHeading(`You're all set, ${firstName(payload.name)}.`)}
-      ${emailParagraph(
-        `Thanks for booking a demo with ${escapeHtml(SITE_NAME)}. We look forward to showing you how ${escapeHtml(SITE_NAME)} can simplify enrollment, billing, family communication, and daily operations for your school.`
+      ${gardenEyebrow("Demo confirmed")}
+      ${gardenHeading("You're all set, ", payload.name.split(" ")[0] || payload.name, ".")}
+      ${gardenParagraph(
+        `Thanks for booking a demo with ${escapeHtml(SITE_NAME)}. We'll show you how it can simplify enrollment, billing, family communication and daily operations for your school.`,
       )}
-      ${emailDetailCard(detailRows)}
-      ${emailParagraph(
-        "<strong>We'll email you a meeting link 24 hours before your demo.</strong> A calendar invite is attached so it's already on your calendar."
-      )}
-      ${emailCta({ label: "Visit MudKitchen", href: getRuntimeSiteUrl() })}
-      ${emailSignOff()}
+      ${gardenTicket(rows)}
+      ${
+        link
+          ? `${gardenButton({ label: "Join the demo", href: link })}
+      ${gardenNote("<strong>At your demo time, just click the link.</strong> Nothing to install.")}`
+          : gardenNote("<strong>We'll email you a meeting link 24 hours before your demo.</strong>")
+      }
+      ${demoCalendarLinksHtml({ ...payload, meetingLink: link })}
+      ${gardenSignOff()}
     `,
   });
 }
@@ -206,8 +251,9 @@ export async function sendDemoBookingConfirmation(payload: {
   scheduledDate: string;
   scheduledTime: string;
   visitorTimezone?: string;
-}): Promise<void> {
-  if (!(await isZohoConfigured())) return;
+  meetingLink?: string | null;
+}): Promise<{ sent: boolean }> {
+  if (!(await isZohoConfigured())) return { sent: false };
 
   const content = buildDemoBookingConfirmationHtml(payload);
   const result = await sendZohoEmail({
@@ -220,12 +266,14 @@ export async function sendDemoBookingConfirmation(payload: {
       scheduledDate: payload.scheduledDate,
       scheduledTime: payload.scheduledTime,
       schoolName: payload.schoolName,
+      meetingLink: payload.meetingLink,
     }),
   });
 
   if (!result.success) {
     throw new Error(result.error ?? "Demo booking confirmation email failed");
   }
+  return { sent: !result.skipped };
 }
 
 export type DemoMeetingLinkEmailPayload = {
@@ -250,33 +298,28 @@ export function demoMeetingLinkEmailSubject(
 }
 
 export function buildDemoMeetingLinkHtml(payload: DemoMeetingLinkEmailPayload): string {
-  const when = formatDemoBookingWhenHtml(payload);
   const link = payload.meetingLink.trim();
-  const safeLink = escapeHtml(link);
 
-  return composeEmail({
+  return composeGardenEmail({
     preheader: "Here's the link for your demo. See you soon.",
     contentHtml: `
-      ${emailBadge("Your Demo Link")}
-      ${emailHeading(`See you soon, ${firstName(payload.name)}.`)}
-      ${emailParagraph(
-        `Here's the link for your ${escapeHtml(SITE_NAME)} demo. Just click it a minute or two before we start. Nothing to install.`
+      ${gardenEyebrow("Your demo link")}
+      ${gardenHeading("See you soon, ", payload.name.split(" ")[0] || payload.name, ".")}
+      ${gardenParagraph(
+        `Here's the link for your ${escapeHtml(SITE_NAME)} demo. Click it a minute or two before we start. Nothing to install.`,
       )}
-      ${emailDetailCard([
-        { label: "When", value: "", valueHtml: when },
-        { label: "Length", value: `${DEMO_CALL_MINUTES}-minute video call` },
-        { label: "School / program", value: payload.schoolName },
-        {
-          label: "Meeting link",
-          value: link,
-          valueHtml: `<a href="${safeLink}" style="color:inherit;word-break:break-all;">${safeLink}</a>`,
-        },
+      ${gardenTicket([
+        demoBookingWhenRow(payload),
+        { label: "Length", valueHtml: `${DEMO_CALL_MINUTES}-minute video call` },
+        { label: "School / program", valueHtml: escapeHtml(payload.schoolName) },
+        demoMeetingLinkRow(link),
       ])}
-      ${emailCta({ label: "Join the demo", href: safeLink })}
-      ${emailParagraph(
-        "The updated calendar invite is attached with the link included. If the time no longer works, just reply to this email and we'll find another one."
+      ${gardenButton({ label: "Join the demo", href: link })}
+      ${demoCalendarLinksHtml({ ...payload, meetingLink: link })}
+      ${gardenParagraph(
+        "The updated calendar invite is attached with the link included. If the time no longer works, just reply to this email and we'll find another one.",
       )}
-      ${emailSignOff()}
+      ${gardenSignOff()}
     `,
   });
 }
@@ -299,6 +342,8 @@ export async function sendDemoMeetingLinkEmail(
       scheduledTime: payload.scheduledTime,
       schoolName: payload.schoolName,
       meetingLink: payload.meetingLink,
+      // Above the booking confirmation's, which may already carry the standing link.
+      sequence: 2,
     }),
   });
 }

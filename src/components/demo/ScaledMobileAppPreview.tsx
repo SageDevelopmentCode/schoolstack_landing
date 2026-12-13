@@ -11,6 +11,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import DemoPreviewFrame from "@/components/demo/DemoPreviewFrame";
+import DevicePhoneCard from "@/components/demo/DevicePhoneCard";
 import SchoolAppPhoneCard, { type SchoolAppBrand } from "@/components/demo/SchoolAppPhoneCard";
 import MobileAppDownloadBadges from "@/components/download/MobileAppDownloadBadges";
 import { Pill } from "@/components/garden/ui";
@@ -25,12 +26,15 @@ import type {
   DemoWalkthroughFamily,
   DemoWalkthroughTuition,
 } from "@/data/school-demos/walkthrough-story";
+import type { DemoPhoneScreen } from "@/data/school-demos/walkthroughs/shared";
 
 /** Stands in for the school's own branded phone (rendered, not an image). */
 const SCHOOL_SLIDE_SRC = "school-app-home";
 const AUTO_ADVANCE_MS = 6000;
 /** Vertical room below the stage: caption, controls and store badges. */
 const FOOTER_HEIGHT = 168;
+/** Real screenshots: screen chips instead of a caption, so the phone gets more room. */
+const SCREENS_FOOTER_HEIGHT = 112;
 /** PhoneCard's white border (p-2 on each side). */
 const CARD_PADDING = 16;
 /** Neighbour cards: how much smaller and how far out each ring sits. */
@@ -68,19 +72,39 @@ const controlButton =
  * The walkthrough's mobile step: the school's own parent-app home first (its logo and
  * colours, the walkthrough family), then the MudKitchen app store screenshots as taped
  * phone cards. No per-demo mobile code: the branded phone is built from the school's config.
+ *
+ * With `screens` (a `preview: "phone"` step) it shows those real app screenshots instead,
+ * in a device bezel, with a chip per screen and the store badges only when asked.
  */
 export default function ScaledMobileAppPreview({
   school,
   family = null,
   tuition = null,
+  screens,
+  label = "Families · Teachers · Admins",
+  showStoreBadges = true,
+  variant = "mobile",
 }: {
   school?: SchoolAppBrand;
   family?: DemoWalkthroughFamily | null;
   tuition?: DemoWalkthroughTuition | null;
+  screens?: DemoPhoneScreen[];
+  /** The pill beside the badges, and the carousel's name. */
+  label?: string;
+  showStoreBadges?: boolean;
+  variant?: "mobile" | "phone";
 } = {}) {
+  const realScreens = screens && screens.length > 0 ? screens : null;
   const slides = useMemo<DownloadAppSlide[]>(
     () =>
-      school
+      realScreens
+        ? realScreens.map((screen) => ({
+            src: screen.src,
+            alt: screen.alt,
+            caption: "",
+            group: "connected" as const,
+          }))
+        : school
         ? [
             {
               src: SCHOOL_SLIDE_SRC,
@@ -91,7 +115,7 @@ export default function ScaledMobileAppPreview({
             ...DOWNLOAD_APP_SLIDES,
           ]
         : DOWNLOAD_APP_SLIDES,
-    [school],
+    [realScreens, school],
   );
   const COUNT = slides.length;
   const wrap = useCallback((index: number) => wrapIndex(index, COUNT), [COUNT]);
@@ -99,13 +123,24 @@ export default function ScaledMobileAppPreview({
     s: DownloadAppSlide,
     card: Omit<Parameters<typeof PhoneCard>[0], "slide">,
   ) =>
-    s.src === SCHOOL_SLIDE_SRC && school ? (
+    realScreens ? (
+      <DevicePhoneCard
+        src={s.src}
+        alt={s.alt}
+        tilt={card.tilt}
+        tape={card.tape}
+        sizes={card.sizes}
+        priority={card.priority}
+        loading={card.loading}
+      />
+    ) : s.src === SCHOOL_SLIDE_SRC && school ? (
       <SchoolAppPhoneCard school={school} family={family} tuition={tuition} />
     ) : (
       <PhoneCard slide={s} {...card} />
     );
   const bodyRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState({ width: 0, height: 0 });
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -147,21 +182,41 @@ export default function ScaledMobileAppPreview({
     }
   }, [active, reducedMotion]);
 
+  // Screen chips: one line that scrolls sideways, keeping the active chip in view.
+  // Instant on purpose: Chromium cancels one of two smooth scrolls started together,
+  // and the rail above starts one on every change.
+  useEffect(() => {
+    const row = chipsRef.current;
+    const chip = row?.children[active] as HTMLElement | undefined;
+    if (!row || !chip) return;
+    const left = chip.offsetLeft - (row.clientWidth - chip.clientWidth) / 2;
+    const max = row.scrollWidth - row.clientWidth;
+    const target = Math.max(0, Math.min(max, left));
+    if (Math.abs(row.scrollLeft - target) > 2) row.scrollLeft = target;
+  }, [active]);
+
+  // Wait for the rail to settle: syncing on every frame of a long smooth scroll
+  // (a chip several screens away) would re-aim the rail at a card it passes.
+  const railSettleTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(railSettleTimer.current), []);
   const onRailScroll = useCallback(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const centre = rail.scrollLeft + rail.clientWidth / 2;
-    let nearest = 0;
-    let best = Infinity;
-    Array.from(rail.children).forEach((child, i) => {
-      const el = child as HTMLElement;
-      const distance = Math.abs(el.offsetLeft + el.clientWidth / 2 - centre);
-      if (distance < best) {
-        best = distance;
-        nearest = i;
-      }
-    });
-    setActive((current) => (current === nearest ? current : nearest));
+    window.clearTimeout(railSettleTimer.current);
+    railSettleTimer.current = window.setTimeout(() => {
+      const rail = railRef.current;
+      if (!rail) return;
+      const centre = rail.scrollLeft + rail.clientWidth / 2;
+      let nearest = 0;
+      let best = Infinity;
+      Array.from(rail.children).forEach((child, i) => {
+        const el = child as HTMLElement;
+        const distance = Math.abs(el.offsetLeft + el.clientWidth / 2 - centre);
+        if (distance < best) {
+          best = distance;
+          nearest = i;
+        }
+      });
+      setActive((current) => (current === nearest ? current : nearest));
+    }, 120);
   }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -196,11 +251,11 @@ export default function ScaledMobileAppPreview({
   const railPadding = Math.max(0, (stage.width - railCardWidth) / 2);
 
   return (
-    <DemoPreviewFrame variant="mobile">
+    <DemoPreviewFrame variant={variant}>
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="MudKitchen app screenshots"
+        aria-label={realScreens ? `${label}: app screenshots` : "MudKitchen app screenshots"}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerEnter={() => setPaused(true)}
@@ -304,14 +359,38 @@ export default function ScaledMobileAppPreview({
 
         <div
           className="flex shrink-0 flex-col items-center gap-2.5 px-4 pb-4 pt-3"
-          style={{ minHeight: FOOTER_HEIGHT }}
+          style={{ minHeight: realScreens ? SCREENS_FOOTER_HEIGHT : FOOTER_HEIGHT }}
         >
-          <p
-            aria-live="polite"
-            className="max-w-md text-center text-sm font-bold leading-snug text-[var(--sf-soft)]"
-          >
-            {slide.caption}
-          </p>
+          {realScreens ? (
+            <div
+              ref={chipsRef}
+              className="relative flex w-full max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {realScreens.map((screen, i) => (
+                <button
+                  key={screen.src}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-current={i === active}
+                  className={`shrink-0 whitespace-nowrap rounded-full border-2 first:ml-auto last:mr-auto border-[var(--sf-ink)] px-2.5 py-0.5 text-xs font-extrabold transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-lav)] ${
+                    i === active
+                      ? "bg-[var(--sf-ink)] text-white"
+                      : "bg-white text-[var(--sf-ink)] hover:bg-[var(--sf-lav)]"
+                  }`}
+                >
+                  {screen.title}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {realScreens ? null : (
+            <p
+              aria-live="polite"
+              className="max-w-md text-center text-sm font-bold leading-snug text-[var(--sf-soft)]"
+            >
+              {slide.caption}
+            </p>
+          )}
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -325,7 +404,7 @@ export default function ScaledMobileAppPreview({
                 aria-hidden="true"
               />
             </button>
-            <div className="flex items-center gap-1.5">
+            <div className={`items-center gap-1.5 ${realScreens ? "hidden" : "flex"}`}>
               {slides.map((s, i) => (
                 <button
                   key={s.src}
@@ -355,16 +434,21 @@ export default function ScaledMobileAppPreview({
             </button>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <Pill
-              tint="lav"
-              className="!px-3 !py-1 !text-xs max-md:!hidden"
-            >
-              <span aria-hidden="true">📱</span> Families · Teachers · Admins
-            </Pill>
-            <MobileAppDownloadBadges
-              className="flex items-center gap-2"
-              badgeClassName="h-9 w-auto object-contain"
-            />
+            {/* Real screenshots: the step title already names the app. */}
+            {realScreens ? null : (
+              <Pill
+                tint="lav"
+                className="!px-3 !py-1 !text-xs max-md:!hidden"
+              >
+                <span aria-hidden="true">📱</span> {label}
+              </Pill>
+            )}
+            {showStoreBadges ? (
+              <MobileAppDownloadBadges
+                className="flex items-center gap-2"
+                badgeClassName="h-9 w-auto object-contain"
+              />
+            ) : null}
           </div>
         </div>
       </div>

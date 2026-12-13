@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight, Minus } from "lucide-react";
 import type { CompareCell, Feature, Source } from "@/lib/marketing/features/types";
 import { FEATURE_PAGE_LABELS as L } from "@/lib/marketing/features/features-copy";
 import { FEATURES_PATH } from "@/lib/marketing/features/paths";
-import { COMPARISONS_CHECKED, FEATURES_CONTENT_UPDATED, RIVALS, formatContentDate } from "@/lib/marketing/features/rivals";
+import { COMPARISONS_CHECKED, FEATURES_CONTENT_UPDATED, FEATURE_PAGE_RIVALS, RIVALS, formatContentDate } from "@/lib/marketing/features/rivals";
 import { getFeature } from "@/lib/marketing/features";
 import { BOOK_DEMO_HASH_HREF } from "@/lib/marketing/book-demo";
 import { comparePath } from "@/lib/marketing/compare";
@@ -233,7 +233,7 @@ export function FeatureCompare({ feature }: { feature: Feature }) {
     notes: {
       mudkitchen: noteFor(row.mudkitchen),
       toolStack: noteFor(row.toolStack),
-      rivals: Object.fromEntries(RIVALS.map((r) => [r.id, noteFor(row.rivals[r.id])])) as Record<string, number | undefined>,
+      rivals: Object.fromEntries(FEATURE_PAGE_RIVALS.map((r) => [r.id, noteFor(row.rivals[r.id])])) as Record<string, number | undefined>,
     },
   }));
   const toolStackLabel = feature.toolStack.names.slice(0, 3).join(", ");
@@ -247,13 +247,13 @@ export function FeatureCompare({ feature }: { feature: Feature }) {
         <div className="sf-paper relative mt-16 hidden overflow-hidden rounded-[30px] border-2 border-[var(--sf-ink)] shadow-[0_8px_0_0_var(--sf-ink)] lg:block">
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">
-              {feature.name}: MudKitchen compared with {toolStackLabel}, {RIVALS.map((r) => r.name).join(", ")}
+              {feature.name}: MudKitchen compared with {toolStackLabel}, {FEATURE_PAGE_RIVALS.map((r) => r.name).join(", ")}
             </caption>
             <colgroup>
               <col className="w-[17%]" />
               <col className="w-[19%]" />
               <col className="w-[16%]" />
-              {RIVALS.map((r) => (
+              {FEATURE_PAGE_RIVALS.map((r) => (
                 <col key={r.id} className="w-[16%]" />
               ))}
             </colgroup>
@@ -269,7 +269,7 @@ export function FeatureCompare({ feature }: { feature: Feature }) {
                   <span className="block text-[15px] font-extrabold leading-tight text-[var(--sf-ink)]">{L.compareToolStack}</span>
                   <span className="mt-1 block text-xs font-bold leading-snug text-[var(--sf-soft)]">{toolStackLabel}</span>
                 </th>
-                {RIVALS.map((r) => (
+                {FEATURE_PAGE_RIVALS.map((r) => (
                   <th key={r.id} scope="col" className="px-5 py-5 align-bottom">
                     <span className="block text-[15px] font-extrabold leading-tight text-[var(--sf-ink)]">{r.name}</span>
                     <span className="mt-1 block text-xs font-bold leading-snug text-[var(--sf-soft)]">{r.builtFor}</span>
@@ -289,7 +289,7 @@ export function FeatureCompare({ feature }: { feature: Feature }) {
                   <td className="px-5 py-5 align-top">
                     <CompareCellView cell={row.toolStack} footnote={notes.toolStack} />
                   </td>
-                  {RIVALS.map((r) => (
+                  {FEATURE_PAGE_RIVALS.map((r) => (
                     <td key={r.id} className="px-5 py-5 align-top">
                       <CompareCellView cell={row.rivals[r.id]} footnote={notes.rivals[r.id]} />
                     </td>
@@ -318,7 +318,7 @@ export function FeatureCompare({ feature }: { feature: Feature }) {
                     <CompareCellView cell={row.toolStack} footnote={notes.toolStack} />
                   </dd>
                 </div>
-                {RIVALS.map((r) => (
+                {FEATURE_PAGE_RIVALS.map((r) => (
                   <div key={r.id} className="px-3">
                     <dt className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--sf-soft)]">{r.name}</dt>
                     <dd className="mt-1.5">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { CalendarCheck, ChevronLeft, ChevronRight, List, X } from "lucide-react";
 import DemoWalkthroughMobileSheet from "@/components/demo/DemoWalkthroughMobileSheet";
 import { DEMO_PREVIEW_ROLES, type DemoPreviewVariant } from "@/components/demo/DemoPreviewFrame";
@@ -20,6 +20,8 @@ interface Props {
   /** Jumps to the booking step; hidden while they're on it. */
   onBook?: () => void;
   bookActive?: boolean;
+  /** The step's tip button (DemoStepGuide placement="bar"), when the step has one. */
+  tip?: ReactNode;
 }
 
 const FOCUS =
@@ -70,6 +72,7 @@ export default function DemoWalkthroughMobileBar({
   preview,
   onBook,
   bookActive = false,
+  tip,
 }: Props) {
   const role = DEMO_PREVIEW_ROLES[preview];
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -126,6 +129,8 @@ export default function DemoWalkthroughMobileBar({
             {step?.title ?? schoolName}
           </p>
         </div>
+
+        {tip}
 
         <button
           type="button"

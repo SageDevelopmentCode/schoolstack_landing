@@ -206,6 +206,13 @@ export default function TuitionDashboard({
   const [readiness, setReadiness] = useState<TuitionReadinessStatus | null>(
     initialDashboardData?.pageMeta.readiness ?? null,
   );
+  // Previews (marketing demos) pass new dashboard data after a local action: follow it.
+  const [seenDashboardData, setSeenDashboardData] = useState(initialDashboardData);
+  if (previewMode && initialDashboardData && initialDashboardData !== seenDashboardData) {
+    setSeenDashboardData(initialDashboardData);
+    setKpis(initialDashboardData.pageMeta.kpis);
+    setReadiness(initialDashboardData.pageMeta.readiness);
+  }
   const [familiesReloadToken, setFamiliesReloadToken] = useState(0);
   const [kpiBreakdownKind, setKpiBreakdownKind] = useState<TuitionKpiBreakdownKind | null>(
     null,

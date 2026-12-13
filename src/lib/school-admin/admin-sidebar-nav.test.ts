@@ -141,3 +141,12 @@ describe("find a page", () => {
     assert.deepEqual(searchAdminNav(entries, "   "), []);
   });
 });
+
+describe("admin sidebar on Plus", () => {
+  const photos = items.find((item) => item.key === "photos")!;
+
+  it("treats custom like no lock", () => {
+    assert.equal(isAdminNavItemLocked(photos, "custom"), false);
+    assert.equal(adminNavItemHref(slug, mySchool, "custom"), adminNavItemHref(slug, mySchool, false));
+  });
+});

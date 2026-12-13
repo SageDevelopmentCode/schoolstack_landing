@@ -4,10 +4,12 @@ import { FEATURE_SLUGS } from "@/lib/marketing/features";
 import { FEATURES_PATH, featurePath } from "@/lib/marketing/features/paths";
 import { FEATURES_CONTENT_UPDATED } from "@/lib/marketing/features/rivals";
 import { COMPARE_PATH, COMPARE_RIVAL_IDS, comparePath } from "@/lib/marketing/compare";
+import { PRICING_PATH, PRICING_UPDATED } from "@/lib/marketing/pricing";
 import { listPublishedWebsiteBlogPostSlugs } from "@/lib/website-blog/storage";
 import { createAdminClient } from "@/utils/supabase/admin";
 
 const FEATURES_LAST_MODIFIED = new Date(FEATURES_CONTENT_UPDATED);
+const PRICING_LAST_MODIFIED = new Date(PRICING_UPDATED);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const admin = createAdminClient();
@@ -43,6 +45,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
+    {
+      url: `${SITE_URL}${PRICING_PATH}`,
+      lastModified: PRICING_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     {
       url: `${SITE_URL}/get-started`,
       changeFrequency: "monthly",

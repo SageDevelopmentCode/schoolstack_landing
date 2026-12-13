@@ -1,19 +1,27 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Loader2, X } from "lucide-react";
-import SchoolAdminModalShell from "@/components/school-admin/ui/SchoolAdminModalShell";
-import SchoolAdminSelect from "@/components/school-admin/ui/SchoolAdminSelect";
+import { CalendarClock, Loader2 } from "lucide-react";
+import {
+  BusyLabel,
+  GardenField,
+  GardenNotice,
+  GardenSelect,
+  gInputClass,
+  useGardenFieldId,
+} from "@/components/school-admin/garden/kit";
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
+import { GDialog } from "@/components/school-parent/garden/GDialog";
+import { gBtnOutlineSm, gBtnPopSm } from "@/components/school-parent/garden/ui";
 import {
   filterPaymentPlansForBillingStart,
   maxInstallmentsForBillingStart,
 } from "@/lib/tuition/billing-start";
 import { getAssignmentById } from "@/lib/tuition/assignments";
 import { getRatePlanWithDetails } from "@/lib/tuition/rate-plans";
+import { formatCents } from "@/lib/tuition/pricing";
 import { paymentScheduleLabel } from "@/lib/tuition/setup-wizard";
 import { useSchoolAdminStoryTheme } from "@/components/school-admin/SchoolAdminStoryShell";
-import AdminButton from "@/components/school-admin/ui/story/AdminButton";
-import { parentThemeToAdminCompat } from "@/lib/organization-settings/parent-theme";
 import { adminToast, formatActionError } from "@/lib/school-admin/admin-toast";
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import type { OrganizationBranding } from "@/lib/organization-settings/types";
@@ -84,8 +92,13 @@ export default function TuitionAssignmentModal({
 }: TuitionAssignmentModalProps) {
   void branding;
   const { theme } = useSchoolAdminStoryTheme();
-  const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
   const supabase = useMemo(() => createClient(), []);
+  // Marketing demos read and save the demo's own assignment (no network).
+  const preview = useTuitionPreviewData();
+  const catalogFieldId = useGardenFieldId("tuition-catalog");
+  const tierFieldId = useGardenFieldId("tuition-tier");
+  const startFieldId = useGardenFieldId("tuition-billing-start");
+  const scheduleFieldId = useGardenFieldId("tuition-schedule");
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -198,28 +211,33 @@ export default function TuitionAssignmentModal({
       setLoading(true);
       setError(null);
       try {
-        const assignment = await getAssignmentById(supabase, assignmentId);
+        const previewRow = preview?.getAssignment(assignmentId) ?? null;
+        const assignment = preview
+          ? (previewRow?.assignment ?? null)
+          : await getAssignmentById(supabase, assignmentId);
         if (!assignment) {
           setError("Assignment not found.");
           return;
         }
         setLoadedAssignment(assignment);
 
-        const { data: enrollment, error: enrollmentError } = await supabase
-          .from("enrollments")
-          .select("program_id")
-          .eq("id", assignment.enrollmentId)
-          .maybeSingle();
+        let programId: string | null = previewRow?.programId ?? null;
+        if (!preview) {
+          const { data: enrollment, error: enrollmentError } = await supabase
+            .from("enrollments")
+            .select("program_id")
+            .eq("id", assignment.enrollmentId)
+            .maybeSingle();
 
-        if (enrollmentError) throw enrollmentError;
-        const programId = enrollment?.program_id
-          ? String(enrollment.program_id)
-          : null;
+          if (enrollmentError) throw enrollmentError;
+          programId = enrollment?.program_id ? String(enrollment.program_id) : null;
+        }
         setEnrollmentProgramId(programId);
 
         const fromProps = ratePlans.find((plan) => plan.id === assignment.ratePlanId);
         const ratePlan =
-          fromProps ?? (await getRatePlanWithDetails(supabase, assignment.ratePlanId));
+          fromProps ??
+          (preview ? null : await getRatePlanWithDetails(supabase, assignment.ratePlanId));
         if (!ratePlan) {
           setError("Rate plan not found.");
           return;
@@ -249,6 +267,8 @@ export default function TuitionAssignmentModal({
         setLoading(false);
       }
     })();
+    // Re-read only when the dialog opens for an assignment, not when the demo's data changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applyRatePlanToForm, assignmentId, open, ratePlans, supabase]);
 
   const handleRateCatalogChange = (nextPlanId: string) => {
@@ -276,6 +296,20 @@ export default function TuitionAssignmentModal({
       }
       if (savedSnapshot != null && billingStart !== savedSnapshot.billingStart) {
         patchBody.effectiveStart = billingStart || null;
+      }
+
+      if (preview) {
+        preview.saveAssignment({
+          assignmentId,
+          ratePlanId,
+          rateTierId: rateTierId || null,
+          paymentPlanId,
+          billingStart: billingStart || null,
+        });
+        setSavedSnapshot({ ratePlanId, rateTierId, paymentPlanId, billingStart });
+        adminToast.success("Billing setup saved");
+        onSaved();
+        return;
       }
 
       const response = await fetch(`/api/tuition/assignments/${assignmentId}`, {
@@ -312,156 +346,160 @@ export default function TuitionAssignmentModal({
     ? "Set payment schedule"
     : "Edit tier & schedule";
 
+  // What the family pays with the current choices, for the summary line.
+  const selectedCatalog = ratePlans.find((plan) => plan.id === ratePlanId) ?? null;
+  const selectedTier = selectedCatalog?.tiers.find((tier) => tier.id === rateTierId) ?? null;
+  const selectedSchedule = paymentPlans.find((plan) => plan.id === paymentPlanId) ?? null;
+  const maxInstallments = billingStart
+    ? maxInstallmentsForBillingStart(ratePlanEffectiveStart, ratePlanEffectiveEnd, billingStart)
+    : null;
+  const installmentCount = selectedSchedule
+    ? Math.min(selectedSchedule.installmentCount, maxInstallments ?? selectedSchedule.installmentCount)
+    : 0;
+  const perPaymentCents =
+    selectedTier && selectedSchedule
+      ? Math.round(selectedTier.amountCents / Math.max(1, selectedSchedule.installmentCount))
+      : null;
+
+  const handleBillingStartChange = (nextStart: string) => {
+    setBillingStart(nextStart);
+    if (!nextStart) return;
+    const nextMax = maxInstallmentsForBillingStart(
+      ratePlanEffectiveStart,
+      ratePlanEffectiveEnd,
+      nextStart,
+    );
+    const allowedPlans = filterPaymentPlansForBillingStart(paymentPlans, nextMax);
+    setPaymentOptions(
+      allowedPlans.map((plan) => ({
+        value: plan.id,
+        label: plan.name || paymentScheduleLabel(plan.installmentCount),
+      })),
+    );
+    if (paymentPlanId && !allowedPlans.some((plan) => plan.id === paymentPlanId)) {
+      setPaymentPlanId(allowedPlans[0]?.id ?? "");
+    }
+  };
+
   return (
-    <SchoolAdminModalShell
+    <GDialog
+      theme={theme}
       open={open}
       onClose={onClose}
-      maxWidth="md"
-      ariaLabel={modalTitle}
-      panelStyle={{ backgroundColor: "#F8FAF8", border: "1px solid #E1E8E1" }}
+      closeDisabled={saving}
+      size="md"
+      icon={<CalendarClock className="h-5 w-5" aria-hidden />}
+      title={modalTitle}
+      description={ratePlanName || "Rate catalog"}
+      data-testid="tuition-assignment-modal"
+      footer={
+        <>
+          <button type="button" className={gBtnOutlineSm} onClick={onClose} disabled={saving}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className={gBtnPopSm}
+            onClick={() => void handleSave()}
+            disabled={saving || loading || !isAssignmentDirty}
+          >
+            <BusyLabel busy={saving} busyLabel="Saving…">
+              Save changes
+            </BusyLabel>
+          </button>
+        </>
+      }
     >
-      <div
-        className="flex items-center justify-between px-5 py-4"
-        style={{ borderBottom: `1px solid ${C.border}` }}
-      >
-        <div>
-          <h2 className="text-base font-semibold" style={{ color: C.textPrimary }}>
-            {modalTitle}
-          </h2>
-          <p className="text-sm mt-0.5" style={{ color: C.textSecondary }}>
-            {ratePlanName || "Rate catalog"}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-1 rounded-md"
-          style={{ color: C.textTertiary }}
-          aria-label="Close"
-        >
-          <X className="w-5 h-5" />
-        </button>
-      </div>
-
-      <div className="px-5 py-4 flex flex-col gap-4">
+      <div className="flex flex-col gap-4">
         {loading ? (
-          <div className="flex items-center gap-2 text-sm" style={{ color: C.textSecondary }}>
-            <Loader2 className="w-4 h-4 animate-spin" />
+          <p className="m-0 flex items-center gap-2 text-sm font-semibold text-[var(--sf-soft)]">
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             Loading billing setup…
-          </div>
+          </p>
         ) : (
           <>
             {showRateCatalogSelect ? (
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span style={{ color: C.textSecondary }}>Rate catalog</span>
-                <SchoolAdminSelect
-                  C={C}
+              <GardenField id={catalogFieldId} label="Rate catalog">
+                <GardenSelect
+                  id={catalogFieldId}
                   value={ratePlanId}
-                  onChange={(value) => handleRateCatalogChange(value)}
-                  options={catalogOptions.map((plan) => ({
-                    value: plan.id,
-                    label: plan.name,
-                  }))}
-                  ariaLabel="Rate catalog"
+                  onChange={handleRateCatalogChange}
+                  options={catalogOptions.map((plan) => ({ value: plan.id, label: plan.name }))}
                 />
-              </label>
+              </GardenField>
             ) : null}
 
-            <label className="flex flex-col gap-1.5 text-sm">
-              <span style={{ color: C.textSecondary }}>Tuition rate tier</span>
-              <SchoolAdminSelect
-                C={C}
+            <GardenField
+              id={tierFieldId}
+              label="Tuition rate tier"
+              hint={tierOptions.length <= 1 ? "This catalog has one tier." : undefined}
+            >
+              <GardenSelect
+                id={tierFieldId}
                 value={rateTierId}
                 onChange={setRateTierId}
                 options={tierOptions}
                 disabled={tierOptions.length <= 1}
-                ariaLabel="Tuition rate tier"
               />
-            </label>
+            </GardenField>
 
-            <label className="flex flex-col gap-1.5 text-sm">
-              <span style={{ color: C.textSecondary }}>Billing start</span>
-              <input
-                type="date"
-                value={billingStart}
-                onChange={(event) => {
-                  const nextStart = event.target.value;
-                  setBillingStart(nextStart);
-                  if (!nextStart) return;
-                  const maxInstallments = maxInstallmentsForBillingStart(
-                    ratePlanEffectiveStart,
-                    ratePlanEffectiveEnd,
-                    nextStart,
-                  );
-                  const allowedPlans = filterPaymentPlansForBillingStart(
-                    paymentPlans,
-                    maxInstallments,
-                  );
-                  setPaymentOptions(
-                    allowedPlans.map((plan) => ({
-                      value: plan.id,
-                      label: plan.name || paymentScheduleLabel(plan.installmentCount),
-                    })),
-                  );
-                  if (
-                    paymentPlanId &&
-                    !allowedPlans.some((plan) => plan.id === paymentPlanId)
-                  ) {
-                    setPaymentPlanId(allowedPlans[0]?.id ?? "");
-                  }
-                }}
-                className="rounded-md px-3 py-2 text-sm"
-                style={{
-                  border: `1px solid ${C.border}`,
-                  backgroundColor: C.surface,
-                  color: C.textPrimary,
-                }}
-              />
-            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <GardenField id={startFieldId} label="Billing start">
+                <input
+                  id={startFieldId}
+                  type="date"
+                  value={billingStart}
+                  onChange={(event) => handleBillingStartChange(event.target.value)}
+                  data-garden-skip
+                  className={gInputClass()}
+                />
+              </GardenField>
 
-            <label className="flex flex-col gap-1.5 text-sm">
-              <span style={{ color: C.textSecondary }}>Payment schedule</span>
-              <SchoolAdminSelect
-                C={C}
-                value={paymentPlanId}
-                onChange={setPaymentPlanId}
-                options={paymentOptions}
-                disabled={paymentOptions.length <= 1}
-                ariaLabel="Payment schedule"
-              />
-            </label>
+              <GardenField id={scheduleFieldId} label="Payment schedule">
+                <GardenSelect
+                  id={scheduleFieldId}
+                  value={paymentPlanId}
+                  onChange={setPaymentPlanId}
+                  options={paymentOptions}
+                  disabled={paymentOptions.length <= 1}
+                />
+              </GardenField>
+            </div>
 
-            <p className="text-xs" style={{ color: C.textTertiary }}>
+            {perPaymentCents != null && installmentCount > 0 ? (
+              <p
+                className="m-0 rounded-[14px] border-[1.5px] border-[var(--sf-ink)]/10 bg-[var(--sf-paper)] px-4 py-3 text-[13.5px] font-semibold text-[var(--sf-ink)]/80"
+                data-testid="tuition-assignment-summary"
+              >
+                {installmentCount === 1 ? (
+                  <>
+                    One payment of{" "}
+                    <span className="font-extrabold text-[var(--sf-ink)]">{formatCents(perPaymentCents)}</span>
+                  </>
+                ) : (
+                  <>
+                    {installmentCount} payments of{" "}
+                    <span className="font-extrabold text-[var(--sf-ink)]">{formatCents(perPaymentCents)}</span>
+                  </>
+                )}
+                , before any adjustments.
+              </p>
+            ) : null}
+
+            <GardenNotice tone={pendingPaymentPlanSelection ? "warning" : "info"}>
               {pendingPaymentPlanSelection
                 ? "The family has not confirmed a payment schedule yet. You can override the schedule here if needed."
                 : "Changing catalog, tier, or schedule regenerates future unpaid charges."}
-            </p>
+            </GardenNotice>
           </>
         )}
 
         {error ? (
-          <p className="text-sm" style={{ color: C.error }}>
+          <GardenNotice tone="alert" role="alert">
             {error}
-          </p>
+          </GardenNotice>
         ) : null}
       </div>
-
-      <div
-        className="px-5 py-4 flex justify-end gap-2"
-        style={{ borderTop: `1px solid ${C.border}` }}
-      >
-        <AdminButton theme={theme} variant="soft" onClick={onClose} disabled={saving}>
-          Cancel
-        </AdminButton>
-        <AdminButton
-          theme={theme}
-          onClick={() => void handleSave()}
-          disabled={saving || loading || !isAssignmentDirty}
-        >
-          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-          Save changes
-        </AdminButton>
-      </div>
-    </SchoolAdminModalShell>
+    </GDialog>
   );
 }

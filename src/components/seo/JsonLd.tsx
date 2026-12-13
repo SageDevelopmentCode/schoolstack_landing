@@ -12,6 +12,7 @@ import {
   SAME_AS,
 } from "@/lib/site";
 import { founderPeopleJsonLd } from "@/lib/seo";
+import { PRICING_HIGH_PRICE, PRICING_LOW_PRICE, PRICING_PATH, PRICING_PLANS } from "@/lib/marketing/pricing";
 
 const LOGO_URL = `${SITE_URL}/images/Logo.png`;
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -79,10 +80,14 @@ const structuredData = {
       url: SITE_URL,
       featureList: SOFTWARE_FEATURES,
       offers: {
-        "@type": "Offer",
-        description: "Contact for pricing",
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: PRICING_LOW_PRICE,
+        highPrice: PRICING_HIGH_PRICE,
+        offerCount: PRICING_PLANS.length,
+        description: "Starter, Plus and Premium plans, billed monthly by school size",
         availability: "https://schema.org/InStock",
-        url: `${SITE_URL}/get-started`,
+        url: `${SITE_URL}${PRICING_PATH}`,
       },
       publisher: {
         "@id": ORG_ID,

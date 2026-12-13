@@ -1,5 +1,6 @@
 "use client";
 
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSchoolAdminStoryTheme } from "@/components/school-admin/SchoolAdminStoryShell";
 import { SchoolAdminTableSkeleton } from "@/components/school-admin/skeletons";
@@ -63,6 +64,9 @@ export default function TuitionPaymentHistoryPanel({
   const { theme } = useSchoolAdminStoryTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
   const { confirm, dialog: confirmDialog } = useAdminConfirm(C);
+  // Marketing demos list the demo's own payments (no network).
+  const preview = useTuitionPreviewData();
+  const previewPayments = preview?.payments;
   const studentBadgeColors = useMemo(() => getStudentBadgeColors(C, 0), [C]);
 
   const [payments, setPayments] = useState<AdminTuitionPaymentRecord[]>([]);
@@ -84,7 +88,9 @@ export default function TuitionPaymentHistoryPanel({
 
       try {
         const offset = append ? paymentsLengthRef.current : 0;
-        const page = await fetchPaymentsPage(organizationId, offset);
+        const page = previewPayments
+          ? { payments: previewPayments, totalCount: previewPayments.length, hasMore: false }
+          : await fetchPaymentsPage(organizationId, offset);
         setTotalCount(page.totalCount);
         setPayments((current) => {
           const next = append ? [...current, ...page.payments] : page.payments;
@@ -109,7 +115,7 @@ export default function TuitionPaymentHistoryPanel({
         setLoadingMore(false);
       }
     },
-    [organizationId],
+    [organizationId, previewPayments],
   );
 
   useEffect(() => {
@@ -126,6 +132,13 @@ export default function TuitionPaymentHistoryPanel({
         confirmLabel: "Refund payment",
       }))
     ) {
+      return;
+    }
+    if (preview) {
+      preview.refundPayment(paymentId);
+      adminToast.success("Refund processed.", {
+        description: amountCents != null ? `${formatCents(amountCents)} refunded.` : undefined,
+      });
       return;
     }
     setActionLoading(paymentId);

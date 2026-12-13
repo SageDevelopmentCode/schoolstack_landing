@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
@@ -9,6 +9,7 @@ import {
   type StripeCheckoutReturnOutcome,
 } from '@/lib/parent/stripe-checkout-outcome';
 import { stageCheckoutReturn } from '@/lib/parent/stripe-checkout-return-handoff';
+import { stripeCheckoutReturnAction } from '@/lib/parent/stripe-checkout-return-navigation';
 
 /**
  * Stripe Checkout returns to `schoolstack://stripe-checkout?outcome=...&slug=...`.
@@ -18,6 +19,7 @@ import { stageCheckoutReturn } from '@/lib/parent/stripe-checkout-return-handoff
  */
 export default function StripeCheckoutReturnRoute() {
   const router = useRouter();
+  const navigation = useNavigation();
   const { slug, outcome: outcomeParam } = useLocalSearchParams<{
     slug?: string;
     outcome?: string;
@@ -34,11 +36,19 @@ export default function StripeCheckoutReturnRoute() {
     }
 
     if (orgSlug) {
-      router.replace(parentTabRoute(orgSlug, 'billing'));
+      const rootState = navigation.getState();
+      const action = rootState
+        ? stripeCheckoutReturnAction(rootState.routes, rootState.index, orgSlug)
+        : 'replace';
+      if (action === 'dismissTo') {
+        router.dismissTo(parentTabRoute(orgSlug, 'billing'));
+      } else {
+        router.replace(parentTabRoute(orgSlug, 'billing'));
+      }
       return;
     }
     router.replace('/');
-  }, [outcomeParam, router, slug]);
+  }, [navigation, outcomeParam, router, slug]);
 
   return <View style={{ flex: 1, backgroundColor: Story.paper }} />;
 }

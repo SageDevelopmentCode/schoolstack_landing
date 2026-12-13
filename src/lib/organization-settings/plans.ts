@@ -1,8 +1,25 @@
 import type { OrganizationFeatures } from "./types";
 
+/**
+ * `free` (admissions only, marketed as "Starter") and `custom` (every feature,
+ * marketed as "Plus"; Premium is the same features plus service, so
+ * it needs no plan value of its own).
+ */
 export type OrganizationPlan = "free" | "custom";
 
-/** `null` means no cap. Free only allows the listed boolean flags. */
+/** A plan whose features are capped by an allow-list. */
+export type CappedOrganizationPlan = Exclude<OrganizationPlan, "custom">;
+
+export const ORGANIZATION_PLANS: readonly OrganizationPlan[] = [
+  "free",
+  "custom",
+];
+
+/**
+ * `null` means no cap. Capped plans only allow the listed boolean flags.
+ * Sub-pages inside an allowed admin feature (e.g. My School › Staff on
+ * Starter) are locked in `src/lib/school-admin/free-plan-upgrade.ts`.
+ */
 export const PLAN_FEATURE_ALLOW_LIST: Record<
   OrganizationPlan,
   {
@@ -33,7 +50,14 @@ const PRESERVED_OBJECT_KEYS = new Set([
 ]);
 
 export function parseOrganizationPlan(value: unknown): OrganizationPlan {
-  return value === "free" ? "free" : "custom";
+  if (value === "free") return value;
+  return "custom";
+}
+
+export function isCappedOrganizationPlan(
+  plan: OrganizationPlan,
+): plan is CappedOrganizationPlan {
+  return PLAN_FEATURE_ALLOW_LIST[plan] !== null;
 }
 
 /**
@@ -70,7 +94,8 @@ function capBooleanFlags(
 
 /**
  * Caps usable features for the plan. `custom` returns the same object.
- * `free` forces every boolean flag that is not on the allow-list to false,
+ * `free` forces every boolean flag that is not on the
+ * plan's allow-list to false,
  * including keys added to defaults later. Allow-listed flags keep their value.
  */
 export function applyPlanToFeatures(

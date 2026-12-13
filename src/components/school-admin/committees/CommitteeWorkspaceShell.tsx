@@ -31,6 +31,7 @@ import CommitteeJoinRequestsPanel from "./CommitteeJoinRequestsPanel";
 import CommitteeWorkspaceSectionFrame from "./CommitteeWorkspaceSectionFrame";
 import { CommitteeSurfaceProvider, gardenCommitteeTheme } from "./committee-surface";
 import { useSchoolAdminStoryTheme } from "@/components/school-admin/SchoolAdminStoryShell";
+import { useCommitteePreviewData } from "./committee-preview-data";
 
 const ADMIN_SECTION_ICONS: Partial<Record<CommitteeWorkspaceSection, typeof Activity>> = {
   ...COMMITTEE_SECTION_ICONS,
@@ -94,9 +95,14 @@ export default function CommitteeWorkspaceShell({
   const { C: shellComposeTokens } = useSchoolAdminStoryTheme();
   const resolvedComposeTokens = composeTokens ?? shellComposeTokens;
   const sectionTheme = useMemo(() => gardenCommitteeTheme(theme), [theme]);
+  // Marketing demos: tasks and messages change on screen; every other section is view-only,
+  // and Projects and Settings (which load or save on their own) are left out.
+  const preview = useCommitteePreviewData() != null;
+  const viewOnly = readOnly || preview;
+  const adminSections: CommitteeWorkspaceSection[] = preview ? ["activity"] : ["projects", "activity", "settings"];
   const sections = (readOnly
     ? committee.config.sections
-    : [...committee.config.sections, "projects", "activity", "settings"]
+    : [...committee.config.sections, ...adminSections]
   ).filter((section, index, arr) => arr.indexOf(section) === index) as CommitteeWorkspaceSection[];
   const resolvedSection = sections.includes(activeSection) ? activeSection : "home";
   const fillContent = resolvedSection === "messages";
@@ -183,7 +189,7 @@ export default function CommitteeWorkspaceShell({
                     supabase={supabase}
                     organizationId={organizationId}
                     onCommitteeChange={onCommitteeChange}
-                    readOnly={readOnly}
+                    readOnly={viewOnly}
                   />
                 )}
                 {resolvedSection === "resources" && (
@@ -193,7 +199,7 @@ export default function CommitteeWorkspaceShell({
                     supabase={supabase}
                     organizationId={organizationId}
                     onCommitteeChange={onCommitteeChange}
-                    readOnly={readOnly}
+                    readOnly={viewOnly}
                   />
                 )}
                 {resolvedSection === "calendar" && (
@@ -203,7 +209,7 @@ export default function CommitteeWorkspaceShell({
                     supabase={supabase}
                     organizationId={organizationId}
                     onCommitteeChange={onCommitteeChange}
-                    readOnly={readOnly}
+                    readOnly={viewOnly}
                   />
                 )}
                 {resolvedSection === "tasks" && (
@@ -262,7 +268,7 @@ export default function CommitteeWorkspaceShell({
                         supabase={supabase}
                         organizationId={organizationId}
                         onCommitteeChange={onCommitteeChange}
-                        readOnly={readOnly}
+                        readOnly={viewOnly}
                         skipFrame
                       />
                     </div>

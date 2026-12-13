@@ -139,6 +139,7 @@ writeFileSync(
 const previews = [
   {
     filename: "demo-booking.html",
+    garden: true,
     html: buildDemoBookingConfirmationHtml({
       name: "Jane Smith",
       schoolName: "Oak Grove Microschool",
@@ -147,16 +148,18 @@ const previews = [
       scheduledTime: "10:00 AM",
     }),
     checks: [
-      "Demo Confirmed",
+      "Demo confirmed",
       "You're all set",
       "Where you are today",
       "meeting link 24 hours before",
-      "Visit MudKitchen",
+      "Add to Google Calendar",
+      "Add to Outlook",
       "trymudkitchen.com/images/Logo.png",
     ],
   },
   {
     filename: "demo-booking-other-timezone.html",
+    garden: true,
     html: buildDemoBookingConfirmationHtml({
       name: "Jane Smith",
       schoolName: "Oak Grove Microschool",
@@ -167,7 +170,30 @@ const previews = [
     checks: ["9:00 PM EST", "8:00 PM CT", "(our scheduling time)"],
   },
   {
+    filename: "demo-booking-with-link.html",
+    garden: true,
+    html: buildDemoBookingConfirmationHtml({
+      name: "Jane Smith",
+      schoolName: "Oak Grove Microschool",
+      scheduledDate: "2026-06-20",
+      scheduledTime: "10:00 AM",
+      meetingLink: "https://meet.google.com/abc-defg-hij",
+    }),
+    checks: [
+      "Your meeting link is inside",
+      "Meeting link",
+      "https://meet.google.com/abc-defg-hij",
+      "Join the demo",
+      "just click the link",
+      "Add to Google Calendar",
+      "calendar.google.com/calendar/render?action=TEMPLATE",
+      "outlook.live.com/calendar/0/deeplink/compose",
+      "location=https%3A%2F%2Fmeet.google.com%2Fabc-defg-hij",
+    ],
+  },
+  {
     filename: "demo-meeting-link.html",
+    garden: true,
     html: buildDemoMeetingLinkHtml({
       id: "00000000-0000-4000-8000-000000000000",
       name: "Jane Smith",
@@ -178,7 +204,14 @@ const previews = [
       visitorTimezone: "America/New_York",
       meetingLink: "https://meet.google.com/abc-defg-hij",
     }),
-    checks: ["Your Demo Link", "Join the demo", "https://meet.google.com/abc-defg-hij", "9:00 PM EST"],
+    checks: [
+      "Your demo link",
+      "Join the demo",
+      "https://meet.google.com/abc-defg-hij",
+      "9:00 PM EST",
+      "(our scheduling time)",
+      "Add to Outlook",
+    ],
   },
   {
     filename: "homepage-question.html",
@@ -1590,7 +1623,10 @@ for (const preview of previews) {
     }
   }
 
-  assertNoCreamBackgrounds(htmlForFile, preview.filename);
+  // Garden emails (the demo booking ones) are cream on purpose; see email-garden-layout.ts.
+  if (!("garden" in preview && preview.garden)) {
+    assertNoCreamBackgrounds(htmlForFile, preview.filename);
+  }
 
   console.log(`✓ ${preview.filename}`);
 }

@@ -22,7 +22,8 @@ export function generateStaticParams() {
 /** One family and the school's tuition, so steps 3–8 tell the same story. */
 function buildWalkthroughStory(slug: string): DemoWalkthroughStory {
   const demo = DEMO_ROUTES[slug];
-  const adminConfig = schoolAdminDemoConfigs[slug];
+  // A tour route reuses its school's demo, so look the portals up by the config's slug.
+  const adminConfig = schoolAdminDemoConfigs[demo.config.slug];
   const leads = adminConfig
     ? ((adminConfig.contentOverrides?.demoLeads as DemoSubmissionLead[] | undefined) ??
       DEMO_ADMIN_SUBMISSION_LEADS)
@@ -52,7 +53,8 @@ export default async function SchoolDemoPage({
       schoolName={demo.schoolName}
       steps={demo.steps}
       story={buildWalkthroughStory(slug)}
-      loadLetterGreeting={loadDemoLetterGreeting}
+      loadLetterGreeting={demo.mode === "tour" ? undefined : loadDemoLetterGreeting}
+      mode={demo.mode}
     />
   );
 }

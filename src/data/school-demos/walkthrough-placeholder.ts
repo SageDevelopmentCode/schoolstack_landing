@@ -46,6 +46,7 @@ export * from "./walkthroughs/wildcat-microschool";
 export * from "./walkthroughs/meadows-bee-farm";
 export * from "./walkthroughs/heartsong-cottage-school";
 export * from "./walkthroughs/honeycomb-cottage-school";
+export * from "./walkthroughs/honeycomb-cottage-school-tour";
 export * from "./walkthroughs/madrona-school";
 export * from "./walkthroughs/morgan-prep-academy";
 export * from "./walkthroughs/gifted-collective-microschool";

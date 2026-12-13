@@ -3,7 +3,8 @@ import type { DemoWalkthroughStep } from "./shared";
 /**
  * The short card shown on each demo step: what the founder is looking at, and one thing to
  * try. Keep both to a short line. Only point "try" at controls that work in the demo (pay,
- * roll call and form submit buttons are disabled previews).
+ * roll call and form submit buttons are disabled previews, unless a step opts in and sets its
+ * own `tryThis`).
  */
 export type DemoStepGuide = {
   what: string;
@@ -45,6 +46,21 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
     what: "Teachers mark attendance from the class roster.",
     tryThis: "Tap Not marked to see who’s left.",
   }),
+  "admin-tuition": () => ({
+    what: "Every family's tuition and this month's payments in one list.",
+    tryThis: "Open a family to see their payments.",
+  }),
+  committees: () => ({
+    what: "Each committee gets its own tasks, files, dates and messages.",
+  }),
+  "teacher-messages": () => ({
+    what: "Teachers message families straight from their own portal.",
+  }),
+  // Every `preview: "phone"` step (real app screenshots).
+  phone: () => ({
+    what: "Real screens from the MudKitchen app, set up as your school.",
+    tryThis: "Tap a screen name under the phone to jump to it.",
+  }),
   "mobile-app": () => ({
     what: "The same tools in the MudKitchen app for families, staff and admins.",
     tryThis: "Tap the arrows to flip through the screens.",
@@ -54,6 +70,7 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
 /** Step 2 has many ids (`inquire`, `discovery-call`, `schedule-tour`, …); they're all the inquiry form. */
 function guideKey(step: DemoWalkthroughStep): string {
   if (GUIDES[step.id]) return step.id;
+  if (step.preview === "phone") return "phone";
   if ((step.preview ?? "website") === "website" && step.scrollTarget === "form") return "inquiry";
   return step.id;
 }
@@ -66,6 +83,7 @@ export function getStepGuide(
   if (!step) return null;
   const build = Object.prototype.hasOwnProperty.call(GUIDES, guideKey(step)) ? GUIDES[guideKey(step)] : null;
   const guide = build ? build(labels) : null;
-  if (step.previewHint) return { what: step.previewHint, tryThis: guide?.tryThis };
-  return guide;
+  const tryThis = step.tryThis ?? guide?.tryThis;
+  if (step.previewHint) return { what: step.previewHint, tryThis };
+  return guide ? { ...guide, tryThis } : null;
 }

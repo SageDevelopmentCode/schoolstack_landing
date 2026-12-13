@@ -21,6 +21,7 @@ import TuitionFamilyTabBar from "@/components/school-admin/tuition/TuitionFamily
 import TuitionManualPaymentModal from "@/components/school-admin/tuition/TuitionManualPaymentModal";
 import TuitionRateCatalogAssignModal from "@/components/school-admin/tuition/TuitionRateCatalogAssignModal";
 import TuitionStudentBadge from "@/components/school-admin/tuition/TuitionStudentBadge";
+import { useTuitionPreviewData } from "@/components/school-admin/tuition/tuition-preview-data";
 import {
   DEFAULT_TUITION_FAMILY_TAB,
   type TuitionFamilyTabId,
@@ -299,6 +300,8 @@ export default function TuitionFamiliesPanel({
   const { theme } = useSchoolAdminStoryTheme();
   const C = useMemo(() => parentThemeToAdminCompat(theme), [theme]);
   const { confirm, dialog: confirmDialog } = useAdminConfirm(C);
+  // Marketing demos: actions change the demo's own tuition state instead of calling the API.
+  const preview = useTuitionPreviewData();
   const [familiesLoadError, setFamiliesLoadError] = useState<string | null>(null);
   const supabase = useMemo(() => createClient(), []);
   const hasInitialFamilies = initialFamilies !== undefined;
@@ -495,7 +498,14 @@ export default function TuitionFamiliesPanel({
     families.find((f) => f.familyId === selectedFamilyId) ?? null;
 
   const handleManualPayment = async (amountCents: number) => {
-    if (previewMode || !manualPaymentCharge) return;
+    if (!manualPaymentCharge) return;
+    if (preview) {
+      preview.recordPayment(manualPaymentCharge.id, amountCents);
+      adminToast.success("Manual payment recorded");
+      setManualPaymentCharge(null);
+      return;
+    }
+    if (previewMode) return;
     const chargeId = manualPaymentCharge.id;
     setActionLoading(chargeId);
     try {
@@ -550,6 +560,14 @@ export default function TuitionFamiliesPanel({
       return;
     }
 
+    if (preview) {
+      preview.waiveCharge(charge.id);
+      adminToast.success(isLateFee ? "Late fee waived." : `${charge.label} waived.`, {
+        description: `${formatCents(charge.amountCents)} was removed from the family's balance.`,
+      });
+      return;
+    }
+
     setActionLoading(charge.id);
     setPanelError(null);
     try {
@@ -584,6 +602,12 @@ export default function TuitionFamiliesPanel({
   };
 
   const handleSendInvoice = async (chargeId: string) => {
+    if (preview) {
+      preview.markChargeSent(chargeId);
+      setInvoiceNotice("Invoice sent by email.");
+      adminToast.success("Invoice sent");
+      return;
+    }
     setActionLoading(chargeId);
     setInvoiceNotice(null);
     try {
@@ -633,6 +657,13 @@ export default function TuitionFamiliesPanel({
     ) {
       return;
     }
+    if (preview) {
+      preview.refundPayment(paymentId);
+      adminToast.success("Refund processed.", {
+        description: amountCents != null ? `${formatCents(amountCents)} refunded.` : undefined,
+      });
+      return;
+    }
     setActionLoading(paymentId);
     try {
       const response = await fetch(`/api/tuition/payments/${paymentId}/refund`, {
@@ -671,6 +702,12 @@ export default function TuitionFamiliesPanel({
         confirmLabel: "Unassign tuition",
       }))
     ) {
+      return;
+    }
+
+    if (preview) {
+      preview.unassign(assignmentId);
+      adminToast.success("Tuition unassigned");
       return;
     }
 
@@ -714,6 +751,11 @@ export default function TuitionFamiliesPanel({
 
   const assignEnrollmentTuition = useCallback(
     async (enrollment: UnassignedEnrollmentSummary, ratePlanId: string) => {
+      if (preview) {
+        preview.assign(enrollment, ratePlanId);
+        adminToast.success("Tuition assigned");
+        return;
+      }
       setActionLoading(enrollment.enrollmentId);
       setPanelError(null);
       try {
@@ -748,7 +790,7 @@ export default function TuitionFamiliesPanel({
         setActionLoading(null);
       }
     },
-    [loadFamilies, onRefresh, organizationId],
+    [loadFamilies, onRefresh, organizationId, preview],
   );
 
   const openAssignFlow = useCallback(
@@ -770,6 +812,10 @@ export default function TuitionFamiliesPanel({
   );
 
   const handleSyncUnambiguousAssignments = async () => {
+    if (preview) {
+      preview.demoOnlySave("Tuition assignments synced");
+      return;
+    }
     setActionLoading("sync");
     setPanelError(null);
     try {
@@ -825,10 +871,16 @@ export default function TuitionFamiliesPanel({
     });
   }, [previewMode, selectedFamilyId, supabase, families]);
 
-  const displayedFamilyCharges =
-    !previewMode && selectedFamilyId ? familyCharges : [];
-  const displayedFamilyPayments =
-    !previewMode && selectedFamilyId ? familyPayments : [];
+  const displayedFamilyCharges = useMemo(() => {
+    if (!selectedFamilyId) return [];
+    if (preview) return preview.chargesForFamily(selectedFamilyId);
+    return previewMode ? [] : familyCharges;
+  }, [familyCharges, preview, previewMode, selectedFamilyId]);
+  const displayedFamilyPayments = useMemo(() => {
+    if (!selectedFamilyId) return [];
+    if (preview) return preview.paymentsForFamily(selectedFamilyId);
+    return previewMode ? [] : familyPayments;
+  }, [familyPayments, preview, previewMode, selectedFamilyId]);
 
   const assignmentContextByAssignmentId = useMemo(() => {
     if (!selectedFamily) {

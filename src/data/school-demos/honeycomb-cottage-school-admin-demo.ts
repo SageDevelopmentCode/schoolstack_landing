@@ -11,21 +11,21 @@ export const HONEYCOMB_COTTAGE_SCHOOL_ADMIN_LOGO = HONEYCOMB_COTTAGE_SCHOOL_LOGO
 export const HONEYCOMB_COTTAGE_SCHOOL_ADMIN_COMPACT_ROWS = 5;
 
 export const HONEYCOMB_COTTAGE_SCHOOL_ADMIN_COLORS = {
-  bg: "#f8f8f4",
-  border: "#E6E3D8",
-  borderStrong: "#2F5D5B",
-  accent: "#2F5D5B",
-  accentBright: "#3B7371",
-  accentLight: "rgba(47, 93, 91, 0.10)",
-  secondaryBtnBorder: "rgba(47, 93, 91, 0.22)",
-  accentGlow: "rgba(47, 93, 91, 0.12)",
-  accentMid: "#2F5D5B",
-  accentDark: "#1F4140",
+  bg: "#FBF8EF",
+  border: "#E3DED1",
+  borderStrong: "#2B6E6C",
+  accent: "#2B6E6C",
+  accentBright: "#358583",
+  accentLight: "rgba(43, 110, 108, 0.10)",
+  secondaryBtnBorder: "rgba(43, 110, 108, 0.22)",
+  accentGlow: "rgba(43, 110, 108, 0.12)",
+  accentMid: "#2B6E6C",
+  accentDark: "#1E504E",
   clay: "#E0A82E",
   clayBg: "rgba(224, 168, 46, 0.14)",
   clayBorder: "rgba(224, 168, 46, 0.38)",
   textPrimary: "#1F2523",
-  textSecondary: "#5B6461",
+  textSecondary: "#5E625A",
 } as const;
 
 import { adminContentOverrides as honeycombCottageSchoolAdminContentOverrides } from "./admin-content/honeycomb-cottage-school";

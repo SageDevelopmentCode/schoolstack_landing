@@ -4,8 +4,11 @@ import type { FaqItem } from "@/lib/faq";
 /** Who uses a feature. "family" = parents and guardians. */
 export type FeatureRole = "admin" | "family" | "staff";
 
-/** The rival school platforms every comparison table uses (see rivals.ts). */
-export type RivalId = "brightwheel" | "playground" | "transparent-classroom";
+/** The three rivals every feature page's comparison table shows (see rivals.ts). */
+export type FeaturePageRivalId = "brightwheel" | "playground" | "transparent-classroom";
+
+/** Every rival with its own /compare page. Each feature comparison row has a cell for all of them. */
+export type RivalId = FeaturePageRivalId | "schoolcues" | "sycamore" | "gradelink";
 
 /** A pastel paper colour from the Garden palette. Components map it to literal classes. */
 export type FeatureTint = "butter" | "mint" | "sky" | "peach" | "lav";

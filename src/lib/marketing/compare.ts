@@ -74,13 +74,19 @@ export function rivalComparison(id: RivalId): RivalComparison {
     }
   }
 
-  return { rival, sections, tally, differences, checked: COMPARISONS_CHECKED };
+  return { rival, sections, tally, differences, checked: rival.checked ?? COMPARISONS_CHECKED };
+}
+
+/** "Montessori schools" stays capitalised mid-sentence; "Childcare programs" doesn't. */
+const PROPER_FIRST_WORDS = new Set(["Montessori"]);
+function midSentence(phrase: string) {
+  return phrase.replace(/^\w+/, (word) => (PROPER_FIRST_WORDS.has(word) ? word : word.toLowerCase()));
 }
 
 /** The answer-first paragraph at the top of a comparison page (and in llms.txt). */
 export function compareSummary({ rival, tally, checked }: RivalComparison): string {
   return (
-    `${rival.name} is built for ${rival.builtFor.toLowerCase()}; MudKitchen is built for microschools and small private schools. ` +
+    `${rival.name} is built for ${midSentence(rival.builtFor)}; MudKitchen is built for microschools and small private schools. ` +
     `We compared ${tally.total} capabilities a microschool uses against ${rival.name}'s own public pages (checked ${checked}). ` +
     `${rival.name} clearly offers ${tally.yes}, partly offers ${tally.partial}, doesn't offer ${tally.no}, ` +
     `and we couldn't confirm ${tally.unknown} from public information.`
