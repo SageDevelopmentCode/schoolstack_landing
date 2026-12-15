@@ -213,7 +213,7 @@ function NotificationNudgeCard({ ctx }: { ctx: ParentHomeCtx }) {
   return (
     <GCard
       index={3}
-      title="Turn on notifications"
+      title="Don't miss school updates"
       action={<GIcon name="notifications-outline" size="sm" bg={Garden.butter} />}
       testID="parent-home-notification-nudge">
       <Text style={styles.nudgeBody}>
