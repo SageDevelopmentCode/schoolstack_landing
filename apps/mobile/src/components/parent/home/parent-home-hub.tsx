@@ -9,6 +9,9 @@ import {
   DateStamp,
   GCard,
   GCountUp,
+  GIcon,
+  GLink,
+  GOutlineButton,
   GPressable,
   GSegmentDots,
   GTick,
@@ -29,6 +32,8 @@ import {
   WhatsNewSection,
 } from '@/components/parent/home/sections/more';
 import { UrgentStrip } from '@/components/parent/home/sections/urgent-strip';
+import { useGardenToast } from '@/components/parent/garden/toast';
+import { useNotificationPermissionNudge } from '@/components/parent/home/use-notification-permission-nudge';
 import { NewDot, NewForYouCard } from '@/components/parent/home/sections/new-for-you';
 import type { ParentHomeCtx } from '@/components/parent/home/parent-home-ctx';
 import {
@@ -157,6 +162,87 @@ function JumpToCard({ ctx }: { ctx: ParentHomeCtx }) {
             </Text>
           </GPressable>
         ))}
+      </View>
+    </GCard>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Notifications nudge                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Asks parents with push notifications off (declined, or never asked on this phone) to
+ * turn them on. Dismissable for 30 days; hidden in staff previews of a family.
+ */
+function NotificationNudgeCard({ ctx }: { ctx: ParentHomeCtx }) {
+  const toast = useGardenToast();
+  const { reportError } = useMobileErrorReporter(ctx.props.data.organizationId);
+  const nudge = useNotificationPermissionNudge({
+    enabled: !ctx.props.isPreview,
+    reportError,
+    onEnabled: () =>
+      toast.success('Notifications are on', {
+        id: 'parent-notification-nudge',
+        description: "We'll let you know about new messages, newsletters and notices.",
+      }),
+  });
+
+  if (!nudge.visible || !nudge.mode) return null;
+  const settings = nudge.mode === 'settings';
+
+  const onEnable = async () => {
+    const ok = await nudge.enable();
+    if (ok) return;
+    toast.error(settings ? "Couldn't open Settings" : "Couldn't turn on notifications", {
+      id: 'parent-notification-nudge',
+      description: settings
+        ? "Open your phone's Settings, find this app and turn on notifications."
+        : "Try again, or turn them on in your phone's Settings.",
+    });
+  };
+
+  const onDismiss = () => {
+    void nudge.dismiss();
+    toast.info('Hidden for 30 days', {
+      id: 'parent-notification-nudge',
+      description: "You can turn notifications on anytime in your phone's Settings.",
+    });
+  };
+
+  return (
+    <GCard
+      index={3}
+      title="Turn on notifications"
+      action={<GIcon name="notifications-outline" size="sm" bg={Garden.butter} />}
+      testID="parent-home-notification-nudge">
+      <Text style={styles.nudgeBody}>
+        Turn on notifications so you don&apos;t miss messages, newsletters and notices.
+      </Text>
+      {settings ? (
+        <Text style={styles.nudgeMeta}>
+          They&apos;re off for this app. You can turn them on in your phone&apos;s Settings.
+        </Text>
+      ) : null}
+      <View style={styles.nudgeActions}>
+        <GOutlineButton
+          label={settings ? 'Open Settings' : 'Turn on notifications'}
+          icon={settings ? 'settings-outline' : 'notifications-outline'}
+          accessibilityHint={
+            settings ? "Opens this app's page in your phone's Settings" : 'Asks your phone for permission'
+          }
+          onPress={() => {
+            if (!nudge.busy) void onEnable();
+          }}
+          testID="parent-home-notification-nudge-enable"
+        />
+        <GLink
+          label="Not now"
+          icon={null}
+          accessibilityHint="Hides this for 30 days"
+          onPress={onDismiss}
+          testID="parent-home-notification-nudge-dismiss"
+        />
       </View>
     </GCard>
   );
@@ -362,6 +448,8 @@ export function ParentHomeHub({ ctx }: { ctx: ParentHomeCtx }) {
 
         {lead ? <UrgentStrip ctx={ctx} item={lead} /> : null}
 
+        <NotificationNudgeCard ctx={ctx} />
+
         <JumpToCard ctx={ctx} />
         <ChildrenSection ctx={ctx} index={4} carousel />
         <FridayBranchIsland ctx={ctx} />
@@ -544,6 +632,26 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'center',
     color: Garden.ink,
+  },
+  nudgeBody: {
+    fontFamily: GardenFonts.bodyBold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: Garden.ink,
+  },
+  nudgeMeta: {
+    marginTop: 6,
+    fontFamily: GardenFonts.bodySemi,
+    fontSize: 13,
+    lineHeight: 18,
+    color: Garden.soft,
+  },
+  nudgeActions: {
+    marginTop: 14,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 16,
   },
   sheetEmpty: {
     fontFamily: GardenFonts.bodySemi,
