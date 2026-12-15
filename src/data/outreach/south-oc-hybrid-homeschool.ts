@@ -234,20 +234,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how one saved application carries a family from tour to interview, and one question about next year's families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about which program new families ask about most",
       subject: "My note about accidental homeschoolers",
       body: `Hi Natalie,
 
-Since my email in May, I've mailed you a handwritten note about your accidental homeschoolers, with a card holding two things I made for SOCHH:
+My handwritten note last week was about SOCHH's accidental homeschoolers. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for SOCHH: {demo link}
-A one-page look at SOCHH from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at SOCHH from a parent's side, from the tour to Intent to Enroll and the interview, starting with what you already do well: {snapshot link}
 
-It lets a family go from tour to Intent to Enroll to interview in one application that saves as they go, with every family's step in one inbox for your team.
-
-Could that help as SOCHH welcomes next year's families?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+From TK/K through CORE Middle School and L.E.A.P.S., which program do new families ask about most?
 
 Julius`,
     },

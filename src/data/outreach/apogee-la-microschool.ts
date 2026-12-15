@@ -200,20 +200,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up discovery calls and full-time and part-time billing for them, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (self-booked discovery calls, full-time and part-time bills) and snapshot inline, and one easy question about next year's group",
       subject: "My note about jiu-jitsu and projects",
       body: `Hi Will and Sheila,
 
-The handwritten note I mailed you last week came with a card holding two things I made for Apogee LA:
+Last week's mail should have brought a handwritten note to Chatsworth from me, about jiu-jitsu and real-world projects sharing one school week.
 
-Your own version of MudKitchen, set up for Apogee LA: {demo link}
-A one-page look at Apogee LA from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Apogee LA ({demo link}) where families book a discovery call on their own, and full-time and part-time families each see the right monthly bill. I also wrote a one-page look at Apogee LA from a parent's side ({snapshot link}).
 
-We'd set it up so families book a discovery call on their own, and full-time and part-time families each see the right monthly bill.
-
-Would that help as Apogee LA heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+Is next year's group mostly families already with you, or are you hoping for a lot of new faces?
 
 Julius`,
     },

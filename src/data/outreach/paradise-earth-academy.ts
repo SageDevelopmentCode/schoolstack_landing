@@ -246,20 +246,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run all four campuses from one account, and one question about the openings",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one question about the new campuses",
       subject: "My note about your new campuses",
       body: `Hi Melissa,
 
-I first emailed you in July, and last week mailed a handwritten note with a card holding two things I made for Paradise Earth:
+My handwritten note should be in Gilbert by now. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at Paradise Earth from a parent's side, starting with what you already do well: {snapshot link}
+You've grown Paradise Earth from a small homeschool group to about 80 students, so I put together a one-page look at the school from a parent's side, starting with what you're already doing well: {snapshot link}
 
-We'd set it up so Gilbert and the new campuses run from one account, with families choosing their campus on one form.
-
-Would that help as Queen Creek, Glendale and Scottsdale open?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+With Queen Creek, Glendale and Scottsdale on the way, is any of it useful to you?
 
 Julius`,
     },

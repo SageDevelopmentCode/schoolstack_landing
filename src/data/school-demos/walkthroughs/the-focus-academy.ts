@@ -1,4 +1,10 @@
-import { createMobileAppWalkthroughStep, type DemoWalkthroughStep } from "./shared";
+import {
+  createAdminTuitionWalkthroughStep,
+  createCommitteesWalkthroughStep,
+  createMobileAppWalkthroughStep,
+  createTeacherMessagesWalkthroughStep,
+  type DemoWalkthroughStep,
+} from "./shared";
 
 export const theFocusAcademyWalkthroughPlaceholder: DemoWalkthroughStep[] = [
   {
@@ -44,6 +50,8 @@ export const theFocusAcademyWalkthroughPlaceholder: DemoWalkthroughStep[] = [
       "Families complete the enrollment checklist and submit required forms.",
     preview: "parent",
     initialParentTab: "enrollment",
+    interactivePayment: true,
+    tryThis: "When the fee comes up, tap Pay.",
     icon: "clipboardCheck",
   },
   {
@@ -55,6 +63,8 @@ export const theFocusAcademyWalkthroughPlaceholder: DemoWalkthroughStep[] = [
     initialParentTab: "billing",
     icon: "creditCard",
   },
+  createAdminTuitionWalkthroughStep(),
+  createCommitteesWalkthroughStep(),
   {
     id: "teacher-attendance",
     title: "Teachers take attendance",
@@ -64,6 +74,7 @@ export const theFocusAcademyWalkthroughPlaceholder: DemoWalkthroughStep[] = [
     initialTeacherTab: "attendance",
     icon: "clipboardList",
   },
+  createTeacherMessagesWalkthroughStep(),
   createMobileAppWalkthroughStep(),
   {
     id: "get-in-touch",

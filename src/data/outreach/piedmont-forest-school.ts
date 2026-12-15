@@ -284,20 +284,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one form and inbox serves all her programs, and one question about March enrollment",
+      purpose: "A short hello on the fort episode, who we are (the too-playful line) with MudKitchen introduced plainly, their demo (every program on one form) and snapshot, and one question about March enrollment",
       subject: "My note about the fort",
       body: `Hi Sheri,
 
-Last week's handwritten note about the fort episode had a card with two things I made for Piedmont Forest School:
+I sent you a note last week about the fort episode, and I'm still thinking about the idea that getting along is harder than building the fort.
 
-Your own version of MudKitchen, set up for PFS: {demo link}
-A one-page look at PFS from a family's side, starting with what you already do well: {snapshot link}
+Sabrina, my fiancée, and I were both told growing up that we were too playful, so our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for PFS ({demo link}) that puts Forest Kindergarten, the ALC and camps on one enrollment form, and wrote a short look at PFS from a family's side ({snapshot link}).
 
-It brings every program, from Forest Kindergarten to the ALC and camps, into one enrollment form and one inbox, with billing and a family app alongside.
-
-Would that help when 2027–28 enrollment opens in March?
-
-My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+Is March still when 2027–28 enrollment opens?
 
 Julius`,
     },

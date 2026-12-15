@@ -4,6 +4,8 @@ export type TuitionPaymentReceiptLineItem = {
   studentName: string;
   chargeLabel: string;
   amountCents: number;
+  /** Set when this line paid a custom invoice. */
+  invoiceKind?: 'incidental' | 'tuition_prepayment' | null;
 };
 
 export type TuitionPaymentReceiptDetail = {
@@ -64,6 +66,7 @@ export function buildTuitionPaymentReceiptDetail(
     studentName: payment.studentFirstName ?? 'Student',
     chargeLabel: payment.label ?? 'Tuition',
     amountCents: payment.amountCents,
+    invoiceKind: payment.invoiceKind ?? null,
   }));
 
   const schoolAmountCents = succeeded.reduce((sum, payment) => sum + payment.amountCents, 0);

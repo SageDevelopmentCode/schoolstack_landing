@@ -212,20 +212,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one family page for quarterly tuition and fees fits their promise of transparency, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (quarterly tuition, fees and what's paid in one place) and snapshot inline, and one easy question about next year",
       subject: "My note about the ranch",
       body: `Hi Julie and Jaclyn,
 
-My handwritten note last week, about the OT in your classroom, came with a card holding two things I made for Desert Sun Ranch:
+I wrote you both a note by hand last week, about having an OT in the classroom all day.
 
-Your own version of MudKitchen, set up for Desert Sun Ranch: {demo link}
-A one-page look at Desert Sun Ranch from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Desert Sun Ranch ({demo link}) that gives each family one place to see quarterly tuition, fees and what's paid, in keeping with your promise of clear communication without the red tape. I also wrote a one-page look at the school from a parent's side ({snapshot link}).
 
-It gives each family one place to see quarterly tuition, fees and what's paid, which fits your promise of clear communication without the red tape.
-
-Would something like this help as you head into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are you planning to grow next year, or keep Desert Sun Ranch about the size it is?
 
 Julius`,
     },
@@ -233,10 +228,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the OT in the classroom all day, then the letter's own question about animals and therapy in a typical day",
+      purpose: "Warmth, no ask about gaps: Julie's line about families being integral, then an easy question about the day",
       body: `Hi Julie and Jaclyn,
 
-A school co-founded by an occupational therapist, with the OT working next to the lead instructor all day, is something I wish more families could find.
+Julie, your About page says families are integral to their child's education at Desert Sun Ranch. That's a promise a lot of parents are hoping to hear.
 
 In my note I asked how the animals and the therapy fit into a typical day. Which part of the day do the kids love most?
 

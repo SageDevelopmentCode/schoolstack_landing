@@ -289,20 +289,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up registration, electives and charter funds for them, and one question about next year's registration",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (all children registered at once, electives and the charter's share) and snapshot inline, and one easy question about next year's registration",
       subject: "My note about the barn classroom",
       body: `Hi Mindy,
 
-My handwritten note about the barn classroom had a card with two things I made for Gathered Oak:
+My handwritten note last week was about your barn classroom and the goats just outside it.
 
-Your own version of MudKitchen, set up for Gathered Oak: {demo link}
-A one-page look at Gathered Oak from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Gathered Oak ({demo link}) where a family registers all their children at once, picks electives from Tiny Worlds to Theater, and sees what their charter covers. I also wrote a one-page look at Gathered Oak from a parent's side ({snapshot link}).
 
-We'd set it up so a family registers all their children at once, picks electives from Tiny Worlds to Theater, and sees what their charter covers.
-
-Would that help as Gathered Oak heads into next year's registration?
-
-Sabrina, my fiancée, and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+Is next year's registration already on your mind, or does that wait for spring?
 
 Julius`,
     },
@@ -310,10 +305,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the barn classroom with the oak grove, goats and pigs, then the letter's own question about how the farm school started",
+      purpose: "Warmth, no ask about gaps: the range of farm programs, then the letter's own question about how the farm school started",
       body: `Hi Mindy,
 
-I'm still smiling at the thought of a classroom in a barn, with an oak grove, goats and pigs just outside the door. You and Nick have made something special.
+Monday Farm School, the 3 Day Farm School, Junior Farm School for the little ones and a middle school program nearby, plus electives four afternoons a week. That's a lot of ways for a family to find their place on the farm.
 
 How did the farm school get started? Even the short version would be lovely to hear.
 

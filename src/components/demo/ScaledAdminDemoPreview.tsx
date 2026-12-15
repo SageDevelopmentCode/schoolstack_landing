@@ -11,8 +11,6 @@ import type {
 import type { DemoTuitionOverride } from "@/data/school-demos/tuition-override";
 
 const ROOTED_MEADOWS_SLUG = "rooted-meadows";
-/** Schools with committee fixtures for the real Garden Committees page (DemoAdminGardenCommittees). */
-const GARDEN_COMMITTEES_DEMO_SLUGS = new Set(["honeycomb-cottage-school"]);
 
 /** Admin pages that render a real Garden page on fixtures, other than Admissions. */
 type GardenAdminPage = "tuition" | "committees";
@@ -131,7 +129,7 @@ export default function ScaledAdminDemoPreview({
     ? null
     : initialAdminPage === "myschool" && initialMySchoolTab === "tuition"
       ? "tuition"
-      : initialAdminPage === "committees" && GARDEN_COMMITTEES_DEMO_SLUGS.has(demoSlug)
+      : initialAdminPage === "committees"
         ? "committees"
         : null;
   const [GardenPage, setGardenPage] = useState<{

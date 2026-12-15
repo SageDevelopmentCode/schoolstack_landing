@@ -65,7 +65,8 @@ export type OutreachPlan = {
   doNotEmail?: { reason: string; source?: string };
   /**
    * Set for a re-contact sequence: the school already got an email from us outside the funnel.
-   * The first email must acknowledge it honestly (it has to mention `when`).
+   * Without a letter, the first email must acknowledge it honestly (it has to mention `when`). With a
+   * letter, the note is the recent touch: the first email needn't mention it and may link the snapshot alone.
    */
   priorContact?: {
     /** As written in the email, e.g. "June". */

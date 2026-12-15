@@ -2,6 +2,7 @@ import type {
   EnrollmentAgreementAmendmentBannerItem,
   EnrollmentAgreementIncompleteBannerItem,
   ParentFormAttentionItem,
+  ParentInvoiceAttentionItem,
   ResolvedParentOnboardingItem,
 } from '@/lib/parent/parent-portal-api';
 import type { ParentSignupAttentionItem } from '@/lib/parent/parent-classroom-signups-types';
@@ -56,6 +57,7 @@ export type BuildPortalAttentionInput = {
   enrollmentAmendmentBannerItems: EnrollmentAgreementAmendmentBannerItem[];
   enrollmentIncompleteBannerItems: EnrollmentAgreementIncompleteBannerItem[];
   formAttentionItems?: ParentFormAttentionItem[];
+  invoiceAttentionItems?: ParentInvoiceAttentionItem[];
   signupAttentionItems?: ParentSignupAttentionItem[];
 };
 
@@ -84,6 +86,22 @@ export function buildPortalAttentionItems(
       formId: form.formId,
       iconSlug: 'document-text-outline',
       urgent: true,
+    });
+  }
+
+  for (const invoice of input.invoiceAttentionItems ?? []) {
+    // Billing opens with "From your school" at the top, so no charge param is needed.
+    const nativeRoute = resolveParentAttentionNavigation(input.slug, {
+      target: 'billing',
+      programSlug: input.programSlug,
+    });
+    items.push({
+      key: `invoice-${invoice.chargeId}`,
+      title: invoice.title,
+      subtitle: invoice.subtitle,
+      href: nativeRoute ? String(nativeRoute) : undefined,
+      iconSlug: 'credit-card',
+      urgent: invoice.overdue,
     });
   }
 
@@ -156,6 +174,7 @@ export function buildAttentionItems(input: {
   enrollmentAmendmentBannerItems: EnrollmentAgreementAmendmentBannerItem[];
   enrollmentIncompleteBannerItems: EnrollmentAgreementIncompleteBannerItem[];
   formAttentionItems?: ParentFormAttentionItem[];
+  invoiceAttentionItems?: ParentInvoiceAttentionItem[];
   signupAttentionItems?: ParentSignupAttentionItem[];
   familyChildren?: FamilyChildOverview[];
 }): ParentHomeAttentionItem[] {

@@ -4,10 +4,14 @@ import {
   buildTuitionInvoiceHtml,
   sendTuitionInvoiceEmail,
 } from "@/lib/emails";
-import { SITE_URL } from "@/lib/site";
+import { getRuntimeSiteUrl } from "@/lib/site";
+import { messageFromCause } from "@/lib/api/error-serialization";
+import { reportOperationalError } from "@/lib/operational-errors";
 import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
 import { getChargeById, markChargeSent } from "./charges";
+import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import { formatCents } from "./pricing";
+import { getStudentNameForCharge } from "./tuition-charge-student";
 import {
   ACTIVITY_ACTIONS,
   logTuitionActivity,
@@ -16,10 +20,14 @@ import {
 } from "./tuition-activity";
 import type { TuitionCharge } from "./types";
 
+/**
+ * Parent billing link for an invoice email. Uses the public site even in local
+ * dev, because the outbound-email guard refuses any email with a localhost link.
+ */
 export function buildTuitionBillingDeepLink(
   orgSlug: string,
   chargeId: string,
-  siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? SITE_URL,
+  siteUrl = getRuntimeSiteUrl(),
 ): string {
   return `${siteUrl}/school/${orgSlug}/parent/billing?charge=${chargeId}`;
 }
@@ -27,7 +35,40 @@ export function buildTuitionBillingDeepLink(
 export type SendTuitionInvoiceResult = {
   charge: TuitionCharge;
   emailed: boolean;
+  /** Why no email went out, in words an admin can act on. Null when one did. */
+  emailError: string | null;
 };
+
+export const INVOICE_EMAIL_NO_ADDRESS =
+  "This family has no email address on file.";
+export const INVOICE_EMAIL_FAILED = "The email service didn't accept the invoice.";
+
+/**
+ * Sends one invoice email per address and keeps going past a failure, so one bad
+ * address can't hide the others. Returns the first reason when none went out.
+ */
+export async function deliverInvoiceEmails(
+  emails: string[],
+  send: (email: string) => Promise<{ ok: boolean }>,
+): Promise<{ emailed: boolean; emailError: string | null }> {
+  if (emails.length === 0) {
+    return { emailed: false, emailError: INVOICE_EMAIL_NO_ADDRESS };
+  }
+
+  let emailed = false;
+  let firstError: string | null = null;
+  for (const email of emails) {
+    try {
+      const result = await send(email);
+      if (result.ok) emailed = true;
+      else firstError ??= INVOICE_EMAIL_FAILED;
+    } catch (error) {
+      firstError ??= messageFromCause(error) ?? INVOICE_EMAIL_FAILED;
+    }
+  }
+
+  return { emailed, emailError: emailed ? null : firstError };
+}
 
 export async function sendTuitionInvoice(
   supabase: SupabaseClient,
@@ -64,23 +105,36 @@ export async function sendTuitionInvoice(
 
   const emails = await loadFamilyNotificationEmails(supabase, charge.familyId);
   const orgSlug = String(org?.slug ?? "");
-  let emailed = false;
+  const schoolName = String(org?.name ?? "Your school");
+  let delivery: { emailed: boolean; emailError: string | null } = {
+    emailed: false,
+    emailError: INVOICE_EMAIL_NO_ADDRESS,
+  };
 
   if (emails.length > 0 && orgSlug) {
     const billingUrl = buildTuitionBillingDeepLink(orgSlug, charge.id);
+    const customInvoice = charge.chargeType === "invoice";
     const html = buildTuitionInvoiceHtml({
       familyName: String(family?.name ?? "Family"),
-      schoolName: String(org?.name ?? "Your school"),
+      schoolName,
       chargeLabel: charge.label,
-      amountDue: formatCents(charge.amountCents),
+      // Custom invoices can carry cents ($12.50 for a field trip); tuition rounds to dollars.
+      amountDue: customInvoice
+        ? formatFeeAmount(charge.amountCents - charge.paidCents)
+        : formatCents(charge.amountCents),
       dueDate: charge.dueDate,
       billingUrl,
+      customInvoice,
+      description: customInvoice ? (charge.metadata.description ?? null) : null,
+      studentName: customInvoice
+        ? await getStudentNameForCharge(supabase, charge.id)
+        : null,
     });
 
-    for (const email of emails) {
-      const result = await sendTuitionInvoiceEmail({
+    delivery = await deliverInvoiceEmails(emails, (email) =>
+      sendTuitionInvoiceEmail({
         to: email,
-        schoolName: String(org?.name ?? "Your school"),
+        schoolName,
         html,
         notificationContext: buildEmailNotificationContext({
           organizationId: charge.organizationId,
@@ -89,9 +143,31 @@ export async function sendTuitionInvoice(
           entityType: "tuition_charge",
           entityId: charge.id,
         }),
-      });
-      if (result.ok) emailed = true;
-    }
+      }),
+    );
+  }
+
+  const { emailed, emailError } = delivery;
+
+  // A family with no address isn't an outage; anything else is worth a look.
+  if (!emailed && emailError !== INVOICE_EMAIL_NO_ADDRESS) {
+    void reportOperationalError({
+      supabase,
+      surface: options?.context?.surface ?? "school_admin",
+      organizationId: charge.organizationId,
+      organizationName: org?.name ? String(org.name) : null,
+      organizationSlug: orgSlug || null,
+      operation: "tuition.invoice.email",
+      error: emailError ?? INVOICE_EMAIL_FAILED,
+      entityType: "tuition_charge",
+      entityId: charge.id,
+      metadata: { familyId: charge.familyId, recipients: emails.length },
+      actor: {
+        type: options?.context?.actorType ?? "system",
+        userId: options?.context?.actorUserId ?? null,
+        email: options?.context?.actorEmail ?? null,
+      },
+    });
   }
 
   if (!options?.skip) {
@@ -113,10 +189,11 @@ export async function sendTuitionInvoice(
       metadata: {
         familyId: charge.familyId,
         emailed,
+        emailError,
       },
       context: options?.context,
     });
   }
 
-  return { charge: updated, emailed };
+  return { charge: updated, emailed, emailError };
 }

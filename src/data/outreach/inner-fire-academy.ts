@@ -250,20 +250,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put visits, intros and the trial day with the application and tuition, and one question about the last 2026–27 openings",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about the last 2026–27 openings",
       subject: "My note about substitute teaching",
       body: `Hi Sebastian,
 
-Back in May I emailed you about Inner Fire, and last week I sent a handwritten note with a card holding two things I made for you:
+I mailed a handwritten note to the Mission last week, about your leap from VP of Operations to substitute teacher. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Inner Fire: {demo link}
-A one-page look at Inner Fire from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Inner Fire from a parent's side, from the first visit or video intro to a trial day, starting with what you already do well: {snapshot link}
 
-We'd set it up so families book a visit, a video intro or their trial day from your open times, with the application and monthly tuition in the same place.
-
-Would that help as you fill your last 2026–27 openings?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are your 2026–27 classes full now, or is there still a seat or two open?
 
 Julius`,
     },
@@ -271,10 +266,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the leap from VP of Operations to substitute teacher, then the letter's own question about what's been harder than expected",
+      purpose: "Warmth, no ask about gaps: classes of eight accelerating by subject, then the letter's own question about what's been harder than expected",
       body: `Hi Sebastian,
 
-Going from VP of Operations to substitute teacher, and finding that microschooling "felt right," is the kind of leap I admire.
+Classes of eight, with each child moving ahead by subject instead of by grade, is a lot of attention to give. Families in the Mission are lucky.
 
 In my note I asked what's been harder than you expected. I'd love to hear it, even in a sentence.
 

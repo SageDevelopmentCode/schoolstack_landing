@@ -229,20 +229,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put every program on one form and billing page with their payment plans, and one question about next school year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about the accreditation pilot",
       subject: "My note about The 74 piece",
       body: `Hi Cammy,
 
-My handwritten note last week was my second hello after the email I sent in May, and its card held two things I made for MCPA:
+My handwritten note last week was about Kerry McDonald's piece in The 74. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for MCPA: {demo link}
-A one-page look at MCPA from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at MCPA from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so full-time, part-time, camps and the Monday co-op share one enrollment form and one billing page, with families choosing from your payment plans.
-
-Would something like this help as MCPA plans next school year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+How is the accreditation pilot for microschools going?
 
 Julius`,
     },
@@ -250,10 +245,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: MCPA began with her search for a preschool for her daughter (Voyage Dallas), then the letter's own TEFA question made easy",
+      purpose: "Warmth, no ask about gaps: her Voyage Dallas story of searching for a preschool for her daughter, then the letter's own question about TEFA",
       body: `Hi Cammy,
 
-I loved reading your Voyage Dallas interview about how MCP Academy began. Growing it into a PreK–8 school is something to be proud of.
+Your Voyage Dallas profile says MCP Academy began with your search for the right preschool for your daughter. More than a decade later, it's a PreK–8 school.
 
 In my note I asked about your first year with TEFA families. Has it brought many new families to MCPA?
 

@@ -198,6 +198,18 @@ function parseChargeMetadata(value: unknown): TuitionCharge["metadata"] {
   if (typeof record.periodMonth === "number") {
     metadata.periodMonth = record.periodMonth;
   }
+  if (
+    record.invoiceKind === "incidental" ||
+    record.invoiceKind === "tuition_prepayment"
+  ) {
+    metadata.invoiceKind = record.invoiceKind;
+  }
+  if (typeof record.description === "string" && record.description.trim()) {
+    metadata.description = record.description;
+  }
+  if (typeof record.createdByUserId === "string") {
+    metadata.createdByUserId = record.createdByUserId;
+  }
   return metadata;
 }
 

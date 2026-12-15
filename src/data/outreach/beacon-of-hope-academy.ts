@@ -260,20 +260,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it keeps each family's application, IEP details and fees in one place while she teaches, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each family's application, IEP details and fees in one place) and snapshot inline, and one easy timing question",
       subject: "My note about your LiberatED interview",
       body: `Hi Cassandra,
 
-Last week I sent you a handwritten note about your LiberatED interview, and the card inside held two things I made for Beacon of Hope:
+I hope the handwritten note I sent to Greenacres, about your LiberatED interview, arrived safely.
 
-Your own version of MudKitchen, set up for Beacon of Hope: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. Since you teach as well as lead, I set up a version for Beacon of Hope ({demo link}) that brings each family's application, IEP details, agreement and fees into one place you can check between lessons. I also wrote a one-page look at your enrollment from a parent's side ({snapshot link}).
 
-With you teaching as well as leading, it brings each family's application, IEP details, agreement and fees into one place you can check between lessons.
-
-Would something like this help as Beacon of Hope heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are next year's families already reaching out, or does that pick up in spring?
 
 Julius`,
     },

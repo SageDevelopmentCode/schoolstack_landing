@@ -238,20 +238,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one family login would help AHB families, and one question about March 5 acceptances",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one family login on web and phone) and snapshot inline, and one easy question about the March 5 acceptances",
       subject: "My note about Crestview",
       body: `Hi Shari,
 
-My handwritten note from just up the road came with a card holding two things I made for AHB:
+I mailed you a note last week from just up the road, about AHB's new home in Crestview.
 
-Your own version of MudKitchen, set up for AHB: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for AHB ({demo link}) where families find the calendar, directory, handbook and their bills in one login, on the web and on their phones. I also wrote a one-page look at your admissions from a parent's side ({snapshot link}).
 
-We'd set it up so AHB families find the calendar, directory, handbook and their bills in one login, on the web and on their phones.
-
-Would something like this help when acceptances go out on March 5?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
+With acceptances going out March 5, is admissions season already in full swing?
 
 Julius`,
     },
@@ -259,10 +254,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: Shari's path from AHB parent to Humanities teacher to Head, then the letter's own question about the move to Crestview",
+      purpose: "Warmth, no ask about gaps: she came to AHB as a parent in 2014, then the letter's own question about the move to Crestview",
       body: `Hi Shari,
 
-I loved learning that you first came to AHB as a parent in 2014, then taught Humanities before joining the administrative team. Now you're leading it into a new home with a lounge shared with parents, which feels right for someone who started as one.
+You first came to AHB as a parent in 2014, then taught Humanities before joining the administrative team. A lounge shared with parents feels just right for a head who started as one.
 
 How has the move to Crestview gone so far?
 

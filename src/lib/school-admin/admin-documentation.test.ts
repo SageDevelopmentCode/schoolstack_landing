@@ -148,7 +148,12 @@ describe("searchAdminDocumentationGuides", () => {
     assert.ok(ids.includes("set-shadow-day-availability"));
     // A guide titled with the word outranks one that only mentions it.
     const invoice = searchAdminDocumentationGuides(web, "invoice");
-    assert.equal(invoice[0].id, "send-tuition-invoice");
+    const firstUntitled = invoice.findIndex((guide) => !/\binvoices?\b/i.test(guide.title));
+    const lastTitled = invoice.map((guide) => /\binvoices?\b/i.test(guide.title)).lastIndexOf(true);
+    assert.ok(/\binvoice\b/i.test(invoice[0].title), invoice[0].id);
+    assert.ok(firstUntitled === -1 || lastTitled < firstUntitled, "titled guides first");
+    assert.ok(invoice.some((guide) => guide.id === "send-tuition-invoice"));
+    assert.ok(invoice.some((guide) => guide.id === "create-custom-invoice"));
   });
 
   it("needs every word of a multi-word query", () => {

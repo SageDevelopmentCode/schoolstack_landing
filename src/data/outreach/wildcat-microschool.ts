@@ -288,20 +288,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how one form and one inbox serve every family, and one question about next year; the too-playful line fits a forest school",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about next year's waitlist",
       subject: "My note about independent learners",
       body: `Hi Heather,
 
-I first emailed you in May, and last week mailed a handwritten note with a card holding two things for Wildcat:
+My note went to Haverhill last week, about your hope for independent learners. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Wildcat: {demo link}
-A one-page look at Wildcat from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Wildcat from a parent's side, from the first question or waitlist request to the day a spot opens, starting with what you already do well: {snapshot link}
 
-It gives families one form for a question or a waitlist request, one inbox for you, and one checklist when a spot opens.
-
-Would that help as Wildcat looks ahead to next year?
-
-My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+Is there already a waitlist for next year?
 
 Julius`,
     },

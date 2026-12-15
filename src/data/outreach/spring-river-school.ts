@@ -240,20 +240,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how camp and class sign-ups would sit next to tuition, one question about next summer's camps, and the too-playful line",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about planning next summer's camps",
       subject: "My note about those first parks",
       body: `Hi Carrie,
 
-Since my email in June, I've mailed you a handwritten note whose card held two things I made for you:
+My note to Atlantic Beach last week was about Spring River's first days in local parks. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Spring River: {demo link}
-A one-page look at Spring River from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Spring River from a parent's side, from camp and class sign-ups to tuition, starting with what you already do well: {snapshot link}
 
-With you leading summer camp, we'd set it up so camp and class sign-ups, with sibling discounts and Step Up, sit next to tuition in one place.
-
-Would something like this help as Spring River plans next summer's camps?
-
-My fiancée Sabrina and I were both told as kids we were too playful, which is why Sage Field, our Round Rock microschool, is outdoors. I built MudKitchen to run it.
+With you leading Summer Camp, does planning for next summer start this early, or after spring?
 
 Julius`,
     },
@@ -261,12 +256,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: Spring River's start in the parks and its move outdoors, then the letter's own question about the land",
+      purpose: "Warmth, no ask about gaps: the programs she leads and her Culinary Arts class, then the letter's own question about the land search",
       body: `Hi Carrie,
 
-I love that Spring River started in 2014 as friends meeting in local parks, and moved every class outdoors in 2020 when space ran short. Growing from that circle of friends to over 180 students is something to be proud of.
+Leading the High School, Two-Day and Summer Camp programs, and still teaching Culinary Arts in the High School. You must have one of the fullest weeks at Spring River.
 
-Has the search for a permanent home turned up a place you love yet?
+Has the Root Down, Rise Up search turned up a place you love yet?
 
 Julius`,
     },

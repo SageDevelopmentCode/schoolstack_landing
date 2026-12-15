@@ -258,20 +258,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it helps her as Admissions Director with grades near capacity, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (every inquiry in one place, fee and paperwork together) and snapshot inline, and one easy question about next year",
       subject: "My note about parent co-teachers",
       body: `Hi Rachel,
 
-Last week I mailed you a handwritten note about AHA's parent co-teachers, and tucked in a card with two things I made for your school:
+I sent a note to Asheboro last week about AHA's parent co-teachers, written by hand from Texas.
 
-Your own version of MudKitchen, set up for AHA: {demo link}
-A one-page look at AHA from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for AHA ({demo link}) that keeps every elementary, middle and high school inquiry in one place, so when a spot opens the $125 fee and paperwork go out together. I also wrote a one-page look at AHA from a parent's side ({snapshot link}).
 
-With most grades close to full, it keeps every elementary, middle and high school inquiry in one inbox, so when a spot opens the $125 fee and paperwork go out together.
-
-Would something like this help as AHA heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With most grades close to full, are families already asking about next year?
 
 Julius`,
     },

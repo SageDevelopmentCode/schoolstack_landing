@@ -256,20 +256,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up quarterly invoices with each family's ESA payment marked while she teaches, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each quarter's invoice with the family's ESA payment marked against it) and snapshot inline, and one easy question about next year's ten",
       subject: "My note about your schoolhouse",
       body: `Hi Julie,
 
-A handwritten note about the little red schoolhouse went out to you last week, with a card holding two things I made for Roots and Wings:
+Last week a note about the little red schoolhouse went out to you, written by hand from Texas.
 
-Your own version of MudKitchen, set up for Roots and Wings: {demo link}
-A one-page look at Roots and Wings from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. Since you teach every day, I set up a version for Roots and Wings ({demo link}) where each quarter's invoice goes out on its own, with each family's ESA payment marked against it. I also wrote a one-page look at Roots and Wings from a parent's side ({snapshot link}).
 
-With you teaching every day, we'd set it up so each quarter's invoice goes out on its own, with each family's ESA payment marked against it.
-
-Would something like this help as Roots and Wings heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do most of this year's ten plan to stay on next year?
 
 Julius`,
     },

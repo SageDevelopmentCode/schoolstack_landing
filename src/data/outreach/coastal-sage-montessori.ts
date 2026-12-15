@@ -303,20 +303,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it helps her as Head, guide and admissions, and one question about her goal of 120",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo and snapshot in prose, and one question about the road to 120",
       subject: "My handwritten note from Texas",
       body: `Hi Signe,
 
-Last week I mailed you a handwritten note from Texas, with a card holding two things I made for Coastal Sage:
+I hope my note from Texas reached you in Carlsbad. In case the card inside went astray, here's what was on it.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Coastal Sage ({demo link}) and wrote a one-page look at your school from a parent's side, starting with what you already do well ({snapshot link}).
 
-With you leading a classroom and running admissions, it keeps inquiries, tours, enrollment and tuition in one place, so families go from a first visit to enrolled without the back-and-forth landing on you.
-
-Would something like this help as Coastal Sage grows toward 120?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
+With the new building open at St. Michael's, what's the next big step on the way to 120?
 
 Julius`,
     },
@@ -324,10 +319,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Carlsbad Magazine line, then the letter's own question about the first fall in the new building",
+      purpose: "Warmth, no ask about gaps: her Carlsbad Magazine line, then an easy question about visits to the new building",
       body: `Hi Signe,
 
-I read the Carlsbad Magazine piece about you and loved your line, "Our classroom just got bigger." Five students on Roosevelt Street to 40 at St. Michael's is a joy to read.
+I read the Carlsbad Magazine piece about you, and your line "Our classroom just got bigger" stuck with me. Going from five students on Roosevelt Street to 40 at St. Michael's is no small thing.
 
 Has the new building brought more families in to visit this fall?
 

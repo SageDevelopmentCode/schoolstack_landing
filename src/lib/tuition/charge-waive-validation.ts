@@ -55,6 +55,13 @@ export function validateChargeCanBeWaived(charge: TuitionCharge): void {
     return;
   }
 
+  if (charge.chargeType === "invoice") {
+    if (!OPEN_CHARGE_STATUSES.has(charge.status)) {
+      throw new ChargeWaiveError("Invoice is not open.", 400, "invalid_status");
+    }
+    return;
+  }
+
   if (charge.chargeType === "tuition") {
     if (charge.status !== "overdue") {
       throw new ChargeWaiveError(

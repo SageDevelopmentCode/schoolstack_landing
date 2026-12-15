@@ -235,20 +235,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd keep applications, the three payments and messages to both directors in one place next to Step Up, and one question about next year's applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (applications, three payments and messages next to Step Up's direct pay) and snapshot inline, and one easy question about when applications open",
       subject: "My note about Friday park days",
       body: `Hi Elena,
 
-Last week's handwritten note about your Friday park days had a card tucked in with two things I made for Down to Earth:
+I mailed you a note last week about Down to Earth's Friday park days.
 
-Your own version of MudKitchen, set up for your co-op: {demo link}
-A one-page look at Down to Earth from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Down to Earth ({demo link}) where applications, the three tuition payments and messages to you and Kelsey sit in one place, alongside Step Up's direct pay. I also wrote a one-page look at your co-op from a parent's side ({snapshot link}).
 
-We'd set it up so applications, the three tuition payments and messages to you and Kelsey sit in one place, right alongside Step Up's direct pay.
-
-Would that help when applications open for next year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do applications for next year usually open in the spring, or earlier?
 
 Julius`,
     },

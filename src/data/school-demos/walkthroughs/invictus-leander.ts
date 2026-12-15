@@ -1,4 +1,10 @@
-import { createMobileAppWalkthroughStep, type DemoWalkthroughStep } from "./shared";
+import {
+  createAdminTuitionWalkthroughStep,
+  createCommitteesWalkthroughStep,
+  createMobileAppWalkthroughStep,
+  createTeacherMessagesWalkthroughStep,
+  type DemoWalkthroughStep,
+} from "./shared";
 
 export const invictusLeanderWalkthroughPlaceholder: DemoWalkthroughStep[] = [
   {
@@ -40,6 +46,8 @@ export const invictusLeanderWalkthroughPlaceholder: DemoWalkthroughStep[] = [
     description: "Families sign the enrollment contract and pay the $1,335 enrollment fee in one checklist.",
     preview: "parent",
     initialParentTab: "enrollment",
+    interactivePayment: true,
+    tryThis: "When the fee comes up, tap Pay.",
     icon: "clipboardCheck",
   },
   {
@@ -50,6 +58,8 @@ export const invictusLeanderWalkthroughPlaceholder: DemoWalkthroughStep[] = [
     initialParentTab: "billing",
     icon: "creditCard",
   },
+  createAdminTuitionWalkthroughStep(),
+  createCommitteesWalkthroughStep(),
   {
     id: "teacher-attendance",
     title: "Guides take attendance",
@@ -58,6 +68,7 @@ export const invictusLeanderWalkthroughPlaceholder: DemoWalkthroughStep[] = [
     initialTeacherTab: "attendance",
     icon: "clipboardList",
   },
+  createTeacherMessagesWalkthroughStep(),
   createMobileAppWalkthroughStep(),
   {
     id: "get-in-touch",

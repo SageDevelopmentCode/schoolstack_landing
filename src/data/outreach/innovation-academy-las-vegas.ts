@@ -203,20 +203,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up online tour booking and registration, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about when tours pick up",
       subject: "My note about your nut-free campus",
       body: `Hi Mary,
 
-You heard from me by email in May, and last week by handwritten note, with a card holding two things I made for Innovation Academy:
+My handwritten note last week was about your peanut and tree-nut free campus. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Innovation Academy: {demo link}
-A one-page look at Innovation Academy from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Innovation Academy from a parent's side, from booking a tour to signing registration, starting with what you already do well: {snapshot link}
 
-We'd set it up so families book a tour online, any time of day, then fill in and sign registration in one online checklist.
-
-Would something like this help as Innovation Academy heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+When do tours for next fall usually pick up, in winter or in spring?
 
 Julius`,
     },

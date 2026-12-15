@@ -273,20 +273,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd bring each Grades application together, and one question about 2027–28 applications opening",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each Grades application with its forms and observation days in one place) and snapshot inline, and one easy question about when 2027–28 applications open",
       subject: "My note about your 14 acres",
       body: `Hi Ashley,
 
-Last week's handwritten note about the Austin Waldorf connection came with a card holding two things I made for The Garden School:
+A handwritten note from Round Rock should have reached Marietta last week, about your founder's Austin Waldorf roots.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for The Garden School ({demo link}) where each Grades application, with its forms and observation days, comes together in one place for you and the family. I also wrote a one-page look at your admissions from a parent's side ({snapshot link}).
 
-We'd set it up so each Grades application, with its forms and observation days, comes together in one place for you and the family.
-
-Would something like this help when 2027–28 applications open?
-
-My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+Do 2027–28 applications open before the new year, or after?
 
 Julius`,
     },
@@ -294,10 +289,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the 14 acres of wetlands, farm and garden, then the letter's own question about the Grades program",
+      purpose: "Warmth, no ask about gaps: a childhood from Joyful Beginnings through Grade 8 on the 14 acres, then the letter's own question about the Grades program",
       body: `Hi Ashley,
 
-Toddlers through 8th graders learning across 14 acres of wetlands, farm and garden, rain or shine, is the kind of school Sabrina and I love to hear about.
+Joyful Beginnings at two, then Forest Kindergarten, then Grades all the way to 8th. A child could spend most of their childhood on those 14 acres.
 
 How has the Grades program grown over the years?
 

@@ -271,20 +271,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up all seven locations in one account, and one question about the next round of applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (seven locations on one account, each family's own site, weather notices) and snapshot inline, and one easy question about finding the right places, from her Founder's Story",
       subject: "My note about your seven locations",
       body: `Hi Lindsay,
 
-From one Texas outdoor school to another: last week I mailed you a handwritten note, with a card holding two things I made for The Wild School:
+My note from one Texas outdoor school to another should have reached Houston last week.
 
-Your own version of MudKitchen, set up for The Wild School: {demo link}
-A one-page look at The Wild School from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for The Wild School ({demo link}) where all seven locations run from one account, and each family applies, enrolls and gets weather notices in one login for their own site. I also wrote a one-page look at The Wild School from a parent's side ({snapshot link}).
 
-We'd set it up so all seven locations run from one account, and each family applies, enrolls and gets weather notices in one login for their own site.
-
-Would that help when Wild Preschool applications next open?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Your Founder's Story mentions how hard it was to find the right places across Houston. With seven running now, is that still the hardest part?
 
 Julius`,
     },
@@ -292,12 +287,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her path from nature-based educator to Master Naturalist to seven locations, then the letter's land question made easy",
+      purpose: "Warmth, no ask about gaps: the largest private nature school in Texas, then an easy question about finding the locations",
       body: `Hi Lindsay,
 
-Going from nature-based educator training in 2023 to Texas Master Naturalist the next year, and now seven Wild Preschool locations, is a remarkable few years. Your founder's story says finding the right places across Houston was one of the hard parts.
+The largest private nature school in Texas, in just a few years. Houston families clearly wanted this.
 
-Which location took the longest to find?
+Which of the seven locations took the longest to find?
 
 Julius`,
     },

@@ -259,20 +259,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing with receipts and one family login, and one question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (Step Up's direct pay and the family's with a receipt each time, one family login) and snapshot inline, and one easy question about where 2027–28 interest is coming from",
       subject: "My note about your learning pod",
       body: `Hi Angela,
 
-When I sent you a handwritten note last week about Conversations with GIPR, I tucked in a card with two things I made for Pen Prep:
+Last week I mailed a handwritten note to South Tampa about your Conversations with GIPR episode.
 
-Your own version of MudKitchen, set up for Pen Prep: {demo link}
-A one-page look at Pen Prep from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Pen Prep ({demo link}) where each Step Up family sees what's paid directly and what they pay, with a receipt for every installment, and tuition, after-school and camps share one family login. I also wrote a one-page look at Pen Prep from a parent's side ({snapshot link}).
 
-We'd set it up so each Step Up family sees what's paid directly and what they pay, with a receipt for every installment, and tuition, after-school and camps share one family login.
-
-Would something like this help while 2027–28 applications are open?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With 2027–28 applications open, are you seeing more interest in Elementary or the Middle Division?
 
 Julius`,
     },
@@ -280,10 +275,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the learning pod in her home growing into Pen Prep, then the letter's own question about the bigger space",
+      purpose: "Warmth, no ask about gaps: about 90 elementary and almost 50 middle school students, then the letter's own question about the bigger space",
       body: `Hi Angela,
 
-I keep thinking about how Pen Prep started: a few friends learning together in your home during the pandemic. By last year that pod had grown to about 90 elementary students and almost 50 in the Middle Division.
+About 90 elementary students and almost 50 in the Middle Division last year. That's a lot of families to have earned in five years.
 
 How has the bigger space been treating you this year?
 

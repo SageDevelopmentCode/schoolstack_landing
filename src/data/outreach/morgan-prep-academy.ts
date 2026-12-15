@@ -262,20 +262,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run Morgan, Murphy and Anderson from one account with TEFA shown, and one question about Murphy Prep's first families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each school's own enrollment under one account, TEFA's share shown) and snapshot inline, and one easy question about Murphy Prep's pre-enrollment",
       subject: "My note about Murphy Prep",
       body: `Hi Consuelo,
 
-Inside the handwritten note I mailed you last week was a card with two things I made for Morgan Prep:
+I hope my note reached Plano, about teaching behavior as a skill.
 
-Your own version of MudKitchen, set up for Morgan Prep: {demo link}
-A one-page look at Morgan Prep from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Morgan Prep ({demo link}) where Morgan, Murphy and Anderson each have their own enrollment under one account, and TEFA families see the state's share and their own. I also wrote a one-page look at Morgan Prep from a parent's side ({snapshot link}).
 
-We'd set it up so Morgan, Murphy and Anderson each have their own enrollment under one account, and TEFA families see the state's share and their own.
-
-Would something like this help as Murphy Prep welcomes its first families?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are families already asking about Murphy Prep's pre-enrollment?
 
 Julius`,
     },
@@ -283,10 +278,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her belief that behavior is a skill, then a friendly question about Murphy Prep",
+      purpose: "Warmth, no ask about gaps: Murphy Prep and Anderson Academy on the way, then an easy question about Murphy Prep",
       body: `Hi Consuelo,
 
-Your belief that behavior is a skill you can teach, without giving up academic growth, is one I wish more schools shared. Building a whole school day around it, and now a sister school, says a lot.
+Murphy Prep for girls opening pre-enrollment for 2027–28, and Anderson Academy for Pre-K on its way. That's a lot more families who'll get to know your approach.
 
 What are you most looking forward to as Murphy Prep gets ready to open?
 

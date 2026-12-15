@@ -239,20 +239,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing with autopay, and one question about filling classes of 12",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about the Monday/Wednesday drop-off",
       subject: "My note about cooking and manners",
       body: `Hi Amber,
 
-You may remember my email from June. Last week I followed it with a handwritten note, and its card held two things I made for Prestige:
+I wrote you a note by hand last week about Prestige's cooking, money and manners. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Prestige: {demo link}
-A one-page look at Prestige from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Prestige from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so Step Up families see what the scholarship covers and pay only the rest, and every family's monthly tuition can come in by autopay.
-
-Would that help as Prestige fills next year's classes of 12?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With groups kept to 12, does the Monday/Wednesday drop-off fill first each year?
 
 Julius`,
     },

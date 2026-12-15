@@ -267,20 +267,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how preschool, microschool and camp share one sign-up with the deposit paid as families register, and one question about the second year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (Forest Preschool, Microschool and Summer Camp on one sign-up with the camp deposit) and snapshot inline, and one easy question about the second year",
       subject: "My note about Red River Acres",
       body: `Hi Danielle,
 
-Last week I sent a handwritten note about the pastor's 70 acres, with a card holding two things I made for Renewed Roots:
+I sent a handwritten note up to Moorhead last week, about the pastor's 70 acres along the Red River.
 
-Your own version of MudKitchen, set up for Renewed Roots: {demo link}
-A one-page look at Renewed Roots from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Renewed Roots ({demo link}) that puts Forest Preschool, Microschool and Summer Camp on one sign-up, where families pay a camp deposit as they register. I also wrote a one-page look at Renewed Roots from a parent's side ({snapshot link}).
 
-It puts Forest Preschool, Microschool and Summer Camp on one sign-up, where families pay a camp deposit as they register.
-
-Would something like this help as Renewed Roots heads into its second year?
-
-My fiancée Sabrina and I were both called too playful growing up, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+Are families already asking about your second year, or is the founding year still the focus?
 
 Julius`,
     },

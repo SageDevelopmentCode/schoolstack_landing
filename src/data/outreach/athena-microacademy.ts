@@ -257,20 +257,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd split TEFA's share from the family's, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about how big Athena should be",
       subject: "My note from up I-35",
       body: `Hi Mily,
 
-After my email in June, I sent a handwritten note last week from just up the road, with a card holding two things I made for Athena:
+My handwritten note came from just up I-35, so it didn't have far to go. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Athena: {demo link}
-A one-page look at Athena from a parent's side, starting with what you already do well: {snapshot link}
+Athena is accredited and TEFA approved in its first year, so I put together a one-page look at the school from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so TEFA's share is recorded for each family, and they only see and pay what's left on whichever of your three plans they pick.
-
-Would something like this help as Athena heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool up in Round Rock, and I built MudKitchen to run it.
+Is there a number of students where Athena feels just right to you?
 
 Julius`,
     },
@@ -278,10 +273,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: what she told LiberatED about her son starting Athena, then the letter's own first-semester question",
+      purpose: "Warmth, no ask about gaps: her son's story and her 22 years in K–12, then an easy question about the first semester",
       body: `Hi Mily,
 
-I loved your LiberatED episode, and how plainly you explained why Athena exists after 22 years in K–12. That kind of clarity is rare in a founder's first year.
+Your son's story on LiberatED, and 22 years in K–12 before starting Athena, made it easy to see why the school exists. That kind of clarity is rare in a founder's first year.
 
 What has surprised you most in Athena's first semester?
 

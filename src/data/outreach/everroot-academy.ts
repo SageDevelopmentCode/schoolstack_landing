@@ -245,20 +245,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up their discounts and Step Up billing, and one question about EverRoot's second year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (discounts that apply on their own, Step Up's share side by side) and snapshot inline, and one easy question about when families join a twelve-month year",
       subject: "My note about your first year",
       body: `Hi Katelynn,
 
-Inside my handwritten note last week was a card with two things I made for EverRoot:
+I mailed you a note last week to say congratulations on opening EverRoot this August.
 
-Your own version of MudKitchen, set up for EverRoot: {demo link}
-A one-page look at EverRoot from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for EverRoot ({demo link}) where sibling, military and founding-family discounts apply on their own, and Step Up families see their share and Step Up's side by side. I also wrote a one-page look at EverRoot from a parent's side ({snapshot link}).
 
-We'd set it up so sibling, military and founding-family discounts apply on their own, and Step Up families see their share and Step Up's side by side.
-
-Would something like this help as EverRoot heads into its second year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+With a twelve-month year, do new families join whenever they're ready, or at set start dates?
 
 Julius`,
     },
@@ -266,10 +261,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: why she started EverRoot (one consistent program for kids who move), then the letter's own question about the first few months",
+      purpose: "Warmth, no ask about gaps: the July demo days and parent workshops before opening, then the letter's own question about the first months",
       body: `Hi Katelynn,
 
-What stays with me about EverRoot is the reason behind it: a child who moves, or who doesn't fit a traditional school, still gets one consistent program wherever they land. That's a gift to those families.
+Zoom demo days and parent workshops all through July, right up to the "last event before we open in August," is a lot of groundwork for a first year.
 
 How have the first few months gone?
 

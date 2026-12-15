@@ -265,20 +265,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how it carries families through her admissions steps, and one question about next fall's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about next fall's enrollment",
       subject: "My handwritten note to Black Forest",
       body: `Hi Elizabeth,
 
-Back in June I emailed you about Ascend, and last week I mailed a handwritten note with a card holding two things I made for you:
+I sent a handwritten note to Black Forest last week. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Ascend: {demo link}
-A one-page look at Ascend from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Ascend from a parent's side, from the first call through the tour, interview and deposit, starting with what you already do well: {snapshot link}
 
-It carries each family from the first call through the tour, interview and deposit in one place, so they and you always know the next step.
-
-Would something like this help when Ascend opens enrollment for next fall?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Is next fall's enrollment already on your mind, or is that a spring problem?
 
 Julius`,
     },
@@ -286,12 +281,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her bio (the woods of Northern Maine, a homeschooling family), then an easy question about home days",
+      purpose: "Warmth, no ask about gaps: the two-day week at 8:1 and the Scholé Communities network, then an easy question about the network",
       body: `Hi Elizabeth,
 
-I loved picturing you growing up in the woods of Northern Maine in a homeschooling family, and now leading a school where kids learn part of the week at home. It feels like a full circle.
+Two days a week, Mondays and Wednesdays, at 8:1 or less is a lot of attention packed into a short week. It's a model I don't see often.
 
-What do Ascend kids love most about their home days?
+Since Ascend is part of the Scholé Communities network, do you swap ideas with the other schools much?
 
 Julius`,
     },

@@ -232,20 +232,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show ESA families their share before each session, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each family's ESA share before every session) and snapshot inline, and one easy question about next fall",
       subject: "My note about the K–2 Sage",
       body: `Hi April,
 
-Last week's handwritten note about how AMOMAR began came with a card holding two things I made for you:
+I hope my note about how AMOMAR began found its way to you at Second Sky.
 
-Your own version of MudKitchen, set up for AMOMAR: {demo link}
-A one-page look at AMOMAR from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for AMOMAR ({demo link}) where ESA families see the ClassWallet share and their own before each of your five sessions. I also wrote a one-page look at AMOMAR from a parent's side, starting with what you already do well ({snapshot link}).
 
-With five sessions a year and ESA families paying through ClassWallet, we'd set it up so each family sees the ESA share and their own before every session starts.
-
-Would something like this help as AMOMAR heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Now that AMOMAR runs K–8, are you hoping to grow next fall, or keep it about the size it is?
 
 Julius`,
     },
@@ -253,12 +248,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the joke that started AMOMAR, then the letter's own question about adding the younger grades",
+      purpose: "Warmth, no ask about gaps: her ten years as a public educator and KaiPod Catalyst, then the letter's own question about the younger grades",
       body: `Hi April,
 
-I still smile at how AMOMAR began: parents of your former students joking that you should homeschool their kids, and you opening a school after 10 years in public classrooms.
+Ten years as a public educator, then KaiPod Catalyst, then a school of your own. That's a big step, and AMOMAR is only in its second year.
 
-What made you add the younger grades in year two?
+In my note I asked what made you add the younger grades so soon. I'd still like to hear, even in a line.
 
 Julius`,
     },

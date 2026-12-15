@@ -289,20 +289,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how families get one login from inquiry to monthly tuition, and one question about next fall",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one Madrona login from inquiry to monthly payments) and snapshot inline, and one easy question about when families start looking at next fall",
       subject: "My note about handwork",
       body: `Hi Toni,
 
-Last week I mailed Madrona a handwritten note about handwork, with a card holding two things I made for you:
+A handwritten note about handwork should have reached Bainbridge Island last week.
 
-Your own version of MudKitchen, set up for Madrona: {demo link}
-A one-page look at Madrona from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Madrona ({demo link}) that gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments. I also wrote a one-page look at Madrona from a parent's side ({snapshot link}).
 
-It gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments.
-
-Would something like this help as families start looking at Madrona for next fall?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do families start looking at Madrona for next fall around now, or more in the new year?
 
 Julius`,
     },
@@ -310,10 +305,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: what she wrote about handwork, then the letter's own question about going from architecture to running a school",
+      purpose: "Warmth, no ask about gaps: her years on the board and in handwork before Head of School, then the letter's own question about designing schools",
       body: `Hi Toni,
 
-What you wrote about handwork, students working through boredom and frustration on projects that take months, is a rare kind of patience to teach.
+Board chair, board member and handwork assistant since 2020, and now Head of School. You've helped Madrona from just about every seat.
 
 I'd still love to hear how you went from designing school buildings to running a school.
 

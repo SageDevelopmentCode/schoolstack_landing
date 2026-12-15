@@ -262,20 +262,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up scholarship billing for the microschool and hybrid, and one question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about 2027–28 applications",
       subject: "My note about the farm campus",
       body: `Hi Jasmine,
 
-Last week's handwritten note about the farm campus followed my email in July, and its card held two things I made for Creation Acres:
+My note to Mint Hill last week was about the Allen Black Road farm. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Creation Acres: {demo link}
-A one-page look at Creation Acres from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Creation Acres from a parent's side, for the microschool and the hybrid alike, starting with what you already do well: {snapshot link}
 
-We'd set it up so Opportunity Scholarship and ESA+ families see what their scholarship covers and pay only what's left, in the microschool and the hybrid alike.
-
-Would that help as 2027–28 applications come in?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are 2027–28 applications already coming in, or does that start after the new year?
 
 Julius`,
     },

@@ -22,6 +22,7 @@ import { useSchoolAdminStoryTheme } from "@/components/school-admin/SchoolAdminS
 import TuitionAdjustPanel from "@/components/school-admin/tuition/TuitionAdjustPanel";
 import TuitionAssignmentModal from "@/components/school-admin/tuition/TuitionAssignmentModal";
 import TuitionFamiliesPanel from "@/components/school-admin/tuition/TuitionFamiliesPanel";
+import TuitionInvoicesPanel from "@/components/school-admin/tuition/TuitionInvoicesPanel";
 import TuitionKpiBreakdownPanel from "@/components/school-admin/tuition/TuitionKpiBreakdownPanel";
 import TuitionOutstandingPeriodSelect from "@/components/school-admin/tuition/TuitionOutstandingPeriodSelect";
 import TuitionFormsPanel from "@/components/school-admin/tuition/TuitionFormsPanel";
@@ -129,6 +130,8 @@ function tuitionSubtitleForTab(
   switch (tab) {
     case "families":
       return overviewParts.join(" · ");
+    case "invoices":
+      return "Custom invoices across families: field trips, supplies and tuition prepayments";
     case "catalog":
       return "Rate plans, payment options, and fees for each program";
     case "rules":
@@ -592,6 +595,24 @@ export default function TuitionDashboard({
                   }}
                   onEditAssignment={(assignmentId) => setEditAssignmentId(assignmentId)}
                   onRefresh={() => void refreshMetaOnly()}
+                />
+              ) : null}
+
+              {tab === "invoices" ? (
+                <TuitionInvoicesPanel
+                  organizationId={organizationId}
+                  branding={branding}
+                  previewMode={previewMode}
+                  previewFamilies={previewMode ? initialFamilies : undefined}
+                  onOpenFamily={(familyId) => {
+                    setFocusFamilyId(familyId);
+                    setTab("families");
+                    setFamiliesReloadToken((value) => value + 1);
+                  }}
+                  onChanged={() => {
+                    setFamiliesReloadToken((value) => value + 1);
+                    void refreshMetaOnly();
+                  }}
                 />
               ) : null}
 

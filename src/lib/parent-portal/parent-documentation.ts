@@ -311,6 +311,49 @@ function buildGuideTemplates(): ParentDocGuideTemplate[] {
       ],
     },
     {
+      id: "pay-custom-invoice",
+      title: "Pay an invoice from your school",
+      category: "Billing",
+      summary:
+        "Pay a one-time invoice, like a field trip, supplies or a tuition prepayment, and get a receipt.",
+      keywords: [
+        "invoice",
+        "pay invoice",
+        "field trip",
+        "tuition prepayment",
+        "tax credit",
+        "receipt",
+      ],
+      portalScope: "any",
+      requiredFeatures: { parent: { billing: true } },
+      steps: [
+        {
+          title: "Open Billing",
+          description:
+            "Open Billing, or use the link in the invoice email from your school.",
+          action: {
+            label: "Open Billing",
+            path: { feature: "billing" },
+          },
+        },
+        {
+          title: "Find the invoice",
+          description:
+            "Invoices are labeled Invoice or Tuition prepayment, with the school's note about what it's for.",
+        },
+        {
+          title: "Pay it",
+          description:
+            "Tap Pay. An invoice is paid for its full amount. You get a receipt by email when the payment goes through.",
+        },
+        {
+          title: "Tuition prepayments",
+          description:
+            "When you pay a tuition prepayment, your child's remaining tuition payments go down to match, and the receipt says it was applied to tuition. Keep it for your records.",
+        },
+      ],
+    },
+    {
       id: "setup-tuition-payment-schedule",
       title: "Set up your tuition payment schedule",
       category: "Billing",

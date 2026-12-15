@@ -252,20 +252,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how both pods and every enrollment step sit on their own site, and one question about next year's pods",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about next year's Farm School pods",
       subject: "My note about backyard chickens",
       body: `Hi Catherine,
 
-Since my email in July, I've mailed you a handwritten note about backyard chickens, and its card held two things I made for One Acre Farm:
+My note to Porter last week was about One Acre Farm's first class on backyard chickens. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for One Acre Farm: {demo link}
-A one-page look at Farm School enrollment from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Farm School enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-It puts both Farm School pods and their tuition on your own site, then takes accepted families through the agreement, waiver, deposit and monthly payments in one place.
-
-Would that help as you plan next year's pods?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are next year's Farm School pods already filling, or is it early?
 
 Julius`,
     },
@@ -273,10 +268,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Community Impact line about learning away from a table, then the letter's mentoring question made easy",
+      purpose: "Warmth, no ask about gaps: her Community Impact line about tables and chairs, then an easy question about mentoring new farms",
       body: `Hi Catherine,
 
-I loved your line to Community Impact: "let's not think that everything has to be done at a table or in a chair." It could hang on the wall of any outdoor school.
+Your line to Community Impact made me smile: "let's not think that everything has to be done at a table or in a chair." It could hang on the wall of any outdoor school.
 
 What's the first thing you tell someone who wants to start their own One Acre Farm?
 

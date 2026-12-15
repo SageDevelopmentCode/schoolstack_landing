@@ -259,20 +259,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say the handwritten note went to Roekmini and what its card held (their demo and snapshot, both linked), how we'd split charter funds from the family's part, and one question about both locations' enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about how families choose between Visalia and Selma",
       subject: "My note to Wild Hearts",
       body: `Hi Cara,
 
-I first emailed you in July, and last week I mailed Roekmini a handwritten note with a card holding two things I made for Wild Hearts:
+Last week I mailed Roekmini a handwritten note about Wild Hearts in Visalia and Selma. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Wild Hearts: {demo link}
-A one-page look at Wild Hearts from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Wild Hearts from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so each family sees what their charter covers and pays only their part, with tuition and afternoon classes on one account.
-
-Would something like this help as Visalia and Selma head into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do most families pick Visalia or Selma by where they live, or by the program?
 
 Julius`,
     },

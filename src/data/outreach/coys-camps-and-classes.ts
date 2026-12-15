@@ -275,20 +275,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it follows families from interest form to quarterly tuition with the ESA share shown, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (interest form to both fees, ESA share each quarter) and snapshot inline, and one easy question about next year's group",
       subject: "My note about your kindergarten post",
       body: `Hi Molly,
 
-The handwritten note I mailed you last week, about your kindergarten post, came with a card holding two things I made for Prodigypreneurs:
+My handwritten note about your kindergarten post should be in Tucson by now.
 
-Your own version of MudKitchen, set up for Coy's: {demo link}
-A one-page look at Prodigypreneurs from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Coy's ({demo link}) that follows each family from the interest form through the Zoom, the tour and both fees, with every quarter showing the ESA share next to the family's own. I also wrote a one-page look at Prodigypreneurs from a parent's side ({snapshot link}).
 
-It follows each family from the interest form through the Zoom, the tour and both fees, and we'd set it up so every quarter shows the ESA share next to the family's own.
-
-Would something like this help as Prodigypreneurs heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are most of this year's Prodigypreneurs staying on for next year?
 
 Julius`,
     },
@@ -296,12 +291,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the \"I can see a cat\" story from her blog, then a playful question tying Prodigypreneurs to the chess tournaments she directs",
+      purpose: "Warmth, no ask about gaps: her Gifted Education endorsement and chess directing, then an easy question about chess",
       body: `Hi Molly,
 
-I keep thinking about the students in your kindergarten post who could spell "I can see a cat" but couldn't come up with their own sentence about one. Prodigypreneurs feels like your answer to that.
+A certified teacher with a Gifted Education endorsement who also runs her own chess tournaments is a rare mix, and a lucky one for your students.
 
-Do any of your Prodigypreneurs turn up at the chess tournaments you direct?
+Do any of your Prodigypreneurs turn up at the tournaments you direct?
 
 Julius`,
     },

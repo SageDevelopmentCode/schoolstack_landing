@@ -254,20 +254,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how each Young Farmer's release, allergies and pickup sit in one checklist for the crew, and one question about next season",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each Young Farmer's release, allergies and pickup contacts in one checklist) and snapshot inline, and one easy question about planning next season",
       subject: "My note about your Young Farmers",
       body: `Hi Leigh,
 
-My handwritten note about the Young Farmers went out last week with a card holding two things I made for Meadows Bee:
+My handwritten note went up to Windham last week, about your Young Farmers.
 
-Your own version of MudKitchen, set up for Meadows Bee: {demo link}
-A one-page look at Young Farmer sign-ups from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Meadows Bee ({demo link}) that keeps each Young Farmer's release, allergies and pickup contacts in one checklist your crew sees on the day. I also wrote a one-page look at Young Farmer sign-ups from a parent's side ({snapshot link}).
 
-It keeps each Young Farmer's release, allergies and pickup contacts in one checklist your crew sees on the day.
-
-Would that help as you plan next season's Wednesdays?
-
-My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+Do you start planning next season's Wednesdays in the winter, or closer to spring?
 
 Julius`,
     },
@@ -275,10 +270,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: sculpture to farming and 400+ badges a year, then a playful question in the spirit of the letter's badge-program ask",
+      purpose: "Warmth, no ask about gaps: 750 Young Farmers a year since 2012, then an easy question about the badges",
       body: `Hi Leigh,
 
-Going from sculpture to farming, then building a program that awards over 400 badges a year, is a wonderful path. Your Young Farmers are lucky.
+Over 750 Young Farmers a year, from a first program in 2012. That's a lot of kids who know where their food comes from.
 
 Which badge do the kids chase hardest?
 

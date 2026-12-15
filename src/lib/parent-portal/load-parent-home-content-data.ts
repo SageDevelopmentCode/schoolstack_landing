@@ -31,6 +31,10 @@ import { buildParentFormHomeSnapshotFromBundle } from "@/lib/school-parent/forms
 import type { ParentFormHomeSnapshot } from "@/lib/school-parent/forms-documents/load-parent-form-home-snapshot";
 import { loadParentFormsDocumentsPageBundle } from "@/lib/school-parent/forms-documents/load-parent-forms";
 import { getRequestUserFromClaims } from "@/lib/auth/session";
+import {
+  loadParentInvoiceAttentionItems,
+  type ParentInvoiceAttentionItem,
+} from "@/lib/tuition/parent-invoice-attention";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 
@@ -40,6 +44,8 @@ export type ParentHomeContentData = {
   enrollmentAmendmentBannerItems: ReturnType<typeof buildEnrollmentAgreementAmendmentBannerItems>;
   enrollmentIncompleteBannerItems: ReturnType<typeof buildEnrollmentAgreementIncompleteBannerItems>;
   formAttentionItems: ParentFormAttentionItem[];
+  /** Unpaid custom invoices; empty when billing is off or the read fails. */
+  invoiceAttentionItems: ParentInvoiceAttentionItem[];
   formSnapshot: ParentFormHomeSnapshot | null;
   coopFamilies?: ProgramCoopFamily[];
   fridayBranchHome?: ParentFridayBranchPageBundle | null;
@@ -96,6 +102,26 @@ async function loadCoopFamiliesForHome(input: {
   });
 }
 
+/** A missing invoice to-do must never break Home: log it and show the rest. */
+function loadInvoiceAttentionForHome(
+  supabase: SupabaseClient,
+  input: { familyId: string; slug: string; features: OrganizationFeatures; previewBasePath?: string },
+): Promise<ParentInvoiceAttentionItem[]> {
+  if (!isParentFeatureEnabled(input.features, "billing")) return Promise.resolve([]);
+  return Sentry.startSpan(
+    { name: "parent_home.content.invoices", op: "parent_home.content.invoices" },
+    () =>
+      loadParentInvoiceAttentionItems(supabase, {
+        familyId: input.familyId,
+        slug: input.slug,
+        previewBasePath: input.previewBasePath,
+      }),
+  ).catch((error: unknown) => {
+    Sentry.captureException(error);
+    return [];
+  });
+}
+
 export async function loadParentHomeContentData(input: {
   organizationId: string;
   familyId: string;
@@ -129,6 +155,7 @@ function emptyParentHomeContentData(): ParentHomeContentData {
     enrollmentAmendmentBannerItems: [],
     enrollmentIncompleteBannerItems: [],
     formAttentionItems: [],
+    invoiceAttentionItems: [],
     formSnapshot: null,
     fridayBranchHome: null,
   };
@@ -252,6 +279,8 @@ export async function loadParentHomeContentDataForAuthUser(input: {
     ),
   );
 
+  const invoiceAttentionPromise = loadInvoiceAttentionForHome(input.supabase, input);
+
   const coopFamiliesPromise = programAccessPromise.then((hasProgramAccess) =>
     loadCoopFamiliesForHome({
       organizationId: input.organizationId,
@@ -269,6 +298,7 @@ export async function loadParentHomeContentDataForAuthUser(input: {
     coopFamilies,
     formsBundle,
     fridayBranchHome,
+    invoiceAttentionItems,
   ] = await Promise.all([
     familyChildrenPromise,
     onboardingItemsPromise,
@@ -276,6 +306,7 @@ export async function loadParentHomeContentDataForAuthUser(input: {
     coopFamiliesPromise,
     formsBundlePromise,
     fridayBranchPromise,
+    invoiceAttentionPromise,
   ]);
 
   const formAttentionItems =
@@ -311,6 +342,7 @@ export async function loadParentHomeContentDataForAuthUser(input: {
       previewBasePath: input.previewBasePath,
     }),
     formAttentionItems,
+    invoiceAttentionItems,
     formSnapshot,
     coopFamilies,
     fridayBranchHome,
@@ -390,6 +422,7 @@ export async function loadParentHomePreviewContentData(input: {
     coopFamilies,
     formsBundle,
     fridayBranchHome,
+    invoiceAttentionItems,
   ] = await Promise.all([
     listEnrollmentAgreementAmendmentsForApplications(
       input.supabase,
@@ -418,6 +451,7 @@ export async function loadParentHomePreviewContentData(input: {
       familyChildren,
       fridayBranchSettings: input.fridayBranchSettings,
     }),
+    loadInvoiceAttentionForHome(input.supabase, input),
   ]);
 
   const formAttentionItems =
@@ -453,6 +487,7 @@ export async function loadParentHomePreviewContentData(input: {
       previewBasePath: input.previewBasePath,
     }),
     formAttentionItems,
+    invoiceAttentionItems,
     formSnapshot,
     coopFamilies,
     fridayBranchHome,

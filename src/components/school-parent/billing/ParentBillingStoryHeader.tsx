@@ -29,8 +29,24 @@ type ParentBillingStoryHeaderProps = {
   totalRemainingCents: number;
   hasAgreements: boolean;
   pendingAgreementCount: number;
+  /** Open custom invoices per child (by assignment), shown as a count on that child's tab. */
+  invoiceCountByAssignmentId?: Map<string, number>;
   onSelectTab: (tabKey: string) => void;
 };
+
+function InvoiceCountBadge({ count }: { count: number }) {
+  const label = `${count} invoice${count === 1 ? "" : "s"} to pay`;
+  return (
+    <span
+      className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-[var(--sf-butter)] px-1 text-[10px] font-extrabold tabular-nums text-[#6b4f00]"
+      title={label}
+      data-testid="parent-billing-tab-invoice-count"
+    >
+      <span aria-hidden>{count}</span>
+      <span className="sr-only">, {label}</span>
+    </span>
+  );
+}
 
 function resolveSubtitle(
   openChargeCount: number,
@@ -70,6 +86,7 @@ export default function ParentBillingStoryHeader({
   totalRemainingCents,
   hasAgreements,
   pendingAgreementCount,
+  invoiceCountByAssignmentId,
   onSelectTab,
 }: ParentBillingStoryHeaderProps) {
   const hasMultipleChildren = childViews.length > 1;
@@ -129,6 +146,10 @@ export default function ParentBillingStoryHeader({
 
     for (const child of childViews) {
       const tabLoading = isTabLoading(child.childKey, pendingTabKey, loadingTabKey);
+      const invoiceCount = child.assignmentId
+        ? (invoiceCountByAssignmentId?.get(child.assignmentId) ?? 0)
+        : 0;
+      const needsSchedule = child.status === "needs_schedule";
       items.push({
         key: child.childKey,
         label: childFirstNameFromFullName(child.studentName),
@@ -140,8 +161,11 @@ export default function ParentBillingStoryHeader({
             className="h-3 w-3 animate-spin"
             data-testid="parent-billing-tab-loading"
           />
-        ) : !tabLoading && child.status === "needs_schedule" ? (
-          <ParentNeedsScheduleBadge C={C} label="Setup" size="sm" />
+        ) : needsSchedule || invoiceCount > 0 ? (
+          <>
+            {needsSchedule ? <ParentNeedsScheduleBadge C={C} label="Setup" size="sm" /> : null}
+            {invoiceCount > 0 ? <InvoiceCountBadge count={invoiceCount} /> : null}
+          </>
         ) : undefined,
       });
     }
@@ -181,6 +205,7 @@ export default function ParentBillingStoryHeader({
     childViews,
     hasAgreements,
     hasMultipleChildren,
+    invoiceCountByAssignmentId,
     loadingTabKey,
     pendingAgreementCount,
     pendingTabKey,

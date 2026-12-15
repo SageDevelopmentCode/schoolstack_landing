@@ -261,20 +261,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it follows a family through their five steps, and one question about Launchpad opening in 2027",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (families through the five steps) and snapshot inline, and one easy either-or about next fall",
       subject: "My note about the commute",
       body: `Hi Ronnie,
 
-A week ago I mailed you a handwritten note about the podcast on your drive to work, with a card holding two things I made for Acton Pittsburgh:
+A handwritten note from me should have reached Wexford last week, about the podcast on your drive to work.
 
-Your own version of MudKitchen, set up for Acton Pittsburgh: {demo link}
-A one-page look at Acton Pittsburgh from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Acton Pittsburgh ({demo link}) that follows each family through your five steps, from the first call to the learner's visit, and on into enrollment for every studio. There's also a one-page look at your school from a parent's side ({snapshot link}).
 
-It follows each family through your five steps, from the first call to the learner's visit, then on into enrollment and tuition for every studio.
-
-Would something like this help as Launchpad opens in 2027?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Is next fall's enrollment already under way, or does that start after the new year?
 
 Julius`,
     },
@@ -282,12 +277,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the podcast story from the Team page, then the letter's own Launchpad question made easy",
+      purpose: "Warmth, no ask about gaps: The Brian Hess Show and Launchpad opening five years on, then an easy question about the Middle School learners moving up",
       body: `Hi Ronnie,
 
-I still smile at the picture of you finishing a podcast on the way to work, then listening to more episodes just to find out which school David Osborne's kids went to.
+You were on The Brian Hess Show back in 2021 talking about learning by doing, and now Acton Pittsburgh is about to open a high school studio. That's a lot of growing up in five years.
 
-In my note I asked how Launchpad is coming together. Are your Middle School learners excited to be the first ones up?
+Are your Middle School learners excited to be the first ones in Launchpad?
 
 Julius`,
     },

@@ -253,20 +253,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how enrollment and monthly tuition sit on one family record, and one question about the campus campaign",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one family record) and snapshot, and an easy either-or about timing",
       subject: "My note about the 50 acres",
       body: `Hi Amber,
 
-Along with my handwritten note about the campus campaign, last week's envelope carried a card with two things I made for BVHA:
+Last week I mailed you a note about the campus campaign, with a small card tucked inside.
 
-Your own version of MudKitchen, set up for BVHA: {demo link}
-A one-page look at BVHA from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for BVHA ({demo link}) that keeps enrollment, re-enrollment and monthly tuition on one family record, and wrote a one-page look at BVHA from a parent's side ({snapshot link}).
 
-It keeps enrollment, re-enrollment and monthly tuition together, so each family's application, fees and payments sit on one record.
-
-Would something like this help as BVHA works toward a campus of its own?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+Is that more useful to you now, or once the campus is further along?
 
 Julius`,
     },

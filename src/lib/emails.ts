@@ -2258,6 +2258,14 @@ export type TuitionPaymentReceiptLumpSumBreakdown = {
   redistributed: boolean;
 };
 
+/** Custom invoices: what the receipt says the payment was for. */
+export type TuitionPaymentReceiptInvoiceDetail = {
+  kindLabel: string;
+  description?: string | null;
+  /** Tuition prepayment: the payment came off the child's tuition. */
+  appliedToTuition: boolean;
+};
+
 export function buildTuitionPaymentReceiptHtml(payload: {
   name: string;
   schoolName: string;
@@ -2271,9 +2279,11 @@ export function buildTuitionPaymentReceiptHtml(payload: {
   chargeLabel?: string;
   lumpSumBreakdown?: TuitionPaymentReceiptLumpSumBreakdown;
   combinedLineItems?: TuitionPaymentReceiptLineItem[];
+  invoice?: TuitionPaymentReceiptInvoiceDetail | null;
 }): string {
   const isCombined =
     payload.combinedLineItems != null && payload.combinedLineItems.length > 0;
+  const invoice = isCombined ? null : (payload.invoice ?? null);
 
   const detailRows: Array<{ label: string; value: string }> = [];
 
@@ -2282,7 +2292,13 @@ export function buildTuitionPaymentReceiptHtml(payload: {
       detailRows.push({ label: "Student", value: payload.studentName });
     }
     if (payload.chargeLabel) {
-      detailRows.push({ label: "Charge", value: payload.chargeLabel });
+      detailRows.push({
+        label: invoice ? "Invoice" : "Charge",
+        value: payload.chargeLabel,
+      });
+    }
+    if (invoice) {
+      detailRows.push({ label: "Type", value: invoice.kindLabel });
     }
   }
 
@@ -2334,8 +2350,29 @@ export function buildTuitionPaymentReceiptHtml(payload: {
     `
     : "";
 
+  const invoiceHtml = invoice
+    ? `
+      ${
+        invoice.description
+          ? emailParagraph(escapeHtml(invoice.description).replace(/\n/g, "<br />"))
+          : ""
+      }
+      ${
+        invoice.appliedToTuition
+          ? emailMutedParagraph(
+              `This payment was applied toward ${
+                payload.studentName ? `${escapeHtml(payload.studentName)}&rsquo;s` : "your"
+              } tuition at ${escapeHtml(payload.schoolName)}. Remaining tuition payments were lowered to match. Keep this receipt for your records.`,
+            )
+          : ""
+      }
+    `
+    : "";
+
   return composeEmail({
-    preheader: `Your tuition payment receipt for ${payload.schoolName}.`,
+    preheader: invoice
+      ? `Your payment receipt for ${payload.schoolName}.`
+      : `Your tuition payment receipt for ${payload.schoolName}.`,
     contentHtml: `
       ${emailBadge("Payment Receipt")}
       ${emailHeading(`Thank you, ${firstName(payload.name)}.`)}
@@ -2343,6 +2380,7 @@ export function buildTuitionPaymentReceiptHtml(payload: {
         `We received your payment at ${escapeHtml(payload.schoolName)}.`,
       )}
       ${emailDetailCard(detailRows)}
+      ${invoiceHtml}
       ${combinedHtml}
       ${lumpSumHtml}
       ${emailCta({ label: "View billing", href: payload.billingUrl })}
@@ -2586,6 +2624,7 @@ export async function sendTuitionPaymentReceiptEmail(payload: {
   chargeLabel?: string;
   lumpSumBreakdown?: TuitionPaymentReceiptLumpSumBreakdown;
   combinedLineItems?: TuitionPaymentReceiptLineItem[];
+  invoice?: TuitionPaymentReceiptInvoiceDetail | null;
   notificationContext?: OutboundEmailNotificationContext;
 }): Promise<{ ok: boolean }> {
   if (!(await isZohoConfigured())) return { ok: false };
@@ -2608,6 +2647,7 @@ export async function sendTuitionPaymentReceiptEmail(payload: {
     chargeLabel: payload.chargeLabel,
     lumpSumBreakdown: payload.lumpSumBreakdown,
     combinedLineItems: payload.combinedLineItems,
+    invoice: payload.invoice,
   });
 
   const result = await sendZohoEmail({
@@ -2785,7 +2825,11 @@ export function buildPaymentReceivedAdminNotificationHtml(payload: {
   chargeLabel?: string | null;
   lineItems?: PaymentReceivedAdminLineItem[];
   paymentsAdminUrl: string;
+  /** Button label; defaults to "View payments". Invoices link to Tuition → Invoices. */
+  ctaLabel?: string;
 }): string {
+  const typeLower = payload.paymentTypeLabel.toLowerCase();
+  const typeArticle = /^[aeiou]/.test(typeLower) ? "an" : "a";
   const detailRows: Array<{ label: string; value: string }> = [
     { label: "Payment type", value: payload.paymentTypeLabel },
     { label: "Family / payer", value: payload.payerLabel },
@@ -2832,11 +2876,11 @@ export function buildPaymentReceivedAdminNotificationHtml(payload: {
       ${emailBadge("Payment Received")}
       ${emailHeading("A payment was received")}
       ${emailParagraph(
-        `A family completed a ${escapeHtml(payload.paymentTypeLabel.toLowerCase())} payment at ${escapeHtml(payload.schoolName)}.`,
+        `A family completed ${typeArticle} ${escapeHtml(typeLower)} payment at ${escapeHtml(payload.schoolName)}.`,
       )}
       ${lineItemsHtml}
       ${emailDetailCard(detailRows)}
-      ${emailCta({ label: "View payments", href: payload.paymentsAdminUrl })}
+      ${emailCta({ label: payload.ctaLabel ?? "View payments", href: payload.paymentsAdminUrl })}
       ${emailSignOff()}
     `,
   });
@@ -2857,6 +2901,7 @@ export async function sendPaymentReceivedAdminNotification(payload: {
   chargeLabel?: string | null;
   lineItems?: PaymentReceivedAdminLineItem[];
   paymentsAdminUrl: string;
+  ctaLabel?: string;
   notificationContext?: OutboundEmailNotificationContext;
 }): Promise<{ ok: boolean }> {
   if (!(await isZohoConfigured())) return { ok: false };
@@ -4072,21 +4117,34 @@ export function buildTuitionInvoiceHtml(payload: {
   amountDue: string;
   dueDate: string;
   billingUrl: string;
+  /** Custom invoices: the admin's note and who it is for. */
+  description?: string | null;
+  studentName?: string | null;
+  customInvoice?: boolean;
 }): string {
   const dueDateLabel = formatDateOnlyLongLabel(payload.dueDate);
+  const detailRows: Array<{ label: string; value: string }> = [];
+  if (payload.studentName) {
+    detailRows.push({ label: "Student", value: payload.studentName });
+  }
+  detailRows.push(
+    { label: payload.customInvoice ? "For" : "Charge", value: payload.chargeLabel },
+    { label: "Amount due", value: payload.amountDue },
+    { label: "Due date", value: dueDateLabel },
+  );
+  const descriptionHtml = payload.description
+    ? emailParagraph(escapeHtml(payload.description).replace(/\n/g, "<br />"))
+    : "";
   return composeEmail({
     preheader: `${payload.chargeLabel} — ${payload.amountDue} due ${dueDateLabel}.`,
     contentHtml: `
-      ${emailBadge("Tuition Invoice")}
+      ${emailBadge(payload.customInvoice ? "Invoice" : "Tuition Invoice")}
       ${emailHeading(`Invoice for ${escapeHtml(payload.familyName)}`)}
       ${emailParagraph(
-        `${escapeHtml(payload.schoolName)} sent you a tuition invoice. Sign in to your parent portal to review and pay online.`,
+        `${escapeHtml(payload.schoolName)} sent you ${payload.customInvoice ? "an invoice" : "a tuition invoice"}. Sign in to your parent portal to review and pay online.`,
       )}
-      ${emailDetailCard([
-        { label: "Charge", value: payload.chargeLabel },
-        { label: "Amount due", value: payload.amountDue },
-        { label: "Due date", value: dueDateLabel },
-      ])}
+      ${emailDetailCard(detailRows)}
+      ${descriptionHtml}
       ${emailCta({ label: "View and pay", href: payload.billingUrl })}
       ${emailSignOff()}
     `,

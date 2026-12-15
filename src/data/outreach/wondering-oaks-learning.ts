@@ -230,20 +230,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up their tuition options and discounts, and one question about the next school year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about part time or full time",
       subject: "My note about Free Forest School",
       body: `Hi Christian,
 
-A handwritten note about Free Forest School went to Wondering Oaks last week, following my email in June, with a card holding two things I made for you:
+A note from me about Free Forest School went to Wondering Oaks last week. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Wondering Oaks: {demo link}
-A one-page look at Wondering Oaks from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Wondering Oaks from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so annual, monthly and per-day tuition, with your 5% and sibling discounts, is worked out for each family, who pay by card or bank in their login.
-
-Would that help as Wondering Oaks plans next year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do more families choose part time or full time with you?
 
 Julius`,
     },
@@ -251,10 +246,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Free Forest School roots and the Morning Work Block, then the letter's own question about how Wondering Oaks is doing",
+      purpose: "Warmth, no ask about gaps: the Morning Work Block, then the letter's own question about how Wondering Oaks is doing",
       body: `Hi Christian,
 
-Your Staff page story about Free Forest School stayed with me, children exploring without constant adult direction. I can see it in the Morning Work Block, with its time for choice and deep work.
+A Morning Work Block built for choice, autonomy and time for deep work is a lovely way to start a child's day.
 
 How is Wondering Oaks doing these days?
 

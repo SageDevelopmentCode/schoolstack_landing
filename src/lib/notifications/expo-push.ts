@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { logSettledNotificationFailures } from "@/lib/admissions/notification-logging";
 import type { CommitteeWorkspaceSection } from "@/lib/committees/types";
 import type { MobilePushNotificationKind } from "@/lib/notifications/mobile-push-catalog";
+import { getParentBadgeCountForPush } from "@/lib/notifications/parent-badge-count";
 import { logPushNotificationDelivery } from "@/lib/notifications/push-notification-deliveries";
 
 export type ExpoPushPortal = "parent" | "teacher" | "admin";
@@ -106,6 +107,11 @@ export type ExpoPushPayload = {
   notificationKind: MobilePushNotificationKind;
   /** Overrides default operation name for failure logging */
   failureOperation?: string;
+  /**
+   * App icon badge number. Left out, a push to one parent gets their badge count
+   * (unread messages + unopened bulletin posts and newsletters); other pushes send none.
+   */
+  badge?: number;
 };
 
 type ExpoPushMessage = {
@@ -115,6 +121,7 @@ type ExpoPushMessage = {
   sound: "default";
   channelId: ExpoPushChannelId;
   data: ExpoPushData;
+  badge?: number;
 };
 
 type ExpoPushTicket = {
@@ -215,9 +222,40 @@ export type ExpoPushSendSummary = {
   sentCount: number;
 };
 
+export type ExpoPushSendDeps = {
+  fetch?: typeof fetch;
+  resolveParentBadge?: typeof getParentBadgeCountForPush;
+};
+
+/** Badge only for a push to a single parent: the count is per person. */
+export function shouldResolveParentBadge(payload: ExpoPushPayload): boolean {
+  return (
+    payload.badge === undefined &&
+    payload.userIds.length === 1 &&
+    resolveRecipientPortal(payload) === "parent"
+  );
+}
+
+async function resolveBadge(
+  admin: SupabaseClient,
+  payload: ExpoPushPayload,
+  deps: ExpoPushSendDeps,
+): Promise<number | undefined> {
+  if (payload.badge !== undefined) return payload.badge;
+  if (!shouldResolveParentBadge(payload)) return undefined;
+  const resolveParentBadge = deps.resolveParentBadge ?? getParentBadgeCountForPush;
+  const count = await resolveParentBadge(admin, {
+    userId: payload.userIds[0]!,
+    organizationId: payload.organizationId,
+    organizationSlug: payload.data.organizationSlug,
+  }).catch(() => null);
+  return count ?? undefined;
+}
+
 export async function sendExpoPushToUsers(
   admin: SupabaseClient,
   payload: ExpoPushPayload,
+  deps: ExpoPushSendDeps = {},
 ): Promise<ExpoPushSendSummary> {
   if (payload.userIds.length === 0) return { sentCount: 0 };
 
@@ -249,6 +287,8 @@ export async function sendExpoPushToUsers(
 
   if (tokenRows.length === 0) return { sentCount: 0 };
 
+  const badge = await resolveBadge(admin, payload, deps);
+
   const messages: ExpoPushMessage[] = tokenRows.map((row) => ({
     to: String(row.push_token),
     title: payload.title,
@@ -256,6 +296,7 @@ export async function sendExpoPushToUsers(
     sound: "default",
     channelId,
     data: payload.data,
+    ...(badge !== undefined ? { badge } : {}),
   }));
 
   const headers: Record<string, string> = {
@@ -268,7 +309,7 @@ export async function sendExpoPushToUsers(
     headers.Authorization = `Bearer ${expoAccessToken}`;
   }
 
-  const response = await fetch("https://exp.host/--/api/v2/push/send", {
+  const response = await (deps.fetch ?? fetch)("https://exp.host/--/api/v2/push/send", {
     method: "POST",
     headers,
     body: JSON.stringify(messages),

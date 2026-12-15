@@ -242,20 +242,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show TEFA's share next to all six payment plans, and one question about next year's students",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about TEFA's first year",
       subject: "My note about starting in 2006",
       body: `Hi Laura and Scott,
 
-I first emailed you both in May, and last week a handwritten note followed, with a card holding two things I made for Mirus:
+My note to Katy last week was about starting Mirus in 2006, before anyone called it a micro-school. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Mirus: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so TEFA families see the state's share and their own on one bill, choosing from all six of your payment plans when they enroll.
-
-Would something like this help as Mirus enrolls next year's students?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With TEFA in its first year, are more Katy families asking about Mirus than usual?
 
 Julius`,
     },
@@ -263,12 +258,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the \"never heard the term micro-school\" line, then the letter's own question about staying small",
+      purpose: "Warmth, no ask about gaps: a small accredited high school in Old Town Katy, then the letter's own question about staying small",
       body: `Hi Laura and Scott,
 
-I smiled at the line on your Microschools page: when you started Mirus in 2006, you'd never heard the term "micro-school." You were doing it before it had a name, and you've kept it at 25 to 30 students ever since.
+A high school of 25 to 30 students in Old Town Katy, accredited by Cognia and NIPSA, with a staff small enough to know every student well.
 
-What has kept you at that size all this time?
+In my note I asked how you've kept Mirus that small for twenty years. I'd still love to hear.
 
 Julius`,
     },

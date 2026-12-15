@@ -51,6 +51,15 @@ type GuardianRow = {
   last_name: string;
 };
 
+/** PostgREST list literal "(a,b)" → ["a", "b"]. */
+function parseInList(value: unknown): string[] {
+  return String(value)
+    .replace(/^\(|\)$/g, "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function chargeMatchesFilters(
   charge: ChargeRow,
   filters: Record<string, unknown>,
@@ -64,6 +73,12 @@ function chargeMatchesFilters(
   if (
     typeof filters.charge_type__neq === "string" &&
     charge.charge_type === filters.charge_type__neq
+  ) {
+    return false;
+  }
+  if (
+    Array.isArray(filters.charge_type__notin) &&
+    filters.charge_type__notin.includes(charge.charge_type)
   ) {
     return false;
   }
@@ -156,8 +171,12 @@ function createRegenerationMockSupabase(options: {
         nextFilters[`${column}__neq`] = value;
         return filterBuilder;
       },
-      not(column: string, _op: string, value: unknown) {
-        nextFilters[`${column}__not`] = value;
+      not(column: string, op: string, value: unknown) {
+        if (op === "in") {
+          nextFilters[`${column}__notin`] = parseInList(value);
+        } else {
+          nextFilters[`${column}__not`] = value;
+        }
         return filterBuilder;
       },
       lt(_column: string, _value: unknown) {
@@ -218,6 +237,12 @@ function createRegenerationMockSupabase(options: {
             pendingUpdate.filters[`${column}__neq`] = value;
             return updateBuilder;
           },
+          not(column: string, op: string, value: unknown) {
+            if (op === "in") {
+              pendingUpdate.filters[`${column}__notin`] = parseInList(value);
+            }
+            return updateBuilder;
+          },
           select() {
             return updateBuilder;
           },
@@ -241,6 +266,9 @@ function createRegenerationMockSupabase(options: {
               const excludedChargeType = pendingUpdate.filters.charge_type__neq as
                 | string
                 | undefined;
+              const excludedChargeTypes = pendingUpdate.filters.charge_type__notin as
+                | string[]
+                | undefined;
               const targetIds = pendingUpdate.filters.id__in as string[] | undefined;
 
               for (const charge of charges) {
@@ -258,7 +286,9 @@ function createRegenerationMockSupabase(options: {
                   charge.assignment_id === pendingUpdate.filters.assignment_id &&
                   (!targetStatus || targetStatus.includes(charge.status)) &&
                   (excludedChargeType == null ||
-                    charge.charge_type !== excludedChargeType)
+                    charge.charge_type !== excludedChargeType) &&
+                  (excludedChargeTypes == null ||
+                    !excludedChargeTypes.includes(charge.charge_type))
                 ) {
                   Object.assign(charge, pendingUpdate.values);
                   if (pendingUpdate.values.status === "void") {
@@ -557,6 +587,61 @@ describe("regenerateFutureCharges", () => {
     assert.equal(
       getCharges().find((charge) => charge.id === "charge-late-fee")?.status,
       "scheduled",
+    );
+    assert.ok(voidedChargeIds.includes("charge-tuition"));
+  });
+
+  it("preserves open custom invoices when regenerating", async () => {
+    const { supabase, voidedChargeIds, getCharges } = createRegenerationMockSupabase({
+      assignments: [
+        {
+          id: "assign-1",
+          organization_id: "org-1",
+          family_id: "family-1",
+          payment_plan_id: "plan-1",
+          rate_plan_id: "rate-1",
+          rate_tier_id: "tier-1",
+          effective_start: "2026-08-01",
+          metadata: {},
+          status: "active",
+        },
+      ],
+      existingCharges: [
+        {
+          id: "charge-tuition",
+          assignment_id: "assign-1",
+          organization_id: "org-1",
+          family_id: "family-1",
+          label: "Aug Tuition",
+          base_amount_cents: 72000,
+          amount_cents: 72000,
+          due_date: "2026-08-01",
+          status: "scheduled",
+          charge_type: "tuition",
+          installment_number: 1,
+        },
+        {
+          id: "charge-invoice",
+          assignment_id: "assign-1",
+          organization_id: "org-1",
+          family_id: "family-1",
+          label: "Tuition prepayment",
+          base_amount_cents: 500000,
+          amount_cents: 500000,
+          due_date: "2026-08-15",
+          status: "sent",
+          charge_type: "invoice",
+          installment_number: null,
+        },
+      ],
+    });
+
+    await regenerateFutureCharges(supabase, "assign-1");
+
+    assert.equal(voidedChargeIds.includes("charge-invoice"), false);
+    assert.equal(
+      getCharges().find((charge) => charge.id === "charge-invoice")?.status,
+      "sent",
     );
     assert.ok(voidedChargeIds.includes("charge-tuition"));
   });

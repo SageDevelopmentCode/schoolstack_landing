@@ -238,20 +238,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the FES-UA share and the family's own on one billing page, and one question about her next school year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (the FES-UA share and the family's on one billing page, with autopay) and snapshot inline, and one easy question about next school year",
       subject: "My note about bridging the gap",
       body: `Hi Alexandra,
 
-The handwritten note I mailed you last week, about bridging the gap, had a card with two things I made for Steps:
+I hope my note about bridging the gap reached you in Orlando.
 
-Your own version of MudKitchen, set up for Steps: {demo link}
-A one-page look at Steps from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Steps ({demo link}) where each family's billing page shows the FES-UA share and their own, with autopay by card or ACH for their part. I also wrote a one-page look at Steps from a parent's side ({snapshot link}).
 
-We'd set it up so each family's billing page shows the FES-UA share and their own, with autopay by card or ACH for their part.
-
-Would that help as Steps plans its next school year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Is next school year already on your mind, or is it still early at Steps?
 
 Julius`,
     },

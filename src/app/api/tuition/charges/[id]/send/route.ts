@@ -63,12 +63,12 @@ export async function POST(request: Request, context: RouteContext) {
       });
     }
 
-    const { charge: updated, emailed } = await sendTuitionInvoice(
+    const { charge: updated, emailed, emailError } = await sendTuitionInvoice(
       admin,
       charge.id,
       { context: schoolAdminActivityContext(user) },
     );
-    return NextResponse.json({ charge: updated, emailed });
+    return NextResponse.json({ charge: updated, emailed, emailError });
   } catch (error) {
     if (error instanceof AuthError) {
       return apiError(ROUTE, {

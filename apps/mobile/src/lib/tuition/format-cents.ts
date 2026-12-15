@@ -11,6 +11,17 @@ function todayUtcDate(todayIso?: string): Date {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
 }
 
+/** Whole dollars when the amount is even ($450), cents when it is not ($12.50). */
+export function formatCentsExact(cents: number, currency = 'USD'): string {
+  const hasCents = Math.round(cents) % 100 !== 0;
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: hasCents ? 2 : 0,
+  }).format(cents / 100);
+}
+
 export function formatCents(cents: number, currency = 'USD'): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',

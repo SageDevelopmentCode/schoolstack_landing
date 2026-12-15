@@ -103,14 +103,17 @@ Naming conventions: [reference.md](reference.md#naming-conventions).
 
 ## Phase 3b — Portal steps render the real Garden portals
 
-Walkthrough steps 3–7 show the **real** school portal components (the same code families use), in `previewMode`, fed by demo fixtures. Nothing is fetched and the walkthrough URL is never written. Each school's colours and logo come from its admin/parent/teacher configs through the `apply*DemoRuntime` helpers.
+Walkthrough steps 3–10 show the **real** school portal components (the same code families use), in `previewMode`, fed by demo fixtures. Nothing is fetched and the walkthrough URL is never written. Each school's colours and logo come from its admin/parent/teacher configs through the `apply*DemoRuntime` helpers.
 
 | Step | Demo wrapper (`src/components/demo/shared/`) | Real components it renders |
 |---|---|---|
 | 3 view-lead, 4 send-application-link | `DemoAdminGardenAdmissions` (inside `DemoAdminGardenShell`) | `SchoolAdminBaseline` (Garden sidebar, preview mode) + `ApplicationSubmissionsPageShell` (`preview` prop) + `ApplicationSubmissionDetailPanel` (`previewDetail`), `StartEnrollmentModal` (preview) |
 | 5 parent-enrollment | `DemoParentEnrollmentChecklist` | `ApplyPortalPageShell` + `EnrollmentChecklistExperience` (`mode="preview"`) |
 | 6 parent-pays-tuition (also any `home` parent tab) | `DemoParentGardenPortal` | `SchoolParentBaseline` (`embeddedPreview`) + `ParentBillingPageShell` (`initialPreviewData`) |
-| 7 teacher-attendance | `DemoTeacherGardenPortal` | `SchoolTeacherHeader` (`embeddedPreview`) + `TeacherAttendancePage` (`initialRoster`, `syncDateToUrl={false}`) |
+| 7 admin-tuition | `DemoAdminGardenTuition` (inside `DemoAdminGardenShell`) | `TuitionDashboard` (`previewMode`, `TuitionPreviewDataProvider`) |
+| 8 committees | `DemoAdminGardenCommittees` (inside `DemoAdminGardenShell`) | `CommitteesGardenOverview` + `CommitteeWorkspaceShell` (`CommitteePreviewDataProvider`), on `generic-committees-fixtures.ts` (Honeycomb has its own) |
+| 9 teacher-attendance | `DemoTeacherGardenPortal` | `SchoolTeacherHeader` (`embeddedPreview`) + `TeacherAttendancePage` (`initialRoster`, `syncDateToUrl={false}`) |
+| 10 teacher-messages | `SchoolTeacherDashboardDemo` (shared) | the teacher Messages tab |
 
 Fixtures live in `src/data/school-demos/demo-*-fixtures.ts` (`demo-admin-admissions-fixtures.ts`, `demo-admin-submission-detail-fixtures.ts`, `demo-parent-portal-fixtures.ts`, `demo-teacher-portal-fixtures.ts`). The demo attendance roster is always dated today.
 
@@ -119,7 +122,7 @@ Rules:
 - Feed data through the real components' `previewMode` / `initial*` / preview props. **Never** stub `window.fetch` in a demo, and never import route files from `src/app/school/`.
 - Need a new portal moment in the walkthrough? Add a preview seam to the **real** component (as `previewDetail`, `embeddedPreview` and `initialRoster` were added) — don't build a demo copy. Follow the portal's Garden skill: `admin-portal-garden-design`, `parent-portal-garden-design`, `teacher-portal-garden-design`.
 - Dialogs and toasts must render inside the scaled preview card (`GDialog` `portalContainer`), not over the walkthrough page.
-- Which parent tabs go to the Garden wrappers is decided by `usesGardenParentDemo` in `ScaledParentDemoPreview.tsx` (`enrollment`, `home`, `billing`); the other parent and teacher tabs use the shared `SchoolParentDashboardDemo` / `SchoolTeacherDashboardDemo`. Those shells now have a Garden header (`DemoPortalGardenHeader`) and a mix of Garden pages (`shared/parent-garden/*`, `shared/teacher-garden/*`, `garden-feed/`) and older Story pages. Other admin walkthrough steps (committees, tuition, My School) still use the Story `SchoolAdminDashboardDemo`. All of these read the same configs, so new schools need no changes there. **Rooted Meadows** keeps its own custom portal forks (`src/components/demo/rootedmeadows/`); don't copy that pattern.
+- Which parent tabs go to the Garden wrappers is decided by `usesGardenParentDemo` in `ScaledParentDemoPreview.tsx` (`enrollment`, `home`, `billing`); the other parent and teacher tabs use the shared `SchoolParentDashboardDemo` / `SchoolTeacherDashboardDemo`. Those shells now have a Garden header (`DemoPortalGardenHeader`) and a mix of Garden pages (`shared/parent-garden/*`, `shared/teacher-garden/*`, `garden-feed/`) and older Story pages. The admin tuition and committees steps render the real Garden pages (`DemoAdminGardenTuition`, `DemoAdminGardenCommittees`); other admin pages (My School) still use the Story `SchoolAdminDashboardDemo`. All of these read the same configs, so new schools need no changes there. **Rooted Meadows** keeps its own custom portal forks (`src/components/demo/rootedmeadows/`); don't copy that pattern.
 
 ## Phase 3c — Website step: school-branded Garden
 
@@ -136,19 +139,22 @@ The website preview (steps 1–2) is one shared template, `src/components/sectio
 
 ## Phase 4 — Walkthrough
 
-Create `src/data/school-demos/walkthroughs/{slug}.ts` exporting `{camelCase}WalkthroughPlaceholder`, add an `export * from "./walkthroughs/{slug}";` line to the barrel `src/data/school-demos/walkthrough-placeholder.ts`, and have the page import from `@/data/school-demos/walkthroughs/{slug}`. Don't import the barrel from a page: it bundles every school's steps. Every walkthrough has these 9 steps:
+Create `src/data/school-demos/walkthroughs/{slug}.ts` exporting `{camelCase}WalkthroughPlaceholder`, add an `export * from "./walkthroughs/{slug}";` line to the barrel `src/data/school-demos/walkthrough-placeholder.ts`, and have the page import from `@/data/school-demos/walkthroughs/{slug}`. Don't import the barrel from a page: it bundles every school's steps. Every walkthrough has these 12 steps:
 
 1. discover (website)
-2. inquire (form)
+2. inquire (form; the id may name the school's own form, e.g. `discovery-call`, `schedule-tour`)
 3. view-lead (admin)
 4. send-application-link (admin) — title **"Start enrollment"**: the real Accept → Start enrollment flow runs (`initialSelectedLeadId: "l0"`, `autoSendEnrollmentLink: true`)
-5. parent-enrollment (parent)
+5. parent-enrollment (parent) — with `interactivePayment: true` and `tryThis: "When the fee comes up, tap Pay."`, so the visitor pays the registration fee themselves
 6. parent-pays-tuition (parent)
-7. teacher-attendance (teacher)
-8. mobile-app (mobile): always. It's the same MudKitchen app screenshot gallery for every school
-9. get-in-touch (contact)
+7. admin-tuition (admin): `createAdminTuitionWalkthroughStep()`
+8. committees (admin): `createCommitteesWalkthroughStep()`
+9. teacher-attendance (teacher)
+10. teacher-messages (teacher): `createTeacherMessagesWalkthroughStep()`
+11. mobile-app (mobile): `createMobileAppWalkthroughStep()`. It's the same MudKitchen app screenshot gallery for every school
+12. get-in-touch (contact)
 
-Use `createMobileAppWalkthroughStep()` (from `./shared`) for step 8, directly before contact. `walkthrough-placeholder.test.ts` fails if it's missing or misplaced. Copy the structure from `walkthroughs/luff-learning.ts`.
+Steps 7, 8, 10 and 11 come from the builders in `./shared`; write the other eight in the school's own words. Copy the structure from `walkthroughs/luff-learning.ts`. `walkthrough-placeholder.test.ts` fails if a walkthrough doesn't have these 12 steps in this order, or if the mobile step isn't directly before contact. The committees step needs no per-school data: `DemoAdminGardenCommittees` builds three generic committees (`generic-committees-fixtures.ts`) in the school's name and its teacher demo's classrooms. To bring older 9-step walkthroughs up to 12, run `npx tsx scripts/demo-walkthroughs/add-tour-steps.ts`.
 
 **Walkthrough chrome is Garden and needs no per-school work.** `SchoolDemoShell` → `DemoWalkthroughPanel` (desktop) / `DemoWalkthroughMobileSheet` (mobile) draw the co-brand card, butter progress bar, sticky-note hint and taped step cards from Garden tokens. The school accent comes from `config.theme` via `buildSchoolConceptWalkthroughTheme` (`src/lib/marketing/school-concept-walkthrough-theme.ts`, `theme.primary`). Steps carry no colours: `DemoWalkthroughStepList` reads only each step's `icon`, title and description (the old per-step `theme` field was removed).
 
@@ -159,11 +165,11 @@ Register the school slug in:
 - `src/data/school-demos/dashboard-registry.ts` — import and add to all three maps: `schoolAdminDemoConfigs`, `schoolParentDemoConfigs`, `schoolTeacherDemoConfigs`
 - `src/components/demo/shared/lazySchoolWebsiteDemo.tsx` (`WEBSITE_DEMO_LOADERS` — if new website wrapper path)
 
-Admin/parent/teacher `Scaled*` previews need **no per-school edits** once configs are in the registry — shared loaders resolve by `demoSlug`, and the previews route the admissions, enrollment, billing and attendance steps to the Garden wrappers (Phase 3b) automatically. **Rooted Meadows** is the only standard demo with custom dashboard forks (`src/components/demo/rootedmeadows/`). Sagefield is a separate customer demo — out of scope here.
+Admin/parent/teacher `Scaled*` previews need **no per-school edits** once configs are in the registry — shared loaders resolve by `demoSlug`, and the previews route the admissions, enrollment, billing, tuition, committees and attendance steps to the Garden wrappers (Phase 3b) automatically. **Rooted Meadows** is the only standard demo with custom dashboard forks (`src/components/demo/rootedmeadows/`). Sagefield is a separate customer demo — out of scope here.
 
 ## Phase 5b — Mobile step (no per-school work)
 
-Step 8 renders `src/components/demo/ScaledMobileAppPreview.tsx`: the MudKitchen app store screenshots (`DOWNLOAD_APP_SLIDES`, `/images/mobileapp/*.webp`) as a Garden gallery (recipe 27b in `mudkitchen-garden-design`). It's the same for every school, so don't build per-school phone mock-ups. To change the screenshots, re-export them from Marketing Studio → App store (`src/components/admin/marketing/carousels/app-store-screens.tsx`).
+Step 11 renders `src/components/demo/ScaledMobileAppPreview.tsx`: the MudKitchen app store screenshots (`DOWNLOAD_APP_SLIDES`, `/images/mobileapp/*.webp`) as a Garden gallery (recipe 27b in `mudkitchen-garden-design`). It's the same for every school, so don't build per-school phone mock-ups. To change the screenshots, re-export them from Marketing Studio → App store (`src/components/admin/marketing/carousels/app-store-screens.tsx`).
 
 ## Phase 6 — Verify
 
@@ -173,10 +179,13 @@ Step 8 renders `src/components/demo/ScaledMobileAppPreview.tsx`: the MudKitchen 
 - [ ] Website at 375 / 1024 / 1440 frame widths: no horizontal scroll inside the site; step 2 CTA scrolls to the form
 - [ ] Step 3: the Garden admin sidebar + Submissions page in the school colour; the new application slides in and the counts tick up
 - [ ] Step 4: the real drawer opens; Accept → Start enrollment dialog and "Enrollment started" toast stay inside the preview card
-- [ ] Step 5: the Garden enrollment checklist ticks off items
+- [ ] Step 5: the Garden enrollment checklist ticks off items and stops on the fee; Pay → card or bank finishes it
 - [ ] Step 6: the Garden parent header + Billing page
-- [ ] Step 7: the Garden staff header + Attendance with "Today's roster"; teacher program labels match `{slug}-teacher-demo.ts`
-- [ ] Step 8: the app screenshot gallery fits the frame (desktop stage and phone snap rail), and the hint note shows
+- [ ] Step 7: the Garden admin Tuition page in the school colour
+- [ ] Step 8: the Committees board opens on the Family Events Committee's tasks with the school's name; a task moves
+- [ ] Step 9: the Garden staff header + Attendance with "Today's roster"; teacher program labels match `{slug}-teacher-demo.ts`
+- [ ] Step 10: the teacher Messages tab renders
+- [ ] Step 11: the app screenshot gallery fits the frame (desktop stage and phone snap rail), and the hint note shows
 - [ ] Every step: no `/api` or `/rest/v1` requests, no console errors, and the URL only changes `?step=`
 - [ ] Dev note: each step's chunk compiles on first load and can take ~30–40s in `next dev`; wait before calling it broken
 

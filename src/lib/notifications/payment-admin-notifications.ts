@@ -20,6 +20,28 @@ import {
   type PaymentRecord,
 } from "@/lib/stripe/application-payments";
 import { getRuntimeSiteUrl } from "@/lib/site";
+import { notifyInvoicePaymentReceived } from "@/lib/discord";
+import { getChargeById } from "@/lib/tuition/charges";
+import { invoiceBadgeLabel, isCustomInvoice } from "@/lib/tuition/invoice-kind";
+import type { TuitionCharge } from "@/lib/tuition/types";
+
+/**
+ * Admin email fields for a custom-invoice payment: the type reads "Invoice" or
+ * "Tuition prepayment" (not "Tuition") and the button opens Tuition → Invoices.
+ * Null for any other payment.
+ */
+export function invoiceAdminNotificationFields(
+  charge: Pick<TuitionCharge, "chargeType" | "metadata"> | null,
+  orgSlug: string,
+  siteUrl: string = getRuntimeSiteUrl(),
+): { paymentTypeLabel: string; paymentsAdminUrl: string; ctaLabel: string } | null {
+  if (!charge || !isCustomInvoice(charge)) return null;
+  return {
+    paymentTypeLabel: invoiceBadgeLabel(charge.metadata.invoiceKind),
+    paymentsAdminUrl: `${siteUrl}${schoolAdminPath(orgSlug, "my_school", "tuition")}?tab=invoices`,
+    ctaLabel: "View invoices",
+  };
+}
 
 export async function getStudentNameForCharge(
   admin: SupabaseClient,
@@ -109,8 +131,13 @@ async function buildAdminNotificationPayload(
   org: { name: string; slug: string },
   options?: {
     lineItems?: PaymentReceivedAdminLineItem[];
+    charge?: TuitionCharge | null;
   },
 ) {
+  const invoiceFields = options?.lineItems?.length
+    ? null
+    : invoiceAdminNotificationFields(options?.charge ?? null, String(org.slug));
+
   const paymentMethodLabel = payment.paymentMethodType
     ? PAYMENT_METHOD_LABELS[payment.paymentMethodType]
     : payment.paymentType === "tuition" && !payment.paymentMethodType
@@ -135,6 +162,7 @@ async function buildAdminNotificationPayload(
     chargeLabel: payment.label ?? null,
     lineItems: options?.lineItems,
     paymentsAdminUrl: `${getRuntimeSiteUrl()}${schoolAdminPath(String(org.slug), "admissions", "payments")}`,
+    ...(invoiceFields ?? {}),
   };
 }
 
@@ -175,7 +203,10 @@ export async function sendPaymentReceivedAdminNotifications(
       admin,
       payment.organizationId,
     );
-    const payload = await buildAdminNotificationPayload(admin, payment, org);
+    const charge = payment.tuitionChargeId
+      ? await getChargeById(admin, payment.tuitionChargeId)
+      : null;
+    const payload = await buildAdminNotificationPayload(admin, payment, org, { charge });
     const adminEmailContext = buildEmailNotificationContext({
       organizationId: payment.organizationId,
       organizationSlug: String(org.slug),
@@ -206,6 +237,44 @@ export async function sendPaymentReceivedAdminNotifications(
     );
   } catch (error) {
     console.error("Payment received admin notifications failed:", paymentId, error);
+  }
+}
+
+/**
+ * Posts "💳 Invoice paid" to the payments Discord channel when a family pays a
+ * custom invoice. No-op for any other charge. Never throws: a Discord outage must
+ * not fail the payment webhook.
+ */
+export async function notifyInvoicePaymentDiscord(
+  admin: SupabaseClient,
+  payment: PaymentRecord,
+  charge: TuitionCharge | null,
+): Promise<void> {
+  if (!charge || !isCustomInvoice(charge) || payment.status !== "succeeded") return;
+  try {
+    const { data: org, error: orgError } = await admin
+      .from("organizations")
+      .select("name, slug")
+      .eq("id", payment.organizationId)
+      .maybeSingle();
+    if (orgError) throw orgError;
+
+    await notifyInvoicePaymentReceived({
+      schoolName: org?.name ? String(org.name) : "School",
+      schoolSlug: org?.slug ? String(org.slug) : undefined,
+      payerLabel: await resolvePayerLabel(admin, payment),
+      studentName: await getStudentNameForCharge(admin, charge.id),
+      invoiceLabel: charge.label,
+      kindLabel: invoiceBadgeLabel(charge.metadata.invoiceKind),
+      amountCents: payment.amountCents,
+      chargedAmountCents: payment.chargedAmountCents ?? payment.amountCents,
+      paymentMethodType: payment.paymentMethodType,
+      paymentId: payment.id,
+      chargeId: charge.id,
+      paidAt: payment.paidAt,
+    });
+  } catch (error) {
+    console.error("Invoice payment Discord notification failed:", payment.id, error);
   }
 }
 

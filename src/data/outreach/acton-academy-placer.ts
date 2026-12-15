@@ -242,20 +242,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run all three campuses from one admissions inbox, and one question about her goal of reaching more families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one admissions inbox across three campuses) and snapshot inline, and one easy question about her own goal of reaching more families",
       subject: "My note about the Hero's Journey",
       body: `Hi Kelsy,
 
-My handwritten note last week, about your years with Acton, came with a card holding two things I made for Acton Placer:
+Last week I wrote you a note by hand about your years with Acton.
 
-Your own version of MudKitchen, set up for Acton Placer: {demo link}
-A one-page look at Acton Placer from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Acton Placer ({demo link}) where Roseville, Sacramento and Rocklin share one admissions inbox, with each family's campus and studio in one list. I also wrote a one-page look at Acton Placer from a parent's side ({snapshot link}).
 
-We'd set it up so Roseville, Sacramento and Rocklin share one admissions inbox, with each family's campus, studio and stage in one list.
-
-Would that help as you bring Acton to more families?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+You wrote that you want to bring this kind of education to as many families as possible. What does that look like for Acton Placer over the next year or two?
 
 Julius`,
     },
@@ -263,10 +258,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Story page line about the Hero's Journey as her life's work, then the letter's three-campus thread as an easy question",
+      purpose: "Warmth, no ask about gaps: the work she does with heroes, families and guides across campuses, then an easy question about a shared tradition",
       body: `Hi Kelsy,
 
-You wrote on your Story page that the Hero's Journey isn't just a philosophy for you, it's your life's work. After more than a decade with Acton, since the fall of 2014, that comes through.
+Working with the young heroes on campus and with their families, Heads of Program and Guides across three campuses and four studios is a lot to hold. It sounds like you're in the middle of all of it.
 
 Is there one tradition all three campuses share?
 

@@ -237,20 +237,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how each applicant's pieces sit together and Shadow Days get booked, and one question about the March 1 window",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about the March 1 application deadline",
       subject: "My note about the 8th+ year",
       body: `Hi Amanda,
 
-After my email in May, I mailed you a handwritten note last week with a card holding two things I made for Praxis Elite:
+My handwritten note last week was a small congratulations on Praxis Elite's Year 5 class. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Praxis Elite: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at your admissions from a parent's side, from the application and coach recommendation to Shadow Day, starting with what you already do well: {snapshot link}
 
-It keeps each applicant's form, essay and coach recommendation together in one place, and we'd set it up so families book a Shadow Day from your open slots.
-
-Would something like this help as 2027–28 applications come in ahead of March 1?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With 2027–28 applications due March 1, do most come in early or near the deadline?
 
 Julius`,
     },
@@ -258,10 +253,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: two academic and two athletic periods a day and the 8th+ year, then the letter's own question about the 8th+ year",
+      purpose: "Warmth, no ask about gaps: the 8th+ year as a kind option, then the letter's own question about how it has grown",
       body: `Hi Amanda,
 
-Two periods of academics and two of training every day is such a clear idea, and an 8th+ year for students who want one more year before high school is a kind one.
+An extra year for students who have finished 8th grade and want one more before high school is a kind thing to offer. Not many schools give kids that room.
 
 How has the 8th+ year grown since you started it?
 

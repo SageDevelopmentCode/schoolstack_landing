@@ -231,20 +231,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put tuition, electives and Step Up's share on one monthly statement, and one question about growing past the founding families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (tuition and electives on one monthly statement with Step Up's share) and snapshot inline, and one easy question about the founding-member spots",
       subject: "My note about your founding families",
       body: `Hi Trent and Stephanie,
 
-The note I wrote you by hand last week came with a card holding two things I made for Elite Freeport:
+A handwritten note from me should be in Freeport by now, about opening Elite with founding-member tuition.
 
-Your own version of MudKitchen, set up for Elite Freeport: {demo link}
-A one-page look at Elite Freeport from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Elite Freeport ({demo link}) where tuition and electives land on one monthly statement for each family, with Step Up's share and theirs side by side. I also wrote a one-page look at Elite Freeport from a parent's side ({snapshot link}).
 
-We'd set it up so tuition and electives land on one monthly statement for each family, with Step Up's share and the family's side by side.
-
-Would something like this help as Elite Freeport grows past its founding families?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are founding-member spots still open, or is that first group full?
 
 Julius`,
     },

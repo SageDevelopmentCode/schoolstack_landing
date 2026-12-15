@@ -261,20 +261,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how a billing page with the additional-child rate and autopay handles monthly tuition, and one question about next school year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one monthly billing page with the additional-child rate and autopay) and snapshot inline, and one easy question about when next year's enrollment starts",
       subject: "My note about the two-day model",
       body: `Hi Lisa,
 
-My letter last week, about True North growing from 62 students to more than 150, held a card with two things I made for you:
+I hope my letter about True North's growth, from 62 students to more than 150, made it to you.
 
-Your own version of MudKitchen, set up for True North: {demo link}
-A one-page look at True North from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for True North ({demo link}) that gives every family one billing page for monthly tuition, with the additional-child rate built in and autopay. I also wrote a one-page look at True North from a parent's side ({snapshot link}).
 
-It gives every family one billing page for monthly tuition, with the additional-child rate built in and autopay, so each month's payment happens on its own.
-
-Would something like this help as True North heads into next school year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Does enrollment for next school year start in the winter, or closer to spring?
 
 Julius`,
     },
@@ -282,10 +277,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her school board service in Buckalew Elementary's founding year, then the letter's own two-day question made easy",
+      purpose: "Warmth, no ask about gaps: her board service in Buckalew Elementary's founding year, then the letter's own question about the two-day model",
       body: `Hi Lisa,
 
-I loved reading on your Staff page that you served on the school board at Buckalew Elementary in its founding year. True North wasn't your first time helping a school begin.
+Your Staff page says you served on the school board at Buckalew Elementary in its founding year. True North wasn't your first time helping a school begin.
 
 In my note I asked about keeping the two-day model as the school grew. What's the one thing you'd never change about it?
 

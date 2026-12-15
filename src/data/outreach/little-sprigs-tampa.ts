@@ -259,20 +259,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show tuition, semester fees and Step Up's share on one bill, and one question about next year's pods",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (tuition and semester fees with Step Up's share on every bill) and snapshot inline, and one easy question about next year's pods",
       subject: "My note about the Homeschool Village",
       body: `Hi Charlene,
 
-Inside the handwritten note I mailed you last week was a card with two things I made for The Homeschool Village:
+Last week I mailed you a note about founding Florida's first African-centered microschool.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for The Homeschool Village ({demo link}) where every bill shows tuition and semester fees, with Step Up's share next to the family's own. I also wrote a one-page look at your enrollment from a parent's side ({snapshot link}).
 
-We'd set it up so every bill shows tuition and semester fees, with Step Up's share next to the family's own.
-
-Would something like this help as you plan next year's pods?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+Are you planning more pods next year, or keeping to the ones you have?
 
 Julius`,
     },
@@ -280,10 +275,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the milestone she cherishes from her Team page, then a friendly question about the garden",
+      purpose: "Warmth, no ask about gaps: the pods, garden-to-table days and outdoor labs at Scout Park, then an easy question about the garden",
       body: `Hi Charlene,
 
-On your Team page you call founding Florida's first African-centered microschool a milestone you cherish every day. Reading about the small pods, the garden-to-table days and the outdoor labs, I can see why.
+Pods of 12 to 15, garden-to-table days and outdoor labs in the woods of Scout Park. Sabrina and I would happily spend a week there.
 
 What's growing in the garden this season?
 

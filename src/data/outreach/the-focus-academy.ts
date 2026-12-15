@@ -243,20 +243,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it takes a family from first conversation to tuition in one place, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (first conversation through the agreement to 4-Day or 2-Day tuition) and snapshot inline, and one easy question about which schedule families ask about",
       subject: "My note about FOCUS in Memphis",
       body: `Hi Karolyn,
 
-The handwritten note I sent you last week had a card with two things I made for FOCUS:
+I wrote you a note by hand last week to say congratulations on opening FOCUS.
 
-Your own version of MudKitchen, set up for FOCUS: {demo link}
-A one-page look at FOCUS from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for FOCUS ({demo link}) that takes a family from the first conversation on your site through the enrollment agreement to their 4-Day or 2-Day tuition, all in one place. I also wrote a one-page look at FOCUS from a parent's side ({snapshot link}).
 
-It takes a family from the first conversation on your site through the enrollment agreement to their 4-Day or 2-Day tuition, all in one place.
-
-Would something like this help as FOCUS heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are more families asking about the 4-Day or the 2-Day so far?
 
 Julius`,
     },
@@ -264,10 +259,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her path as a nurse in education and her November blog post, then the letter's own question about getting FOCUS started",
+      purpose: "Warmth, no ask about gaps: FOCUS's vision for twice-exceptional boys and her November post, then the letter's own question about getting started",
       body: `Hi Karolyn,
 
-Twelve years as a nurse working in education, and now a school built for twice-exceptional boys. That path makes a lot of sense, and your post on supporting a neurodivergent child through November was full of practical care.
+A Christ-centered school where middle school boys are known for their strengths and supported in their challenges is something a lot of families are looking for. Your post on supporting a neurodivergent child through November was full of practical care, too.
 
 How has getting FOCUS started gone?
 

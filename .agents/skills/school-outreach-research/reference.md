@@ -36,32 +36,41 @@ how hard…"). A warm line built on a made-up detail costs more trust than it ea
 
 Some plans have a `letter` (written by the `school-letter` skill). The letter is mailed first, with a QR
 card to their demo and snapshot, and /admin/research holds the first email until 5 business days after
-Julius logs it as mailed. These plans use the **letter sequence** below (approved by Julius, Dec 12 2026,
-on Coastal Sage, Bright Minds, Piedmont Forest School and Paradise Earth). `outreach-plans.test.ts` applies
-these rules to every plan with a `letter`; `scripts/outreach/check-letter-sequences.ts <slug>` checks one
-plan quickly.
+Julius logs it as mailed. These plans use the **letter sequence** below (first approved Dec 12 2026; the
+first email was reworked Dec 14 2026 because the Dec 12 template read as generated, on the 8 schools that
+had opened their snapshot or demo: Coastal Sage, Bright Minds, Piedmont Forest School, Paradise Earth,
+Ascend, BVHA, Honeycomb and Heartsong). `outreach-plans.test.ts` applies these rules to every plan with a
+`letter`; `scripts/outreach/check-letter-sequences.ts <slug>` checks one plan quickly.
 
-**The first email says what the note gave them.**
-1. The note, and the two things its card held, each on its own line with its link:
-   - "Your own version of MudKitchen, set up for <your school / short name>: {demo link}"
-   - "A one-page look at <school / your enrollment> from a parent's side, starting with what you already
-     do well: {snapshot link}"
-   Vary the opening sentence ("Last week I mailed you a handwritten note…", "My handwritten note last
-   week came with a card…", "Last week's handwritten note about <letter topic> had a card…").
-2. **One line on how it helps them**, written as what it does for *them*, from their own facts (a
-   founder who also teaches, several programs, several campuses, funding families, a tour-first
-   process). Never what they lack, never a gap from the snapshot. If it's something we'd build (custom
-   capabilities, several campuses), say "We'd set it up so…".
-3. **One question about their goal**, not their process: "Would something like this help as <school>
-   grows toward <their goal> / when <their enrollment> opens / as <new campus> opens?" Only use a goal or
-   date their sources give; otherwise "…as <school> heads into next year's enrollment?".
-4. **Who's asking**, one or two sentences: "My fiancée Sabrina and I run Sage Field, an outdoor
-   microschool in Round Rock, Texas, and I built MudKitchen to run it." Add "We went from 0 to 35
-   students in under 3 months" when it doesn't sound boastful next to their own story.
-   The "too playful" clause (school-letter reference) may replace the plain line, at most once, only for
-   outdoor or play-based schools.
-5. 50–125 words, both links counted. Re-contact plans still mention `priorContact.when` ("I first
-   emailed you in July, and last week mailed a handwritten note…").
+**The first email is a short, warm hello after the note, in your own words for this school.** Read it
+aloud: it should sound like Julius writing to one founder, not a form with blanks filled in.
+1. **A plain opener that points at the note**, specific to them: where it went or what it was about
+   ("I hope my note from Texas reached you in Carlsbad.", "I sent you a note last week about the fort
+   episode…", "Last week's mail should have brought you a handwritten note from me about your candlelight
+   lunches."). It must say "note" or "letter". Every plan's opener is different (the test checks).
+2. **Who's writing, once and early**: "My fiancée Sabrina and I run Sage Field, an outdoor microschool in
+   Round Rock, Texas, and I built MudKitchen, a microschool software, to run it." Always introduce it as
+   **"MudKitchen, a microschool software"** (Julius's wording). Add "We went from 0 to 35 students in under
+   3 months" only when it doesn't sound boastful next to their own story. The "too playful" clause
+   (school-letter reference) may replace the plain line, at most once, only for outdoor or play-based schools.
+3. **What you made for them, in a sentence, with the links inline** (not on their own template lines):
+   "I set up a version for Coastal Sage ({demo link}) and wrote a one-page look at your school from a
+   parent's side, starting with what you already do well ({snapshot link})." Add what it does for *them*
+   from their own facts (a founder who also teaches, several programs, funding families) inside that
+   sentence, never a gap from the snapshot. If it's something we'd build, say "We'd set it up so…".
+   - **Re-contact plans (`priorContact`, any month):** don't mention the earlier email; the note is the
+     recent touch. Link **only `{snapshot link}`** (the snapshot leads on to the demo).
+4. **One easy question about them**, in fresh words, that they can answer in a line: their goal, their
+   timing, or an either-or ("With the new building open at St. Michael's, what's the next big step on the
+   way to 120?", "Is next fall's enrollment already on your mind, or is that a spring problem?"). Only use
+   a goal or date their sources give. Don't reuse the letter's question; follow-1 can come back to it.
+5. 50–125 words, links counted. Sign "Julius".
+
+**Never use the Dec 12 template lines** (`OLD_FIRST_EMAIL_TEMPLATE` in `src/data/outreach/letter-first-email.ts`;
+the test and the check script fail them in every letter plan): a line starting
+"Your own version of MudKitchen" or "A one-page look at", "Would something like this help…", or the
+"card holding two things I made" opener. Also avoid opening a follow-up with "I loved…" (the letter
+usually already did).
 
 **The subject points at the note, plus something only they'd recognise**, 2–6 words: the letter's topic
 (the podcast, the fort, the new building), their place, or their plans. Good: "My note about the fort",
@@ -76,7 +85,7 @@ balances live…", "four lists in two places". The snapshot holds the observatio
 
 | Step | Business day | Adds |
 | --- | --- | --- |
-| `first` | 0 | The note, their demo and snapshot links, how it helps, one goal question, who's asking (above) |
+| `first` | 0 | A warm hello after the note, who's writing ("MudKitchen, a microschool software"), their demo and snapshot inline (re-contact: snapshot only), one easy question (above) |
 | `follow-1` | 3 | Warmth, no links: one true detail from the letter's `founderFacts` or their site said kindly (a podcast line, a milestone, a value from their FAQ), then the letter's own closing question or another friendly one ("Which campus opens first?") |
 | `social` | 5 | A hello where they post, no pitch, under 200 characters |
 | `follow-2` | 8 | 15 minutes with Julius and Sabrina, "no slides": swap notes on running a small school and walk them through their version, with an easy way out ("if it isn't for you, we'd still be glad we met") and one either-or timing question (morning or afternoon, before or after school) |
@@ -176,24 +185,33 @@ replying easier, or make knowing us more appealing, than the email before it.
 
 Each passed review. Use them for shape and tone, never copy their facts.
 
-**Letter plans (Dec 12 2026).** The approved models are the whole sequences in
-`src/data/outreach/coastal-sage-montessori.ts`, `bright-minds-future-leaders.ts`,
-`piedmont-forest-school.ts` and `paradise-earth-academy.ts`. First email, Coastal Sage
-(subject *My handwritten note from Texas*):
+**Letter plans (Dec 14 2026).** The approved models are the first emails and follow-1s in
+`src/data/outreach/coastal-sage-montessori.ts`, `bright-minds-future-leaders.ts`, `piedmont-forest-school.ts`,
+`paradise-earth-academy.ts` (re-contact, snapshot only) and `ascend-micro-school.ts` (re-contact). First
+email, Coastal Sage (subject *My handwritten note from Texas*):
 
 ```
 Hi Signe,
 
-Last week I mailed you a handwritten note from Texas, with a card holding two things I made for Coastal Sage:
+I hope my note from Texas reached you in Carlsbad. In case the card inside went astray, here's what was on it.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Coastal Sage ({demo link}) and wrote a one-page look at your school from a parent's side, starting with what you already do well ({snapshot link}).
 
-With you leading a classroom and running admissions, it keeps inquiries, tours, enrollment and tuition in one place, so families go from a first visit to enrolled without the back-and-forth landing on you.
+With the new building open at St. Michael's, what's the next big step on the way to 120?
 
-Would something like this help as Coastal Sage grows toward 120?
+Julius
+```
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
+First email, Paradise Earth (re-contact: no mention of July, snapshot only):
+
+```
+Hi Melissa,
+
+My handwritten note should be in Gilbert by now. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+
+You've grown Paradise Earth from a small homeschool group to about 80 students, so I put together a one-page look at the school from a parent's side, starting with what you're already doing well: {snapshot link}
+
+With Queen Creek, Glendale and Scottsdale on the way, is any of it useful to you?
 
 Julius
 ```

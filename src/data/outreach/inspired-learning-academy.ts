@@ -251,20 +251,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge October, say what the handwritten note's card held (their demo and snapshot, both linked), how it walks families through their four admissions steps with TEFA billing we'd set up, and one question about 2027–28 tours",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of October), and one easy question about 2027–28 tours",
       subject: "My note about This Golden Hour",
       body: `Hi Jill,
 
-I first emailed you in October. Last week I mailed a handwritten note too, with a card holding two things I made for Inspired:
+A handwritten note from me should have reached Allen last week, about your This Golden Hour episode. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool down in Round Rock, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Inspired: {demo link}
-A one-page look at Inspired from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Inspired from a parent's side, through your four steps from the tour to enrollment paperwork, starting with what you already do well: {snapshot link}
 
-It walks each family through your four steps, from the tour to enrollment paperwork, and we'd set it up so a TEFA family sees what their account covers and pays only the rest.
-
-Would something like this help as you tour families for 2027–28?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Have tours for 2027–28 started yet, or do they begin in the new year?
 
 Julius`,
     },

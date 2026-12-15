@@ -266,20 +266,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge August, say what the handwritten note's card held (their demo and snapshot, both linked), how the admissions steps sit in one place on their own site, and one question about next year's families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of August), and one easy question about when next year's families apply",
       subject: "My handwritten note to Kirkland",
       body: `Hi Elizabeth,
 
-I wrote to you in August, and last week a handwritten note followed, with a card holding two things I made for Kineo:
+My handwritten note to Kirkland last week was about your path from Kineo parent to Director. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Kineo: {demo link}
-A one-page look at Kineo's admissions from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Kineo's admissions from a parent's side, from the application to the contract and deposit, starting with what you already do well: {snapshot link}
 
-It puts your admissions steps, from the application to the contract and deposit, on your own site in one place, so each family always knows what comes next.
-
-Would that help as Kineo welcomes next year's families?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do next year's families usually start applying in winter, or closer to spring?
 
 Julius`,
     },
@@ -287,12 +282,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her path from Kineo parent to the board to Director, then the letter's own question made easy",
+      purpose: "Warmth, no ask about gaps: Kineo's founding by two teachers and staying small by design, then the letter's own question about becoming Director",
       body: `Hi Elizabeth,
 
-Coming to Kineo as a parent, then serving on the board, then becoming Director means you've seen the school from every side.
+Founded in 2016 by two former public school teachers, and still small by design ten years on. That takes some discipline once word gets around.
 
-What surprised you most about the move from the board to the Director's chair?
+What surprised you most about moving from the board to the Director's chair?
 
 Julius`,
     },

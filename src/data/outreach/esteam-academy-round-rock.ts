@@ -258,20 +258,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show TEFA's share and the family's on one bill, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about how new families find ESTEAM",
       subject: "My note from across town",
       body: `Hi Nicholle,
 
-I first emailed you in May, and last week mailed a handwritten note from across town, with a card holding two things I made for ESTEAM:
+My note only had to cross Round Rock last week, about your TEFA series for Round the Rock. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool here in town, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for ESTEAM: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at ESTEAM's enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so a TEFA family sees the TEFA share and their own on one bill, with autopay for their part while Odyssey pays as it does now.
-
-Would something like this help as ESTEAM heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool here in Round Rock, and I built MudKitchen to run it.
+After twelve years learner-driven in Round Rock, do most new families find you through other parents by now, or online?
 
 Julius`,
     },
@@ -279,10 +274,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Round the Rock TEFA series, then the letter's own question about the first TEFA year",
+      purpose: "Warmth, no ask about gaps: her Rock Solid episode on asking why, then an easy question about the first TEFA year",
       body: `Hi Nicholle,
 
-I enjoyed "Education Freedom Is Personal" and the rest of your Round the Rock series. Helping other Round Rock families make sense of TEFA, while running a learner-driven school since 2014, is generous work.
+Your Rock Solid episode, "The Power of Asking Why," is a good name for what ESTEAM has been doing since 2014.
 
 How has the first TEFA year felt for ESTEAM families?
 

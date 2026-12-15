@@ -93,6 +93,7 @@ describe("previewTuitionPaymentRedistribution", () => {
 describe("redistributeOpenInstallments", () => {
   it("reduces future installment amounts after surplus payment", async () => {
     const updates: Array<{ id: string; amount_cents: number }> = [];
+    const neqFilters: string[] = [];
     const openCharges = [
       {
         id: "charge-2",
@@ -123,6 +124,10 @@ describe("redistributeOpenInstallments", () => {
             return builder;
           },
           in() {
+            return builder;
+          },
+          neq(column: string, value: unknown) {
+            neqFilters.push(`${column}=${String(value)}`);
             return builder;
           },
           is() {
@@ -159,6 +164,7 @@ describe("redistributeOpenInstallments", () => {
     assert.equal(updates.length, 2);
     const totalRemaining = updates.reduce((sum, row) => sum + row.amount_cents, 0);
     assert.equal(totalRemaining, 68000);
+    assert.deepEqual(neqFilters, ["charge_type=invoice"]);
   });
 });
 

@@ -8,7 +8,7 @@ import { Garden, GardenFonts, useGardenAccent } from '@/components/parent/garden
 import { GLink, GPressable, GToyButton } from '@/components/parent/garden/ui';
 import { ParentBottomSheet } from '@/components/parent/parent-bottom-sheet';
 import type { CheckoutPaymentMethod } from '@/lib/parent/parent-portal-api';
-import { formatCents } from '@/lib/tuition/format-cents';
+import { formatCents, formatCentsExact } from '@/lib/tuition/format-cents';
 import {
   formatCentsForInput,
   resolveTuitionPayAmountCents,
@@ -137,9 +137,9 @@ export function BillingPaySheet({ flow }: { flow: ParentBillingPayFlow }) {
         />
       </View>
 
-      <View style={styles.amountBox} accessible accessibilityLabel={`Amount ${formatCents(resolution.amountCents)}`}>
+      <View style={styles.amountBox} accessible accessibilityLabel={`Amount ${formatCentsExact(resolution.amountCents)}`}>
         <Text style={styles.kicker}>{step === 'amount' ? 'You’re paying' : 'Amount'}</Text>
-        <Text style={styles.amount}>{formatCents(resolution.amountCents)}</Text>
+        <Text style={styles.amount}>{formatCentsExact(resolution.amountCents)}</Text>
         {step !== 'amount' && showAmountStep ? (
           <GLink
             label="Change amount"

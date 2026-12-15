@@ -216,20 +216,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up online applications and an ordered waitlist across grades, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (online applications with open and waitlisted grades) and snapshot inline, and one easy timing question",
       subject: "My note about your Latin scores",
       body: `Hi Tiffany,
 
-The handwritten note I mailed you last week, about Adelphia's Latin scores, came with a card holding two things I made for you:
+I hope my note about Adelphia's Latin scores reached you in Orange.
 
-Your own version of MudKitchen, set up for Adelphia: {demo link}
-A one-page look at Adelphia's admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Adelphia ({demo link}) where families apply online, see which grades are open or waitlisted, and are offered seats in turn. I also put together a one-page look at Adelphia's admissions from a parent's side, starting with what you already do well ({snapshot link}).
 
-We'd set it up so families apply online, see which grades are open or waitlisted, and are offered seats in turn, with every family in one admissions inbox for you.
-
-Would something like this help as Adelphia heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do you usually start offering seats for next year before the new year, or after?
 
 Julius`,
     },

@@ -6,6 +6,8 @@ import { chargeToneToGChip } from "@/components/school-parent/billing/garden/bil
 import { GChip, NOTE_TINTS, G_FOCUS } from "@/components/school-parent/garden/ui";
 import { formatBillingDueDate } from "@/lib/tuition/due-date-display";
 import { formatCents } from "@/lib/tuition/pricing";
+import { invoiceBadgeLabel } from "@/lib/tuition/invoice-kind";
+import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import type { ParentTuitionPaymentRecord } from "@/lib/tuition/payments";
 import { formatTuitionPaymentMethodLabel } from "@/lib/tuition/tuition-payment-receipt-detail";
 import {
@@ -76,6 +78,11 @@ export default function ParentBillingPaymentHistoryRow({
             <span className="text-[15px] font-extrabold text-[var(--sf-ink)]">
               {payment.label ?? "Tuition payment"}
             </span>
+            {payment.invoiceKind ? (
+              <span className="inline-flex" data-testid="parent-billing-payment-invoice-badge">
+                <GChip tone="info">{invoiceBadgeLabel(payment.invoiceKind)}</GChip>
+              </span>
+            ) : null}
           </span>
           <span className="mt-0.5 block text-[13px] font-semibold text-[var(--sf-soft)]">
             {subtitleDate}
@@ -94,7 +101,7 @@ export default function ParentBillingPaymentHistoryRow({
       <span className="flex shrink-0 items-center gap-2">
         <span className="flex flex-col items-end gap-1">
           <span className="text-[15px] font-extrabold tabular-nums text-[var(--sf-forest)]">
-            {formatCents(displayAmountCents)}
+            {payment.invoiceKind ? formatFeeAmount(displayAmountCents) : formatCents(displayAmountCents)}
           </span>
           {stripeStatusBadge ? (
             <span data-testid={stripeStatusBadge.testId} className="inline-flex">

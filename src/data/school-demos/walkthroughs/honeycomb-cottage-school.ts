@@ -1,4 +1,10 @@
-import { createMobileAppWalkthroughStep, type DemoWalkthroughStep } from "./shared";
+import {
+  createAdminTuitionWalkthroughStep,
+  createCommitteesWalkthroughStep,
+  createMobileAppWalkthroughStep,
+  createTeacherMessagesWalkthroughStep,
+  type DemoWalkthroughStep,
+} from "./shared";
 
 export const honeycombCottageSchoolWalkthroughPlaceholder: DemoWalkthroughStep[] = [
   {
@@ -40,6 +46,8 @@ export const honeycombCottageSchoolWalkthroughPlaceholder: DemoWalkthroughStep[]
     description: "Families sign the one-year commitment and pay the registration and materials fees in one checklist.",
     preview: "parent",
     initialParentTab: "enrollment",
+    interactivePayment: true,
+    tryThis: "When the fee comes up, tap Pay.",
     icon: "clipboardCheck",
   },
   {
@@ -50,6 +58,8 @@ export const honeycombCottageSchoolWalkthroughPlaceholder: DemoWalkthroughStep[]
     initialParentTab: "billing",
     icon: "creditCard",
   },
+  createAdminTuitionWalkthroughStep(),
+  createCommitteesWalkthroughStep(),
   {
     id: "teacher-attendance",
     title: "Teachers take attendance",
@@ -58,6 +68,7 @@ export const honeycombCottageSchoolWalkthroughPlaceholder: DemoWalkthroughStep[]
     initialTeacherTab: "attendance",
     icon: "clipboardList",
   },
+  createTeacherMessagesWalkthroughStep(),
   createMobileAppWalkthroughStep(),
   {
     id: "get-in-touch",

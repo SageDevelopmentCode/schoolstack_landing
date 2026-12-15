@@ -253,20 +253,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how accepted families get one checklist and a payment plan filled in for them, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about whether HwH Academy is still enrolling this year",
       subject: "My letter from Texas to Melville",
       body: `Hi Tracy,
 
-You heard from me by email in June, and last week by handwritten note, with a card holding two things I made for Homework Hub:
+A handwritten letter from me should have reached Melville by now. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Homework Hub: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-Once a family is accepted, it gives them one checklist for their forms and first payment, then a payment plan with every date and amount filled in.
-
-Would something like this help as HwH Academy heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are you still taking students at HwH Academy for this year, or already looking at next fall?
 
 Julius`,
     },
@@ -274,10 +269,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: Tracy's path from a Manhattan classroom to Homework Hub, then the letter's own question about starting HwH Academy",
+      purpose: "Warmth, no ask about gaps: her training and 30 years with children, then the letter's own question about starting HwH Academy",
       body: `Hi Tracy,
 
-I loved reading how Homework Hub began: a classroom in Manhattan, a tutoring practice that took off in the city, then Long Island and your own center in 2012. Adding a full-day microschool after all that is a lovely next chapter.
+Two master's degrees, Orton-Gillingham and Lindamood-Bell training, and over 30 years with children. Families on Long Island are lucky to have you.
 
 What led you to start HwH Academy?
 

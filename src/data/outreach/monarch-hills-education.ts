@@ -249,20 +249,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up the waitlist, forms, tuition and gatherings in one place, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about when the board plans next year",
       subject: "My note about your Fridays",
       body: `Hi Cat,
 
-In June I emailed you about Monarch Hills, and last week mailed a handwritten note about your Fridays, with a card holding two things I made for you:
+My handwritten note last week was about Monarch Hills' Fridays around San Luis Obispo. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Monarch Hills: {demo link}
-A one-page look at Monarch Hills from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Monarch Hills from a parent's side, from joining the waitlist to the first gathering, starting with what you already do well: {snapshot link}
 
-We'd set it up so families join the waitlist from your site, then find forms, tuition and every gathering in one place.
-
-Would that help with next year's enrollment?
-
-My fiancée Sabrina and I were told growing up we were too playful, so our school, Sage Field in Round Rock, Texas, is built around time outside. I built MudKitchen to run it.
+Does the board plan next year's calendar in the spring, or earlier?
 
 Julius`,
     },

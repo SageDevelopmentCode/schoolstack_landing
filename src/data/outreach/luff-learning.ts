@@ -233,20 +233,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how it puts the Virtual Academy in front of families, and one question about welcoming new families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about where Virtual Academy families come from",
       subject: "My note about classes of ten",
       body: `Hi Sarah,
 
-I wrote to you in June about Luff, and last week I mailed a handwritten note with a card holding two things I made for you:
+My note to Spring last week was about classes of never more than ten. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Luff: {demo link}
-A one-page look at Luff from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Luff from a parent's side, starting with what you already do well: {snapshot link}
 
-It lists the Virtual Academy with your other programs, so families can read about it, ask to join and pay tuition, with every inquiry landing in one inbox for you.
-
-Would something like this help as the Virtual Academy welcomes new families?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are most of your Virtual Academy families in Texas, or from all over?
 
 Julius`,
     },
@@ -254,10 +249,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her post on why all education should be special education, then the letter's own question about the Virtual Academy",
+      purpose: "Warmth, no ask about gaps: a virtual microschool for bright middle schoolers with ADHD, then the letter's own question about the Virtual Academy",
       body: `Hi Sarah,
 
-I've thought a lot about your post on why you started Luff, and the idea that all education should be special education, with never more than 10 students to a teacher. A virtual academy for bright kids with ADHD feels like that idea carried online.
+A secular, inclusive virtual microschool for bright middle schoolers with ADHD is something a lot of parents are searching for and not finding.
 
 How is the Virtual Academy going so far?
 

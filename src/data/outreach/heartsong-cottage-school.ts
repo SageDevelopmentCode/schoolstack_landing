@@ -275,20 +275,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one application covers every child and the $250 is paid from a billing page, and one question about next year's three classes",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one application for every child, the $250 from a billing page) and snapshot, and one question about next year's classes",
       subject: "My note about lunch by candlelight",
       body: `Hi Heartsong team,
 
-I sent a handwritten note last week about your candlelight lunches and tucked in a card with two things I made for Heartsong:
+Last week's mail should have brought you a handwritten note from me about your candlelight lunches.
 
-Your own version of MudKitchen, set up for Heartsong: {demo link}
-A one-page look at Heartsong from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Heartsong ({demo link}) where a family applies once for all their children and pays the $250 each month from their own billing page. There's also a one-page look at Heartsong from a parent's side ({snapshot link}).
 
-It lets a family apply once for all their children and pay the $250 each month from their own billing page.
-
-Would something like this help as you fill next year's three classes?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are next year's three classes starting to fill?
 
 Julius`,
     },

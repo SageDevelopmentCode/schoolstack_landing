@@ -226,20 +226,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it keeps every family across the academies in one place with ESA shown, and one question about next year's microschools",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (every family across four schools, ESA on each billing page) and snapshot inline, and one easy question about when the schools fill",
       subject: "My note about the community meals",
       body: `Hi Tiffany,
 
-My handwritten note last week, about your students' community meals, had a card with two things I made for Purpose Academies:
+I wrote you a handwritten note last week about your students cooking for their neighbors.
 
-Your own version of MudKitchen, set up for Purpose Academies: {demo link}
-A one-page look at Purpose Academies from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Purpose Academies ({demo link}) that keeps every family across Moore, King, Love and Hamer in one place, with what ESA covers on each family's own billing page. I also wrote a one-page look at the academies from a parent's side ({snapshot link}).
 
-It keeps every family across Moore, King, Love and Hamer in one place, and we'd set it up so each family sees what ESA covers on their own billing page.
-
-Would something like this help as you fill next year's microschools of 10 to 12?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With each microschool kept to 10 to 12, do they usually fill by summer, or closer to the first day?
 
 Julius`,
     },
@@ -247,12 +242,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her line on Michael Horn's podcast, then the letter's own question about the cooking",
+      purpose: "Warmth, no ask about gaps: her path from microschool coach to directing the academies, then the letter's own question about the cooking",
       body: `Hi Tiffany,
 
-Since my note, I've thought more about what you said on Michael Horn's podcast, that microschool kids become participants in their education instead of bystanders. Students cooking free meals for their neighbors is exactly that.
+You've coached other microschools and now direct School to Purpose Academies and the Black Mothers Forum microschools. You must hear founders' questions from both sides.
 
-How have they taken to the cooking?
+How have your students taken to cooking for their neighbors?
 
 Julius`,
     },

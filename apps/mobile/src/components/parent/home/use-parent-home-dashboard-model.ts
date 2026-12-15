@@ -115,6 +115,10 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
     () => data.formAttentionItems ?? [],
     [data.formAttentionItems],
   );
+  const invoiceAttentionItems = useMemo(
+    () => data.invoiceAttentionItems ?? [],
+    [data.invoiceAttentionItems],
+  );
   const bulletinEnabled = data.bulletinEnabled ?? false;
   const bulletinPosts = useMemo(() => data.bulletinPosts ?? [], [data.bulletinPosts]);
   const messagesEnabled = isParentFeatureEnabled(data.features, 'messages');
@@ -140,6 +144,7 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
         enrollmentAmendmentBannerItems: data.enrollmentAmendmentBannerItems,
         enrollmentIncompleteBannerItems,
         formAttentionItems,
+        invoiceAttentionItems,
         signupAttentionItems,
       }),
     [
@@ -148,6 +153,7 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
       data.enrollmentAmendmentBannerItems,
       enrollmentIncompleteBannerItems,
       formAttentionItems,
+      invoiceAttentionItems,
       signupAttentionItems,
     ],
   );
@@ -161,6 +167,7 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
         enrollmentAmendmentBannerItems: data.enrollmentAmendmentBannerItems,
         enrollmentIncompleteBannerItems,
         formAttentionItems,
+        invoiceAttentionItems,
         signupAttentionItems,
         familyChildren: data.familyChildren,
       }),
@@ -171,6 +178,7 @@ export function useParentHomeDashboardModel(props: ParentHomeDashboardProps) {
       data.enrollmentAmendmentBannerItems,
       enrollmentIncompleteBannerItems,
       formAttentionItems,
+      invoiceAttentionItems,
       signupAttentionItems,
       data.familyChildren,
     ],

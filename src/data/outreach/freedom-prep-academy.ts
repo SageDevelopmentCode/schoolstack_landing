@@ -274,20 +274,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up every microschool and learning center as its own location with one enrollment inbox, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each location's own days and openings, one enrollment inbox) and snapshot inline, and one easy question about growing the network",
       subject: "My note about freedom and spark",
       body: `Hi Sterling,
 
-Last week I sent you a handwritten note about your line on freedom and spark, with a card holding two things I made for Freedom Prep:
+I wrote you a note by hand last week about your line on freedom and spark.
 
-Your own version of MudKitchen, set up for Freedom Prep: {demo link}
-A one-page look at Freedom Prep from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Freedom Prep ({demo link}) where each microschool and learning center shows its own days, grades and openings, and every family's enrollment lands in one inbox, whichever location they found first. I also wrote a one-page look at Freedom Prep from a parent's side ({snapshot link}).
 
-We'd set it up so each microschool and learning center shows its own days, grades and openings, and every family's enrollment lands in one inbox, whichever location they found first.
-
-Would something like this help as Freedom Prep heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are you hoping to add more partner microschools next year, or grow the 29 you have?
 
 Julius`,
     },

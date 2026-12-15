@@ -422,11 +422,143 @@ export const mySchoolGuides: WebHelpGuideTemplate[] = [
     ],
   },
   {
+    id: "create-custom-invoice",
+    platform: "web",
+    topic: "My School",
+    title: "Send a custom invoice",
+    summary:
+      "Bill one child or several at once for something outside the tuition schedule, like a field trip or supplies.",
+    keywords: [
+      "invoice",
+      "custom invoice",
+      "new invoice",
+      "bill family",
+      "field trip",
+      "supplies",
+      "incidental",
+      "one-time charge",
+      "fee",
+    ],
+    requiredFeatures: needs("tuition"),
+    steps: [
+      {
+        title: "Open Invoices",
+        description: "In Tuition, open the Invoices tab and click New invoice.",
+        action: { label: "Open Invoices", path: myschool("tuition", "tab=invoices") },
+      },
+      {
+        title: "Add the details",
+        description:
+          "Type what it's for (like Field trip: Discovery Center), an optional Description, the Amount and the Due date. The family sees these on the invoice and on their receipt.",
+      },
+      {
+        title: "Pick who it's for",
+        description:
+          "Check every child who should get it. Each child gets their own invoice for the same amount. If a family splits billing, choose the Payer, or leave it on Either guardian.",
+      },
+      {
+        title: "Review and send",
+        description:
+          "Check the total, leave Email the invoice to the family now on (or turn it off to send later), and click Create and send. The invoice also shows in each family's Billing tab.",
+      },
+      {
+        title: "Or start from a family",
+        description:
+          "On the Families tab, select a family and click New invoice. The same steps open with that family's children.",
+        action: { label: "Open Families", path: myschool("tuition", "tab=families") },
+      },
+    ],
+  },
+  {
+    id: "tuition-prepayment-invoice",
+    platform: "web",
+    topic: "My School",
+    title: "Invoice a tuition prepayment (Idaho tax credit)",
+    summary:
+      "Bill a family a lump sum toward one child's tuition. When it's paid, the child's remaining tuition payments go down.",
+    keywords: [
+      "tuition prepayment",
+      "prepay",
+      "tax credit",
+      "idaho",
+      "parental choice tax credit",
+      "lump sum",
+      "invoice",
+      "credit",
+    ],
+    requiredFeatures: needs("tuition"),
+    steps: [
+      {
+        title: "Start a new invoice",
+        description: "In Tuition, open the Invoices tab and click New invoice.",
+        action: { label: "Open Invoices", path: myschool("tuition", "tab=invoices") },
+      },
+      {
+        title: "Turn on Count this toward tuition",
+        description:
+          "Fill in what it's for, the Amount and the Due date, then turn on Count this toward tuition.",
+      },
+      {
+        title: "Pick one child",
+        description:
+          "A prepayment is for one child. If the family splits billing, choose which guardian pays it.",
+      },
+      {
+        title: "Send it",
+        description:
+          "Review it and click Create and send. Once it's paid, that child's remaining tuition payments go down by the same amount. If they're all paid already, it becomes credit on the family's account. The family's receipt says it was applied to tuition.",
+      },
+    ],
+  },
+  {
+    id: "manage-invoices",
+    platform: "web",
+    topic: "My School",
+    title: "Track, resend, mark paid or cancel an invoice",
+    summary: "See every custom invoice in one list and follow up on the open ones.",
+    keywords: [
+      "invoices",
+      "open invoices",
+      "overdue invoice",
+      "resend invoice",
+      "mark paid",
+      "cancel invoice",
+      "invoice status",
+    ],
+    requiredFeatures: needs("tuition"),
+    steps: [
+      {
+        title: "Open Invoices",
+        description:
+          "In Tuition, open the Invoices tab. The tiles show what's open, overdue and paid; click one to filter the list.",
+        action: { label: "Open Invoices", path: myschool("tuition", "tab=invoices") },
+      },
+      {
+        title: "Find an invoice",
+        description: "Use All, Open, Overdue, Paid or Canceled, or search by title, family or child.",
+      },
+      {
+        title: "Send or resend",
+        description:
+          "Click Send on an invoice you haven't sent yet, or Resend to email the family again.",
+      },
+      {
+        title: "Mark paid or cancel",
+        description:
+          "Click Mark paid when a family pays by cash or check. Click Cancel to take back an invoice nobody has paid toward yet. The family can't pay it after that.",
+      },
+      {
+        title: "Open the family",
+        description: "Click the family's name to see their full tuition schedule on the Families tab.",
+      },
+    ],
+  },
+  {
     id: "send-tuition-invoice",
     platform: "web",
     topic: "My School",
     title: "Send a tuition invoice",
-    summary: "Email a family an invoice for an upcoming charge so they can pay it from the parent portal.",
+    summary: "Email a family the invoice for a scheduled tuition charge so they can pay it from the parent portal.",
     keywords: ["invoice", "send invoice", "bill family", "tuition", "charge", "email"],
     requiredFeatures: needs("tuition"),
     steps: [

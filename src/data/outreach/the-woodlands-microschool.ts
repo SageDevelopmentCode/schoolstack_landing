@@ -216,20 +216,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how it walks families through her six steps with TEFA shown, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about which grades TEFA families ask about",
       subject: "My note about Champs",
       body: `Hi Dana,
 
-My handwritten note last week followed an email I sent you in June, and its card held two things I made for your school:
+My handwritten note last week was about how Champs grew into The Woodlands Microschool. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for The Woodlands Microschool: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at your enrollment from a parent's side, through your six steps from the tour to the counselor meeting, starting with what you already do well: {snapshot link}
 
-It walks each family through your six steps, from tour to counselor meeting, and we'd set it up so TEFA families see the state's share and pay what's left.
-
-Would something like this help as The Woodlands Microschool heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With TEFA in its first year, are more families asking about high school or the younger grades?
 
 Julius`,
     },
@@ -237,10 +232,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: how Champs grew into the school, then the letter's own question about what changed",
+      purpose: "Warmth, no ask about gaps: a WASC-accredited school with a four-hour day, then the letter's own question about Champs becoming a full school",
       body: `Hi Dana,
 
-Going from eleven years teaching math in Conroe ISD to starting Champs for credit recovery, then growing it into a school from elementary through high school, is a story I loved reading.
+A WASC-accredited school with a four-hour day is a rare thing. It must make for a very different afternoon for your students.
 
 What changed most when Champs became a full school?
 

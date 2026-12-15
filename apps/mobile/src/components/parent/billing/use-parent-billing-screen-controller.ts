@@ -366,7 +366,8 @@ export function useParentBillingScreenController(
   const openPaymentSheet = useCallback((payment: PendingPayment) => {
     pendingPaymentRef.current = payment;
     setPendingPayment(payment);
-    if (payment.type === 'single' && payment.extra) {
+    // Invoices are paid for exactly the invoiced amount, never a lump sum.
+    if (payment.type === 'single' && payment.extra && payment.charge.chargeType !== 'invoice') {
       setPayAmountMode('custom');
       setPayCustomDraft(formatCentsForInput(chargeRemainingCents(payment.charge)));
     } else {

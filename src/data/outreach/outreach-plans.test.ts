@@ -11,6 +11,7 @@ import {
   walkthroughCapabilities,
   type CapabilityId,
 } from "@/data/outreach/mudkitchen-capabilities";
+import { OLD_FIRST_EMAIL_TEMPLATE } from "@/data/outreach/letter-first-email";
 import { DEMO_LINK_TOKEN, SNAPSHOT_AREAS, SNAPSHOT_LINK_TOKEN, type OutreachPlan } from "@/data/outreach/types";
 import * as walkthroughs from "@/data/school-demos/walkthrough-placeholder";
 import type { DemoWalkthroughStep } from "@/data/school-demos/walkthrough-placeholder";
@@ -118,8 +119,9 @@ describe("outreach plans", () => {
         if (usesLink) assert.ok(plan.snapshot, "{snapshot link} used but the plan has no snapshot");
         const first = plan.steps.find((s) => s.id === "first");
         if (isLetterSequence(plan)) {
-          // The letter's card held their demo and snapshot; the first email links both again.
-          assert.ok(first?.body.includes(DEMO_LINK_TOKEN), "crafted first email should link their demo");
+          // The letter's card held their demo and snapshot; the first email links them again. Re-contact
+          // schools (emailed before) may get the snapshot alone: it leads on to the demo.
+          if (!plan.priorContact) assert.ok(first?.body.includes(DEMO_LINK_TOKEN), "crafted first email should link their demo");
           assert.ok(first?.body.includes(SNAPSHOT_LINK_TOKEN), "crafted first email should link their snapshot");
           const subject = first?.kind === "email" ? (first.subject ?? "") : "";
           assert.match(subject, /\b(note|letter)\b/i, `"${subject}" should point at the handwritten note`);
@@ -128,7 +130,15 @@ describe("outreach plans", () => {
         }
       });
 
-      if (plan.priorContact) {
+      if (isLetterSequence(plan)) {
+        it("writes the first email in its own words, not the old template", () => {
+          const body = plan.steps.find((s) => s.id === "first")?.body ?? "";
+          assert.doesNotMatch(body, OLD_FIRST_EMAIL_TEMPLATE, "first email uses a line from the old template");
+        });
+      }
+
+      // With a letter, the note is the recent touch: the first email needn't bring up the old email.
+      if (plan.priorContact && !plan.letter) {
         it("acknowledges the earlier email in the first email", () => {
           const first = plan.steps.find((s) => s.id === "first");
           assert.ok(plan.priorContact?.when.trim(), "priorContact.when missing");
@@ -294,12 +304,12 @@ describe("demoWalkthrough", () => {
 });
 
 describe("walkthroughCapabilities", () => {
-  it("reads the standard 9-step demo conservatively", () => {
+  it("reads the standard 12-step demo conservatively", () => {
     const found = walkthroughCapabilities(walkthroughs.athenaWalkthroughPlaceholder);
-    for (const id of ["website-service", "admissions-pipeline", "enrollment-checklist", "parent-billing", "autopay", "attendance", "mobile-app"] as const) {
+    for (const id of ["website-service", "admissions-pipeline", "enrollment-checklist", "parent-billing", "autopay", "tuition-rate-plans", "committees", "attendance", "messaging", "mobile-app"] as const) {
       assert.ok(found.has(id), `expected ${id}`);
     }
-    for (const id of ["tour-self-booking", "calendar", "messaging"] as const) {
+    for (const id of ["tour-self-booking", "calendar"] as const) {
       assert.ok(!found.has(id), `did not expect ${id}`);
     }
   });

@@ -18,6 +18,8 @@ import TuitionFamilyListSidebar, {
   EnrollmentStatusChip,
 } from "@/components/school-admin/tuition/TuitionFamilyListSidebar";
 import TuitionFamilyTabBar from "@/components/school-admin/tuition/TuitionFamilyTabBar";
+import TuitionNewInvoiceFlow from "@/components/school-admin/tuition/TuitionNewInvoiceFlow";
+import { recipientFamilyFromSummary } from "@/components/school-admin/tuition/useTuitionInvoicesModel";
 import TuitionManualPaymentModal from "@/components/school-admin/tuition/TuitionManualPaymentModal";
 import TuitionRateCatalogAssignModal from "@/components/school-admin/tuition/TuitionRateCatalogAssignModal";
 import TuitionStudentBadge from "@/components/school-admin/tuition/TuitionStudentBadge";
@@ -35,6 +37,8 @@ import { listChargesForFamily } from "@/lib/tuition/charges";
 import { listTuitionPaymentsForFamily } from "@/lib/tuition/payments";
 import { childFirstNameFromFullName } from "@/lib/tuition/parent-billing-summary";
 import { formatCents } from "@/lib/tuition/pricing";
+import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
+import { INVOICE_KIND_LABELS, isCustomInvoice } from "@/lib/tuition/invoice-kind";
 import {
   buildGuardianColorIndexMap,
   formatSharePercent,
@@ -326,6 +330,7 @@ export default function TuitionFamiliesPanel({
   const [panelError, setPanelError] = useState<string | null>(null);
   const [invoiceNotice, setInvoiceNotice] = useState<string | null>(null);
   const [splitModalOpen, setSplitModalOpen] = useState(false);
+  const [invoiceModalOpen, setInvoiceModalOpen] = useState(false);
   const [assignTarget, setAssignTarget] = useState<UnassignedEnrollmentSummary | null>(
     null,
   );
@@ -542,19 +547,26 @@ export default function TuitionFamiliesPanel({
     id: string;
     label: string;
     amountCents: number;
-    chargeType: "tuition" | "fee" | "adjustment_credit" | "late_fee";
+    chargeType: TuitionCharge["chargeType"];
     status: string;
   }) => {
     const isLateFee = charge.chargeType === "late_fee";
+    const isInvoice = charge.chargeType === "invoice";
     const confirmMessage = isLateFee
       ? `Waive this ${formatCents(charge.amountCents)} late fee? It will be removed from the family's balance.`
-      : `Waive ${charge.label}? This forgives the overdue installment and any linked late fees.`;
+      : isInvoice
+        ? `Cancel the ${formatFeeAmount(charge.amountCents)} invoice “${charge.label}”? The family won't be able to pay it anymore.`
+        : `Waive ${charge.label}? This forgives the overdue installment and any linked late fees.`;
 
     if (
       !(await confirm({
-        title: isLateFee ? `Waive the ${formatCents(charge.amountCents)} late fee?` : `Waive ${charge.label}?`,
+        title: isLateFee
+          ? `Waive the ${formatCents(charge.amountCents)} late fee?`
+          : isInvoice
+            ? "Cancel this invoice?"
+            : `Waive ${charge.label}?`,
         description: confirmMessage,
-        confirmLabel: isLateFee ? "Waive late fee" : "Waive charge",
+        confirmLabel: isLateFee ? "Waive late fee" : isInvoice ? "Cancel invoice" : "Waive charge",
       }))
     ) {
       return;
@@ -580,9 +592,12 @@ export default function TuitionFamiliesPanel({
         const payload = (await response.json()) as { error?: string };
         throw new Error(payload.error ?? "Failed to waive charge.");
       }
-      adminToast.success(isLateFee ? "Late fee waived." : `${charge.label} waived.`, {
-        description: `${formatCents(charge.amountCents)} was removed from the family's balance.`,
-      });
+      adminToast.success(
+        isLateFee ? "Late fee waived." : isInvoice ? "Invoice canceled." : `${charge.label} waived.`,
+        {
+          description: `${isInvoice ? formatFeeAmount(charge.amountCents) : formatCents(charge.amountCents)} was removed from the family's balance.`,
+        },
+      );
       await refreshFamilySummaries();
       if (selectedFamilyId) {
         await refreshSelectedFamilyDetails(selectedFamilyId);
@@ -645,6 +660,12 @@ export default function TuitionFamiliesPanel({
     } finally {
       setActionLoading(null);
     }
+  };
+
+  const handleInvoiceCreated = async (familyId: string) => {
+    setActiveFamilyTab("schedule");
+    await refreshFamilySummaries();
+    await refreshSelectedFamilyDetails(familyId);
   };
 
   const handleRefund = async (paymentId: string, amountCents?: number) => {
@@ -967,6 +988,8 @@ export default function TuitionFamiliesPanel({
     const canWaiveLateFee = charge.chargeType === "late_fee";
     const canWaiveTuition =
       charge.chargeType === "tuition" && charge.status === "overdue";
+    const isInvoice = isCustomInvoice(charge);
+    const canCancelInvoice = isInvoice && charge.paidCents === 0;
 
     return (
       <div
@@ -986,6 +1009,11 @@ export default function TuitionFamiliesPanel({
               />
             ) : null}
             <p style={{ color: theme.ink }}>{options?.label ?? charge.label}</p>
+            {isInvoice ? (
+              <AdminChip theme={theme} tone="info">
+                {INVOICE_KIND_LABELS[charge.metadata.invoiceKind ?? "incidental"]}
+              </AdminChip>
+            ) : null}
             <AdminChip
               theme={theme}
               tone={adminChipToneFromChargeBadge(statusBadge.tone)}
@@ -996,13 +1024,18 @@ export default function TuitionFamiliesPanel({
           <p className="text-xs" style={{ color: theme.muted }}>
             {formatParentChargeDueLine(charge)}
           </p>
+          {isInvoice && charge.metadata.description ? (
+            <p className="mt-0.5 max-w-md text-xs" style={{ color: theme.muted }}>
+              {charge.metadata.description}
+            </p>
+          ) : null}
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <span
-            className="font-medium"
+            className="font-medium tabular-nums"
             style={{ color: isWaived ? theme.muted : theme.ink }}
           >
-            {formatCents(charge.amountCents)}
+            {isInvoice ? formatFeeAmount(charge.amountCents) : formatCents(charge.amountCents)}
           </span>
           {OPEN_CHARGE_STATUSES.has(charge.status) ? (
             <>
@@ -1037,6 +1070,17 @@ export default function TuitionFamiliesPanel({
                   onClick={() => void handleWaiveCharge(charge)}
                 >
                   Waive charge
+                </AdminButton>
+              ) : null}
+              {canCancelInvoice ? (
+                <AdminButton
+                  theme={theme}
+                  variant="outline"
+                  size="compact"
+                  disabled={actionLoading === charge.id}
+                  onClick={() => void handleWaiveCharge(charge)}
+                >
+                  Cancel invoice
                 </AdminButton>
               ) : null}
               <AdminButton
@@ -1121,15 +1165,32 @@ export default function TuitionFamiliesPanel({
             </p>
           ) : null}
         </div>
-        <AdminButton
-          theme={theme}
-          variant="outline"
-          size="compact"
-          onClick={() => setSplitModalOpen(true)}
-          data-testid="tuition-billing-split-button"
-        >
-          Billing split
-        </AdminButton>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <AdminButton
+            theme={theme}
+            variant="outline"
+            size="compact"
+            onClick={() => setSplitModalOpen(true)}
+            data-testid="tuition-billing-split-button"
+          >
+            Billing split
+          </AdminButton>
+          <AdminButton
+            theme={theme}
+            variant="primary"
+            size="compact"
+            disabled={selectedFamily.assignments.length === 0}
+            title={
+              selectedFamily.assignments.length === 0
+                ? "Assign tuition to a child first. Invoices are billed per child."
+                : undefined
+            }
+            onClick={() => setInvoiceModalOpen(true)}
+            data-testid="tuition-new-invoice-button"
+          >
+            New invoice
+          </AdminButton>
+        </div>
       </div>
 
       {panelError ? (
@@ -1713,6 +1774,16 @@ export default function TuitionFamiliesPanel({
         branding={branding}
         onClose={() => setSplitModalOpen(false)}
         onSaved={() => void loadFamilies()}
+      />
+
+      <TuitionNewInvoiceFlow
+        open={invoiceModalOpen && selectedFamily != null}
+        organizationId={organizationId}
+        family={selectedFamily ? recipientFamilyFromSummary(selectedFamily) : null}
+        onClose={() => setInvoiceModalOpen(false)}
+        onCreated={() => {
+          if (selectedFamily) void handleInvoiceCreated(selectedFamily.familyId);
+        }}
       />
 
       <TuitionManualPaymentModal

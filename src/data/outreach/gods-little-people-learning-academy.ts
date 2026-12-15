@@ -217,20 +217,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the TEFA share and the family's share on one billing page, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (TEFA share and the family's on one page, monthly autopay) and snapshot inline, and one easy question about next year's enrollment",
       subject: "My note to you and Jacqueline",
       body: `Hi Mar'Keda,
 
-I wrote you and Jacqueline a handwritten note last week, and its card held two things I made for God's Little People:
+Last week I wrote you and Jacqueline a note by hand, about how God's Little People began.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at God's Little People from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for God's Little People ({demo link}) where TEFA families see the state's share and their own on one billing page, with a monthly plan and autopay for their part. I also wrote a one-page look at your school from a parent's side ({snapshot link}).
 
-We'd set it up so TEFA families see the state's share and their own on one billing page, with a monthly plan and autopay for their part.
-
-Would something like this help as God's Little People heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Is next year's enrollment already on your minds, or is that a spring thing?
 
 Julius`,
     },

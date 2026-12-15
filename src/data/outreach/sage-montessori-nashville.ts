@@ -245,20 +245,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the state's share and the family's co-pay on one bill, and one question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (the CCAP share and the family's co-pay on one bill, whatever their tier) and snapshot inline, and one easy question about 2027–28 applications",
       subject: "My note about 2nd Ave South",
       body: `Hi Stephanie and Margaret,
 
-Along with last week's handwritten note about your Nashville Voyager interview came a card holding two things I made for Sage:
+My handwritten note to 2nd Ave South last week was about your Nashville Voyager interview.
 
-Your own version of MudKitchen, set up for Sage Montessori: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Sage Montessori ({demo link}) where a family on a CCAP co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in. I also wrote a one-page look at your admissions from a parent's side ({snapshot link}).
 
-We'd set it up so a family on a co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in.
-
-Would something like this help as 2027–28 applications come in?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are 2027–28 applications already coming in, or does that pick up after the new year?
 
 Julius`,
     },
@@ -266,10 +261,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the real estate hunt from their Voyager interview and their tiered tuition, then the letter's own question",
+      purpose: "Warmth, no ask about gaps: the first Wildflower school in Tennessee, downtown, then the letter's own question about tiered tuition",
       body: `Hi Stephanie and Margaret,
 
-Your Voyager interview made the real estate hunt sound hard, with spaces expensive and not everyone willing to lease to a childcare program. A home on 2nd Ave South, with tuition tiered to what families earn, is a lot to be proud of.
+The first Wildflower school in Tennessee, right downtown on 2nd Ave South. That's a lot of firsts for one small Montessori school.
 
 How is the tiered tuition working out?
 

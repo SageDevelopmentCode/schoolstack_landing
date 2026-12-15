@@ -275,20 +275,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing and put classes in the same family login, and one question about Homeschool Commons' first year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (Step Up's share on each bill, Homeschool Commons and clubs in the same login) and snapshot inline, and one easy question about her Microschool Florida list",
       subject: "My note to Boca Raton",
       body: `Hi Candace,
 
-I sent a handwritten note to Boca Raton last week, and the card inside held two things I made for Tapestry:
+Last week a handwritten note from Texas went to Boca Raton, about your Living Boca episode.
 
-Your own version of MudKitchen, set up for Tapestry: {demo link}
-A one-page look at Tapestry from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Tapestry ({demo link}) where each Step Up family's bill shows what the scholarship covers and what they owe, with Homeschool Commons and clubs in the same family login as the microschool. I also wrote a one-page look at Tapestry from a parent's side ({snapshot link}).
 
-We'd set it up so each Step Up family's bill shows what the scholarship covers and what they owe, with Homeschool Commons and clubs in the same family login as the microschool.
-
-Would something like this help as Homeschool Commons grows through its first year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Is your Microschool Florida list still growing past 200?
 
 Julius`,
     },

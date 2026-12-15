@@ -220,20 +220,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show each Step Up family's amount next to what they've paid, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about where she spends her days now",
       subject: "My note about Founder to Founder",
       body: `Hi Tiffany,
 
-Since my email in June, I've mailed you a handwritten note with a card holding two things I made for WonderHere:
+My handwritten note last week was about your Founder to Founder episode. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Lakeland: {demo link}
-A one-page look at Lakeland from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at WonderHere Lakeland from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so each Step Up family's bill shows their Step Up amount next to what they've paid, and any credit.
-
-Would something like this help as Lakeland heads into next year's enrollment?
-
-My fiancée Sabrina and I were both told as kids we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
+With new founders opening WonderHere schools, is Lakeland still where you spend most of your days?
 
 Julius`,
     },
@@ -241,10 +236,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: WonderHere's start as a small enrichment program from her podcasts, then the letter's own question",
+      purpose: "Warmth, no ask about gaps: from a handful of children in 2016 to over 100 a day and licensed schools, then the letter's own question about becoming a full school",
       body: `Hi Tiffany,
 
-I loved hearing how WonderHere started as a small homeschool enrichment program with a handful of children, and grew into a microschool on a 10-acre farm in Lakeland.
+A handful of children in Lakeland in 2016, and now over 100 learners a day, with other founders opening WonderHere schools of their own. That's quite a decade.
 
 What changed most when the enrichment days became a full school?
 

@@ -267,20 +267,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge September, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd record Utah Fits All, Children's First or credits against tuition, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of September), and one easy question about when families sign up",
       subject: "My note about the FIRE",
       body: `Hi Renae,
 
-Since I first wrote in September, I've mailed you a handwritten note about igniting the FIRE, and its card held two things I made for Family Lyceum:
+My handwritten note last week was about igniting the FIRE. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Family Lyceum: {demo link}
-A one-page look at Family Lyceum from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Family Lyceum from a parent's side, from the elementary building to the junior high next door, starting with what you already do well: {snapshot link}
 
-We'd set it up so a family's Utah Fits All, Children's First or online-school credit is recorded against their tuition, and they see and pay only what's left.
-
-Would that help as families sign up for next school year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do most families sign up for next school year in the spring, or closer to fall?
 
 Julius`,
     },

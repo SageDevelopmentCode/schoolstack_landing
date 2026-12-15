@@ -20,6 +20,7 @@ import {
 } from "./org-settings";
 import { formatCents } from "./pricing";
 import { rowToCharge } from "./row-mappers";
+import { getRuntimeSiteUrl } from "@/lib/site";
 import type {
   TuitionBillingSplit,
   TuitionCharge,
@@ -471,7 +472,7 @@ export async function applyLateFeesForOrganization(
   const schoolName = String(org?.name ?? "Your school");
   const orgSlug = String(org?.slug ?? "");
   const billingUrl = orgSlug
-    ? `${process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "")}/school/${orgSlug}/parent/billing`
+    ? `${getRuntimeSiteUrl()}/school/${orgSlug}/parent/billing`
     : undefined;
 
   let notified = 0;

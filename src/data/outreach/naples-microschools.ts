@@ -265,20 +265,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd split each quarterly invoice between Step Up and the family, and one question about rolling enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each quarterly invoice with Step Up's share and the family's) and snapshot inline, and one easy question about which group to grow",
       subject: "My note about the wiggles",
       body: `Hi Dr. Dee,
 
-Last week's note about kids who have the wiggles had a card with two things I made for NMS:
+A handwritten note from me should have reached Naples last week, about kids who have the wiggles.
 
-Your own version of MudKitchen, set up for Naples MicroSchools: {demo link}
-A one-page look at NMS from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Naples MicroSchools ({demo link}) where each quarterly invoice shows the Step Up share and the family's, and families pay their part from one login. I also wrote a one-page look at NMS from a parent's side ({snapshot link}).
 
-We'd set it up so each quarterly invoice shows the Step Up share and the family's share, and families pay their part from one login.
-
-Would that help as families keep joining through the year?
-
-My fiancée Sabrina and I were both told we were too playful as kids. Now we run Sage Field, an outdoor microschool in Round Rock, Texas, built around play, and I built MudKitchen to run it.
+With 31 students across three groups, is there one you're hoping to grow next?
 
 Julius`,
     },

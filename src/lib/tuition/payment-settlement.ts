@@ -8,6 +8,7 @@ import {
 import { reportOperationalError } from "@/lib/operational-errors";
 import { chargeRemainingCents } from "./billing-splits";
 import { ChargeStatusConflictError, getChargeById } from "./charges";
+import { isTuitionPrepaymentInvoice } from "./invoice-kind";
 import { rowToCharge } from "./row-mappers";
 import { logTuitionActivity } from "./tuition-activity";
 import type { TuitionBillingAccountMetadata, TuitionCharge } from "./types";
@@ -159,6 +160,11 @@ export type SettleTuitionPaymentResult = {
   appliedCents: number;
   surplusCents: number;
   redistributed: boolean;
+  /**
+   * Tuition prepayment invoices: the amount taken off the child's open
+   * installments (the rest, if installments ran out, became account credit).
+   */
+  prepaymentAppliedCents?: number;
 };
 
 function parseBillingMetadata(
@@ -259,6 +265,11 @@ export async function redistributeOpenInstallments(
     surplusCents: number;
     organizationId: string;
     familyId: string;
+    /**
+     * With no payer, take every open installment on the assignment instead of
+     * only payer-less ones (a family-wide prepayment; split payers can linger).
+     */
+    anyGuardianWhenNull?: boolean;
   },
 ): Promise<boolean> {
   if (input.surplusCents <= 0) return false;
@@ -267,11 +278,13 @@ export async function redistributeOpenInstallments(
     .from("tuition_charges")
     .select("*")
     .eq("assignment_id", input.assignmentId)
-    .in("status", [...OPEN_CHARGE_STATUSES]);
+    .in("status", [...OPEN_CHARGE_STATUSES])
+    // Custom invoices keep the amount they were written for.
+    .neq("charge_type", "invoice");
 
   if (input.guardianId) {
     query = query.eq("guardian_id", input.guardianId);
-  } else {
+  } else if (!input.anyGuardianWhenNull) {
     query = query.is("guardian_id", null);
   }
 
@@ -402,14 +415,22 @@ export async function settleTuitionPayment(
     if (paymentError) throw paymentError;
   }
 
+  // A tuition prepayment invoice is tuition paid early: everything paid on it
+  // comes off the child's open installments, exactly like a lump sum.
+  const isPrepayment = isTuitionPrepaymentInvoice(settledCharge);
+  const towardInstallmentsCents = isPrepayment
+    ? appliedCents + surplusCents
+    : surplusCents;
+
   let redistributed = false;
-  if (surplusCents > 0) {
+  if (towardInstallmentsCents > 0) {
     redistributed = await redistributeOpenInstallments(supabase, {
       assignmentId: charge.assignmentId,
       guardianId: charge.guardianId,
-      surplusCents,
+      surplusCents: towardInstallmentsCents,
       organizationId: charge.organizationId,
       familyId: charge.familyId,
+      anyGuardianWhenNull: isPrepayment,
     });
   }
 
@@ -418,6 +439,7 @@ export async function settleTuitionPayment(
     appliedCents,
     surplusCents,
     redistributed,
+    ...(isPrepayment ? { prepaymentAppliedCents: towardInstallmentsCents } : {}),
   };
 }
 
@@ -464,13 +486,13 @@ async function failSucceededPaymentWithSurplus(
     stripePaymentIntentId?: string;
     stripeCheckoutSessionId?: string;
   },
+  error = "ACH settlement failed but payment had surplus; charge left paid for manual correction",
 ): Promise<RevertTuitionPaymentAfterAchSettlementFailureResult> {
   await reportOperationalError({
     supabase,
     surface: "system",
     operation: "revert_tuition_ach_settlement_failure",
-    error:
-      "ACH settlement failed but payment had surplus; charge left paid for manual correction",
+    error,
     organizationId: payment.organizationId,
     entityType: "payment",
     entityId: payment.id,
@@ -533,6 +555,19 @@ export async function revertTuitionPaymentAfterAchSettlementFailure(
       current,
       surplusCents,
       input,
+    );
+  }
+
+  // A prepayment invoice already lowered the child's installments when it settled.
+  // Reopening only the invoice would leave those lowered, so flag it for the school.
+  const paidCharge = await getChargeById(supabase, current.tuitionChargeId);
+  if (paidCharge && isTuitionPrepaymentInvoice(paidCharge)) {
+    return failSucceededPaymentWithSurplus(
+      supabase,
+      current,
+      appliedCents,
+      input,
+      "ACH settlement failed on a tuition prepayment invoice; installments were already lowered, so the invoice was left paid for manual correction",
     );
   }
 

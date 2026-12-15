@@ -28,6 +28,12 @@ import type {
   TuitionPaymentPlan,
 } from "./types";
 
+/**
+ * Open charges that regeneration leaves alone: late fees (cleaned up through their
+ * source charge) and custom invoices (written by hand, never part of a schedule).
+ */
+const PRESERVED_ON_REGENERATE_FILTER = "(late_fee,invoice)";
+
 export type ChargeDraft = {
   label: string;
   baseAmountCents: number;
@@ -522,7 +528,7 @@ export async function regenerateFutureCharges(
     .select("id")
     .eq("assignment_id", assignmentId)
     .in("status", ["scheduled", "sent", "overdue"])
-    .neq("charge_type", "late_fee");
+    .not("charge_type", "in", PRESERVED_ON_REGENERATE_FILTER);
 
   if (chargesToVoidError) throw chargesToVoidError;
 
@@ -533,7 +539,7 @@ export async function regenerateFutureCharges(
     .update({ status: "void" })
     .eq("assignment_id", assignmentId)
     .in("status", ["scheduled", "sent", "overdue"])
-    .neq("charge_type", "late_fee");
+    .not("charge_type", "in", PRESERVED_ON_REGENERATE_FILTER);
 
   if (voidError) throw voidError;
 

@@ -282,20 +282,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up UFA and Carson Smith billing next to monthly tuition, and one question about becoming a vendor",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (UFA and Carson Smith next to monthly tuition) and snapshot, and one question about becoming a vendor",
       subject: "My note about carrying Abella forward",
       body: `Hi Honeycomb team,
 
-Last week I sent a handwritten note to Honeycomb about carrying Abella forward, and its card held two things I made for you:
+A week ago I mailed you a note about carrying Abella forward, and I wanted to make sure the card inside didn't get lost.
 
-Your own version of MudKitchen, set up for Honeycomb: {demo link}
-A one-page look at Honeycomb from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Honeycomb ({demo link}) where UFA and Carson Smith families see what their program covers, and everyone else pays the $320 on the 1st by autopay. I also wrote a one-page look at Honeycomb from a parent's side ({snapshot link}).
 
-We'd set it up so families paying through UFA or Carson Smith see what the program covers, and everyone else pays the $320 on the 1st by autopay.
-
-Would that help as Honeycomb becomes a UFA and Carson Smith vendor?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+How is the UFA and Carson Smith vendor process going?
 
 Julius`,
     },
@@ -303,12 +298,12 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: their head, heart and hands way of running the school, then the letter's own question about taking it over",
+      purpose: "Warmth, no ask about gaps: their head, heart and hands way of running the school, then an easy question about which part is busiest",
       body: `Hi Honeycomb team,
 
-I loved how your About page describes running the school: the Board as the head, teachers as the heart, and parent volunteers as the hands. It's a lovely way to carry 21 years of Abella forward.
+Your About page describes the school as head, heart and hands: the Board, the teachers and the parent volunteers. That's such a clear way to explain a cooperative school.
 
-What was it like taking the school over in 2022? A sentence or two would be wonderful.
+Which of the three keeps you busiest this time of year?
 
 Julius`,
     },

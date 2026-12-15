@@ -156,6 +156,16 @@ export async function POST(request: Request, context: RouteContext) {
       });
     }
 
+    // A custom invoice is paid for exactly what it says; extra goes through tuition instead.
+    if (charge.chargeType === "invoice" && requestedAmountCents !== remainingCents) {
+      return apiError(ROUTE, {
+        request,
+        status: 400,
+        error: "Invoices are paid in full for the invoiced amount.",
+        code: "invalid_amount",
+      });
+    }
+
     const assignmentCharges = await listChargesForAssignment(
       admin,
       charge.assignmentId,

@@ -240,20 +240,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up grants and sponsorships to come off a student's tuition, and one question about their goal of fully funding every student who needs it",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about the goal of fully funding every student",
       subject: "My note to Vicksburg",
       body: `Hi Emily,
 
-Since my email in June, I've mailed you a handwritten note to Vicksburg, with a card holding two things I made for Micah's Mission:
+I sent a handwritten note to Vicksburg last week to congratulate you on WJTV's Remarkable Women of 2025. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Micah's Mission: {demo link}
-A one-page look at Micah's from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Micah's from a parent's side, starting with what you already do well: {snapshot link}
 
-Families apply online and pay by semester or month, and we'd set it up so a grant or sponsorship comes off a student's tuition before the family sees their bill.
-
-Would that help as Micah's works toward fully funding every student who needs it?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+How close is Micah's to fully funding every student who needs it?
 
 Julius`,
     },

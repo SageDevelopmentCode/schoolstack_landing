@@ -213,20 +213,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how families apply, sign and pay $235 a month in one place, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about next year's families",
       subject: "My note to Fairview Park",
       body: `Hi Robyn,
 
-After my email in July, I mailed you a handwritten note last week about your monthly lesson plans. Its card held two things I made for Lighthouse:
+I hope my note reached Fairview Park, about the lesson plans your teachers write each month. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Lighthouse: {demo link}
-A one-page look at Lighthouse from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Lighthouse from a parent's side, from the information meeting through applying and the monthly tuition, starting with what you already do well: {snapshot link}
 
-Families apply, sign and pay the $235 a month in one place, and we'd set it up so they book information meetings from times you open.
-
-Would that help as Lighthouse heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are families already asking about next year, or is it still early at Lighthouse?
 
 Julius`,
     },

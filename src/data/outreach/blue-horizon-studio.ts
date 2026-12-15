@@ -208,20 +208,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up charter-fund billing next to the Founders Club, and one question about filling the first 14 seats",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (charter share next to the Founders Club rate) and snapshot inline, and one easy question about filling the first 14 seats",
       subject: "My note about the foam launchers",
       body: `Hi Danielle,
 
-Along with my handwritten note about the foam launchers at Champions Park, I tucked in a card with two things I made for Blue Horizon:
+A note from me should have reached you last week, about the foam launchers at Champions Park.
 
-Your own version of MudKitchen, set up for Blue Horizon: {demo link}
-A one-page look at Blue Horizon from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Blue Horizon ({demo link}) where charter families see their charter's share and their own on one page, right next to their Founders Club rate. I also wrote a one-page look at Blue Horizon from a parent's side, starting with what you already do well ({snapshot link}).
 
-We'd set it up so charter families see their charter's share and their own on one page, right next to their Founders Club rate.
-
-Would that help as you fill your first 14 seats for August 2027?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With 14 seats for August 2027, are you hoping to fill them by spring, or leave room for families who find you over the summer?
 
 Julius`,
     },

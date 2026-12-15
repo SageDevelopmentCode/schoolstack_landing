@@ -220,20 +220,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it saves her time while she teaches, and one question about filling next year's classes",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (what it takes off her plate while she teaches) and snapshot, and one question about next year's classes",
       subject: "My note from Round Rock",
       body: `Hi Angela,
 
-My handwritten note last week came with a card holding two things I made for Bright Minds:
+You should have a handwritten note from me in your mailbox by now. Here's what the card inside held, in case it's easier to open from here.
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at Bright Minds from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Bright Minds ({demo link}) that handles tour requests, enrollment and your tuition plans with autopay, so families aren't waiting on you while you teach. There's also a one-page look at your school from a parent's side ({snapshot link}).
 
-With you teaching all day, it handles tour requests, enrollment, and your yearly, monthly or biweekly plans with autopay, so families aren't waiting on you after school.
-
-Would that help as you fill next year's classes of 12?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock. I built MudKitchen to run it, and we went from 0 to 35 students in under 3 months.
+How are next year's classes of 12 filling up?
 
 Julius`,
     },
@@ -244,9 +239,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her FAQ line about payment arrangements, then the letter's own question about what's surprised her",
       body: `Hi Angela,
 
-I loved reading in your FAQ that you'd rather work out a payment arrangement than turn a child away. That says a lot about Bright Minds.
+Your FAQ says you'd rather work out a payment arrangement than turn a child away. That one line told me a lot about Bright Minds.
 
-In my note I asked what's surprised you most about running the school and teaching in it. I'd still love to hear, even in a line.
+In my note I asked what's surprised you most about running the school while teaching in it. I'd still like to hear, even in a line.
 
 Julius`,
     },

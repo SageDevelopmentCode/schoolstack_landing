@@ -202,20 +202,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how it brings Explorers and Adventurers together on her own site, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about when new families join",
       subject: "My note about Christmas pyramids",
       body: `Hi Lara,
 
-I first emailed you in May, and last week mailed a handwritten note about your students' German Christmas pyramids, with a card holding two things I made for Book Hooks:
+Last week a handwritten note from me went to Houston, about your students' German Christmas pyramids. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Book Hooks: {demo link}
-A one-page look at Book Hooks from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Book Hooks from a parent's side, for Explorers and Adventurers alike, from the first meeting with you through the application, starting with what you already do well: {snapshot link}
 
-It brings Explorers and Adventurers together on your own site, from the first meeting with you through the application and registration fee.
-
-Would something like this help as Book Hooks heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Do new families usually join in the fall, or do some find you partway through the year?
 
 Julius`,
     },

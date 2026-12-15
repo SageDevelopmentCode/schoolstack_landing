@@ -228,20 +228,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how each family moves from Info Night to application in one inbox, and one question about January's Info Nights",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (Info Night through interview to application in one inbox) and snapshot inline, and one easy question about January's Info Nights",
       subject: "My note about your hometown school",
       body: `Hi Alicia,
 
-A card went along with my handwritten note last week, holding two things I made for Foothill Christian:
+Last week I mailed a handwritten note to Upland, about leading a school in your hometown.
 
-Your own version of MudKitchen, set up for Foothill Christian: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Foothill Christian ({demo link}) that carries each family from Info Night through the tour and family interview to their application, in one inbox where you can see where everyone is. I also wrote a one-page look at your admissions from a parent's side ({snapshot link}).
 
-It carries each family from Info Night through the tour and family interview to their application in one inbox, so you can see where everyone is.
-
-Would that help when Info Nights start again in January?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
+With Info Nights starting again in January, are you expecting a bigger group than last year?
 
 Julius`,
     },
@@ -249,10 +244,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her 22 years at every level and coming home to Upland, then the letter's hybrid-week question as an easy either-or",
+      purpose: "Warmth, no ask about gaps: the shape of the hybrid week, then an easy either-or about campus and home days",
       body: `Hi Alicia,
 
-Teaching elementary, middle and high school over 22 years, then coming home to Upland to lead a school, is a lovely path.
+Tuesday through Thursday morning on campus, Monday and Friday at home with parents. It's a week shared between school and family in a very clear way.
 
 Do your students tend to love the campus days or the home days more?
 

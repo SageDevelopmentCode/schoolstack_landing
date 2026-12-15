@@ -2,7 +2,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ACTIVITY_ACTIONS, logActivityEvent } from "@/lib/activity-log";
 import { getChargeById } from "@/lib/tuition/charges";
 import { sendTuitionPaymentReceiptNotifications } from "@/lib/tuition/payment-receipt-notifications";
-import { sendPaymentReceivedAdminNotifications } from "@/lib/notifications/payment-admin-notifications";
+import {
+  notifyInvoicePaymentDiscord,
+  sendPaymentReceivedAdminNotifications,
+} from "@/lib/notifications/payment-admin-notifications";
 import {
   settleTuitionPayment,
   type SettleTuitionPaymentResult,
@@ -167,8 +170,21 @@ export async function recordTuitionPaymentCompleted(
     await sendPaymentReceivedAdminNotifications(admin, payment.id);
   }
 
+  let charge: Awaited<ReturnType<typeof getChargeById>> = null;
+  if (chargeId) {
+    try {
+      charge = await getChargeById(admin, chargeId);
+    } catch (error) {
+      // The payment is already recorded; the activity log reloads the charge itself.
+      console.warn("recordTuitionPaymentCompleted: charge lookup failed", chargeId, error);
+    }
+  }
+
+  // Every newly settled invoice payment, including ones in a combined checkout
+  // (skipReceipt) — the receipt/admin emails above are batched elsewhere for those.
+  await notifyInvoicePaymentDiscord(admin, payment, charge);
+
   if (!skipActivity) {
-    const charge = chargeId ? await getChargeById(admin, chargeId) : null;
     void logTuitionPaymentCompletedActivities(admin, {
       organizationId,
       checkoutSessionId,

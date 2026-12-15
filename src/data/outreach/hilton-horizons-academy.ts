@@ -268,20 +268,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run four campuses and the private school from one account with the EFS shown, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about which campus is growing fastest",
       subject: "My note to Kingsport",
       body: `Hi Candice,
 
-I first emailed you in June, and last week sent a handwritten note to Kingsport with a card holding two things I made for you:
+My handwritten note went to Kingsport last week, where Hilton Horizons started with 12 students. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Hilton Horizons: {demo link}
-A one-page look at Hilton Horizons from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Hilton Horizons from a parent's side, across Kingsport, Johnson City, Elizabethton and Hawkins County, starting with what you already do well: {snapshot link}
 
-We'd set it up so all four campuses and the private school run from one account, with the Education Freedom Scholarship and each family's share shown side by side.
-
-Would that help as you open next year's enrollment across all four campuses?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Now that all four campuses list 2026–27 start dates, which one is growing fastest?
 
 Julius`,
     },
@@ -289,10 +284,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Johnson City Living line about her daughter and the community, then a friendly question about the campuses",
+      purpose: "Warmth, no ask about gaps: her Johnson City Living line about her daughter, then an easy question about the campuses",
       body: `Hi Candice,
 
-I loved reading your Johnson City Living interview about starting Hilton Horizons. Twelve students in Kingsport to four campuses says the community loved it as much as you hoped.
+Your line in Johnson City Living stayed with me: "if my daughter would love this, then the community would love this." Twelve students in Kingsport to four campuses says you were right.
 
 Which campus has surprised you most so far?
 

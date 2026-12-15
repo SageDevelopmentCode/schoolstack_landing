@@ -283,20 +283,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put their four apply steps on their own site in one inbox, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (the call, tour and application moving through one inbox) and snapshot inline, and one easy question about when new learners start",
       subject: "My note about the woodworking",
       body: `Hi Vince,
 
-Last week I mailed you a handwritten note about the woodworking at River Oak, along with a card holding two things I made for the school:
+I hope my note about the woodworking at River Oak made it to St Johns.
 
-Your own version of MudKitchen, set up for River Oak: {demo link}
-A one-page look at River Oak from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for River Oak ({demo link}) where families book the phone call and tour on your site, then apply, moving from call to trial to decision in one inbox. I also wrote a one-page look at River Oak from a parent's side ({snapshot link}).
 
-We'd set it up so families book the phone call and tour on your own site, then apply, moving from call to trial to decision in one inbox.
-
-Would something like this help as River Oak opens next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+With sessions running 11 months a year, do new learners usually start at the beginning of a session?
 
 Julius`,
     },

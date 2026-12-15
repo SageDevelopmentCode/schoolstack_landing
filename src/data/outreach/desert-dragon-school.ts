@@ -241,20 +241,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how families pick a plan and pay their way with ESA shown, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (full-time or part-time on any schedule, ESA next to ClassWallet) and snapshot inline, and one easy question about growing the elementary group",
       subject: "My note about City High",
       body: `Hi Annie,
 
-I mailed you a handwritten note from Round Rock last week, and tucked in a card with two things I made for Desert Dragon:
+Last week I sent a handwritten note to Tucson about your years at City High.
 
-Your own version of MudKitchen, set up for Desert Dragon: {demo link}
-A one-page look at Desert Dragon from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Desert Dragon ({demo link}) where families pick full-time or part-time and pay by the year, quarter or month on their own, and ESA families see their share next to ClassWallet's. I also wrote a one-page look at Desert Dragon from a parent's side ({snapshot link}).
 
-Families pick full-time or part-time and pay by the year, quarter or month on their own, and we'd set it up so ESA families see their share next to ClassWallet's.
-
-Would something like this help as Desert Dragon plans next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Now that elementary has begun, are you planning more spots next year, or keeping it small?
 
 Julius`,
     },
@@ -262,10 +257,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her City High years from Who We Are, then the letter's own question about the first elementary group",
+      purpose: "Warmth, no ask about gaps: her fellowship and founder networks, then the letter's own question about the first elementary group",
       body: `Hi Annie,
 
-Your Who We Are page has stayed with me. Ten years teaching English at City High, a school already doing things differently, and you still saw the need for another way.
+The ASU Prep Microschool Fellowship, then the VELA and KaiPod founder networks. You've surrounded Desert Dragon with good people.
 
 How is your first elementary group settling in?
 

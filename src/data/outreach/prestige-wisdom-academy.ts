@@ -238,20 +238,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one admin inbox helps a growing team keep its one-business-day replies, and one question about the new team",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one admin inbox where every tour request arrives with the child's grade) and snapshot inline, and one easy question about when the new team will be in place",
       subject: "My note about your six pillars",
       body: `Hi Prestige Wisdom team,
 
-Last week I mailed the PWA team a handwritten note, with a card holding two things I made for you:
+My handwritten note to the PWA team went out last week, about your six pillars.
 
-Your own version of MudKitchen, set up for PWA: {demo link}
-A one-page look at PWA from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. With four new roles to fill, I set up a version for PWA ({demo link}) with one admin inbox where every tour request and application arrives with the child's grade, so whoever answers can reply within your one business day. I also wrote a one-page look at PWA from a parent's side ({snapshot link}).
 
-With four new roles to fill, it gives your team one admin inbox where every tour request and application arrives with the child's grade, so whoever answers can reply within your one business day.
-
-Would something like this help as your new team comes together?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
+Are you hoping to have the new team in place before next school year, or sooner?
 
 Julius`,
     },

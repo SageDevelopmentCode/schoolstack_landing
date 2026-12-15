@@ -263,20 +263,15 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one sign-up covers every KAPS program with Prenda kept for TEFA, and one question about the second year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one sign-up and inbox for every program, Prenda kept for TEFA) and snapshot inline, and one easy question about next year",
       subject: "My note from down the road",
       body: `Hi Kimberly,
 
-The handwritten note I mailed you from Round Rock last week came with a card holding two things I made for KAPS:
+My note from Round Rock last week didn't have far to go to Georgetown.
 
-Your own version of MudKitchen, set up for KAPS: {demo link}
-A one-page look at KAPS from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool just down the road, and I built MudKitchen, a microschool software, to run it. I set up a version for KAPS ({demo link}) that gives every program, from the microschool to PreK 4, Mother's Day Out and tutoring, one sign-up on your site and one inbox, with Prenda staying where TEFA needs it. I also wrote a one-page look at KAPS from a parent's side ({snapshot link}).
 
-It gives every program, from the microschool to PreK 4, Mother's Day Out and tutoring, one sign-up on your site and one inbox, with Prenda staying where TEFA needs it.
-
-Would something like this help as KAPS heads into its second year?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool just down the road in Round Rock, and I built MudKitchen to run it.
+Are families already asking about next year at KAPS, or is it early?
 
 Julius`,
     },
@@ -284,10 +279,10 @@ Julius`,
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her line about not being done with education and her grandchild, then an easy question about the first year",
+      purpose: "Warmth, no ask about gaps: learning through play with early literacy and math, then an easy question about the first year",
       body: `Hi Kimberly,
 
-Your line about starting KAPS not because you were done with education, but because you weren't, has stayed with me.
+Learning through play, with early literacy and foundational math woven in, is a lovely way to spend a child's first school years.
 
 How has the first year with your learners been so far?
 
