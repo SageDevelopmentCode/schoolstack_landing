@@ -90,7 +90,7 @@ describe("buildFridayBranchClassRosterEmailPreview", () => {
     assert.match(preview.html, /Autumn Evensen/);
     assert.match(preview.html, /holly@example.com/);
     assert.match(preview.html, /content="light"/);
-    assert.match(preview.html, /background-color:\s*#ffffff/i);
+    assert.match(preview.html, /color-scheme: light only/);
   });
 
   it("returns empty roster copy when no students are signed up", () => {

@@ -44,7 +44,29 @@ import {
   buildAchBankVerificationHtml,
   buildAchBankVerificationAdminNotificationHtml,
   buildTuitionPaymentReceiptHtml,
+  buildAdminSupportRequestConfirmationHtml,
+  buildAdminSupportRequestResolvedHtml,
+  buildBulletinSubmissionAdminHtml,
+  buildBulletinSubmissionReviewedHtml,
+  buildClassroomSignupReminderEmailHtml,
+  buildCommitteeMessagePostedNotificationHtml,
+  buildCommitteeTaskAssignedNotificationHtml,
+  buildCommitteeWorkspaceUpdateNotificationHtml,
+  buildFreeToolPlanHtml,
+  buildGalleryPhotosUploadedEmailHtml,
+  buildNewsletterPublishedEmailHtml,
+  buildPublicSupportRequestConfirmationHtml,
+  buildPublicSupportRequestResolvedHtml,
+  buildStaffHoursAdjustmentRequestedHtml,
+  buildStaffHoursAdjustmentReviewedHtml,
+  buildStripePaymentsReadyHtml,
+  buildStudentDocumentSharedEmailHtml,
+  buildTuitionAchSettlementFailedHtml,
+  buildTuitionAutopayFailedHtml,
+  buildTuitionInvoiceHtml,
+  buildTuitionPaymentFailedAdminNotificationHtml,
 } from "../src/lib/emails";
+import { writeEmailPreviewGallery } from "./lib/email-preview-gallery";
 import {
   buildSupabaseConfirmSignupOtpHtml,
   buildSupabaseMagicLinkOtpHtml,
@@ -76,14 +98,22 @@ mkdirSync(supabaseTemplatesDir, { recursive: true });
 
 const sampleToken = "482916";
 
-/** Cream shell colors removed for dark-mode-friendly transparent layout */
-const FORBIDDEN_BACKGROUND_COLORS = ["#F7F1E7", "#FFFAF4", "#DDD0BE"];
-
-function assertNoCreamBackgrounds(html: string, label: string): void {
-  for (const color of FORBIDDEN_BACKGROUND_COLORS) {
-    if (html.includes(color)) {
-      throw new Error(`${label} still contains removed background color: ${color}`);
-    }
+/** Every email is drawn in the light-only Garden look (src/lib/email-garden-layout.ts). */
+function assertGardenEmail(html: string, label: string): void {
+  if (!html.includes('bgcolor="#F7F1E7"')) {
+    throw new Error(`${label} is missing the Garden cream page`);
+  }
+  if (!html.includes('content="light"')) {
+    throw new Error(`${label} must declare color-scheme: light`);
+  }
+  if (html.includes("prefers-color-scheme: dark")) {
+    throw new Error(`${label} still has the old dark-mode styles`);
+  }
+  if (/box-shadow/i.test(html)) {
+    throw new Error(`${label} uses box-shadow, which Outlook and Gmail drop`);
+  }
+  if (/opacity:\s*0\.[0-9]/.test(html.replace(/opacity:0;color:transparent/g, ""))) {
+    throw new Error(`${label} fades text with opacity; use the soft colour instead`);
   }
 }
 
@@ -139,7 +169,6 @@ writeFileSync(
 const previews = [
   {
     filename: "demo-booking.html",
-    garden: true,
     html: buildDemoBookingConfirmationHtml({
       name: "Jane Smith",
       schoolName: "Oak Grove Microschool",
@@ -152,14 +181,12 @@ const previews = [
       "You're all set",
       "Where you are today",
       "meeting link 24 hours before",
-      "Add to Google Calendar",
-      "Add to Outlook",
+      "open the invite attached to this email",
       "trymudkitchen.com/images/Logo.png",
     ],
   },
   {
     filename: "demo-booking-other-timezone.html",
-    garden: true,
     html: buildDemoBookingConfirmationHtml({
       name: "Jane Smith",
       schoolName: "Oak Grove Microschool",
@@ -171,7 +198,6 @@ const previews = [
   },
   {
     filename: "demo-booking-with-link.html",
-    garden: true,
     html: buildDemoBookingConfirmationHtml({
       name: "Jane Smith",
       schoolName: "Oak Grove Microschool",
@@ -193,7 +219,6 @@ const previews = [
   },
   {
     filename: "demo-meeting-link.html",
-    garden: true,
     html: buildDemoMeetingLinkHtml({
       id: "00000000-0000-4000-8000-000000000000",
       name: "Jane Smith",
@@ -1105,7 +1130,6 @@ const previews = [
       "32h 15m",
       "Tuesday, March 3",
       "Julius Cecilia",
-      "email-digest-section",
       "Rooted Meadows Waldorf School",
     ],
   },
@@ -1581,6 +1605,285 @@ const previews = [
     ],
   },
   {
+    filename: "free-tool-plan.html",
+    html: buildFreeToolPlanHtml({
+      name: "Jane Smith",
+      toolName: "Tuition Planner",
+      toolPath: "/tuition-planner",
+      lines: [
+        "Tuition per student: $9,500 / year",
+        "Students needed to break even: 14",
+        "",
+        "Biggest lever: fill the 3 open seats in the upper group.",
+      ],
+    }),
+    checks: ["Your Results", "Tuition Planner", "Students needed to break even: 14", "Open the tool again"],
+  },
+  {
+    filename: "public-support-request.html",
+    html: buildPublicSupportRequestConfirmationHtml({ name: "Jane Smith" }),
+    checks: ["Support Request Received", "Jane", "Book a Demo"],
+  },
+  {
+    filename: "public-support-resolved.html",
+    html: buildPublicSupportRequestResolvedHtml({
+      name: "Jane Smith",
+      topic: "billing",
+      message: "We turned on autopay reminders for your school. Families will see them 3 days before each charge.",
+    }),
+    checks: ["Jane", "autopay reminders"],
+  },
+  {
+    filename: "admin-support-request.html",
+    html: buildAdminSupportRequestConfirmationHtml({
+      submitterEmail: "director@rootedmeadows.org",
+      schoolName: "Rooted Meadows Waldorf School",
+      topic: "billing",
+    }),
+    checks: ["Rooted Meadows Waldorf School"],
+  },
+  {
+    filename: "admin-support-resolved.html",
+    html: buildAdminSupportRequestResolvedHtml({
+      submitterEmail: "director@rootedmeadows.org",
+      schoolName: "Rooted Meadows Waldorf School",
+      topic: "billing",
+      message: "The late fee now starts 5 days after the due date, as you asked.",
+    }),
+    checks: ["Rooted Meadows Waldorf School", "late fee now starts 5 days"],
+  },
+  {
+    filename: "admin-stripe-payments-ready.html",
+    html: buildStripePaymentsReadyHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      paymentsAdminUrl: "https://trymudkitchen.com/school/rooted-meadows/admin/finances",
+    }),
+    checks: ["Rooted Meadows Waldorf School", "/school/rooted-meadows/admin/finances"],
+  },
+  {
+    filename: "tuition-invoice.html",
+    html: buildTuitionInvoiceHtml({
+      familyName: "Evensen Family",
+      schoolName: "Rooted Meadows Waldorf School",
+      chargeLabel: "January tuition",
+      amountDue: "$1,250.00",
+      dueDate: "2027-01-05",
+      billingUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/billing",
+      studentName: "Maya Evensen",
+    }),
+    checks: ["Tuition Invoice", "Evensen Family", "January tuition", "$1,250.00", "Maya Evensen", "View and pay"],
+  },
+  {
+    filename: "tuition-invoice-custom.html",
+    html: buildTuitionInvoiceHtml({
+      familyName: "Evensen Family",
+      schoolName: "Rooted Meadows Waldorf School",
+      chargeLabel: "Spring field trip",
+      amountDue: "$85.00",
+      dueDate: "2027-03-01",
+      billingUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/billing",
+      description: "Bus and entry to the Thinkery for the whole class.\nLunch is packed from home.",
+      customInvoice: true,
+    }),
+    checks: ["Invoice", "Spring field trip", "$85.00", "Bus and entry to the Thinkery"],
+  },
+  {
+    filename: "tuition-autopay-failed.html",
+    html: buildTuitionAutopayFailedHtml({
+      familyName: "Evensen Family",
+      schoolName: "Rooted Meadows Waldorf School",
+      chargeLabel: "January tuition",
+      amountDue: "$1,250.00",
+      billingUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/billing",
+      errorMessage: "Your card was declined.",
+    }),
+    checks: ["January tuition", "$1,250.00", "Your card was declined."],
+  },
+  {
+    filename: "tuition-ach-settlement-failed.html",
+    html: buildTuitionAchSettlementFailedHtml({
+      name: "Holly Evensen",
+      schoolName: "Rooted Meadows Waldorf School",
+      billingUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/billing",
+      chargeLabel: "January tuition",
+      amountCents: 125000,
+      settlementFailure: true,
+      chargeReopened: true,
+    }),
+    checks: ["January tuition", "$1,250.00"],
+  },
+  {
+    filename: "admin-tuition-payment-failed.html",
+    html: buildTuitionPaymentFailedAdminNotificationHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      payerLabel: "Holly Evensen",
+      studentName: "Maya Evensen",
+      chargeLabel: "January tuition",
+      amountCents: 125000,
+      settlementFailure: true,
+      chargeReopened: true,
+      familyEmailSent: true,
+      financesAdminUrl: "https://trymudkitchen.com/school/rooted-meadows/admin/finances",
+    }),
+    checks: ["Holly Evensen", "January tuition", "$1,250.00"],
+  },
+  {
+    filename: "admin-staff-hours-adjustment-requested.html",
+    html: buildStaffHoursAdjustmentRequestedHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      staffName: "Taylor Reyes",
+      dateLabel: "Tuesday, Dec 9",
+      proposedLabel: "8:00 AM – 3:30 PM (7h 30m), was 8:00 AM – 2:30 PM",
+      note: "Stayed for parent pickup after the field trip.",
+      reviewUrl: "https://trymudkitchen.com/school/rooted-meadows/admin/staff-hours",
+    }),
+    checks: ["Taylor Reyes adjusted their hours.", "Tuesday, Dec 9", "Stayed for parent pickup", "Review adjustment"],
+  },
+  {
+    filename: "staff-hours-adjustment-approved.html",
+    html: buildStaffHoursAdjustmentReviewedHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      dateLabel: "Tuesday, Dec 9",
+      approved: true,
+      hoursUrl: "https://trymudkitchen.com/school/rooted-meadows/teacher/my-hours",
+    }),
+    checks: ["were approved", "View My Hours"],
+  },
+  {
+    filename: "staff-hours-adjustment-denied.html",
+    html: buildStaffHoursAdjustmentReviewedHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      dateLabel: "Tuesday, Dec 9",
+      approved: false,
+      hoursUrl: "https://trymudkitchen.com/school/rooted-meadows/teacher/my-hours",
+    }),
+    checks: ["were not approved", "are unchanged"],
+  },
+  {
+    filename: "admin-bulletin-submission.html",
+    html: buildBulletinSubmissionAdminHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      authorName: "Holly Evensen",
+      authorRole: "Parent",
+      postTitle: "Lost and found: blue rain jacket",
+      excerpt: "Left on the playground Friday afternoon. Size 8, has a name tag inside.",
+      attachmentCount: 1,
+      reviewUrl: "https://trymudkitchen.com/school/rooted-meadows/admin/bulletin",
+    }),
+    checks: ["Holly Evensen (Parent)", "Lost and found: blue rain jacket", "1 attachment included.", "Review post"],
+  },
+  {
+    filename: "bulletin-submission-published.html",
+    html: buildBulletinSubmissionReviewedHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      postTitle: "Lost and found: blue rain jacket",
+      outcome: "published",
+      portalUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/bulletin",
+    }),
+    checks: ["Your bulletin post is live.", "View the bulletin"],
+  },
+  {
+    filename: "bulletin-submission-scheduled.html",
+    html: buildBulletinSubmissionReviewedHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      postTitle: "Lost and found: blue rain jacket",
+      outcome: "scheduled",
+      publishLabel: "Tuesday, Dec 16",
+      portalUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/bulletin",
+    }),
+    checks: ["Your bulletin post was approved.", "Tuesday, Dec 16"],
+  },
+  {
+    filename: "bulletin-submission-declined.html",
+    html: buildBulletinSubmissionReviewedHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      postTitle: "Bake sale flyer",
+      outcome: "declined",
+      declineReason: "We already have a bake sale post up this week.",
+      portalUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/bulletin",
+    }),
+    checks: ["Note from the school", "See your posts"],
+  },
+  {
+    filename: "newsletter-published.html",
+    html: buildNewsletterPublishedEmailHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      editionTitle: "Winter Spiral Walk",
+      weekLabel: "Week of December 15",
+      newsletterUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/newsletters",
+    }),
+    checks: ["Winter Spiral Walk", "Read newsletter"],
+  },
+  {
+    filename: "gallery-photos-uploaded.html",
+    html: buildGalleryPhotosUploadedEmailHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      uploaderName: "Ms. Taylor Reyes",
+      photoCount: 12,
+      photoDateLabel: "Friday, December 12",
+      photosUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/photos",
+    }),
+    checks: ["Ms. Taylor Reyes", "View photos"],
+  },
+  {
+    filename: "classroom-signup-reminder.html",
+    html: buildClassroomSignupReminderEmailHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      teacherName: "Ms. Taylor Reyes",
+      signupTitle: "Winter festival volunteers",
+      message: "We still need two helpers for the lantern table.",
+      deadlineLabel: "Friday, December 19",
+      signupUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/signups",
+    }),
+    checks: ["Winter festival volunteers", "two helpers for the lantern table", "Sign up"],
+  },
+  {
+    filename: "student-document-shared.html",
+    html: buildStudentDocumentSharedEmailHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      studentFirstName: "Maya",
+      documentTitle: "Fall progress report",
+      categoryLabel: "Progress report",
+      sharedByName: "Ms. Taylor Reyes",
+      documentUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/children",
+    }),
+    checks: ["Maya", "Fall progress report", "Open document"],
+  },
+  {
+    filename: "committee-message-posted.html",
+    html: buildCommitteeMessagePostedNotificationHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      committeeName: "Harvest Festival Committee",
+      senderName: "Holly Evensen",
+      messagePreview: "Can someone bring a second folding table on Saturday?",
+      messagesUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/committees",
+    }),
+    checks: ["Harvest Festival Committee", "Holly Evensen", "second folding table"],
+  },
+  {
+    filename: "committee-task-assigned.html",
+    html: buildCommitteeTaskAssignedNotificationHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      committeeName: "Harvest Festival Committee",
+      taskTitle: "Order pumpkins for the patch",
+      dueDateLabel: "October 3",
+      assignerName: "Holly Evensen",
+      tasksUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/committees",
+    }),
+    checks: ["Order pumpkins for the patch", "October 3"],
+  },
+  {
+    filename: "committee-workspace-update.html",
+    html: buildCommitteeWorkspaceUpdateNotificationHtml({
+      schoolName: "Rooted Meadows Waldorf School",
+      committeeName: "Harvest Festival Committee",
+      updateTitle: "New volunteer schedule",
+      updateSummary: "The setup crew now starts at 8 AM instead of 9.",
+      workspaceUrl: "https://trymudkitchen.com/school/rooted-meadows/parent/committees",
+    }),
+    checks: ["New volunteer schedule", "setup crew now starts at 8 AM"],
+  },
+  {
     filename: "supabase-magic-link-otp.html",
     includeUnsubscribeFooter: false,
     html: buildSupabaseMagicLinkOtpHtml(sampleToken, previewSiteUrl),
@@ -1623,16 +1926,13 @@ for (const preview of previews) {
     }
   }
 
-  // Garden emails (the demo booking ones) are cream on purpose; see email-garden-layout.ts.
-  if (!("garden" in preview && preview.garden)) {
-    assertNoCreamBackgrounds(htmlForFile, preview.filename);
-  }
+  assertGardenEmail(htmlForFile, preview.filename);
 
   console.log(`✓ ${preview.filename}`);
 }
 
-assertNoCreamBackgrounds(supabaseMagicLinkExport, "magic-link.html");
-assertNoCreamBackgrounds(supabaseConfirmSignupExport, "confirm-signup.html");
+assertGardenEmail(supabaseMagicLinkExport, "magic-link.html");
+assertGardenEmail(supabaseConfirmSignupExport, "confirm-signup.html");
 assertSupabaseDashboardExport(supabaseMagicLinkExport, "magic-link.html");
 assertSupabaseDashboardExport(supabaseConfirmSignupExport, "confirm-signup.html");
 
@@ -1646,7 +1946,13 @@ if (!supabaseConfirmSignupExport.includes("{{ .Token }}")) {
 console.log("✓ supabase/email-templates/magic-link.html");
 console.log("✓ supabase/email-templates/confirm-signup.html");
 console.log("✓ supabase/email-templates/subjects.txt");
+writeEmailPreviewGallery(
+  outDir,
+  previews.map((preview) => preview.filename),
+);
+console.log("✓ index.html (gallery of every email)");
 console.log(`\nPreview files written to ${outDir}`);
+console.log(`Open ${join(outDir, "index.html")} to see them all.`);
 
 if (!process.env.EMAIL_UNSUBSCRIBE_SECRET) {
   console.warn(

@@ -28,6 +28,7 @@ import { DEMO_CALL_MINUTES, demoBookingIcsAttachments } from "@/lib/demo-booking
 import { demoCalendarLinks } from "@/lib/demo-calendar-links";
 import {
   composeGardenEmail,
+  GARDEN_EMAIL_COLORS,
   gardenButton,
   gardenCalendarLinks,
   gardenEyebrow,
@@ -215,6 +216,7 @@ export function buildDemoBookingConfirmationHtml(payload: {
 
 export function buildHomepageQuestionConfirmationHtml(payload: { name: string }): string {
   return composeEmail({
+    footer: "contact",
     preheader: "We received your message.",
     contentHtml: `
       ${emailBadge("Message Received")}
@@ -236,6 +238,7 @@ export function buildDemoFeedbackConfirmationHtml(payload: {
   schoolName: string;
 }): string {
   return composeEmail({
+    footer: "contact",
     preheader: "Thanks for your feedback.",
     contentHtml: `
       ${emailBadge("Feedback Received")}
@@ -398,6 +401,7 @@ export function buildCustomDemoRequestConfirmationHtml(payload: {
     : `You didn't share a website, and that's fine. Reply with your logo or a few photos and we'll use them. If not, we'll pick a look that suits ${school}.`;
 
   return composeEmail({
+    footer: "contact",
     preheader: `We're building a private ${SITE_NAME} preview for ${payload.schoolName}. Here's what happens next.`,
     contentHtml: `
       ${emailBadge("Request Received")}
@@ -424,9 +428,7 @@ export function buildCustomDemoRequestConfirmationHtml(payload: {
       ${emailMutedParagraph("Rather talk it through sooner? Grab a time that works for you.")}
       ${emailCta({ label: "Book a Demo", href: `${getRuntimeSiteUrl()}/get-started` })}
       ${emailContactCard()}
-      <p style="margin:0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.65;">
-        Talk soon,<br><strong>Julius</strong><br><span style="opacity:0.65;font-size:14px;">${escapeHtml(SITE_NAME)}</span>
-      </p>
+      ${gardenParagraph(`Talk soon,<br><strong style="color:${GARDEN_EMAIL_COLORS.ink};">Julius</strong><br><span style="font-size:14px;">${escapeHtml(SITE_NAME)}</span>`)}
     `,
   });
 }
@@ -472,6 +474,7 @@ export function buildFreeToolPlanHtml(payload: {
     .join("");
 
   return composeEmail({
+    footer: "contact",
     preheader: `Your results from ${payload.toolName}.`,
     contentHtml: `
       ${emailBadge("Your Results")}
@@ -513,6 +516,7 @@ export function buildPublicSupportRequestConfirmationHtml(payload: {
   name: string;
 }): string {
   return composeEmail({
+    footer: "contact",
     preheader: "We received your support request.",
     contentHtml: `
       ${emailBadge("Support Request Received")}
@@ -755,6 +759,7 @@ export function buildPublicSupportRequestResolvedHtml(payload: {
   const topicLabel = formatPublicSupportRequestTopic(payload.topic);
 
   return composeEmail({
+    footer: "contact",
     preheader: "Your support request has been resolved.",
     contentHtml: `
       ${emailBadge("Support Request Resolved")}
@@ -970,7 +975,7 @@ export function buildDraftApplicationReminderHtml(payload: {
       )}
       ${emailCta({ label: "Continue your application", href: payload.applyDashboardUrl })}
       ${emailParagraph(
-        `Have questions or want to meet with someone from the ${escapeHtml(payload.schoolName)} team? We'd be happy to help — reach out at <a href="${contactMailto}" style="color:inherit;">${escapeHtml(payload.contactEmail)}</a>.`,
+        `Have questions or want to meet with someone from the ${escapeHtml(payload.schoolName)} team? We'd be happy to help — reach out at <a href="${contactMailto}" style="color:${GARDEN_EMAIL_COLORS.ink};font-weight:700;text-decoration:underline;">${escapeHtml(payload.contactEmail)}</a>.`,
       )}
       ${emailSignOff()}
     `,
@@ -1079,7 +1084,7 @@ export function buildIncompleteAdmissionsReminderHtml(payload: {
 
   const contactSection = payload.contactEmail && contactMailto
     ? emailParagraph(
-        `Questions? Reach out to the ${escapeHtml(payload.schoolName)} team at <a href="${contactMailto}" style="color:inherit;">${escapeHtml(payload.contactEmail)}</a>.`,
+        `Questions? Reach out to the ${escapeHtml(payload.schoolName)} team at <a href="${contactMailto}" style="color:${GARDEN_EMAIL_COLORS.ink};font-weight:700;text-decoration:underline;">${escapeHtml(payload.contactEmail)}</a>.`,
       )
     : "";
 
@@ -1908,20 +1913,18 @@ export function buildStaffHoursWeeklyAdminDigestHtml(payload: {
   });
 }
 
-export async function sendStaffHoursAdjustmentRequestedEmail(payload: {
-  email: string;
+export function buildStaffHoursAdjustmentRequestedHtml(payload: {
   schoolName: string;
   staffName: string;
   dateLabel: string;
   proposedLabel: string;
   note: string | null;
   reviewUrl: string;
-  notificationContext?: OutboundEmailNotificationContext;
-}): Promise<{ ok: boolean }> {
+}): string {
   const noteLine = payload.note?.trim()
     ? emailParagraph(`Note: ${escapeHtml(payload.note.trim())}`)
     : "";
-  const content = composeEmail({
+  return composeEmail({
     preheader: `${payload.staffName} submitted hour changes for ${payload.dateLabel}.`,
     contentHtml: `
       ${emailBadge("Staff hours")}
@@ -1935,6 +1938,19 @@ export async function sendStaffHoursAdjustmentRequestedEmail(payload: {
       ${emailSignOff()}
     `,
   });
+}
+
+export async function sendStaffHoursAdjustmentRequestedEmail(payload: {
+  email: string;
+  schoolName: string;
+  staffName: string;
+  dateLabel: string;
+  proposedLabel: string;
+  note: string | null;
+  reviewUrl: string;
+  notificationContext?: OutboundEmailNotificationContext;
+}): Promise<{ ok: boolean }> {
+  const content = buildStaffHoursAdjustmentRequestedHtml(payload);
   try {
     await deliverZohoEmail({
       channel: "Staff hours adjustment",
@@ -1954,21 +1970,19 @@ export async function sendStaffHoursAdjustmentRequestedEmail(payload: {
   }
 }
 
-export async function sendStaffHoursAdjustmentReviewedEmail(payload: {
-  email: string;
+export function buildStaffHoursAdjustmentReviewedHtml(payload: {
   schoolName: string;
   dateLabel: string;
   approved: boolean;
   hoursUrl: string;
-  notificationContext?: OutboundEmailNotificationContext;
-}): Promise<{ ok: boolean }> {
+}): string {
   const heading = payload.approved
     ? `Your hours for ${payload.dateLabel} were approved.`
     : `Your hours for ${payload.dateLabel} were not approved.`;
   const detail = payload.approved
     ? `Your hour change for ${payload.dateLabel} at ${payload.schoolName} is now on your record.`
     : `Your hour change for ${payload.dateLabel} at ${payload.schoolName} was not approved. The hours already logged for that day are unchanged.`;
-  const content = composeEmail({
+  return composeEmail({
     preheader: heading,
     contentHtml: `
       ${emailBadge("Staff hours")}
@@ -1978,6 +1992,17 @@ export async function sendStaffHoursAdjustmentReviewedEmail(payload: {
       ${emailSignOff()}
     `,
   });
+}
+
+export async function sendStaffHoursAdjustmentReviewedEmail(payload: {
+  email: string;
+  schoolName: string;
+  dateLabel: string;
+  approved: boolean;
+  hoursUrl: string;
+  notificationContext?: OutboundEmailNotificationContext;
+}): Promise<{ ok: boolean }> {
+  const content = buildStaffHoursAdjustmentReviewedHtml(payload);
   try {
     await deliverZohoEmail({
       channel: "Staff hours adjustment",
@@ -2001,8 +2026,7 @@ export async function sendStaffHoursAdjustmentReviewedEmail(payload: {
   }
 }
 
-export async function sendBulletinSubmissionAdminEmail(payload: {
-  email: string;
+export function buildBulletinSubmissionAdminHtml(payload: {
   schoolName: string;
   authorName: string;
   authorRole: string;
@@ -2010,8 +2034,7 @@ export async function sendBulletinSubmissionAdminEmail(payload: {
   excerpt: string;
   attachmentCount: number;
   reviewUrl: string;
-  notificationContext?: OutboundEmailNotificationContext;
-}): Promise<{ ok: boolean }> {
+}): string {
   const who = `${payload.authorName} (${payload.authorRole})`;
   const files =
     payload.attachmentCount > 0
@@ -2019,7 +2042,7 @@ export async function sendBulletinSubmissionAdminEmail(payload: {
           `${payload.attachmentCount} attachment${payload.attachmentCount === 1 ? "" : "s"} included.`,
         )
       : "";
-  const content = composeEmail({
+  return composeEmail({
     preheader: `${who} sent "${payload.postTitle}" for the bulletin. It goes live once you approve it.`,
     contentHtml: `
       ${emailBadge("Bulletin")}
@@ -2034,6 +2057,20 @@ export async function sendBulletinSubmissionAdminEmail(payload: {
       ${emailSignOff()}
     `,
   });
+}
+
+export async function sendBulletinSubmissionAdminEmail(payload: {
+  email: string;
+  schoolName: string;
+  authorName: string;
+  authorRole: string;
+  postTitle: string;
+  excerpt: string;
+  attachmentCount: number;
+  reviewUrl: string;
+  notificationContext?: OutboundEmailNotificationContext;
+}): Promise<{ ok: boolean }> {
+  const content = buildBulletinSubmissionAdminHtml(payload);
   try {
     await deliverZohoEmail({
       channel: "Bulletin submission",
@@ -2053,8 +2090,7 @@ export async function sendBulletinSubmissionAdminEmail(payload: {
   }
 }
 
-export async function sendBulletinSubmissionReviewedEmail(payload: {
-  email: string;
+type BulletinSubmissionReviewedPayload = {
   schoolName: string;
   postTitle: string;
   outcome: "published" | "scheduled" | "declined";
@@ -2062,38 +2098,44 @@ export async function sendBulletinSubmissionReviewedEmail(payload: {
   publishLabel?: string | null;
   declineReason?: string | null;
   portalUrl: string;
-  audience: "parent" | "teacher";
-  notificationContext?: OutboundEmailNotificationContext;
-}): Promise<{ ok: boolean }> {
+};
+
+export function buildBulletinSubmissionReviewedSubject(
+  payload: Pick<BulletinSubmissionReviewedPayload, "schoolName" | "outcome">,
+): string {
+  if (payload.outcome === "declined") return `Bulletin post not approved — ${payload.schoolName}`;
+  if (payload.outcome === "scheduled") return `Bulletin post approved — ${payload.schoolName}`;
+  return `Your bulletin post is live — ${payload.schoolName}`;
+}
+
+export function buildBulletinSubmissionReviewedHtml(
+  payload: BulletinSubmissionReviewedPayload,
+): string {
   const title = escapeHtml(payload.postTitle);
   const school = escapeHtml(payload.schoolName);
   let heading: string;
   let detail: string;
-  let subject: string;
   let cta: string;
   if (payload.outcome === "declined") {
     heading = "Your bulletin post wasn't approved.";
     detail = `${school} decided not to share "${title}" on the bulletin.`;
-    subject = `Bulletin post not approved — ${payload.schoolName}`;
     cta = "See your posts";
   } else if (payload.outcome === "scheduled") {
     heading = "Your bulletin post was approved.";
     detail = `"${title}" goes on the ${school} bulletin${
       payload.publishLabel ? ` on ${escapeHtml(payload.publishLabel)}` : " soon"
     }.`;
-    subject = `Bulletin post approved — ${payload.schoolName}`;
     cta = "See your posts";
   } else {
     heading = "Your bulletin post is live.";
     detail = `${school} approved "${title}" and it's on the bulletin now.`;
-    subject = `Your bulletin post is live — ${payload.schoolName}`;
     cta = "View the bulletin";
   }
   const reason =
     payload.outcome === "declined" && payload.declineReason?.trim()
       ? emailParagraph(`Note from the school: ${escapeHtml(payload.declineReason.trim())}`)
       : "";
-  const content = composeEmail({
+  return composeEmail({
     preheader: heading,
     contentHtml: `
       ${emailBadge("Bulletin")}
@@ -2104,6 +2146,17 @@ export async function sendBulletinSubmissionReviewedEmail(payload: {
       ${emailSignOff()}
     `,
   });
+}
+
+export async function sendBulletinSubmissionReviewedEmail(
+  payload: BulletinSubmissionReviewedPayload & {
+    email: string;
+    audience: "parent" | "teacher";
+    notificationContext?: OutboundEmailNotificationContext;
+  },
+): Promise<{ ok: boolean }> {
+  const subject = buildBulletinSubmissionReviewedSubject(payload);
+  const content = buildBulletinSubmissionReviewedHtml(payload);
   try {
     await deliverZohoEmail({
       channel: "Bulletin submission",
@@ -3193,9 +3246,6 @@ export function buildFridayBranchEnrollmentAdminNotificationHtml(payload: {
   });
 }
 
-const ROSTER_EMAIL_FONT =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
-
 function buildFridayBranchRosterTableHtml(
   rows: {
     studentName: string;
@@ -3210,29 +3260,36 @@ function buildFridayBranchRosterTableHtml(
     return emailMutedParagraph("No students are signed up for this class yet.");
   }
 
-  const header = `<tr>
-    <th align="left" style="padding:8px 10px;font-family:${ROSTER_EMAIL_FONT};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.65;border-bottom:1px solid #E0E7E0;">Student</th>
-    <th align="left" style="padding:8px 10px;font-family:${ROSTER_EMAIL_FONT};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.65;border-bottom:1px solid #E0E7E0;">Family</th>
-    <th align="left" style="padding:8px 10px;font-family:${ROSTER_EMAIL_FONT};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.65;border-bottom:1px solid #E0E7E0;">Grade</th>
-    <th align="left" style="padding:8px 10px;font-family:${ROSTER_EMAIL_FONT};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.65;border-bottom:1px solid #E0E7E0;">Status</th>
-    <th align="left" style="padding:8px 10px;font-family:${ROSTER_EMAIL_FONT};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.65;border-bottom:1px solid #E0E7E0;">Email</th>
-    <th align="left" style="padding:8px 10px;font-family:${ROSTER_EMAIL_FONT};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.65;border-bottom:1px solid #E0E7E0;">Phone</th>
-  </tr>`;
-
-  const body = rows
+  const C = GARDEN_EMAIL_COLORS;
+  const font = "Nunito,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+  // Three columns so it fits a phone: grade sits under the student, contact under the family.
+  const columns = ["Student", "Family", "Status"];
+  const header = `<tr>${columns
     .map(
-      (row) => `<tr>
-    <td style="padding:10px;font-family:${ROSTER_EMAIL_FONT};font-size:13px;line-height:1.5;border-bottom:1px solid #EEF2EE;">${escapeHtml(row.studentName)}</td>
-    <td style="padding:10px;font-family:${ROSTER_EMAIL_FONT};font-size:13px;line-height:1.5;border-bottom:1px solid #EEF2EE;">${escapeHtml(row.familyName)}</td>
-    <td style="padding:10px;font-family:${ROSTER_EMAIL_FONT};font-size:13px;line-height:1.5;border-bottom:1px solid #EEF2EE;">${escapeHtml(row.grade)}</td>
-    <td style="padding:10px;font-family:${ROSTER_EMAIL_FONT};font-size:13px;line-height:1.5;border-bottom:1px solid #EEF2EE;">${escapeHtml(row.statusLabel)}</td>
-    <td style="padding:10px;font-family:${ROSTER_EMAIL_FONT};font-size:13px;line-height:1.5;border-bottom:1px solid #EEF2EE;">${escapeHtml(row.familyEmail)}</td>
-    <td style="padding:10px;font-family:${ROSTER_EMAIL_FONT};font-size:13px;line-height:1.5;border-bottom:1px solid #EEF2EE;">${escapeHtml(row.familyPhone)}</td>
-  </tr>`,
+      (label) =>
+        `<th align="left" bgcolor="${C.mint}" style="padding:9px 10px;background-color:${C.mint};font-family:${font};font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:${C.forest};border-bottom:2px solid ${C.ink};">${label}</th>`,
     )
+    .join("")}</tr>`;
+
+  const small = `display:block;margin-top:2px;font-size:12px;color:${C.soft};`;
+  const body = rows
+    .map((row, index) => {
+      const border = index === rows.length - 1 ? "" : `border-bottom:1px dashed ${C.perforation};`;
+      const cell = (html: string, wrap = "word-break:break-word;") =>
+        `<td valign="top" style="padding:10px;font-family:${font};font-size:14px;line-height:1.45;color:${C.ink};${wrap}${border}">${html}</td>`;
+      const contact = [row.familyEmail, row.familyPhone]
+        .filter((value) => value.trim() && value.trim() !== "—")
+        .map((value) => `<span style="${small}">${escapeHtml(value)}</span>`)
+        .join("");
+      return `<tr>${cell(
+        `<strong style="font-weight:800;">${escapeHtml(row.studentName)}</strong>${
+          row.grade.trim() ? `<span style="${small}">${escapeHtml(row.grade)}</span>` : ""
+        }`,
+      )}${cell(`${escapeHtml(row.familyName)}${contact}`)}${cell(escapeHtml(row.statusLabel), "white-space:nowrap;")}</tr>`;
+    })
     .join("");
 
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;border-collapse:collapse;">
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="margin:4px 0 22px;background-color:#FFFFFF;border:2px solid ${C.ink};border-radius:14px;border-collapse:separate;overflow:hidden;">
   ${header}
   ${body}
 </table>`;

@@ -1,4 +1,4 @@
-import { STORY_COPY } from "@/components/home/home-copy";
+import { OUR_STORY_COPY } from "@/components/about-garden/about-copy";
 
 /** Copy for the free "Family experience snapshot" page (/snapshot/<slug>/<token>). Short on purpose: most visits are a phone, after a QR scan. */
 export const SNAPSHOT_COPY = {
@@ -10,8 +10,6 @@ export const SNAPSHOT_COPY = {
 
   previewKicker: "Already set up for you",
   previewCaption: (schoolName: string) => `${schoolName}, running in MudKitchen`,
-
-  strengthLead: "Families will love",
 
   noticedTitle: "Today vs. with MudKitchen",
   todayTag: "Today",
@@ -36,13 +34,29 @@ export const SNAPSHOT_COPY = {
   switchChips: ["We move your data", "Month to month", "Founding-school pricing"],
   switchCompare: (platform: string) => `MudKitchen vs ${platform}, side by side`,
 
-  proofKicker: STORY_COPY.location,
-  proofLead: STORY_COPY.headlineLead,
-  proofAccent: STORY_COPY.headlineAccent,
-  proofBody: "Sabrina and I built MudKitchen to run Sage Field, our outdoor microschool. Everything in your demo is what we use every day.",
-  proofPeople: "Julius & Sabrina, Sage Field",
-  proofStory: "Read the story",
-  proofStoryHref: STORY_COPY.href,
+  /** "Who we are": a thin strip right under the hero, so they know who's writing before the gaps. */
+  aboutKicker: "Who we are",
+  aboutTitle: "We run a microschool too.",
+  aboutBody:
+    "Sabrina and I opened Sage Field, an outdoor microschool in Round Rock, TX, and built MudKitchen to run it: website, enrollment, tuition and family updates in one place.",
+  aboutBodyDemo: "Everything in your demo is what we use every day.",
+  /** After a letter scan they've just read who we are, so one line is enough. */
+  aboutBodyShort: "Everything in your demo is what we use every day at Sage Field.",
+  aboutPeople: "Julius & Sabrina",
+  aboutStat: OUR_STORY_COPY.stat.number,
+  aboutStatLabel: "students in our first 3 months",
+  aboutStory: "Our story",
+  aboutStoryHref: "/about",
+  aboutCaseStudy: "Sage Field story",
+  aboutCaseStudyHref: OUR_STORY_COPY.ctas.storyHref,
+
+  /** The who-uses-it tabs under the strip (open on laptops, behind a toggle on phones). */
+  appKicker: "What MudKitchen does",
+  appTitle: "One app for everyone at your school",
+  appToggle: "What else is in MudKitchen?",
+  appTabs: { admin: "You", family: "Families", staff: "Teachers" },
+  appTabsLabel: "Show what MudKitchen does for",
+  appAllFeatures: (n: number) => `See all ${n} features`,
 
   bookTitle: "Pick 20 minutes.",
   bookAccent: "I'll walk you through your version.",
@@ -66,7 +80,7 @@ export const SNAPSHOT_COPY = {
   footnote: "Everything here came from public pages on your site. If anything has changed, just tell me.",
 } as const;
 
-/** Founder photos for the proof panel (also used on /about). */
+/** Founder photos for the "Who we are" strip and the letter greeting (also used on /about). */
 export const SNAPSHOT_FOUNDERS = [
   { src: "/images/Julius (1).webp", alt: "Julius Cecilia" },
   { src: "/images/sabrina (1).webp", alt: "Sabrina Obnamia" },
