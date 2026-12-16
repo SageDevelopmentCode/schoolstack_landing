@@ -244,12 +244,13 @@ Julius`,
       subject: "My note to Vicksburg",
       body: `Hi Emily,
 
-I sent a handwritten note to Vicksburg last week to congratulate you on WJTV's Remarkable Women of 2025. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+I sent a handwritten note to Vicksburg last week to congratulate you on WJTV's Remarkable Women of 2025. Chosen from more than 150 candidates, what an honor! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Micah's from a parent's side, starting with what you already do well: {snapshot link}
 
 How close is Micah's to fully funding every student who needs it?
 
+Warmly,
 Julius`,
     },
     {
@@ -259,9 +260,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her years as a Lead Special Education Teacher and why she started Micah's in 2017, then the letter's own question about how Micah's has grown",
       body: `Hi Emily,
 
-Six years as a Lead Special Education Teacher, then starting Micah's in 2017 for homeschooled children who needed extra support. It's no surprise WJTV picked you from more than 150 women.
+Six years as a Lead Special Education Teacher, then you stepped out of the boat and started Micah's in 2017! No wonder WJTV picked you from more than 150 women.
 
-In my note I asked how Micah's has grown since then. I'd still love to hear, even a line or two.
+How has Micah's grown since then? I'd love to hear, even a line or two.
 
 Julius`,
     },
@@ -280,7 +281,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through her version, with an easy way out and a before-or-after-lunch question",
       body: `Hi Emily,
 
-A school kept small on purpose, with seven microschool seats and 15 hybrid seats, is something Sabrina and I would love to hear more about. We'd like 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Micah's Mission version. If it isn't for you, we'd still be glad we met.
+Seven microschool seats and 15 hybrid seats, kept small on purpose for children who need extra support. I love that!
+
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Micah's Mission version. If it isn't for you, we'd still be glad we met.
 
 Would before or after lunch be easier?
 
@@ -295,8 +298,9 @@ Julius`,
 
 I'll leave your inbox alone after this, with a wish: that every year brings Micah's closer to fully funding each student who needs it.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Micah's Mission version stays ready.
+Thank you for the work you do for children who are educationally at risk. Vicksburg is lucky to have you! If you ever want to compare notes, Sabrina and I are a reply away, and your Micah's Mission version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

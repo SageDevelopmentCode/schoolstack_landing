@@ -271,12 +271,13 @@ Julius`,
       subject: "My note about the FIRE",
       body: `Hi Renae,
 
-My handwritten note last week was about igniting the FIRE. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about igniting the FIRE, and I still love how you set it right next to the family's role! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Family Lyceum from a parent's side, from the elementary building to the junior high next door, starting with what you already do well: {snapshot link}
 
 Do most families sign up for next school year in the spring, or closer to fall?
 
+Warmly,
 Julius`,
     },
     {
@@ -286,7 +287,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: parents as primary mentors (Our Name page), then the letter's own question about campus days and home days",
       body: `Hi Renae,
 
-Your Our Name page says Family Lyceum supports parents as the primary mentors in their families. That's a big promise, and a kind one.
+Your Our Name page says Family Lyceum supports parents as the primary mentors in their families. That's a big promise, and such a kind one!
 
 In my note I asked how families take to the campus days and the home days. Which do the kids look forward to more?
 
@@ -307,9 +308,9 @@ Julius`,
       purpose: "What we admire (two buildings side by side, K–5 and junior high), then 15 minutes with Julius and Sabrina, no slides; before or after school",
       body: `Hi Renae,
 
-An elementary building and a junior high next door to each other in Clearfield sounds like a lively place to run.
+An elementary building and a junior high right next door in Clearfield, with every class on the same chronological history so families learn together. What a lively place!
 
-Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Family Lyceum version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Family Lyceum version. If it isn't for you, we'd still be glad we met.
 
 Would before school or after school work better?
 
@@ -322,10 +323,11 @@ Julius`,
       purpose: "A goodbye wish built on the FIRE, from FIREFLY to the junior high; the door stays open",
       body: `Hi Renae,
 
-One last wish from Texas, and then I'll stop filling your inbox.
+One last wish from Texas: that the FIRE keeps catching in every student, from the FIREFLY preschoolers to the junior high.
 
-I hope the FIRE keeps catching in every student, from the FIREFLY preschoolers to the junior high. If you ever want to compare notes, Sabrina and I would love that, and your Family Lyceum version stays ready.
+Thank you for building a school that honors the family's role so fully. I'm rooting for you! If you ever want to compare notes, Sabrina and I would love that, and your Family Lyceum version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

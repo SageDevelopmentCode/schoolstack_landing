@@ -275,16 +275,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (interest form to both fees, ESA share each quarter) and snapshot inline, and one easy question about next year's group",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (interest form to both fees, ESA share each quarter), and one easy question about next year's group",
       subject: "My note about your kindergarten post",
       body: `Hi Molly,
 
-My handwritten note about your kindergarten post should be in Tucson by now.
+My handwritten note about your kindergarten post should be in Tucson by now. What kids learn on their own stays with them longest. I love that!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Coy's ({demo link}) that follows each family from the interest form through the Zoom, the tour and both fees, with every quarter showing the ESA share next to the family's own. I also wrote a one-page look at Prodigypreneurs from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Prodigypreneurs from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Coy's, which follows each family from the interest form through the Zoom, tour and both fees, with each quarter's ESA share next to the family's own.
 
 Are most of this year's Prodigypreneurs staying on for next year?
 
+Warmly,
 Julius`,
     },
     {
@@ -294,7 +297,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her Gifted Education endorsement and chess directing, then an easy question about chess",
       body: `Hi Molly,
 
-A certified teacher with a Gifted Education endorsement who also runs her own chess tournaments is a rare mix, and a lucky one for your students.
+A certified teacher with a Gifted Education endorsement who also directs her own chess tournaments. What a fun mix, and a lucky one for your students!
 
 Do any of your Prodigypreneurs turn up at the tournaments you direct?
 
@@ -315,7 +318,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and an early-or-late-week question",
       body: `Hi Molly,
 
-If you can spare 15 minutes, Sabrina and I would love to meet you, no slides. We'd swap notes on running a small school and show you how a family would go from your interest form to their first quarter in the Coy's version. If it isn't for you, we'd still be glad we met.
+STEAM Fridays and Literacy Launchpad Wednesdays sound like the days kids look forward to all week!
+
+If you can spare 15 minutes, Sabrina and I would love to meet you, no slides. We'd swap stories about running a small school and show you how a family would go from your interest form to their first quarter in the Coy's version. If it isn't for you, we'd still be glad we met.
 
 Is early in the week or later in the week easier for you?
 
@@ -330,8 +335,9 @@ Julius`,
 
 Here's my wish for Prodigypreneurs: a room full of kids writing their own sentences about the cat, and a few new chess players along the way.
 
-If you'd ever like to compare notes, Sabrina and I would be glad to, and your version stays ready.
+Thank you for trusting kids to learn things on their own! If you'd ever like to compare notes, Sabrina and I would be glad to, and your Coy's version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -220,16 +220,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (what it takes off her plate while she teaches) and snapshot, and one question about next year's classes",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (what it takes off her plate while she teaches), and one question about next year's classes",
       subject: "My note from Round Rock",
       body: `Hi Angela,
 
-You should have a handwritten note from me in your mailbox by now. Here's what the card inside held, in case it's easier to open from here.
+You should have a handwritten note from me by now. A teacher who gives 30 years to New Caney and then opens a school there is someone I had to write to!
 
-My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Bright Minds ({demo link}) that handles tour requests, enrollment and your tuition plans with autopay, so families aren't waiting on you while you teach. There's also a one-page look at your school from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Bright Minds from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for you, which handles tour requests, enrollment and your tuition plans with autopay, so families aren't waiting on you while you teach.
 
 How are next year's classes of 12 filling up?
 
+Warmly,
 Julius`,
     },
     {
@@ -239,9 +242,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her FAQ line about payment arrangements, then the letter's own question about what's surprised her",
       body: `Hi Angela,
 
-Your FAQ says you'd rather work out a payment arrangement than turn a child away. That one line told me a lot about Bright Minds.
+Your FAQ says you'd rather work out a payment arrangement than turn a child away. I read that line twice, and it made my day! It's the kind of thing families remember long after their kids have moved on.
 
-In my note I asked what's surprised you most about running the school while teaching in it. I'd still like to hear, even in a line.
+In my note I asked what's surprised you most about running the school while teaching in it. I'd love to hear, even in a line.
 
 Julius`,
     },
@@ -260,9 +263,9 @@ Julius`,
       purpose: "After the holidays: the outdoor-learning link (her approach page), then 15 minutes with Julius and Sabrina, no slides; before or after school, like her tours",
       body: `Hi Angela,
 
-Happy new year. I noticed your approach page lists nature exploration and gardening, and since Sabrina and I run an outdoor school, that caught our eye.
+Happy new year to you and your Bright Minds families! Your approach page lists nature exploration and gardening, and since Sabrina and I run an outdoor school, it felt like home.
 
-We'd love 15 minutes with you, no slides: trade notes on running a small Texas school, and walk you through the Bright Minds version from a tour request to the first tuition payment. If it isn't for you, we'll still be glad we met.
+We'd love 15 minutes with you, no slides, to trade stories about running a small Texas school and walk you through the Bright Minds version, from a tour request to the first tuition payment. If it isn't for you, we'll still be glad we met.
 
 Would before school or after school work better?
 
@@ -275,10 +278,11 @@ Julius`,
       purpose: "A goodbye wish for spring tours, in her own value of knowing every child; the door stays open",
       body: `Hi Angela,
 
-I'll stop writing after this one, with a wish for the spring: that every family who tours finds what you built, a classroom where each child is known.
+I'll leave you to the spring with a wish: that every family who tours finds what you've built, a classroom where each child is known by name.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and the Bright Minds version will stay ready for you.
+Thank you for the years you've given New Caney's kids, in the district and now at Bright Minds. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Bright Minds version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

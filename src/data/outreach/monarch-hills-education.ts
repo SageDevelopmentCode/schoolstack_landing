@@ -253,12 +253,13 @@ Julius`,
       subject: "My note about your Fridays",
       body: `Hi Cat,
 
-My handwritten note last week was about Monarch Hills' Fridays around San Luis Obispo. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about Monarch Hills' Fridays, a new spot around San Luis Obispo every week, which might be the happiest school schedule I've read! I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Monarch Hills from a parent's side, from joining the waitlist to the first gathering, starting with what you already do well: {snapshot link}
 
 Does the board plan next year's calendar in the spring, or earlier?
 
+Warmly,
 Julius`,
     },
     {
@@ -268,7 +269,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: time outside as the main event and the Cal Poly interns, then the letter's Friday question made playful",
       body: `Hi Cat,
 
-I love that Monarch Hills treats time outside as the main part of the day, not just recess, and that Cal Poly interns let the children go deep in smaller groups.
+Monarch Hills says time outside should be an integral and plentiful part of the day, not just recess. As someone who was told growing up that I was too playful, that line made me very happy! Cal Poly interns letting the children go deep in smaller groups is a lovely touch too.
 
 Of all the Friday spots around San Luis Obispo, which one do the kids love most?
 
@@ -289,7 +290,7 @@ Julius`,
       purpose: "Offer a 15-minute video call with Julius and Sabrina, no slides, like the board's own Zoom meetings, with an easy way out and an evening-or-weekend question",
       body: `Hi Cat,
 
-Your board meets by Zoom, so a video call may be easiest: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small outdoor program and walk you through your Monarch Hills version, from the waitlist to a family's monthly tuition. If it isn't for you, we'd still be glad we met.
+Your board meets by Zoom, so a video call may be easiest: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small outdoor program and walk you through your Monarch Hills version, from the waitlist to a family's monthly tuition. If it isn't for you, we'd still be glad we met. It'd be so fun to meet another outdoor school!
 
 Would a weekday evening or a weekend be easier?
 
@@ -302,10 +303,11 @@ Julius`,
       purpose: "A goodbye wish for the Friday spots and outdoor days that are more than recess; the door stays open with Sabrina",
       body: `Hi Cat,
 
-I hope Monarch Hills keeps finding new Friday spots around San Luis Obispo, and that every child gets the outdoor days you describe, much more than recess.
+I hope Monarch Hills keeps finding new Friday spots around San Luis Obispo, and that every child gets the outdoor days you describe, much more than recess!
 
-If you ever want to compare notes, Sabrina and I would love to, and your Monarch Hills version stays ready.
+Thank you for the care you and the board put into it. If you ever want to compare notes, Sabrina and I would love to, and your Monarch Hills version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

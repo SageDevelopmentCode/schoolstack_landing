@@ -238,12 +238,13 @@ Julius`,
       subject: "My note about Ignite's first fall",
       body: `Hi Beth,
 
-My note to Greenville last week was about WYFF 4's visit before Ignite's first fall. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My note to Greenville last week was about WYFF 4's visit before Ignite's first fall. Greenville's first microschool, and still building rockets and robots six years on! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Ignite from a parent's side, starting with what you already do well: {snapshot link}
 
 Has planning for next school year started, or does that wait until spring?
 
+Warmly,
 Julius`,
     },
     {
@@ -253,7 +254,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her heart for divergent learners, then the letter's own question about how Ignite has changed",
       body: `Hi Beth,
 
-Your About page says your heart has a special place for divergent learners, and that Ignite was born there. You can see it in a school that builds rockets and robots on Wednesdays.
+Your About page says your heart has a special place for divergent learners, and that Ignite was born there. You can see it in a school that builds rockets and robots on Wednesdays, and I love that!
 
 How has the microschool changed since that first fall?
 
@@ -274,9 +275,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Monday-or-Friday question",
       body: `Hi Beth,
 
-Six years of keeping a small school going is something Sabrina and I admire.
+Six years of keeping a small school going, and Greenville's first microschool at that! Sabrina and I admire it so much.
 
-We'd love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Ignite version. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Ignite version. If it isn't for you, we'd still be glad we met.
 
 Would a Monday or a Friday be easier for you?
 
@@ -291,8 +292,9 @@ Julius`,
 
 I'll end with a wish: that Ignite's next group of divergent learners finds the same spark the first one did in 2020.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Ignite version stays ready.
+Thank you for opening Greenville's first microschool and keeping it going! If you ever want to compare notes, Sabrina and I are a reply away, and your Ignite version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

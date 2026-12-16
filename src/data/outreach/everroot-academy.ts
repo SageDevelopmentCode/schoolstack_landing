@@ -245,16 +245,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (discounts that apply on their own, Step Up's share side by side) and snapshot inline, and one easy question about when families join a twelve-month year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (discounts that apply on their own, Step Up's share side by side), and one easy question about when families join a twelve-month year",
       subject: "My note about your first year",
       body: `Hi Katelynn,
 
-I mailed you a note last week to say congratulations on opening EverRoot this August.
+I mailed you a note last week to say congratulations on opening EverRoot this August. A program that moves with your families is such a kind idea!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for EverRoot ({demo link}) where sibling, military and founding-family discounts apply on their own, and Step Up families see their share and Step Up's side by side. I also wrote a one-page look at EverRoot from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at EverRoot from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for EverRoot, where sibling, military and founding-family discounts apply on their own and Step Up families see both shares side by side.
 
 With a twelve-month year, do new families join whenever they're ready, or at set start dates?
 
+Warmly,
 Julius`,
     },
     {
@@ -264,7 +267,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the July demo days and parent workshops before opening, then the letter's own question about the first months",
       body: `Hi Katelynn,
 
-Zoom demo days and parent workshops all through July, right up to the "last event before we open in August," is a lot of groundwork for a first year.
+Zoom demo days and parent workshops all through July, right up to the "last event before we open in August." What a lot of groundwork for a first year!
 
 How have the first few months gone?
 
@@ -285,7 +288,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, kept small for a first year, with an easy way out and an early-or-late question",
       body: `Hi Katelynn,
 
-A first year is a full one, so I'll keep this offer small: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and walk you through your EverRoot version, from a discovery call to a Step Up family's first bill. If it isn't for you, we'd still be glad we met.
+One steady program for kids who move often and for neurodivergent learners, wherever they are. What a gift for those families!
+
+A first year is a full one, so I'll keep this small: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small school and walk you through your EverRoot version, from a discovery call to a Step Up family's first bill. If it isn't for you, we'd still be glad we met.
 
 Would early or late in the day work better?
 
@@ -300,8 +305,9 @@ Julius`,
 
 I'll end with a hope for EverRoot: that every family who moves this year finds you right there with them, the one thing that stays the same in a new town.
 
-If you ever want to compare notes, Sabrina and I would love that, and your EverRoot version stays ready.
+Thank you for building something so steady for kids who need it. I'm rooting for you! If you ever want to compare notes, Sabrina and I would love that, and your EverRoot version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

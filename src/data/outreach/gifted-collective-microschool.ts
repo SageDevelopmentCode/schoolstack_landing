@@ -251,16 +251,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (quarterly ESA share and monthly family share side by side) and snapshot inline, and one easy question about next year's applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (quarterly ESA share and monthly family share side by side), and one easy question about next year's applications",
       subject: "My note about your two academies",
       body: `Hi Adam,
 
-I sent a note to Phoenix last week about opening Arizona's first Gifted Microschool.
+I sent a note to Phoenix last week about opening Arizona's first Gifted Microschool after 20 years in public education. I love that story!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for the Gifted Microschool ({demo link}) where each family sees the quarterly ESA share and their own monthly share side by side, alongside ClassWallet. I also wrote a one-page look at the microschool from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at the microschool from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for the Gifted Microschool, where each family sees the quarterly ESA share and their own monthly share side by side, alongside ClassWallet.
 
 Are families already applying to both academies for next year, or does that start in spring?
 
+Warmly,
 Julius`,
     },
     {
@@ -270,9 +273,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Gifted Teacher of the Year and SENG, then the letter's own question about the two academies",
       body: `Hi Adam,
 
-Arizona Gifted Teacher of the Year, President of SENG, and still running a microschool day to day. Your families are lucky.
+Arizona Gifted Teacher of the Year, President of SENG, and still running a microschool day to day. Your families are so lucky!
 
-I'd still love to hear what you've learned from running Advanced Learners and Unique Learners 2e side by side.
+What have you learned from running Advanced Learners and Unique Learners 2e side by side?
 
 Julius`,
     },
@@ -291,9 +294,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-2:30 question",
       body: `Hi Adam,
 
-Two academies, one for advanced learners and one for twice-exceptional kids, is a rare thing for a small school to offer.
+Two academies, one for advanced learners and one for twice-exceptional kids, is a rare thing for a small school to offer. What a gift for Phoenix families!
 
-Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small school and walk you through your version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through your Gifted Microschool version. If it isn't for you, we'd still be glad we met.
 
 Is a Friday easier, or an afternoon after 2:30?
 
@@ -306,10 +309,11 @@ Julius`,
       purpose: "A goodbye wish in his own words about what's best for gifted and 2e kids; the door stays open",
       body: `Hi Adam,
 
-One wish before I go: that the Gifted Microschool keeps being the place where gifted and twice-exceptional kids get what's best for them, as you wrote.
+One wish before I go: that the Gifted Microschool keeps being the place where gifted and twice-exceptional kids get what's best for them, just as you wrote.
 
-If you ever want to compare notes, Sabrina and I would be glad to, and your version stays ready.
+Thank you for all the years you've given kids, in public schools and now here. I'm rooting for you! If you ever want to compare notes, Sabrina and I would be glad to, and your Gifted Microschool version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

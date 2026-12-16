@@ -267,16 +267,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (Forest Preschool, Microschool and Summer Camp on one sign-up with the camp deposit) and snapshot inline, and one easy question about the second year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (Forest Preschool, Microschool and Summer Camp on one sign-up with the camp deposit), and one easy question about the second year",
       subject: "My note about Red River Acres",
       body: `Hi Danielle,
 
-I sent a handwritten note up to Moorhead last week, about the pastor's 70 acres along the Red River.
+I sent a handwritten note to Moorhead last week, about the pastor's 70 acres along the Red River. What a gift!
 
-My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Renewed Roots ({demo link}) that puts Forest Preschool, Microschool and Summer Camp on one sign-up, where families pay a camp deposit as they register. I also wrote a one-page look at Renewed Roots from a parent's side ({snapshot link}).
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Renewed Roots from a parent's side: {snapshot link}
+
+From there you can open the version I set up for Renewed Roots, which puts Forest Preschool, Microschool and Summer Camp on one sign-up, where families pay a camp deposit as they register.
 
 Are families already asking about your second year, or is the founding year still the focus?
 
+Warmly,
 Julius`,
     },
     {
@@ -286,9 +289,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: fifteen years in childcare and still guiding the Wanderers, then the letter's own first-winter question made easy",
       body: `Hi Danielle,
 
-Fifteen years in childcare, and still guiding the youngest Wanderers yourself, says a lot about how you lead.
+Fifteen years in childcare, and you still guide the youngest Wanderers yourself! That says a lot about how you lead.
 
-In my note I asked how your first winter on the land is going. How are the Wanderers taking the cold?
+How are the Wanderers taking their first winter on the land?
 
 Julius`,
     },
@@ -307,9 +310,7 @@ Julius`,
       purpose: "What we admire (a founding year on a farmstead by the river), then 15 minutes with Julius and Sabrina, no slides; a morning or after pickup",
       body: `Hi Danielle,
 
-A founding year of forest school on a farmstead along the Red River is the kind of beginning Sabrina and I love hearing about.
-
-We'd love 15 minutes with you, no slides, to swap notes on running a small outdoor school and walk you through the Renewed Roots version. If it isn't for you, we'd still be glad we met.
+A founding year of forest school on a farmstead along the Red River is the kind of beginning Sabrina and I love hearing about! We'd love 15 minutes with you, no slides, to swap stories about running a small outdoor school and walk you through the Renewed Roots version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or after pickup be easier?
 
@@ -322,10 +323,11 @@ Julius`,
       purpose: "A goodbye wish for the founding year's spring and year two; the door stays open",
       body: `Hi Danielle,
 
-I'll let you get back to the land with a wish for spring.
+I'll let you get back to the land with a wish for spring: that Renewed Roots' founding year ends in muddy boots and happy families, with plenty of them already asking about year two.
 
-I hope Renewed Roots' founding year ends in muddy boots and happy families, with plenty of them already asking about year two. If you ever want to talk forest schools, Sabrina and I would love to, and your version stays ready.
+Thank you for saying yes to those 70 acres! If you ever want to talk forest schools, Sabrina and I would love to, and your Renewed Roots version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

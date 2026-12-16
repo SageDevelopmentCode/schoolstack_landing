@@ -255,12 +255,13 @@ Julius`,
       subject: "My note about This Golden Hour",
       body: `Hi Jill,
 
-A handwritten note from me should have reached Allen last week, about your This Golden Hour episode. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool down in Round Rock, and I built MudKitchen, a microschool software, to run it.
+A handwritten note from me should have reached Allen last week, about your This Golden Hour episode. Hearing how the search for the right fit for your own kids grew into a school for so many others made my day! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool down in Round Rock, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Inspired from a parent's side, through your four steps from the tour to enrollment paperwork, starting with what you already do well: {snapshot link}
 
 Have tours for 2027–28 started yet, or do they begin in the new year?
 
+Warmly,
 Julius`,
     },
     {
@@ -270,7 +271,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her path from Texas A&M and Nortel to mentoring grades 6–12 and the community she built, then the letter's own question about running a school for young teens",
       body: `Hi Jill,
 
-I enjoyed reading your path to Inspired: electrical engineering at Texas A&M, Nortel, then eight years mentoring students in grades 6–12. Inspired, built for self-efficacy and resilience in young teens, is a lovely place for that path to lead.
+Electrical engineering at Texas A&M, Nortel, then eight years mentoring students in grades 6–12. What a path! Inspired, built for self-efficacy and resilience in young teens, is a lovely place for it to lead.
 
 In my note I asked what you've learned about running a school for that age. I'd love to hear one thing.
 
@@ -291,7 +292,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: two small Texas schools swapping notes and a walk through her version, with an easy way out and a Monday-or-Friday (remote days) question",
       body: `Hi Jill,
 
-Two small Texas schools should probably know each other. Sabrina and I would love 15 minutes with you, no slides, to swap notes and walk you through the Inspired version, from a tour booking to enrollment paperwork. If it isn't for you, we'd still be glad we met.
+Passion Project Nights and 60+ badges designed by students. I love how much of Inspired is in the teens' hands! Two small Texas schools should probably know each other, so Sabrina and I would love 15 minutes with you, no slides, to swap stories and walk you through the Inspired version, from a tour booking to enrollment paperwork. If it isn't for you, we'd still be glad we met.
 
 Would a Monday or a Friday, your remote days, be easier?
 
@@ -306,8 +307,9 @@ Julius`,
 
 Rather than write again, I'll end with a wish: that your 2027–28 tours bring you families looking for exactly the kind of community you couldn't find when you started Inspired.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Inspired version stays ready.
+Thank you for building it for so many other families too! If you ever want to compare notes, Sabrina and I are a reply away, and your Inspired version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

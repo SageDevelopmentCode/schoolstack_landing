@@ -217,12 +217,13 @@ Julius`,
       subject: "My note to Fairview Park",
       body: `Hi Robyn,
 
-I hope my note reached Fairview Park, about the lesson plans your teachers write each month. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+I hope my note reached Fairview Park, about the lesson plans your teachers write each month. What a gift to the parents teaching at home! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Lighthouse from a parent's side, from the information meeting through applying and the monthly tuition, starting with what you already do well: {snapshot link}
 
 Are families already asking about next year, or is it still early at Lighthouse?
 
+Warmly,
 Julius`,
     },
     {
@@ -232,7 +233,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the hybrid week with a teacher's plan for every day, then the letter's own question about new families' first year of home days",
       body: `Hi Robyn,
 
-Two days together in Fairview Park and three at home, with a plan from the teachers for every one of them, sounds like a week a homeschooling parent can feel confident in.
+Two days together in Fairview Park and three at home, with a plan from the teachers for every one of them. That's a week a homeschooling parent can feel confident in, and I love it!
 
 In my note I asked how new families settle into the home days in their first year. I'd love to hear, even in a line.
 
@@ -253,7 +254,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides, with an easy way out and a campus-day-or-home-day question",
       body: `Hi Robyn,
 
-We'd love to meet the people behind Lighthouse. Sabrina and I could take 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Lighthouse version, from an application to the first monthly payment. If it isn't for you, we'd still be glad we met.
+Teachers who plan the home days as carefully as the campus days. Lighthouse sounds like such a caring place! Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Lighthouse version, from an application to the first monthly payment. If it isn't for you, we'd still be glad we met.
 
 Would a campus day or a home day be easier for you?
 
@@ -268,8 +269,9 @@ Julius`,
 
 I'll leave you be after this, with a wish for next year: that every new Lighthouse family feels as confident on their home days as your teachers' lesson plans mean them to.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Lighthouse version stays ready.
+Thank you for backing up homeschooling parents so well! If you ever want to compare notes, Sabrina and I are a reply away, and your Lighthouse version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

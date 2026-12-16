@@ -246,12 +246,13 @@ Julius`,
       subject: "My note about starting in 2006",
       body: `Hi Laura and Scott,
 
-My note to Katy last week was about starting Mirus in 2006, before anyone called it a micro-school. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My note to Katy last week was about starting Mirus in 2006, before anyone called it a micro-school. You were doing this long before most of us! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
 With TEFA in its first year, are more Katy families asking about Mirus than usual?
 
+Warmly,
 Julius`,
     },
     {
@@ -261,9 +262,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: a small accredited high school in Old Town Katy, then the letter's own question about staying small",
       body: `Hi Laura and Scott,
 
-A high school of 25 to 30 students in Old Town Katy, accredited by Cognia and NIPSA, with a staff small enough to know every student well.
+A high school of 25 to 30 students in Old Town Katy, accredited by Cognia and NIPSA, with a staff small enough to know every student well. That's a rare thing to have kept going for twenty years!
 
-In my note I asked how you've kept Mirus that small for twenty years. I'd still love to hear.
+How have you kept Mirus that small for so long?
 
 Julius`,
     },
@@ -282,7 +283,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina for both founders, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Laura and Scott,
 
-You've been running a microschool far longer than we have, so Sabrina and I would love 15 minutes with you both, no slides. We'd swap notes on running a small school and walk you through the Mirus version. If it isn't for you, we'd still be glad we met.
+You've been running a microschool far longer than we have, and we'd learn a lot from you both!
+
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Mirus version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon suit you two better?
 
@@ -295,10 +298,11 @@ Julius`,
       purpose: "A goodbye wish for Mirus's 20th year, staying the size they love; the door stays open",
       body: `Hi Laura and Scott,
 
-Happy 20th year to Mirus. I hope it stays exactly the size you love for twenty more.
+Happy 20th year to Mirus! I hope it stays exactly the size you love for twenty more.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
+Thank you for showing what a small school can be, years before the rest of us had a word for it. If you ever want to compare notes, Sabrina and I are a reply away, and your Mirus version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

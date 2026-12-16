@@ -227,12 +227,13 @@ Julius`,
       subject: "My note about WASC",
       body: `Hi Jourdan,
 
-A handwritten note from me went to New Braunfels last week, to say congratulations on WASC. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+A handwritten note from me went to New Braunfels last week, to say congratulations on WASC. Full accreditation two years after opening, while teaching every day, is a big deal! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Spyrja from a parent's side, from the enrollment forms and $250 registration through tuition, starting with what you already do well: {snapshot link}
 
 Is next year's enrollment on your mind yet, or does it wait until the spring semester?
 
+Warmly,
 Julius`,
     },
     {
@@ -242,7 +243,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: teaching since 2009 and still teaching every day, then the letter's own question about accreditation",
       body: `Hi Jourdan,
 
-In the classroom since 2009, and still teaching every day while running Spyrja. Your students get the founder in the room.
+In the classroom since 2009, and still teaching every day while running Spyrja. Your students get the founder right there in the room, and I think that's wonderful!
 
 In my note I asked what the accreditation process was like. What surprised you most about it?
 
@@ -263,9 +264,9 @@ Julius`,
       purpose: "What we admire (nine weeks on, three off), then 15 minutes with Julius and Sabrina, no slides; a three-week break or a weekday afternoon",
       body: `Hi Jourdan,
 
-Nine weeks on and three off is a rhythm Sabrina and I find really interesting for older kids.
+Nine weeks on and three off, plus a service project every Friday. What a rhythm for older kids!
 
-We'd love 15 minutes with you, no slides: swap notes on running a small Texas school, and walk you through the Spyrja version from a visit to a family's first tuition bill. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small Texas school and walk you through the Spyrja version, from a visit to a family's first tuition bill. If it isn't for you, we'd still be glad we met.
 
 Would one of your three-week breaks be easier, or a weekday afternoon?
 
@@ -278,10 +279,11 @@ Julius`,
       purpose: "A goodbye wish for the next Pancake Breakfast and the Friday service projects; the door stays open",
       body: `Hi Jourdan,
 
-I'll sign off here with a wish for Spyrja.
+My wish for Spyrja: that next year's Pancake Breakfast is the biggest yet, and your students keep showing up for their Friday service projects the way they have.
 
-I hope next year's Pancake Breakfast is the biggest yet, and that your students keep showing up for their Friday service projects the way they have. If you ever want to compare notes, Sabrina and I would be glad to, and your Spyrja version stays ready.
+Thank you for building a school that serves its community every week. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Spyrja version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

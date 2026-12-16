@@ -269,12 +269,13 @@ Julius`,
       subject: "My handwritten note to Black Forest",
       body: `Hi Elizabeth,
 
-I sent a handwritten note to Black Forest last week. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+I sent a handwritten note to Black Forest last week. Your story, from the woods of Northern Maine to leading a school where kids learn at home and on campus, stayed with me after I wrote it. What a path!
 
-I put together a one-page look at Ascend from a parent's side, from the first call through the tour, interview and deposit, starting with what you already do well: {snapshot link}
+I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I put together a one-page look at Ascend from a parent's side, from the first call through the tour, interview and deposit, starting with what you already do well: {snapshot link}
 
 Is next fall's enrollment already on your mind, or is that a spring problem?
 
+Warmly,
 Julius`,
     },
     {
@@ -284,7 +285,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the two-day week at 8:1 and the Scholé Communities network, then an easy question about the network",
       body: `Hi Elizabeth,
 
-Two days a week, Mondays and Wednesdays, at 8:1 or less is a lot of attention packed into a short week. It's a model I don't see often.
+Two days a week at 8:1 or less is a lot of care packed into a short week! I imagine the kids feel known from the moment they walk in on Monday.
 
 Since Ascend is part of the Scholé Communities network, do you swap ideas with the other schools much?
 
@@ -305,9 +306,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Tuesday-or-Thursday question (her days off campus)",
       body: `Hi Elizabeth,
 
-Two days on campus with an 8:1 ratio is a lovely balance for families.
+Mondays and Wednesdays on campus, the rest of the week at home with family. What a lovely rhythm! I think a lot of parents are quietly looking for exactly that.
 
-Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Ascend version. If it isn't a fit, we'd still enjoy meeting you.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Ascend version. If it isn't a fit, we'd still enjoy meeting you.
 
 Would a Tuesday or a Thursday be easier, away from your campus days?
 
@@ -322,8 +323,9 @@ Julius`,
 
 My wish for Ascend is a simple one: full Monday and Wednesday groups, with every family finding the mix of home and campus they came for.
 
-If you ever want to compare notes, Sabrina and I would be glad to, and your Ascend version stays ready.
+It's been a joy learning about your school! If you ever want to compare notes, Sabrina and I would be glad to, and your Ascend version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

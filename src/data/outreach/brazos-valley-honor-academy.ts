@@ -253,16 +253,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one family record) and snapshot, and an easy either-or about timing",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one family record), and an easy either-or about timing",
       subject: "My note about the 50 acres",
       body: `Hi Amber,
 
-Last week I mailed you a note about the campus campaign, with a small card tucked inside.
+Last week I mailed you a note about the campus campaign, and I've been picturing those 50 acres ever since, farmhouse, chapel and all!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for BVHA ({demo link}) that keeps enrollment, re-enrollment and monthly tuition on one family record, and wrote a one-page look at BVHA from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at BVHA from a parent's side, starting with what you already do well: {snapshot link}
 
-Is that more useful to you now, or once the campus is further along?
+From there you can open the version I set up for BVHA, which keeps enrollment, re-enrollment and monthly tuition on one family record.
 
+Would that be more useful to you now, or once the campus is further along?
+
+Warmly,
 Julius`,
     },
     {
@@ -272,7 +275,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her KBTX line about the spring rodeo and families with horses, then the letter's own auction question made easy",
       body: `Hi Amber,
 
-I smiled at your line to KBTX that a spring rodeo fit BVHA because so many of your families live out in the country and have horses. That's a school that knows its families.
+Your line to KBTX made me smile: a spring rodeo fit BVHA because so many of your families live out in the country and have horses. I love a school that plans its fundraisers around its families' lives!
 
 Did the silent auction bring the campus fund a little closer?
 
@@ -293,7 +296,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the BVHA version, with an easy way out and a before-or-after-school question",
       body: `Hi Amber,
 
-Sabrina and I would like to hear how BVHA got this far, and 15 minutes would do it, no slides. We'd swap notes on running a small Texas school and walk you through the BVHA version, from a first visit to the first monthly payment. If it isn't for you, we'd still be glad we met.
+From Christmas in the Country to the rodeo to this fall's silent auction, BVHA sure knows how to bring families together! Sabrina and I would love to hear how you built that, and 15 minutes would do it, no slides. We'd swap stories about running a small Texas school and walk you through the BVHA version, from a first visit to the first monthly payment. If it isn't for you, we'd still be glad we met.
 
 Would before school or after school work better?
 
@@ -306,10 +309,11 @@ Julius`,
       purpose: "A goodbye wish for the campaign's first $150,000 and the 50-acre campus; the door stays open with Sabrina",
       body: `Hi Amber,
 
-I'll stop writing here, with one wish for BVHA: that the campaign reaches its first $150,000, and the 50 acres, farmhouse and chapel become home.
+I'll let you get back to the campaign with one wish for BVHA: that it reaches the first $150,000, and the 50 acres, the farmhouse and the chapel become home.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your BVHA version stays ready.
+I'll be cheering for you from Round Rock! If you ever want to compare notes, Sabrina and I are a reply away, and your BVHA version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

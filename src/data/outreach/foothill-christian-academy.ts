@@ -228,16 +228,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (Info Night through interview to application in one inbox) and snapshot inline, and one easy question about January's Info Nights",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (Info Night through interview to application in one inbox), and one easy question about January's Info Nights",
       subject: "My note about your hometown school",
       body: `Hi Alicia,
 
-Last week I mailed a handwritten note to Upland, about leading a school in your hometown.
+Last week I mailed a note to Upland about leading a school in your hometown with 22 years of teaching behind you. What a story!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Foothill Christian ({demo link}) that carries each family from Info Night through the tour and family interview to their application, in one inbox where you can see where everyone is. I also wrote a one-page look at your admissions from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Foothill Christian, which carries each family from Info Night through the tour and interview to their application, all in one inbox.
 
 With Info Nights starting again in January, are you expecting a bigger group than last year?
 
+Warmly,
 Julius`,
     },
     {
@@ -247,7 +250,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the shape of the hybrid week, then an easy either-or about campus and home days",
       body: `Hi Alicia,
 
-Tuesday through Thursday morning on campus, Monday and Friday at home with parents. It's a week shared between school and family in a very clear way.
+Tuesday through Thursday morning on campus, Monday and Friday at home with parents. What a clear, lovely way to share a week between school and family!
 
 Do your students tend to love the campus days or the home days more?
 
@@ -268,7 +271,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: hear how a hybrid week runs and walk through their version, with an easy way out and a Monday-or-Friday question",
       body: `Hi Alicia,
 
-Sabrina and I would enjoy hearing how a hybrid week runs from the inside, and we'd love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Foothill Christian version, from Info Night sign-up to monthly tuition. If it isn't for you, we'd still be glad we met.
+A ministry of Foothill Bible Church, right in your hometown. What a school to lead!
+
+Sabrina and I would love 15 minutes with you, no slides, to hear how a hybrid week runs from the inside. We'd swap stories about running a small school and walk you through the Foothill Christian version, from Info Night sign-up to monthly tuition. If it isn't for you, we'd still be glad we met.
 
 Would a Monday or a Friday be easier for you?
 
@@ -283,8 +288,9 @@ Julius`,
 
 Before I go quiet, a wish: that your Info Nights fill up and Foothill Christian keeps growing in the town where you grew up.
 
-If you ever want to compare notes, Sabrina and I would be glad to, and your version stays ready.
+Thank you for giving Upland families a school like this. I'm rooting for you! If you ever want to compare notes, Sabrina and I would be glad to, and your Foothill Christian version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

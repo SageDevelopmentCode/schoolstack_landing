@@ -226,16 +226,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (every family across four schools, ESA on each billing page) and snapshot inline, and one easy question about when the schools fill",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (every family across four schools, ESA on each billing page), and one easy question about when the schools fill",
       subject: "My note about the community meals",
       body: `Hi Tiffany,
 
-I wrote you a handwritten note last week about your students cooking for their neighbors.
+My handwritten note last week was about your students cooking for their neighbors. Free meals, made by kids. What a gift!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Purpose Academies ({demo link}) that keeps every family across Moore, King, Love and Hamer in one place, with what ESA covers on each family's own billing page. I also wrote a one-page look at the academies from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at the academies from a parent's side, starting with what you already do well: {snapshot link}
 
-With each microschool kept to 10 to 12, do they usually fill by summer, or closer to the first day?
+From there you can open the version I set up for Purpose Academies, which keeps every family across Moore, King, Love and Hamer in one place, with what ESA covers on each family's billing page.
 
+With 10 to 12 per microschool, do they usually fill by summer, or closer to the first day?
+
+Warmly,
 Julius`,
     },
     {
@@ -245,7 +248,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her path from microschool coach to directing the academies, then the letter's own question about the cooking",
       body: `Hi Tiffany,
 
-You've coached other microschools and now direct School to Purpose Academies and the Black Mothers Forum microschools. You must hear founders' questions from both sides.
+Mother, microschool coach, and now director of School to Purpose Academies and the Black Mothers Forum microschools. What a path! You must hear founders' questions from every side.
 
 How have your students taken to cooking for their neighbors?
 
@@ -266,9 +269,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Tiffany,
 
-Directing four academies and a virtual community is a big job, and Sabrina and I would love to hear about it.
+Kids being "more of a participant in their education instead of just a bystander" is a line from your Michael Horn interview I keep coming back to!
 
-Could we have 15 minutes, no slides? We'd swap notes on running small schools and walk you through the Purpose Academies version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running small schools and walk you through the Purpose Academies version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon be easier?
 
@@ -283,8 +286,9 @@ Julius`,
 
 Rather than keep writing, I'll end with a wish: that the Living on Purpose meals keep reaching more of your neighbors, with your students doing the cooking.
 
-If you ever want to compare notes, Sabrina and I are glad to, and your Purpose Academies version stays ready.
+Thank you for everything you've built since January 2021! If you ever want to compare notes, Sabrina and I are a reply away, and your Purpose Academies version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

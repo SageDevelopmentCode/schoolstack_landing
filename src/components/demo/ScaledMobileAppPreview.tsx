@@ -12,7 +12,6 @@ import {
 } from "react";
 import DemoPreviewFrame from "@/components/demo/DemoPreviewFrame";
 import DevicePhoneCard from "@/components/demo/DevicePhoneCard";
-import SchoolAppPhoneCard, { type SchoolAppBrand } from "@/components/demo/SchoolAppPhoneCard";
 import MobileAppDownloadBadges from "@/components/download/MobileAppDownloadBadges";
 import { Pill } from "@/components/garden/ui";
 import { TAPES } from "@/components/home-garden/assets";
@@ -22,14 +21,8 @@ import {
   DOWNLOAD_APP_SLIDES,
   type DownloadAppSlide,
 } from "@/lib/marketing/download-app-slides";
-import type {
-  DemoWalkthroughFamily,
-  DemoWalkthroughTuition,
-} from "@/data/school-demos/walkthrough-story";
 import type { DemoPhoneScreen } from "@/data/school-demos/walkthroughs/shared";
 
-/** Stands in for the school's own branded phone (rendered, not an image). */
-const SCHOOL_SLIDE_SRC = "school-app-home";
 const AUTO_ADVANCE_MS = 6000;
 /** Vertical room below the stage: caption, controls and store badges. */
 const FOOTER_HEIGHT = 168;
@@ -69,25 +62,18 @@ const controlButton =
   "flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--sf-ink)] bg-white text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[0_1px_0_0_var(--sf-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--sf-lav)]";
 
 /**
- * The walkthrough's mobile step: the school's own parent-app home first (its logo and
- * colours, the walkthrough family), then the MudKitchen app store screenshots as taped
- * phone cards. No per-demo mobile code: the branded phone is built from the school's config.
+ * The walkthrough's mobile step: the MudKitchen app store screenshots as taped phone cards,
+ * the same for every school.
  *
  * With `screens` (a `preview: "phone"` step) it shows those real app screenshots instead,
  * in a device bezel, with a chip per screen and the store badges only when asked.
  */
 export default function ScaledMobileAppPreview({
-  school,
-  family = null,
-  tuition = null,
   screens,
   label = "Families · Teachers · Admins",
   showStoreBadges = true,
   variant = "mobile",
 }: {
-  school?: SchoolAppBrand;
-  family?: DemoWalkthroughFamily | null;
-  tuition?: DemoWalkthroughTuition | null;
   screens?: DemoPhoneScreen[];
   /** The pill beside the badges, and the carousel's name. */
   label?: string;
@@ -104,18 +90,8 @@ export default function ScaledMobileAppPreview({
             caption: "",
             group: "connected" as const,
           }))
-        : school
-        ? [
-            {
-              src: SCHOOL_SLIDE_SRC,
-              alt: `${school.name} in the MudKitchen parent app`,
-              caption: `${school.name}'s parent app: your logo and colors on every family's phone.`,
-              group: "connected",
-            },
-            ...DOWNLOAD_APP_SLIDES,
-          ]
         : DOWNLOAD_APP_SLIDES,
-    [realScreens, school],
+    [realScreens],
   );
   const COUNT = slides.length;
   const wrap = useCallback((index: number) => wrapIndex(index, COUNT), [COUNT]);
@@ -133,8 +109,6 @@ export default function ScaledMobileAppPreview({
         priority={card.priority}
         loading={card.loading}
       />
-    ) : s.src === SCHOOL_SLIDE_SRC && school ? (
-      <SchoolAppPhoneCard school={school} family={family} tuition={tuition} />
     ) : (
       <PhoneCard slide={s} {...card} />
     );

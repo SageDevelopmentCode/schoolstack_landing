@@ -119,9 +119,8 @@ describe("outreach plans", () => {
         if (usesLink) assert.ok(plan.snapshot, "{snapshot link} used but the plan has no snapshot");
         const first = plan.steps.find((s) => s.id === "first");
         if (isLetterSequence(plan)) {
-          // The letter's card held their demo and snapshot; the first email links them again. Re-contact
-          // schools (emailed before) may get the snapshot alone: it leads on to the demo.
-          if (!plan.priorContact) assert.ok(first?.body.includes(DEMO_LINK_TOKEN), "crafted first email should link their demo");
+          // The first email links the snapshot only: it opens their demo, so one link is enough.
+          assert.ok(!first?.body.includes(DEMO_LINK_TOKEN), "letter first email links the snapshot only (it opens the demo)");
           assert.ok(first?.body.includes(SNAPSHOT_LINK_TOKEN), "crafted first email should link their snapshot");
           const subject = first?.kind === "email" ? (first.subject ?? "") : "";
           assert.match(subject, /\b(note|letter)\b/i, `"${subject}" should point at the handwritten note`);

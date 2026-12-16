@@ -52,8 +52,8 @@ for (const plan of plans) {
   if (seen.has(subjectKey)) bad(`subject also used by ${seen.get(subjectKey)}`);
   seen.set(subjectKey, plan.slug);
   if (!first.body.includes(SNAPSHOT_LINK_TOKEN)) bad("first email must link {snapshot link}");
-  // Re-contact schools (emailed before) may get the snapshot alone: it leads on to the demo.
-  if (!plan.priorContact && !first.body.includes(DEMO_LINK_TOKEN)) bad("first email must link {demo link}");
+  // The snapshot opens their demo, so the first email links the snapshot only.
+  if (first.body.includes(DEMO_LINK_TOKEN)) bad("first email links the snapshot only: drop {demo link}");
   if (OLD_FIRST_EMAIL_TEMPLATE.test(first.body)) bad("first email uses a line from the old template");
   if (!first.body.includes("MudKitchen")) bad("first email must name MudKitchen");
   if (!/\b(note|letter)\b/i.test(first.body)) bad("first email must mention the note");

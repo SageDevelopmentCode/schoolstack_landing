@@ -239,16 +239,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (TEFA's share and the family's monthly share on one bill) and snapshot inline, and one easy question about next year after the move",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (TEFA's share and the family's monthly share on one bill), and one easy question about next year after the move",
       subject: "My note about your Acton story",
       body: `Hi Sarah,
 
-I sent you a note from just up the road last week, to say congratulations on Invictus's new home on Highway 29.
+I sent you a note from just up the road last week, to say congratulations on Invictus's new home on Highway 29. What a milestone!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Invictus ({demo link}) where a TEFA family sees what TEFA covers and their own monthly share on one bill, with the sibling discount applied and autopay for their part. I also wrote a one-page look at your enrollment from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your enrollment from a parent's side: {snapshot link}
+
+From there you can open the version I set up for Invictus, where a TEFA family sees what TEFA covers and their own monthly share on one bill, with the sibling discount applied and autopay for their part.
 
 With the new place open, are you planning to grow next year, or let everyone settle in first?
 
+Warmly,
 Julius`,
     },
     {
@@ -258,7 +261,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her years in Texas classrooms and at Huntington, then an easy question about her nephew's Acton",
       body: `Hi Sarah,
 
-Ten years in Texas elementary schools, then Director of Education at a Huntington Learning Center, is a lot of classrooms to have seen before starting your own.
+Ten years in Texas elementary schools, then Director of Education at a Huntington Learning Center. Then your nephew flourished at an Acton, and you knew. I love that story!
 
 What did you see at your nephew's Acton that you most wanted to bring to Invictus?
 
@@ -279,7 +282,7 @@ Julius`,
       purpose: "Coffee in person with Julius and Sabrina (Leander area), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Sarah,
 
-You're close enough that Sabrina and I would love to meet you for coffee, no slides. We'd trade notes on running a small school and show you the Invictus version, from an audition to the first monthly payment. If it isn't for you, we'd still be glad to know a neighbor.
+A school just up the road from ours, in a new home of its own. It's so nice to have you nearby! Sabrina and I would love to meet you for coffee, no slides, to swap stories about running a small school and show you the Invictus version, from an audition to the first monthly payment. If it isn't for you, we'd still be glad to know a neighbor.
 
 Would a morning or an afternoon work better for you?
 
@@ -294,8 +297,9 @@ Julius`,
 
 I'll end my notes with a wish: that the families who audition this year find at Invictus what your nephew found at his Acton.
 
-The coffee with Sabrina and me stands whenever you'd like it, and your version stays ready.
+Thank you for bringing that to families around Leander! Sabrina and I would love that coffee whenever you're ready, and your Invictus version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

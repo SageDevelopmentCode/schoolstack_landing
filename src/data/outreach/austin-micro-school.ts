@@ -268,12 +268,13 @@ Julius`,
       subject: "My note from up the road",
       body: `Hi Matthew,
 
-My note to South Austin last week was about your Project Blocks. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool up in Round Rock, and I built MudKitchen, a microschool software, to run it.
+My note to South Austin last week was about your Project Blocks, and I'm still picturing kids testing water samples from the garden! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool up in Round Rock, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Austin Micro from a parent's side, from a tour or Day Pass on into enrollment, starting with what you already do well: {snapshot link}
 
 With rolling admissions, do most new families join at the start of a Cycle, or whenever they find you?
 
+Warmly,
 Julius`,
     },
     {
@@ -283,7 +284,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Middle States accreditation next to hands-on afternoons, then the letter's own question about six-week Cycles",
       body: `Hi Matthew,
 
-Middle States accreditation as a K–12 microschool is a real milestone, and it's nice to see it sit right next to afternoons spent on hands-on projects.
+Middle States accreditation as a K–12 microschool is a real milestone, and I love that it sits right next to afternoons of hands-on projects!
 
 How did you land on six weeks for each Cycle?
 
@@ -304,7 +305,9 @@ Julius`,
       purpose: "Austin-area: offer coffee in person with Julius and Sabrina, no slides, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Matthew,
 
-Since we're only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and show you the Austin Micro version. If it isn't for you, we'd still be glad to know a school nearby.
+Projects that end with a share-out to peers, guides and sometimes families are such a happy way to finish a Cycle!
+
+Since we're only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap stories about running a small school and walk you through the Austin Micro version. If it isn't for you, we'd still be glad to know a school nearby.
 
 Would a weekday morning or a Saturday work better?
 
@@ -319,8 +322,9 @@ Julius`,
 
 I'll stop here, with two wishes for the spring: great people in all four roles you're hiring for, and a clean launch for your middle schoolers' SystemsGo rocket.
 
-If coffee ever sounds good, Sabrina and I are a reply away, and your Austin Micro version stays ready.
+I'll be cheering from Round Rock! If coffee ever sounds good, Sabrina and I are a reply away, and your Austin Micro version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

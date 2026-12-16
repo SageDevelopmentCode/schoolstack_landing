@@ -212,16 +212,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (quarterly tuition, fees and what's paid in one place) and snapshot inline, and one easy question about next year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (quarterly tuition, fees and what's paid in one place), and one easy question about next year",
       subject: "My note about the ranch",
       body: `Hi Julie and Jaclyn,
 
-I wrote you both a note by hand last week, about having an OT in the classroom all day.
+I wrote you both a note by hand last week about your OT in the classroom all day. What a lovely way to build a school!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Desert Sun Ranch ({demo link}) that gives each family one place to see quarterly tuition, fees and what's paid, in keeping with your promise of clear communication without the red tape. I also wrote a one-page look at the school from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at the school from a parent's side: {snapshot link}
+
+From there you can open the version I set up for Desert Sun Ranch, where each family sees quarterly tuition, fees and what's paid in one place, just as you promised: clear communication, no red tape.
 
 Are you planning to grow next year, or keep Desert Sun Ranch about the size it is?
 
+Warmly,
 Julius`,
     },
     {
@@ -231,7 +234,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Julie's line about families being integral, then an easy question about the day",
       body: `Hi Julie and Jaclyn,
 
-Julie, your About page says families are integral to their child's education at Desert Sun Ranch. That's a promise a lot of parents are hoping to hear.
+Julie, your About page says families are integral to their child's education at Desert Sun Ranch. That's a promise a lot of parents are hoping to hear, and it made my day to read it!
 
 In my note I asked how the animals and the therapy fit into a typical day. Which part of the day do the kids love most?
 
@@ -252,9 +255,9 @@ Julius`,
       purpose: "What we admire (a ranch where kids care for animals), then 15 minutes with Julius and Sabrina, no slides; a morning or after school",
       body: `Hi Julie and Jaclyn,
 
-Since Sabrina and I run an outdoor school, a ranch where kids care for animals caught our eye.
+Animal care, nature-based learning and a 1:4 ratio, all in one school day! Sabrina and I run an outdoor school, so that caught our eye right away.
 
-We'd love 15 minutes with you both, no slides: swap notes on running a small school, and walk you through the Desert Sun Ranch version from a first inquiry to a family's quarterly bill. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you both, no slides, to swap stories about running a small school and walk you through the Desert Sun Ranch version, from a first inquiry to a family's quarterly bill. If it isn't for you, we'd still be glad we met.
 
 Would a morning or after school be easier?
 
@@ -267,10 +270,11 @@ Julius`,
       purpose: "A goodbye wish in their own words (families as partners, no red tape); the door stays open",
       body: `Hi Julie and Jaclyn,
 
-I'll stop writing here, with one wish for the ranch.
+Before I let you get back to the ranch, one wish: that Desert Sun Ranch keeps being a place where therapy, animals and learning share the same day, and where every family feels like a partner.
 
-I hope Desert Sun Ranch keeps being a place where therapy, animals and learning share the same day, and where every family feels like a partner. If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
+Thank you for building a school with so much care in it! If you ever want to compare notes, Sabrina and I are a reply away, and your Desert Sun Ranch version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

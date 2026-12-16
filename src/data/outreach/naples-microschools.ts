@@ -265,16 +265,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each quarterly invoice with Step Up's share and the family's) and snapshot inline, and one easy question about which group to grow",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each quarterly invoice with Step Up's share and the family's), and one easy question about which group to grow",
       subject: "My note about the wiggles",
       body: `Hi Dr. Dee,
 
-A handwritten note from me should have reached Naples last week, about kids who have the wiggles.
+My handwritten note should have reached Naples last week, about kids who have the wiggles. What a line!
 
-My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Naples MicroSchools ({demo link}) where each quarterly invoice shows the Step Up share and the family's, and families pay their part from one login. I also wrote a one-page look at NMS from a parent's side ({snapshot link}).
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I wrote a one-page look at NMS from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Naples MicroSchools, where each quarterly invoice shows the Step Up share and the family's part, paid from one login.
 
 With 31 students across three groups, is there one you're hoping to grow next?
 
+Warmly,
 Julius`,
     },
     {
@@ -284,7 +287,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her line to Southwest Florida Family about doing something better, then the letter's own farm question made playful",
       body: `Hi Dr. Dee,
 
-I keep coming back to what you told Southwest Florida Family: your kids were doing well in public school, "but if you can do something better, then you should."
+I keep coming back to what you told Southwest Florida Family: your kids were doing well in public school, "but if you can do something better, then you should." What a reason to start a school!
 
 In my note I asked how the farm fits into your week. Does gathering eggs still turn into a math lesson?
 
@@ -305,9 +308,9 @@ Julius`,
       purpose: "What we admire (a working farm as a classroom), then 15 minutes with Julius and Sabrina, no slides; a morning or an afternoon",
       body: `Hi Dr. Dee,
 
-A 2.5-acre working farm as a classroom is close to our hearts, since Sage Field is an outdoor school too.
+A 2.5-acre working farm as a classroom, with learning guides trained to spark joy outside, is close to our hearts!
 
-Sabrina and I would love 15 minutes with you, no slides: swap notes on running a small school, and walk you through the NMS version from a discovery call to a quarterly invoice. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the NMS version, from a discovery call to a quarterly invoice. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon be easier?
 
@@ -320,10 +323,11 @@ Julius`,
       purpose: "A goodbye wish for the NatureQuest bucket list and the farm; the door stays open",
       body: `Hi Dr. Dee,
 
-I'll leave you to the farm after this one.
+I'll leave you to the farm after this one, with a wish: that the NatureQuest bucket list keeps getting checked off, from the Naples Zoo to Corkscrew Swamp, and that Selah's Farmhouse stays full of kids with the wiggles.
 
-I hope the NatureQuest bucket list keeps getting checked off, from the Naples Zoo to Corkscrew Swamp, and that Selah's Farmhouse stays full of kids with the wiggles. If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
+Thank you for making a school where those kids can thrive! If you ever want to compare notes, Sabrina and I are a reply away, and your Naples MicroSchools version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

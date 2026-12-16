@@ -262,12 +262,15 @@ Julius`,
       subject: "My note from across town",
       body: `Hi Nicholle,
 
-My note only had to cross Round Rock last week, about your TEFA series for Round the Rock. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool here in town, and I built MudKitchen, a microschool software, to run it.
+My note only had to cross Round Rock last week, about your TEFA series for Round the Rock. It's so good to have a neighbor helping local families make sense of TEFA!
+
+I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool here in town, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at ESTEAM's enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
 After twelve years learner-driven in Round Rock, do most new families find you through other parents by now, or online?
 
+Warmly,
 Julius`,
     },
     {
@@ -277,7 +280,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her Rock Solid episode on asking why, then an easy question about the first TEFA year",
       body: `Hi Nicholle,
 
-Your Rock Solid episode, "The Power of Asking Why," is a good name for what ESTEAM has been doing since 2014.
+"The Power of Asking Why" is the perfect name for your Rock Solid episode, and for what ESTEAM has been doing since 2014!
 
 How has the first TEFA year felt for ESTEAM families?
 
@@ -298,7 +301,9 @@ Julius`,
       purpose: "Coffee in person with Julius and Sabrina (same town), no slides, with an easy way out and a weekday-or-weekend question",
       body: `Hi Nicholle,
 
-We're only across town, so Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school in Round Rock and show you your ESTEAM version. If it isn't for you, we'd still be glad to know our neighbors.
+It's a happy thing to have a learner-driven school just across town!
+
+Sabrina and I would love to buy you a coffee, no slides, to swap stories about running a small school in Round Rock and walk you through your ESTEAM version. If it isn't for you, we'd still be glad to know our neighbors.
 
 Would a weekday morning or a weekend suit you better?
 
@@ -313,8 +318,9 @@ Julius`,
 
 I'll stop writing with a wish: that your TEFA series keeps helping Round Rock families, and that plenty of them find their way to ESTEAM.
 
-The coffee with Sabrina and me stands whenever you'd like it, and your version stays ready.
+Thank you for all you've given local families since 2014. It's lovely having you just across town! Sabrina and I would love that coffee whenever you're up for it, and your ESTEAM version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

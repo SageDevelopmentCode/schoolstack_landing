@@ -53,13 +53,14 @@ aloud: it should sound like Julius writing to one founder, not a form with blank
    **"MudKitchen, a microschool software"** (Julius's wording). Add "We went from 0 to 35 students in under
    3 months" only when it doesn't sound boastful next to their own story. The "too playful" clause
    (school-letter reference) may replace the plain line, at most once, only for outdoor or play-based schools.
-3. **What you made for them, in a sentence, with the links inline** (not on their own template lines):
-   "I set up a version for Coastal Sage ({demo link}) and wrote a one-page look at your school from a
-   parent's side, starting with what you already do well ({snapshot link})." Add what it does for *them*
-   from their own facts (a founder who also teaches, several programs, funding families) inside that
-   sentence, never a gap from the snapshot. If it's something we'd build, say "We'd set it up so…".
+3. **What you made for them: the snapshot link only, then the demo from there.** Every letter plan links
+   **only `{snapshot link}`** (the snapshot opens their demo; never `{demo link}`, the test fails it):
+   "I wrote a one-page look at your school from a parent's side, starting with what you already do well:
+   {snapshot link}" then "From there you can open the version I set up for Coastal Sage, where…" with what
+   it does for *them* from their own facts (a founder who also teaches, several programs, funding
+   families), never a gap from the snapshot.
    - **Re-contact plans (`priorContact`, any month):** don't mention the earlier email; the note is the
-     recent touch. Link **only `{snapshot link}`** (the snapshot leads on to the demo).
+     recent touch.
 4. **One easy question about them**, in fresh words, that they can answer in a line: their goal, their
    timing, or an either-or ("With the new building open at St. Michael's, what's the next big step on the
    way to 120?", "Is next fall's enrollment already on your mind, or is that a spring problem?"). Only use
@@ -85,7 +86,7 @@ balances live…", "four lists in two places". The snapshot holds the observatio
 
 | Step | Business day | Adds |
 | --- | --- | --- |
-| `first` | 0 | A warm hello after the note, who's writing ("MudKitchen, a microschool software"), their demo and snapshot inline (re-contact: snapshot only), one easy question (above) |
+| `first` | 0 | A warm hello after the note, who's writing ("MudKitchen, a microschool software"), their snapshot link only (it opens the demo), one easy question (above) |
 | `follow-1` | 3 | Warmth, no links: one true detail from the letter's `founderFacts` or their site said kindly (a podcast line, a milestone, a value from their FAQ), then the letter's own closing question or another friendly one ("Which campus opens first?") |
 | `social` | 5 | A hello where they post, no pitch, under 200 characters |
 | `follow-2` | 8 | 15 minutes with Julius and Sabrina, "no slides": swap notes on running a small school and walk them through their version, with an easy way out ("if it isn't for you, we'd still be glad we met") and one either-or timing question (morning or afternoon, before or after school) |
@@ -121,9 +122,10 @@ Never invent other customers, numbers or results.
 - Subject: 2–6 words, honest, lowercase is fine. With a letter: about the note (above). Without one:
   specific to them ("TEFA families at Athena").
 - At most one link in the first email; prefer none. Letter plans are the exception: their first email
-  links `{demo link}` and `{snapshot link}`.
+  links `{snapshot link}` (only that; it opens the demo).
 - Greet "Hi {first name}," and sign "Julius". Contractions are good. No colons-into-feature-lists,
-  no groups of three adjectives, no exclamation marks.
+  no groups of three adjectives. Emails can sound excited: one or two exclamation marks per email
+  at most, on a genuinely happy line ("What a path!"), never on the ask. The handwritten letter still has none.
 
 ## Phrases that make it read as generated (the test rejects these)
 
@@ -195,7 +197,9 @@ Hi Signe,
 
 I hope my note from Texas reached you in Carlsbad. In case the card inside went astray, here's what was on it.
 
-My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Coastal Sage ({demo link}) and wrote a one-page look at your school from a parent's side, starting with what you already do well ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your school from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Coastal Sage.
 
 With the new building open at St. Michael's, what's the next big step on the way to 120?
 

@@ -257,12 +257,13 @@ Julius`,
       subject: "My letter from Texas to Melville",
       body: `Hi Tracy,
 
-A handwritten letter from me should have reached Melville by now. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+A handwritten letter from me should have reached Melville by now. A Manhattan classroom, a tutoring practice, then Homework Hub and now a full-day microschool. What a story! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
 Are you still taking students at HwH Academy for this year, or already looking at next fall?
 
+Warmly,
 Julius`,
     },
     {
@@ -272,7 +273,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her training and 30 years with children, then the letter's own question about starting HwH Academy",
       body: `Hi Tracy,
 
-Two master's degrees, Orton-Gillingham and Lindamood-Bell training, and over 30 years with children. Families on Long Island are lucky to have you.
+Two master's degrees, Orton-Gillingham and Lindamood-Bell training, and over 30 years with children. Families on Long Island are so lucky to have you!
 
 What led you to start HwH Academy?
 
@@ -293,7 +294,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-late-afternoon question around tutoring",
       body: `Hi Tracy,
 
-Sabrina and I would love to hear the Homework Hub story in your own words, over 15 minutes and no slides. We'd swap notes on running a small school and show you how a Learning Pod family would go from acceptance to their first payment in your version. If it isn't for you, we'd still be glad we met.
+A 6:1 room for grades 5 to 8 is such a gift at that age! Sabrina and I would love to hear the Homework Hub story in your own words, over 15 minutes and no slides. We'd swap stories about running a small school and show you how a Learning Pod family would go from acceptance to their first payment in your version. If it isn't for you, we'd still be glad we met.
 
 Is a morning or a late afternoon easier around tutoring?
 
@@ -308,8 +309,9 @@ Julius`,
 
 One wish before I stop writing: that HwH Academy's 6:1 classrooms fill with students who thrive in a room that small.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Homework Hub version stays ready.
+Thank you for over 30 years of teaching children, from a Manhattan classroom to a school of your own! If you ever want to compare notes, Sabrina and I are a reply away, and your Homework Hub version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

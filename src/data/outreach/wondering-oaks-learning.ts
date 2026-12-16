@@ -234,12 +234,13 @@ Julius`,
       subject: "My note about Free Forest School",
       body: `Hi Christian,
 
-A note from me about Free Forest School went to Wondering Oaks last week. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+A note from me about Free Forest School went to Wondering Oaks last week. Children exploring without constant adult direction? That's our kind of school! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Wondering Oaks from a parent's side, starting with what you already do well: {snapshot link}
 
 Do more families choose part time or full time with you?
 
+Warmly,
 Julius`,
     },
     {
@@ -249,7 +250,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the Morning Work Block, then the letter's own question about how Wondering Oaks is doing",
       body: `Hi Christian,
 
-A Morning Work Block built for choice, autonomy and time for deep work is a lovely way to start a child's day.
+A Morning Work Block built for choice, autonomy and time for deep work is such a lovely way to start a child's day!
 
 How is Wondering Oaks doing these days?
 
@@ -270,7 +271,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, for her or whoever leads Wondering Oaks now, with an easy way out and a morning-or-evening question",
       body: `Hi Christian,
 
-Wherever you are these days, a short call is easy to fit in: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and walk you, or whoever leads Wondering Oaks now, through your version. If it isn't for you, we'd still be glad we met.
+Reggio Emilia and Montessori, with foundational academics and life skills in balance. What a thoughtful mix!
+
+Wherever you are these days, a short call is easy to fit in: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small school and walk you, or whoever leads Wondering Oaks now, through your version. If it isn't for you, we'd still be glad we met.
 
 Would your morning or your evening be easier?
 
@@ -285,8 +288,9 @@ Julius`,
 
 My wish for Wondering Oaks is a full year of Morning Work Blocks, with children choosing their work and having time to go deep, just as you designed it.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Wondering Oaks version stays ready.
+Thank you for bringing the spirit of Free Forest School into a school day. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Wondering Oaks version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

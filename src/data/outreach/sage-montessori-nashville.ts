@@ -245,16 +245,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (the CCAP share and the family's co-pay on one bill, whatever their tier) and snapshot inline, and one easy question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (the CCAP share and the family's co-pay on one bill, whatever their tier), and one easy question about 2027–28 applications",
       subject: "My note about 2nd Ave South",
       body: `Hi Stephanie and Margaret,
 
-My handwritten note to 2nd Ave South last week was about your Nashville Voyager interview.
+My handwritten note to 2nd Ave South last week was about your Nashville Voyager interview. Sage finding its downtown home made me so happy!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Sage Montessori ({demo link}) where a family on a CCAP co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in. I also wrote a one-page look at your admissions from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your admissions from a parent's side: {snapshot link}
+
+From there you can open the version I set up for Sage Montessori, where a family on a CCAP co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in.
 
 Are 2027–28 applications already coming in, or does that pick up after the new year?
 
+Warmly,
 Julius`,
     },
     {
@@ -264,7 +267,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the first Wildflower school in Tennessee, downtown, then the letter's own question about tiered tuition",
       body: `Hi Stephanie and Margaret,
 
-The first Wildflower school in Tennessee, right downtown on 2nd Ave South. That's a lot of firsts for one small Montessori school.
+The first Wildflower school in Tennessee, right downtown on 2nd Ave South! That's a lot of firsts for one small Montessori school.
 
 How is the tiered tuition working out?
 
@@ -285,7 +288,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina for both founders, no slides, with an easy way out and a before-or-after-school question",
       body: `Hi Stephanie and Margaret,
 
-Would you both be up for 15 minutes with Sabrina and me, no slides? We'd swap notes on running a small school and show you how a family would go from application to first bill in your version. If it isn't for you, we'd still be glad we met.
+A Hundred Board Fundraiser where donors pick a tile from 1 to 100 is such a clever, Montessori way to raise money!
+
+Sabrina and I would love 15 minutes with you both, no slides, to swap stories about running a small school and show you how a family would go from application to first bill in your version. If it isn't for you, we'd still be glad we met.
 
 Would before school or after pickup be easier for you two?
 
@@ -300,8 +305,9 @@ Julius`,
 
 Here's what I wish for Sage: a classroom on 2nd Ave South full of children from every tier, just as you planned it.
 
-If you'd ever like to compare notes, Sabrina and I are a reply away, and your version stays ready.
+Thank you for making Montessori possible for families whatever they earn! From one Sage to another, Sabrina and I are a reply away if you ever want to compare notes, and your Sage Montessori version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

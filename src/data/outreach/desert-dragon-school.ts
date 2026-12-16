@@ -241,16 +241,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (full-time or part-time on any schedule, ESA next to ClassWallet) and snapshot inline, and one easy question about growing the elementary group",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (full-time or part-time on any schedule, ESA next to ClassWallet), and one easy question about growing the elementary group",
       subject: "My note about City High",
       body: `Hi Annie,
 
-Last week I sent a handwritten note to Tucson about your years at City High.
+Last week I mailed a note to Tucson about City High, and the different school you built after it. What a story!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Desert Dragon ({demo link}) where families pick full-time or part-time and pay by the year, quarter or month on their own, and ESA families see their share next to ClassWallet's. I also wrote a one-page look at Desert Dragon from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Desert Dragon from a parent's side, starting with what you already do well: {snapshot link}
 
-Now that elementary has begun, are you planning more spots next year, or keeping it small?
+From there you can open the version I set up for Desert Dragon, where families pick full-time or part-time and pay by the year, quarter or month, and ESA families see their share next to ClassWallet's.
 
+Now that elementary has begun, will you add spots next year, or keep it small?
+
+Warmly,
 Julius`,
     },
     {
@@ -260,7 +263,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her fellowship and founder networks, then the letter's own question about the first elementary group",
       body: `Hi Annie,
 
-The ASU Prep Microschool Fellowship, then the VELA and KaiPod founder networks. You've surrounded Desert Dragon with good people.
+The ASU Prep Microschool Fellowship, then the VELA and KaiPod Founders Networks. What a circle of good people to build Desert Dragon inside! No wonder the parents' words on your site are so warm.
 
 How is your first elementary group settling in?
 
@@ -281,9 +284,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a before-9:30-or-after-3:00 question",
       body: `Hi Annie,
 
-Building a neuroaffirming, trauma-informed school from the ground up takes a lot, and Sabrina and I would love to hear how it's going.
+Building a neuroaffirming, trauma-informed school from the ground up takes so much heart, and Desert Dragon has it!
 
-We'd like 15 minutes with you, no slides: swap notes on running a small school and walk you through the Desert Dragon version. If it isn't for you, no harm done.
+Sabrina and I would love 15 minutes with you, no slides, to hear how it's going, swap stories about running a small school and walk you through the Desert Dragon version. If it isn't for you, we'd still be glad we met.
 
 Would before 9:30 or after 3:00 suit you better?
 
@@ -298,8 +301,9 @@ Julius`,
 
 Here's my wish for Desert Dragon: a wonderful year for your first elementary group, and the best passion projects yet in May.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Desert Dragon version stays ready.
+Thank you for building the different way to do school you saw was needed. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Desert Dragon version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

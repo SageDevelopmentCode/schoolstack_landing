@@ -289,16 +289,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (all children registered at once, electives and the charter's share) and snapshot inline, and one easy question about next year's registration",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (all children registered at once, electives and the charter's share), and one easy question about next year's registration",
       subject: "My note about the barn classroom",
       body: `Hi Mindy,
 
-My handwritten note last week was about your barn classroom and the goats just outside it.
+My handwritten note last week was about your barn classroom and the goats just outside it. What a place to learn!
 
-My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Gathered Oak ({demo link}) where a family registers all their children at once, picks electives from Tiny Worlds to Theater, and sees what their charter covers. I also wrote a one-page look at Gathered Oak from a parent's side ({snapshot link}).
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Gathered Oak from a parent's side: {snapshot link}
+
+From there you can open the version I set up for Gathered Oak, where a family registers every child at once, picks electives and sees what their charter covers.
 
 Is next year's registration already on your mind, or does that wait for spring?
 
+Warmly,
 Julius`,
     },
     {
@@ -308,7 +311,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the range of farm programs, then the letter's own question about how the farm school started",
       body: `Hi Mindy,
 
-Monday Farm School, the 3 Day Farm School, Junior Farm School for the little ones and a middle school program nearby, plus electives four afternoons a week. That's a lot of ways for a family to find their place on the farm.
+Monday Farm School, the 3 Day Farm School, Junior Farm School for the little ones and a middle school program nearby, plus electives four afternoons a week. So many ways for a family to find their place on the farm!
 
 How did the farm school get started? Even the short version would be lovely to hear.
 
@@ -329,7 +332,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina (and Nick welcome), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Mindy,
 
-Since Sabrina and I run an outdoor school too, we'd love 15 minutes with you and Nick, no slides. We'd trade notes on running a small school and walk you through your Gathered Oak version, from registration to a placed family's checklist. If it isn't for you, we'll still be glad we met.
+Tiny Worlds, Herbalism, Bug Biographers, Theater, and several already full! Your electives sound like so much fun.
+
+Since Sabrina and I run an outdoor school too, we'd love 15 minutes with you and Nick, no slides. We'd swap stories about running a small school and walk you through your Gathered Oak version, from registration to a placed family's checklist. If it isn't for you, we'll still be glad we met.
 
 Is a morning or an afternoon easier on farm days?
 
@@ -342,10 +347,11 @@ Julius`,
       purpose: "A playful goodbye wish for the electives, the goats and the barn; the door stays open with Sabrina",
       body: `Hi Mindy,
 
-I'll stop writing here, with a wish for Gathered Oak: electives full of curious kids, happy goats, and a good year in the barn.
+One wish for Gathered Oak before I let you get back to the farm: electives full of curious kids, happy goats, and a good year in the barn.
 
-If you and Nick ever want to compare notes, Sabrina and I are a reply away, and your Gathered Oak version stays ready.
+Thank you both for turning a farm into a school. I'm rooting for you! If you and Nick ever want to compare notes, Sabrina and I are a reply away, and your Gathered Oak version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

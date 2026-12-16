@@ -263,10 +263,11 @@ Julius`,
 
 My handwritten note came from just up I-35, so it didn't have far to go. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it.
 
-Athena is accredited and TEFA approved in its first year, so I put together a one-page look at the school from a parent's side, starting with what you already do well: {snapshot link}
+Accredited and TEFA approved in its very first year is a big deal, and I'm so happy for you! So I put together a one-page look at Athena from a parent's side, starting with what you already do well: {snapshot link}
 
 Is there a number of students where Athena feels just right to you?
 
+Warmly,
 Julius`,
     },
     {
@@ -276,7 +277,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her son's story and her 22 years in K–12, then an easy question about the first semester",
       body: `Hi Mily,
 
-Your son's story on LiberatED, and 22 years in K–12 before starting Athena, made it easy to see why the school exists. That kind of clarity is rare in a founder's first year.
+Your son's story on LiberatED, and 22 years in K–12 before starting Athena, made it so easy to see why the school exists. What a reason to build one!
 
 What has surprised you most in Athena's first semester?
 
@@ -297,7 +298,9 @@ Julius`,
       purpose: "Austin-area: coffee in person with Julius and Sabrina, no slides, to swap notes and walk through the Athena version, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Mily,
 
-Since Round Rock is only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and walk you through the Athena version, from a first inquiry to a TEFA family's bill. If it isn't for you, we'd still be glad we met.
+Planning each student's work backward from their goals after high school is so thoughtful!
+
+Since Round Rock is only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap stories about running a small school and walk you through the Athena version, from a first inquiry to a TEFA family's bill. If it isn't for you, we'd still be glad we met.
 
 Would a weekday morning or a Saturday be easier?
 
@@ -312,8 +315,9 @@ Julius`,
 
 One wish for Athena before I go quiet: that it stays small on purpose, with every student's plan leading where they want to go after high school.
 
-If coffee ever sounds good, Sabrina and I are just up the road, and your Athena version stays ready.
+Thank you for turning your son's story into a school other families get to share! If coffee ever sounds good, Sabrina and I are just up the road, and your Athena version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

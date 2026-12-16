@@ -238,12 +238,13 @@ Julius`,
       subject: "My note about accidental homeschoolers",
       body: `Hi Natalie,
 
-My handwritten note last week was about SOCHH's accidental homeschoolers. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about SOCHH's accidental homeschoolers, a co-op of families that grew into a campus from TK to 8th grade. What a story! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at SOCHH from a parent's side, from the tour to Intent to Enroll and the interview, starting with what you already do well: {snapshot link}
 
 From TK/K through CORE Middle School and L.E.A.P.S., which program do new families ask about most?
 
+Warmly,
 Julius`,
     },
     {
@@ -253,7 +254,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the kindergarten teacher's question from her history of SOCHH, then the letter's own question about the co-op becoming a campus",
       body: `Hi Natalie,
 
-My favorite line in your history of SOCHH is the kindergarten teacher of 30 years asking, "if you can homeschool them both through these little years why wouldn't you?" Look at everything that question started.
+A kindergarten teacher of 30 years asking, "if you can homeschool them both through these little years why wouldn't you?" is my favorite line in your history of SOCHH! Look at everything that question started.
 
 How did the co-op turn into a campus? I'd love to hear it from you.
 
@@ -274,7 +275,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, to hear more of the SOCHH story, with an easy way out and a before-or-after-lunch question",
       body: `Hi Natalie,
 
-There's more of the SOCHH story Sabrina and I would love to hear, so here's an offer: 15 minutes, no slides. We'd swap notes on running a small school and walk you through your SOCHH version, from a tour sign-up to an accepted family's checklist. If it isn't for you, we'd still be glad we met.
+From a co-op of like-minded families to five programs in Mission Viejo, SOCHH has come so far!
+
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through your SOCHH version, from a tour sign-up to an accepted family's checklist. If it isn't for you, we'd still be glad we met.
 
 Is before lunch or after lunch easier for you?
 
@@ -287,10 +290,11 @@ Julius`,
       purpose: "A goodbye wish for another year of accidental homeschoolers finding SOCHH; the door stays open with Sabrina",
       body: `Hi Natalie,
 
-Thank you for reading along. My wish for SOCHH is another year of accidental homeschoolers finding their way to Mission Viejo, from TK all the way to middle school.
+My wish for SOCHH is another year of accidental homeschoolers finding their way to Mission Viejo, from TK all the way to middle school.
 
-If you ever want to compare notes, Sabrina and I would love to, and your SOCHH version stays ready.
+Thank you for building a place where so many families found their footing. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your SOCHH version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -216,16 +216,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (online applications with open and waitlisted grades) and snapshot inline, and one easy timing question",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (online applications with open and waitlisted grades), and one easy timing question",
       subject: "My note about your Latin scores",
       body: `Hi Tiffany,
 
-I hope my note about Adelphia's Latin scores reached you in Orange.
+I hope my note about Adelphia's Latin scores reached you in Orange. Fifteen perfect National Latin Exam scores still has me smiling!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Adelphia ({demo link}) where families apply online, see which grades are open or waitlisted, and are offered seats in turn. I also put together a one-page look at Adelphia's admissions from a parent's side, starting with what you already do well ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Adelphia's admissions from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Adelphia, where families apply online, see which grades are open or waitlisted, and are offered seats in turn.
 
 Do you usually start offering seats for next year before the new year, or after?
 
+Warmly,
 Julius`,
     },
     {
@@ -235,7 +238,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: how Adelphia grew from a group of families in 2014 to an accredited K–12, then the letter's own question about how families find them",
       body: `Hi Tiffany,
 
-I keep coming back to how Adelphia began: a group of families in 2014, and now a K–12 program with CLSA and WASC accreditation. That's a lot of growth to be proud of.
+A group of families in 2014, and now a K–12 program with CLSA and WASC accreditation. What a lot of growth to be proud of!
 
 In my note I wondered how families usually find you, with so many grades on a waitlist. I'd love to hear, even in a line.
 
@@ -256,7 +259,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides: swap notes and walk through the Adelphia version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Tiffany,
 
-Sabrina and I would love to meet you, 15 minutes and no slides. We'd swap notes on running a small school and walk you through the Adelphia version, from a tour request to a waitlisted family being offered a seat. If it isn't for you, we'd still be glad we met.
+Teacher-led classes three days a week, and a waitlist for so many grades. Families clearly love what you've built!
+
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the Adelphia version, from a tour request to a waitlisted family being offered a seat. If it isn't for you, we'd still be glad we met.
 
 Is a morning or an afternoon easier for you?
 
@@ -269,10 +274,11 @@ Julius`,
       purpose: "A kind goodbye with a wish for the Latin students; the door stays open with Sabrina",
       body: `Hi Tiffany,
 
-I'll leave your inbox in peace after this one, with a wish for the spring: that your Latin students add a few more perfect scores to the fifteen.
+I'll leave your inbox in peace with a wish for the spring: that your Latin students add a few more perfect scores to the fifteen.
 
-If you ever want to compare notes on running a school, Sabrina and I are a reply away, and your Adelphia version stays ready.
+Thank you to you and Adelphia's teachers for all those perfect scores! If you ever want to compare notes on running a school, Sabrina and I are a reply away, and your Adelphia version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -200,16 +200,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (self-booked discovery calls, full-time and part-time bills) and snapshot inline, and one easy question about next year's group",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (self-booked discovery calls, full-time and part-time bills), and one easy question about next year's group",
       subject: "My note about jiu-jitsu and projects",
       body: `Hi Will and Sheila,
 
-Last week's mail should have brought a handwritten note to Chatsworth from me, about jiu-jitsu and real-world projects sharing one school week.
+My handwritten note should have reached Chatsworth last week, about jiu-jitsu and real-world projects sharing one school week. What a pairing!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Apogee LA ({demo link}) where families book a discovery call on their own, and full-time and part-time families each see the right monthly bill. I also wrote a one-page look at Apogee LA from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Apogee LA from a parent's side, starting with what you already do well: {snapshot link}
 
-Is next year's group mostly families already with you, or are you hoping for a lot of new faces?
+From there you can open the version I set up for Apogee LA, where families book a discovery call on their own, and full-time and part-time families each see the right monthly bill.
 
+Is next year's group mostly returning families, or are you hoping for lots of new faces?
+
+Warmly,
 Julius`,
     },
     {
@@ -219,7 +222,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Will's Meet the Team line about truth, physicality and curiosity, then the letter's own question about what families notice first",
       body: `Hi Will and Sheila,
 
-Will, your line on Meet the Team stayed with me: after 20 years in education, you wanted a place where truth, physicality and curiosity are celebrated, not just tolerated. Jiu-jitsu in the school week makes that easy to picture.
+Will, your line on Meet the Team stayed with me: after 20 years in education, you wanted a place where truth, physicality and curiosity are celebrated, not just tolerated. I love that!
 
 When a family visits for the first time, what do they notice first?
 
@@ -240,7 +243,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, to swap notes and walk through their version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Will and Sheila,
 
-Sabrina and I would love 15 minutes with you both, no slides. We'd swap notes on running a small school and walk you through your Apogee LA version, from a discovery call to a family's first monthly bill. If it isn't for you, we'd still be glad we met.
+Explorers, Trailblazers and Innovators, from age 5 all the way to 18, at The New Freedom Center. What a fun place to grow up!
+
+Sabrina and I would love 15 minutes with you both, no slides. We'd swap stories about running a small school and walk you through your Apogee LA version, from a discovery call to a family's first monthly bill. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon suit you better?
 
@@ -253,10 +258,11 @@ Julius`,
       purpose: "A kind goodbye wishing Apogee LA full pathways at The New Freedom Center; the door stays open with Sabrina and their version stays ready",
       body: `Hi Will and Sheila,
 
-I'll leave your inbox in peace after this one, with a wish: that Apogee LA keeps filling with Explorers, Trailblazers and Innovators at The New Freedom Center, jiu-jitsu and all.
+I'll leave your inbox in peace with a wish: that Apogee LA keeps filling with Explorers, Trailblazers and Innovators at The New Freedom Center, jiu-jitsu and all.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Apogee LA version stays ready.
+Thank you for building a school where kids get to move and think in the same week! If you ever want to compare notes, Sabrina and I are a reply away, and your Apogee LA version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

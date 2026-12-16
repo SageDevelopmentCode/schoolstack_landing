@@ -231,16 +231,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (tuition and electives on one monthly statement with Step Up's share) and snapshot inline, and one easy question about the founding-member spots",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (tuition and electives on one monthly statement with Step Up's share), and one easy question about the founding-member spots",
       subject: "My note about your founding families",
       body: `Hi Trent and Stephanie,
 
-A handwritten note from me should be in Freeport by now, about opening Elite with founding-member tuition.
+A handwritten note from me should be in Freeport by now, about opening Elite with founding-member tuition. Congratulations again on the new center!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Elite Freeport ({demo link}) where tuition and electives land on one monthly statement for each family, with Step Up's share and theirs side by side. I also wrote a one-page look at Elite Freeport from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Elite Freeport from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Elite Freeport, where tuition and electives land on one monthly statement for each family, with Step Up's share and theirs side by side.
 
 Are founding-member spots still open, or is that first group full?
 
+Warmly,
 Julius`,
     },
     {
@@ -250,7 +253,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Art with Stephanie and the cooking and art elective days, then the letter's own question about how the founding families found them",
       body: `Hi Trent and Stephanie,
 
-Seeing Art with Stephanie on your elective list made me smile. Cooking and art on Mondays and Wednesdays sounds like the part of the week kids talk about at dinner.
+Seeing Art with Stephanie on your elective list made me smile! Cooking and art on Mondays and Wednesdays sounds like the part of the week kids talk about at dinner.
 
 How did your founding families find you? I'd love to hear, even in a line.
 
@@ -271,7 +274,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: two people running a school together, with an easy way out and an early-or-late-in-the-week question",
       body: `Hi Trent and Stephanie,
 
-Sabrina and I run Sage Field together, much like you two run Elite Freeport, so we'd love 15 minutes with you, no slides. We'd trade notes on running a small school and walk you through your version, from a tour request to a family's first monthly statement. If it isn't for you, we'd still be glad we met.
+A high-standard, relationship-driven place where students feel confident, supported and connected. What a lovely thing to build together!
+
+Sabrina and I run Sage Field as a pair too, so we'd love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through your Elite Freeport version, from a tour request to a family's first monthly statement. If it isn't for you, we'd still be glad we met.
 
 Would early or late in the week be easier?
 
@@ -284,10 +289,11 @@ Julius`,
       purpose: "A kind goodbye wishing the founding families become their best word of mouth; the door stays open with Sabrina",
       body: `Hi Trent and Stephanie,
 
-I'll leave you to the center after this one. My wish for Elite Freeport is that your founding families become the ones telling everyone else in Freeport about you.
+I'll leave you to the center after this one, with a wish: that your founding families become the ones telling everyone else in Freeport about you.
 
-If you ever want to compare notes, Sabrina and I would be glad to, and your Elite Freeport version stays ready.
+Opening a new center asks a lot, and yours looks well underway. I'm rooting for you both! If you ever want to compare notes, Sabrina and I would be glad to, and your Elite Freeport version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

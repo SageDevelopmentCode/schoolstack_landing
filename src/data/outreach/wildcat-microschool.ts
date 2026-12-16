@@ -292,12 +292,13 @@ Julius`,
       subject: "My note about independent learners",
       body: `Hi Heather,
 
-My note went to Haverhill last week, about your hope for independent learners. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
+My note went to Haverhill last week, about your hope for independent learners, a hope we share! I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Wildcat from a parent's side, from the first question or waitlist request to the day a spot opens, starting with what you already do well: {snapshot link}
 
 Is there already a waitlist for next year?
 
+Warmly,
 Julius`,
     },
     {
@@ -307,7 +308,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: four learners in 2021 to 22, with a robotics team and a forest classroom, then the letter's own question about how Wildcat has changed",
       body: `Hi Heather,
 
-Four learners in December 2021, then 22 by the 2023–24 school year, with a forest classroom, Pumaville and a robotics team along the way. That's a lot of independent learners in the making.
+Four learners in December 2021, then 22 by the 2023–24 school year, with a forest classroom, Pumaville and a robotics team along the way. That's a lot of independent learners in the making!
 
 I'd love to hear how Wildcat has changed since those first four, even in a line.
 
@@ -328,7 +329,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: two outdoor schools swapping notes and a walk through her version, with an easy way out and a Monday-or-after-school question",
       body: `Hi Heather,
 
-Sabrina and I run an outdoor school too, so a forest classroom in New Hampshire is the kind of thing we love hearing about. We'd love 15 minutes with you, no slides, to swap notes and walk you through the Wildcat version. If it isn't for you, we'd still be glad we met.
+Guides' homes a few miles apart, with transportation between them and acres of forest to learn in. What a setting!
+
+Sabrina and I run an outdoor school too, and we'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Wildcat version. If it isn't for you, we'd still be glad we met.
 
 Would a Monday or an afternoon after school be easier?
 
@@ -341,10 +344,11 @@ Julius`,
       purpose: "A kind goodbye wishing her the independent learners she hopes for; the door stays open with Sabrina",
       body: `Hi Heather,
 
-I'll stop here, with a wish for Wildcat: a forest full of the independent learners you told the Bartlett Center you want to see most.
+My wish for Wildcat: a forest full of the independent learners you told the Bartlett Center you want to see most.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Wildcat version stays ready.
+Thank you for fifteen years of caring for kids, as a preschool teacher, behavior specialist and school counselor, and now at Wildcat. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Wildcat version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

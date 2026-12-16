@@ -275,16 +275,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one application for every child, the $250 from a billing page) and snapshot, and one question about next year's classes",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one application for every child, the $250 from a billing page), and one question about next year's classes",
       subject: "My note about lunch by candlelight",
       body: `Hi Heartsong team,
 
-Last week's mail should have brought you a handwritten note from me about your candlelight lunches.
+Last week's mail should have brought you a handwritten note from me about your candlelight lunches. Rachael Sparhawk at Rooted Meadows told me about Heartsong, and that lunch has stayed with me ever since!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Heartsong ({demo link}) where a family applies once for all their children and pays the $250 each month from their own billing page. There's also a one-page look at Heartsong from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Heartsong from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Heartsong, where a family applies once for all their children and pays the $250 each month from their own billing page.
 
 Are next year's three classes starting to fill?
 
+Warmly,
 Julius`,
     },
     {
@@ -294,7 +297,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the cozy in-home classrooms from their home page, then the letter's who's-behind-it question, which also gets us a name",
       body: `Hi Heartsong team,
 
-Your home page describes cozy in-home classrooms, small classes and tuition families can manage, and it sounds like a lovely place to spend a morning.
+Cozy in-home classrooms, small classes and a warm meal by candlelight every day! Reading about Heartsong, I kept thinking how lucky those children are to spend their mornings there.
 
 Who should I thank by name for starting Heartsong?
 
@@ -315,7 +318,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through their version, with an easy way out and a timing question that fits their Tuesday-to-Thursday mornings",
       body: `Hi Heartsong team,
 
-Fifteen minutes is all we'd ask: Sabrina and I would love to meet whoever keeps Heartsong running, with no slides. We'd swap notes on running a small school and walk you through your Heartsong version. If it isn't for you, we'd still be glad we met.
+Fifteen minutes is all we'd ask! Sabrina and I would love to meet whoever keeps Heartsong running, with no slides, to swap stories about running a small school and walk you through your Heartsong version. If it isn't for you, we'd still be so glad we met.
 
 Would an afternoon after class or a Monday suit you better?
 
@@ -328,10 +331,11 @@ Julius`,
       purpose: "A goodbye wish for small, full classes and lunch by candlelight for years; the door stays open",
       body: `Hi Heartsong team,
 
-I'll say goodbye with a wish: that your three classes stay small and full, and that lunch by candlelight carries on for years.
+I'll say goodbye with a wish: that your three classes stay small and full, and that lunch by candlelight carries on for many years.
 
-If you'd ever like to compare notes, Sabrina and I are glad to, and your Heartsong version stays ready.
+Thank you for making a school that feels like a home! If you'd ever like to compare notes, Sabrina and I are glad to, and your Heartsong version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

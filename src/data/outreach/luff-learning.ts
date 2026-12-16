@@ -237,12 +237,13 @@ Julius`,
       subject: "My note about classes of ten",
       body: `Hi Sarah,
 
-My note to Spring last week was about classes of never more than ten. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My note to Spring last week was about classes of never more than ten, because all education should be special education. I love that idea! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Luff from a parent's side, starting with what you already do well: {snapshot link}
 
 Are most of your Virtual Academy families in Texas, or from all over?
 
+Warmly,
 Julius`,
     },
     {
@@ -252,7 +253,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: a virtual microschool for bright middle schoolers with ADHD, then the letter's own question about the Virtual Academy",
       body: `Hi Sarah,
 
-A secular, inclusive virtual microschool for bright middle schoolers with ADHD is something a lot of parents are searching for and not finding.
+A secular, inclusive virtual microschool for bright middle schoolers with ADHD is something a lot of parents are searching for and not finding. I'm so glad it exists!
 
 How is the Virtual Academy going so far?
 
@@ -273,7 +274,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, one Texas school to another, with an easy way out and a morning-or-afternoon question",
       body: `Hi Sarah,
 
-Two small Texas schools ought to meet at least once, so here's an offer: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and show you your Luff version, with the Virtual Academy next to your other programs. If it isn't for you, we'd still be glad we met.
+Never more than ten students to one teacher is such a gift to the kids in those rooms! Two small Texas schools ought to meet at least once, so here's an offer: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small school and show you your Luff version, with the Virtual Academy next to your other programs. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon be better for you?
 
@@ -288,8 +289,9 @@ Julius`,
 
 My last wish for Luff: that the Virtual Academy finds the bright, wonderful kids it was built for, ten at a time.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Luff version stays ready.
+Thank you for believing every child deserves that kind of care! If you ever want to compare notes, Sabrina and I would love to, and your Luff version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

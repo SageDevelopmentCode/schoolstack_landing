@@ -252,10 +252,11 @@ Julius`,
 
 My handwritten note should be in Gilbert by now. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-You've grown Paradise Earth from a small homeschool group to about 80 students, so I put together a one-page look at the school from a parent's side, starting with what you're already doing well: {snapshot link}
+Your Harvesting Wisdom episode was a joy to listen to! Going from a small homeschool group to about 80 students is something to celebrate, so I put together a one-page look at Paradise Earth from a parent's side, starting with what you're already doing well: {snapshot link}
 
 With Queen Creek, Glendale and Scottsdale on the way, is any of it useful to you?
 
+Warmly,
 Julius`,
     },
     {
@@ -265,7 +266,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the orchard plans from Harvesting Wisdom, then the letter's campus question as an easy either-or",
       body: `Hi Melissa,
 
-I keep thinking about the orchard and outdoor classrooms you described on Harvesting Wisdom. Growing a garden and three new campuses at once is a lot of planting.
+I keep picturing the orchard and outdoor classrooms you described on Harvesting Wisdom. A garden that already teaches science, math and art, plus three new campuses? That's a lot of growing, and I love it!
 
 Which campus opens first: Queen Creek, Glendale or Scottsdale?
 
@@ -286,7 +287,7 @@ Julius`,
       purpose: "New year: what we admire (1–4 days a week, Nature Day open to every homeschool family), then 15 minutes with Julius and Sabrina, no slides; ask whether Espi is the better contact",
       body: `Hi Melissa,
 
-Happy new year to you and the Paradise Earth families.
+Happy new year to you and every Paradise Earth family!
 
 What I admire most is how you've kept the homeschool spirit while growing: one to four days a week, and Nature Day open to every homeschool family. Sabrina and I would love 15 minutes with you, no slides, to hear how you're carrying that to the new campuses and to sketch how all four could run from one place.
 
@@ -301,10 +302,11 @@ Julius`,
       purpose: "A goodbye wish for full classrooms at the new campuses and the orchard's first trees; the door stays open",
       body: `Hi Melissa,
 
-Rather than keep writing, I'll end with a wish: that Queen Creek, Glendale and Scottsdale open to full classrooms, and that the orchard you talked about on Harvesting Wisdom gets its first trees.
+Instead of another note about schools, a wish: that Queen Creek, Glendale and Scottsdale open to full classrooms, and that the orchard you talked about on Harvesting Wisdom gets its first trees this year.
 
-If you ever want to compare notes on growing a school, Sabrina and I are glad to, and your Paradise Earth version stays ready.
+Thank you for building something so many families are glad to find! If you ever want to compare notes on growing a school, Sabrina and I would love to, and your Paradise Earth version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

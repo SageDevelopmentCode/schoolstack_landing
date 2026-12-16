@@ -289,16 +289,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one Madrona login from inquiry to monthly payments) and snapshot inline, and one easy question about when families start looking at next fall",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one Madrona login from inquiry to monthly payments), and one easy question about when families start looking at next fall",
       subject: "My note about handwork",
       body: `Hi Toni,
 
-A handwritten note about handwork should have reached Bainbridge Island last week.
+A handwritten note about handwork should have reached Bainbridge Island last week. Months-long projects are such a beautiful thing to teach!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Madrona ({demo link}) that gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments. I also wrote a one-page look at Madrona from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Madrona from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Madrona, which gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments.
 
 Do families start looking at Madrona for next fall around now, or more in the new year?
 
+Warmly,
 Julius`,
     },
     {
@@ -308,7 +311,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her years on the board and in handwork before Head of School, then the letter's own question about designing schools",
       body: `Hi Toni,
 
-Board chair, board member and handwork assistant since 2020, and now Head of School. You've helped Madrona from just about every seat.
+Board chair, board member and handwork assistant since 2020, and now Head of School. You've helped Madrona from just about every seat, after 20 years designing places to learn!
 
 I'd still love to hear how you went from designing school buildings to running a school.
 
@@ -329,9 +332,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question (Pacific time)",
       body: `Hi Toni,
 
-Twenty-seven years of Waldorf education on Bainbridge Island holds a lot of wisdom, and Sabrina and I would love to hear some of it.
+Twenty-seven years of Waldorf education on Bainbridge Island! That holds a lot of wisdom, and Sabrina and I would love to hear some of it.
 
-Could we have 15 minutes, no slides? We'd swap notes on running a school and walk you through the Madrona version. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Madrona version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon, Pacific time, work better?
 
@@ -346,8 +349,9 @@ Julius`,
 
 Before I go quiet, a wish: that every family who tours Madrona finds the patience and handwork you wrote about, and stays for years.
 
-If you ever want to compare notes, Sabrina and I would be glad to, and your Madrona version stays ready.
+Thank you for all you've given Madrona since 2020! If you ever want to compare notes, Sabrina and I are a reply away, and your Madrona version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

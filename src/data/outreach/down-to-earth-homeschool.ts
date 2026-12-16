@@ -235,16 +235,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (applications, three payments and messages next to Step Up's direct pay) and snapshot inline, and one easy question about when applications open",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (applications, three payments and messages next to Step Up's direct pay), and one easy question about when applications open",
       subject: "My note about Friday park days",
       body: `Hi Elena,
 
-I mailed you a note last week about Down to Earth's Friday park days.
+I mailed you a note last week about Down to Earth's Friday park days. Moms meeting every week, even all summer, is my favorite kind of community!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Down to Earth ({demo link}) where applications, the three tuition payments and messages to you and Kelsey sit in one place, alongside Step Up's direct pay. I also wrote a one-page look at your co-op from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your co-op from a parent's side, starting with what you already do well: {snapshot link}
+
+From there you can open the version I set up for Down to Earth, where applications, the three tuition payments and messages to you and Kelsey sit in one place, alongside Step Up's direct pay.
 
 Do applications for next year usually open in the spring, or earlier?
 
+Warmly,
 Julius`,
     },
     {
@@ -254,7 +257,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her bio's curiosity and love for learning, seen in moms meeting all summer, then an easy question about Friday park days",
       body: `Hi Elena,
 
-Your bio says your teaching leans on curiosity, thoughtful questions and a deep love for learning. You can feel that in a co-op where the moms keep meeting through the summer.
+Your bio says your teaching leans on curiosity, thoughtful questions and a deep love for learning. You can feel it in a co-op where the moms keep meeting all summer long!
 
 Where is everyone's favorite spot for Friday park days?
 
@@ -275,7 +278,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina for both directors, no slides: swap notes and walk through their version, with an easy way out and a Tuesday-or-Thursday question that avoids their Mondays and Fridays",
       body: `Hi Elena,
 
-If you and Kelsey ever have 15 minutes, Sabrina and I would love to meet you both, no slides. We'd swap notes on running a small program and walk you through the Down to Earth version, from an application to the last tuition payment. If it isn't for you, we'd still be glad we met.
+Twenty-eight Mondays at Dan Witt Park, plus Fridays together all year. What a lot of community to give a family!
+
+If you and Kelsey ever have 15 minutes, Sabrina and I would love to meet you both, no slides. We'd swap stories about running a small program and walk you through the Down to Earth version, from an application to the last tuition payment. If it isn't for you, we'd still be glad we met.
 
 Would a Tuesday or a Thursday suit you better?
 
@@ -290,8 +295,9 @@ Julius`,
 
 Here's my wish for Down to Earth: a full year of Mondays at Dan Witt Park and Fridays outside together, with every family you hoped for.
 
-If you and Kelsey ever want to compare notes, Sabrina and I would love that, and your version stays ready.
+Thank you for keeping a co-op this close, summers and all! If you and Kelsey ever want to compare notes, Sabrina and I would love that, and your Down to Earth version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

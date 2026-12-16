@@ -220,12 +220,13 @@ Julius`,
       subject: "My note about Champs",
       body: `Hi Dana,
 
-My handwritten note last week was about how Champs grew into The Woodlands Microschool. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about how Champs grew into The Woodlands Microschool, from credit recovery to a school that runs elementary through high school. What a journey! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at your enrollment from a parent's side, through your six steps from the tour to the counselor meeting, starting with what you already do well: {snapshot link}
 
 With TEFA in its first year, are more families asking about high school or the younger grades?
 
+Warmly,
 Julius`,
     },
     {
@@ -235,7 +236,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: a WASC-accredited school with a four-hour day, then the letter's own question about Champs becoming a full school",
       body: `Hi Dana,
 
-A WASC-accredited school with a four-hour day is a rare thing. It must make for a very different afternoon for your students.
+Eleven years teaching math in Conroe ISD, then a WASC-accredited school of your own with a four-hour day. What a second act!
 
 What changed most when Champs became a full school?
 
@@ -256,9 +257,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-1:00 question",
       body: `Hi Dana,
 
-A four-hour day, with a counselor meeting to shape each student's plan, is a thoughtful way to run a school.
+A counselor meeting to shape each student's own plan is such a thoughtful last step in your enrollment!
 
-Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through your version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small Texas school and walk you through your version. If it isn't for you, we'd still be glad we met.
 
 Would a Friday or an afternoon after 1:00 be easier?
 
@@ -273,8 +274,9 @@ Julius`,
 
 My wish for you is a full school next year, elementary through high school, with every student leaving with a plan that fits them.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
+Thank you for the years you've given Texas students, in Conroe ISD and now at your own school. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -254,12 +254,13 @@ Julius`,
       subject: "My note about substitute teaching",
       body: `Hi Sebastian,
 
-I mailed a handwritten note to the Mission last week, about your leap from VP of Operations to substitute teacher. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+I mailed a handwritten note to the Mission last week, about your leap from VP of Operations to substitute teacher. What a leap! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Inner Fire from a parent's side, from the first visit or video intro to a trial day, starting with what you already do well: {snapshot link}
 
 Are your 2026–27 classes full now, or is there still a seat or two open?
 
+Warmly,
 Julius`,
     },
     {
@@ -269,7 +270,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: classes of eight accelerating by subject, then the letter's own question about what's been harder than expected",
       body: `Hi Sebastian,
 
-Classes of eight, with each child moving ahead by subject instead of by grade, is a lot of attention to give. Families in the Mission are lucky.
+Classes of eight, with each child moving ahead by subject instead of by grade. That's so much attention for every kid, and families in the Mission are lucky to have it!
 
 In my note I asked what's been harder than you expected. I'd love to hear it, even in a sentence.
 
@@ -290,9 +291,9 @@ Julius`,
       purpose: "What we admire (moving kids ahead by subject, not grade), then 15 minutes with Julius and Sabrina, no slides; after school or a weekend",
       body: `Hi Sebastian,
 
-Sabrina and I both love that Inner Fire moves kids ahead by subject instead of by grade.
+From substitute teacher in 2022 to a school where kids run ahead in the subject they love! Sabrina and I both think that's wonderful.
 
-We'd love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the Inner Fire version, from a visit request to a family's first month of tuition. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Inner Fire version, from a visit request to a family's first month of tuition. If it isn't for you, we'd still be glad we met.
 
 Would after school or a weekend be easier?
 
@@ -305,10 +306,11 @@ Julius`,
       purpose: "A goodbye wish for the last openings and the classes of eight; the door stays open",
       body: `Hi Sebastian,
 
-I'll let you get back to class after this.
+I'll let you get back to class after this, with a wish: that your last 2026–27 openings go to families who've been looking for exactly what you built, classes of eight where a kid can run ahead in the subject they love.
 
-I hope your last 2026–27 openings go to families who've been looking for exactly what you built, classes of eight where a kid can run ahead in the subject they love. Sabrina and I are a reply away if you ever want to compare notes, and your Inner Fire version stays ready.
+Thank you for taking that leap in 2022! Sabrina and I are a reply away if you ever want to compare notes, and your Inner Fire version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

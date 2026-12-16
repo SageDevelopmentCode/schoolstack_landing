@@ -224,12 +224,13 @@ Julius`,
       subject: "My note about Founder to Founder",
       body: `Hi Tiffany,
 
-My handwritten note last week was about your Founder to Founder episode. I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about your Founder to Founder episode, and how a small enrichment program grew into a microschool on a 10-acre farm. I love that story! I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at WonderHere Lakeland from a parent's side, starting with what you already do well: {snapshot link}
 
 With new founders opening WonderHere schools, is Lakeland still where you spend most of your days?
 
+Warmly,
 Julius`,
     },
     {
@@ -239,7 +240,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: from a handful of children in 2016 to over 100 a day and licensed schools, then the letter's own question about becoming a full school",
       body: `Hi Tiffany,
 
-A handful of children in Lakeland in 2016, and now over 100 learners a day, with other founders opening WonderHere schools of their own. That's quite a decade.
+A handful of children in Lakeland in 2016, and now over 100 learners a day, with other founders opening WonderHere schools of their own. What a decade!
 
 What changed most when the enrichment days became a full school?
 
@@ -260,7 +261,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Tiffany,
 
-Sabrina and I would love to swap stories with you, 15 minutes and no slides. We'd trade notes on running a small school and walk you through the Lakeland version, from an application to a Step Up family's first bill. If it isn't for you, we'd still be glad we met.
+Ten acres of farm land, with animals and gardens to learn among, sounds like a dream school day!
+
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Lakeland version, from an application to a Step Up family's first bill. If it isn't for you, we'd still be glad we met.
 
 Would a weekday or a Saturday be easier for you?
 
@@ -273,10 +276,11 @@ Julius`,
       purpose: "A goodbye wish for the children on the ten acres; the door stays open",
       body: `Hi Tiffany,
 
-I'll leave you with a wish for Lakeland: happy animals and a garden that keeps giving, for every Schoolhouse and Friday School child on those ten acres.
+My wish for Lakeland: happy animals and a garden that keeps giving, for every Schoolhouse and Friday School child on those ten acres.
 
-If you ever want to compare notes, Sabrina and I are glad to, and your version stays ready.
+Thank you and Jessica for opening the door for other founders to start WonderHere schools of their own. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your WonderHere version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

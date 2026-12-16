@@ -242,16 +242,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (one admissions inbox across three campuses) and snapshot inline, and one easy question about her own goal of reaching more families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one admissions inbox across three campuses), and one easy question about her own goal of reaching more families",
       subject: "My note about the Hero's Journey",
       body: `Hi Kelsy,
 
-Last week I wrote you a note by hand about your years with Acton.
+Last week I wrote you a note by hand about your years with Acton. I love that you call the Hero's Journey your life's work!
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I set up a version for Acton Placer ({demo link}) where Roseville, Sacramento and Rocklin share one admissions inbox, with each family's campus and studio in one list. I also wrote a one-page look at Acton Placer from a parent's side ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Acton Placer from a parent's side, starting with what you already do well: {snapshot link}
 
-You wrote that you want to bring this kind of education to as many families as possible. What does that look like for Acton Placer over the next year or two?
+From there you can open the version I set up for Acton Placer, where all three campuses share one admissions list, with each family's campus and studio.
 
+You want to bring Acton to as many families as possible. What does that look like over the next year or two?
+
+Warmly,
 Julius`,
     },
     {
@@ -261,7 +264,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the work she does with heroes, families and guides across campuses, then an easy question about a shared tradition",
       body: `Hi Kelsy,
 
-Working with the young heroes on campus and with their families, Heads of Program and Guides across three campuses and four studios is a lot to hold. It sounds like you're in the middle of all of it.
+Young heroes, families, Heads of Program and Guides across three campuses and four studios, and you're in the middle of all of it. What a lot of joy to hold!
 
 Is there one tradition all three campuses share?
 
@@ -282,7 +285,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the Acton Placer version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Kelsy,
 
-Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Acton Placer version, from a Parent Info Session to a family locking in their spot. If it isn't for you, we'd still be glad we met.
+Kids pricing and selling their own products at the Children's Business Fair, with no coaching from adults on the day, is such a brave and fun idea!
+
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the Acton Placer version, from a Parent Info Session to a family locking in their spot. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon suit you better?
 
@@ -295,10 +300,11 @@ Julius`,
       purpose: "A goodbye wish for the Hero's Journey reaching more families at all three campuses; the door stays open with Sabrina",
       body: `Hi Kelsy,
 
-I'll leave you to the young heroes after this one.
+I'll leave you to the young heroes with one wish: that Acton Placer keeps bringing the Hero's Journey to more families, at all three campuses and in every studio.
 
-I hope Acton Placer keeps bringing the Hero's Journey to more families, at all three campuses and in every studio. If you ever want to compare notes, Sabrina and I would love to, and your Acton Placer version stays ready.
+Thank you for making it your life's work since 2014! If you ever want to compare notes, Sabrina and I would love to, and your Acton Placer version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

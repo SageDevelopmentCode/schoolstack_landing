@@ -303,16 +303,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo and snapshot in prose, and one question about the road to 120",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo, and one question about the road to 120",
       subject: "My handwritten note from Texas",
       body: `Hi Signe,
 
-I hope my note from Texas reached you in Carlsbad. In case the card inside went astray, here's what was on it.
+I hope my note from Texas found its way to you in Carlsbad.
 
-My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. I set up a version for Coastal Sage ({demo link}) and wrote a one-page look at your school from a parent's side, starting with what you already do well ({snapshot link}).
+My fiancée Sabrina and I run Sage Field, a small outdoor school in Round Rock, and I built MudKitchen, a microschool software, to run it. Coastal Sage's story got me excited: a school for North County families who wanted Montessori and faith together, now in a brand-new building by the sea! So I made something for you. I wrote a one-page look at your school from a parent's side, starting with what you already do well: {snapshot link}
 
-With the new building open at St. Michael's, what's the next big step on the way to 120?
+From there you can open the version I set up for Coastal Sage.
 
+With the new building open, what's the next big step on the way to 120?
+
+Warmly,
 Julius`,
     },
     {
@@ -322,7 +325,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her Carlsbad Magazine line, then an easy question about visits to the new building",
       body: `Hi Signe,
 
-I read the Carlsbad Magazine piece about you, and your line "Our classroom just got bigger" stuck with me. Going from five students on Roosevelt Street to 40 at St. Michael's is no small thing.
+"Our classroom just got bigger." I love that line from Carlsbad Magazine! Five students on Roosevelt Street to 40 by the sea is the kind of growth that only comes when families trust you.
 
 Has the new building brought more families in to visit this fall?
 
@@ -343,9 +346,9 @@ Julius`,
       purpose: "After the break: offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Signe,
 
-Welcome back to St. Michael's for the second semester. I hope the break gave you some rest.
+Welcome back to St. Michael's for the second semester! I hope the break gave you some real rest.
 
-Sabrina and I would love 15 minutes with you this month, no slides. We'd swap notes on growing a small school and show you how a family would go from first inquiry to enrolled in your version. And if it isn't for you, we'd still love hearing how you got to 40.
+Sabrina and I would love 15 minutes with you this month, no slides. We'd swap stories about growing a small school and show you how a family would go from first inquiry to enrolled in your version. And if it isn't for you, we'd still love hearing how you got from five students to 40.
 
 Is an afternoon easier for you than a morning?
 
@@ -358,10 +361,11 @@ Julius`,
       purpose: "A kind goodbye built on her own line and her goal of 120; the door stays open",
       body: `Hi Signe,
 
-One more note from me, and then I'll leave you to the new semester.
+Before I leave you to the new semester, a thank-you. Following Coastal Sage's story, from Roosevelt Street to the new building by the sea, has been a bright spot in my year.
 
-I hope Coastal Sage's first full year by the sea keeps making your classroom bigger, all the way to 120. If you ever want to compare notes, or see your version running for real, just reply and Sabrina and I will make the time.
+I can't wait to see your classroom keep getting bigger, all the way to 120! If you ever want to compare notes, or see your version running for real, just reply and Sabrina and I will make the time.
 
+Warmly,
 Julius`,
     },
   ],

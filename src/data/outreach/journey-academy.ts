@@ -219,12 +219,13 @@ Julius`,
       subject: "My note about Courage to Grow",
       body: `Hi Andie,
 
-My handwritten note last week was about the TED talk and Courage to Grow that families meet before applying to Journey. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about the TED talk and Courage to Grow that families meet before applying to Journey. I loved how much care goes into that! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at Journey from a parent's side, from the Hero Application to the Parent-Owner Contract, starting with what you already do well: {snapshot link}
 
 With every studio full, is the waitlist for fall 2027 already long?
 
+Warmly,
 Julius`,
     },
     {
@@ -234,7 +235,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: five full studios three days a week, then the letter's own question about keeping tuition affordable",
       body: `Hi Andie,
 
-Five studios, all full, three days a week at Journey Life Center in Littleton. That's a school families are waiting to get into.
+Five studios, all full, three days a week at Journey Life Center in Littleton. That's a school families are waiting to get into, and I love that!
 
 In my note I asked how you keep tuition at $7,000 a year. I'd still love to hear the short version.
 
@@ -255,7 +256,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, on a day the studios don't meet, with an easy way out and a Thursday-or-Friday question",
       body: `Hi Andie,
 
-Journey's studios meet Monday to Wednesday, so maybe a quieter day suits a short call: 15 minutes with Sabrina and me, no slides. We'd trade notes on running a small school and walk you through your Journey version, from a Hero Application to the first of the 10 payments. If it isn't for you, we'd still be glad we met.
+From Sparks to Launch Pad, five Acton studios in one place. What a place to grow up! Journey's studios meet Monday to Wednesday, so maybe a quieter day suits a short call: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small school and walk you through your Journey version, from a Hero Application to the first of the 10 payments. If it isn't for you, we'd still be glad we met.
 
 Would a Thursday or a Friday be easier?
 
@@ -270,8 +271,9 @@ Julius`,
 
 I'll let this be my goodbye for now, with a wish: that every Journey studio stays full of heroes, and the families hoping for fall 2027 find their spot.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Journey version stays ready.
+Thank you for keeping an Acton school within reach at $7,000 a year! If you ever want to compare notes, Sabrina and I would love to, and your Journey version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

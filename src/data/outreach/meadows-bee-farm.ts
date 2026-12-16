@@ -254,16 +254,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their demo (each Young Farmer's release, allergies and pickup contacts in one checklist) and snapshot inline, and one easy question about planning next season",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each Young Farmer's release, allergies and pickup contacts in one checklist), and one easy question about planning next season",
       subject: "My note about your Young Farmers",
       body: `Hi Leigh,
 
-My handwritten note went up to Windham last week, about your Young Farmers.
+My handwritten note went up to Windham last week, about your Young Farmers. From sculptor to farmer, what a story!
 
-My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I set up a version for Meadows Bee ({demo link}) that keeps each Young Farmer's release, allergies and pickup contacts in one checklist your crew sees on the day. I also wrote a one-page look at Young Farmer sign-ups from a parent's side ({snapshot link}).
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Young Farmer sign-ups from a parent's side, starting with what you already do well: {snapshot link}
 
-Do you start planning next season's Wednesdays in the winter, or closer to spring?
+From there you can open the version I set up for Meadows Bee, which keeps each Young Farmer's release, allergies and pickup contacts in one checklist for your crew.
 
+Do you plan next season's Wednesdays in the winter, or closer to spring?
+
+Warmly,
 Julius`,
     },
     {
@@ -273,7 +276,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: 750 Young Farmers a year since 2012, then an easy question about the badges",
       body: `Hi Leigh,
 
-Over 750 Young Farmers a year, from a first program in 2012. That's a lot of kids who know where their food comes from.
+Over 750 Young Farmers a year, all from a first program back in 2012! That's a lot of kids who know where their food comes from.
 
 Which badge do the kids chase hardest?
 
@@ -294,7 +297,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes on a small outdoor program and walk through the Meadows Bee version, with an easy way out and a morning-or-evening question",
       body: `Hi Leigh,
 
-Between Wednesdays on the farm, Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small outdoor program and walk you through the Meadows Bee version, from a family's first sign-up to the farm release. If it isn't for you, we'd still be glad we met.
+Four hours on the farm and two farm meals in a session sounds like a dream day for a kid! Between Wednesdays, Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small outdoor program and walk you through the Meadows Bee version, from a family's first sign-up to the farm release. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an evening be easier for you?
 
@@ -307,10 +310,11 @@ Julius`,
       purpose: "A goodbye wish for a new crop of Young Farmers and badges earned; the door stays open",
       body: `Hi Leigh,
 
-I'll leave you to the farm after this, with a wish: a new crop of Young Farmers next season and plenty of badges earned.
+I'll leave you to the farm after this, with a wish: a new crop of Young Farmers next season, and a lot of proud kids earning their first badges.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Meadows Bee version stays ready.
+Thank you for opening the farm to so many children! If you ever want to compare notes, Sabrina and I would love to, and your Meadows Bee version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

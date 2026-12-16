@@ -233,12 +233,13 @@ Julius`,
       subject: "My note about The 74 piece",
       body: `Hi Cammy,
 
-My handwritten note last week was about Kerry McDonald's piece in The 74. I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
+My handwritten note last week was about Kerry McDonald's piece in The 74, and I'm still smiling about a home preschool that grew into a PreK–8 school! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
 I put together a one-page look at MCPA from a parent's side, starting with what you already do well: {snapshot link}
 
 How is the accreditation pilot for microschools going?
 
+Warmly,
 Julius`,
     },
     {
@@ -248,7 +249,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her Voyage Dallas story of searching for a preschool for her daughter, then the letter's own question about TEFA",
       body: `Hi Cammy,
 
-Your Voyage Dallas profile says MCP Academy began with your search for the right preschool for your daughter. More than a decade later, it's a PreK–8 school.
+Your Voyage Dallas profile says MCP Academy began with your search for the right preschool for your daughter. What a beginning! More than a decade later, it's a PreK–8 school.
 
 In my note I asked about your first year with TEFA families. Has it brought many new families to MCPA?
 
@@ -269,9 +270,9 @@ Julius`,
       purpose: "What we admire (a microschool, co-op, camps and adult classes under one roof), then 15 minutes with Julius and Sabrina, no slides; a morning or an afternoon",
       body: `Hi Cammy,
 
-A microschool, a homeschool co-op, camps and adult classes under one roof is a lot of good things at once.
+A microschool, a Monday homeschool co-op, camps and adult classes, all under one roof in Mansfield. That's a lot of good things at once, and I love it!
 
-Sabrina and I would love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through the MCPA version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small Texas school and walk you through the MCPA version. If it isn't for you, we'd still be glad we met.
 
 Is a morning or an afternoon easier for you?
 
@@ -284,10 +285,11 @@ Julius`,
       purpose: "A goodbye wish for MCPA's families and the Texas Microschools group; the door stays open",
       body: `Hi Cammy,
 
-I'll wrap up my notes with a wish for MCPA.
+I'll wrap up my notes with a wish for MCPA: that your families, from Pre K 3 to 8th grade, have a wonderful rest of the year, and that the Texas Microschools group keeps growing the way your school has.
 
-I hope your families, from Pre K 3 to 8th grade, have a wonderful rest of the year, and that the Texas Microschools group keeps growing the way your school has. If you ever want to compare notes, Sabrina and I would love to, and your MCPA version stays ready.
+Thank you for all you've done for Texas microschools! If you ever want to compare notes, Sabrina and I would love to, and your MCPA version stays ready.
 
+Warmly,
 Julius`,
     },
   ],
