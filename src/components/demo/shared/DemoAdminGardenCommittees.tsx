@@ -12,8 +12,13 @@ import { CommitteeSurfaceProvider } from "@/components/school-admin/committees/c
 import CommitteesGardenOverview from "@/components/school-admin/committees/garden/CommitteesGardenOverview";
 import type { CommitteesModel } from "@/components/school-admin/committees/useCommitteesModel";
 import { AdminGardenPage } from "@/components/school-admin/garden/kit";
-import { schoolAdminDemoConfigs } from "@/data/school-demos/dashboard-registry";
+import { schoolAdminDemoConfigs, schoolTeacherDemoConfigs } from "@/data/school-demos/dashboard-registry";
+import type { SchoolAdminDemoConfig } from "@/data/school-demos/demo-dashboard-types";
 import { DEMO_PORTAL_ORG_ID, DEMO_PORTAL_SLUG } from "@/data/school-demos/demo-portal-shared";
+import {
+  buildGenericCommitteeFixtures,
+  type DemoCommitteeFixtures,
+} from "@/data/school-demos/generic-committees-fixtures";
 import {
   buildHoneycombCommitteeActivity,
   buildHoneycombCommitteeDetail,
@@ -25,7 +30,6 @@ import type { CommitteeActivityItem } from "@/lib/committees/activity-feed";
 import type {
   Committee,
   CommitteeJoinRequest,
-  CommitteeListItem,
   CommitteeRole,
   CommitteeWorkspaceSection,
 } from "@/lib/committees/types";
@@ -37,18 +41,9 @@ import {
 } from "@/lib/school-admin/admin-committee-roster-metrics";
 import { createClient } from "@/utils/supabase/client";
 
-type CommitteeFixtures = {
-  committees: CommitteeListItem[];
-  /** Full committees, by id (any of them can be opened). */
-  details: Record<string, Committee>;
-  /** The committee the step opens on. */
-  featuredId: string;
-  joinRequests: CommitteeJoinRequest[];
-  activityByCommitteeId: Record<string, CommitteeActivityItem[]>;
-  orgActivity: CommitteeActivityItem[];
-};
+type CommitteeFixtures = DemoCommitteeFixtures;
 
-/** Schools with committee fixtures. Keep in step with `GARDEN_COMMITTEES_DEMO_SLUGS` in ScaledAdminDemoPreview. */
+/** Schools with their own committees; every other school gets the generic three. */
 const COMMITTEE_FIXTURES: Record<string, () => CommitteeFixtures> = {
   "honeycomb-cottage-school": () => {
     const activity = buildHoneycombCommitteeActivity();
@@ -71,6 +66,19 @@ const COMMITTEE_FIXTURES: Record<string, () => CommitteeFixtures> = {
   },
 };
 
+/** The generic committees, in the school's name and its teacher demo's classrooms. */
+function genericFixtures(demoSlug: string, config: SchoolAdminDemoConfig): CommitteeFixtures {
+  const teacher = schoolTeacherDemoConfigs[demoSlug];
+  const classrooms = teacher
+    ? teacher.programOrder.map((key) => teacher.programLabels[key]).filter((label): label is string => Boolean(label))
+    : [];
+  return buildGenericCommitteeFixtures({
+    schoolName: config.copy.schoolName,
+    shortName: config.copy.schoolShortName,
+    classrooms,
+  });
+}
+
 /**
  * Walkthrough Committees step: the REAL Garden admin frame and Committees views, fed by
  * fixtures. It opens on the featured committee's Tasks board and is interactive: tasks and
@@ -80,7 +88,10 @@ const COMMITTEE_FIXTURES: Record<string, () => CommitteeFixtures> = {
  */
 export default function DemoAdminGardenCommittees({ demoSlug }: { demoSlug: string }) {
   const config = schoolAdminDemoConfigs[demoSlug];
-  const fixtures = useMemo(() => COMMITTEE_FIXTURES[demoSlug]?.(), [demoSlug]);
+  const fixtures = useMemo(
+    () => (config ? (COMMITTEE_FIXTURES[demoSlug]?.() ?? genericFixtures(demoSlug, config)) : null),
+    [config, demoSlug],
+  );
   const previewPathname = useMemo(() => schoolAdminPath(DEMO_PORTAL_SLUG, "committees"), []);
 
   if (!config || !fixtures) return null;

@@ -144,3 +144,41 @@ export function createMobileAppWalkthroughStep(): DemoWalkthroughStep {
     icon: "smartphone",
   };
 }
+
+/** Admin "tuition at a glance": the real Garden Tuition page on fixtures. Every standard walkthrough has it, after the parent pays. */
+export function createAdminTuitionWalkthroughStep(): DemoWalkthroughStep {
+  return {
+    id: "admin-tuition",
+    title: "Your tuition at a glance",
+    description: "See who has paid this month, and set a different amount for one family.",
+    preview: "admin",
+    initialAdminPage: "myschool",
+    initialMySchoolTab: "tuition",
+    icon: "badgePercent",
+  };
+}
+
+/** Parent volunteer committees: the real Garden Committees page on the school's generic committee fixtures. */
+export function createCommitteesWalkthroughStep(): DemoWalkthroughStep {
+  return {
+    id: "committees",
+    title: "Parent volunteers, organized",
+    description: "Event, garden and fundraising committees each get their own tasks, files, dates and messages.",
+    preview: "admin",
+    initialAdminPage: "committees",
+    tryThis: "Open a task and move it along.",
+    icon: "users",
+  };
+}
+
+/** Teacher messages: the teacher portal's Messages tab. Every standard walkthrough has it, after attendance. */
+export function createTeacherMessagesWalkthroughStep(): DemoWalkthroughStep {
+  return {
+    id: "teacher-messages",
+    title: "Teachers and families, in one thread",
+    description: "Class updates and reminders go straight from the teacher to each family.",
+    preview: "teacher",
+    initialTeacherTab: "messages",
+    icon: "messageCircle",
+  };
+}

@@ -57,12 +57,74 @@ export function BillingPaymentList({
   );
 }
 
+/**
+ * "From your school": custom invoices still owed (a field trip, a tuition
+ * prepayment), family-wide and above the tab, so they aren't lost among the
+ * monthly installments. Hidden when there are none.
+ */
+export function BillingInvoicesSection({ ctx, index = 0 }: { ctx: BillingCtx; index?: number }) {
+  const { view } = ctx;
+  const invoices = view.data.charges
+    .filter(
+      (charge) =>
+        charge.chargeType === 'invoice' &&
+        ['scheduled', 'sent', 'overdue'].includes(charge.status) &&
+        charge.amountCents - charge.paidCents > 0,
+    )
+    .sort(
+      (a, b) =>
+        Number(b.status === 'overdue') - Number(a.status === 'overdue') ||
+        a.dueDate.localeCompare(b.dueDate),
+    );
+  if (invoices.length === 0) return null;
+
+  const nameFor = (charge: TuitionCharge) => {
+    if (view.childViews.length < 2) return null;
+    const child = view.childViews.find((row) => row.assignmentId === charge.assignmentId);
+    return child ? childFirstNameFromFullName(child.studentName) : null;
+  };
+
+  return (
+    <GCard
+      index={index}
+      testID="parent-billing-invoices-card"
+      title={invoices.length === 1 ? 'An invoice to pay' : `${invoices.length} invoices to pay`}
+      action={<GChip tone="info" label="From your school" />}>
+      <Text style={styles.invoiceIntro}>
+        {invoices.length === 1 ? "It's" : 'These are'} separate from your tuition schedule.
+      </Text>
+      <View style={styles.tickets}>
+        {invoices.map((charge) => (
+          <BillingChargeTicket
+            key={charge.id}
+            charge={charge}
+            studentName={nameFor(charge)}
+            autopayEnabled={false}
+            paying={view.payingChargeId === charge.id}
+            onPay={() => view.payCharge(charge.id)}
+            variant="invoice"
+          />
+        ))}
+      </View>
+    </GCard>
+  );
+}
+
+/**
+ * Open charges for the Upcoming / Payment schedule list and its sheet. Custom
+ * invoices are left out: the "From your school" card above already lists them.
+ */
+export function listScheduleCharges(charges: TuitionCharge[]): TuitionCharge[] {
+  return charges.filter(
+    (charge) =>
+      charge.chargeType !== 'invoice' && ['scheduled', 'sent', 'overdue'].includes(charge.status),
+  );
+}
+
 /** Upcoming charges (family) or "Payment schedule" (child): first 3, then the full list in a sheet. */
 export function BillingChargesSection({ ctx, index = 0 }: { ctx: BillingCtx; index?: number }) {
   const { view, model } = ctx;
-  const charges = view.displayedCharges.filter((charge) =>
-    ['scheduled', 'sent', 'overdue'].includes(charge.status),
-  );
+  const charges = listScheduleCharges(view.displayedCharges);
   const visible = charges.slice(0, BILLING_VISIBLE_ROW_LIMIT);
   const more = charges.length > BILLING_VISIBLE_ROW_LIMIT;
   const title = view.activeChild ? 'Payment schedule' : 'Upcoming charges';
@@ -144,6 +206,13 @@ const styles = StyleSheet.create({
   },
   more: {
     marginTop: 10,
+  },
+  invoiceIntro: {
+    marginTop: 4,
+    fontFamily: GardenFonts.bodySemi,
+    fontSize: 13,
+    lineHeight: 18,
+    color: Garden.soft,
   },
   empty: {
     marginTop: 8,

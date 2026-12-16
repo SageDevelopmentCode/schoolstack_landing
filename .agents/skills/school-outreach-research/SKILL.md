@@ -86,13 +86,17 @@ ask before rewriting it.
    URL, `{snapshot link}` (re-contact, below) and `{demo link}` (letter plans); no other `{…}`
    placeholders. If the plan has a `letter` (or one is being written for this school), write the
    **letter sequence** instead (reference.md, "When the school also gets a handwritten letter" and
-   "Letter sequence"): the first email says what the note's card held, links their demo and snapshot,
-   says how it helps and asks one question about their goal, never about a gap; the subject points at
-   the note plus something only they'd recognise ("My note about the fort"). Check it with
+   "Letter sequence"): the first email is a short, warm hello in its own words, never the Dec 12 template
+   lines. It points at the note, introduces "MudKitchen, a microschool software", links their demo and
+   snapshot inline (re-contact plans: snapshot only, and no mention of the earlier email), and asks one easy
+   question about them, never about a gap. The subject points at the note plus something only they'd
+   recognise ("My note about the fort"). Check it with
    `scripts/outreach/check-letter-sequences.ts <slug>`; `outreach-plans.test.ts` applies the same rules.
 
 6b. **Re-contact mode** (the CRM status is Contacted or later, or the user says the school was emailed
    before): the school already got a hand-sent email, usually with their demo link, and didn't reply.
+   With a `letter`, the letter sequence above applies instead of the steps below (the note is the recent
+   touch); still set `priorContact`.
    - Set `priorContact: { when, what }`. `when` is the month as written in the email ("June"); ask the
      user if you can't tell, and put "Confirm the earlier email went out in <when>" in `checkBeforeSending`.
    - The new reason is the **Family experience snapshot**: write `snapshot` (below) and offer it in the

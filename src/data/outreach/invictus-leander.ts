@@ -239,33 +239,31 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show TEFA's share and the family's monthly share on one bill, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (TEFA's share and the family's monthly share on one bill), and one easy question about next year after the move",
       subject: "My note about your Acton story",
       body: `Hi Sarah,
 
-My handwritten note from up the road last week had a card with two things I made for Invictus:
+I sent you a note from just up the road last week, to say congratulations on Invictus's new home on Highway 29. What a milestone!
 
-Your own version of MudKitchen, set up for Invictus: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your enrollment from a parent's side: {snapshot link}
 
-We'd set it up so a TEFA family sees what TEFA covers and their own monthly share on one bill, with the sibling discount applied and autopay for their part.
+From there you can open the version I set up for Invictus, where a TEFA family sees what TEFA covers and their own monthly share on one bill, with the sibling discount applied and autopay for their part.
 
-Would something like this help as Invictus plans next year's enrollment?
+With the new place open, are you planning to grow next year, or let everyone settle in first?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her nephew's Acton story from the About page, then a friendly question about what she brought from it",
+      purpose: "Warmth, no ask about gaps: her years in Texas classrooms and at Huntington, then an easy question about her nephew's Acton",
       body: `Hi Sarah,
 
-Your story about your nephew stayed with me: years in Texas classrooms and at Huntington, then watching him flourish at an Acton and knowing you wanted that for your own community.
+Ten years in Texas elementary schools, then Director of Education at a Huntington Learning Center. Then your nephew flourished at an Acton, and you knew. I love that story!
 
-What did you see at his Acton that you most wanted to bring to Invictus?
+What did you see at your nephew's Acton that you most wanted to bring to Invictus?
 
 Julius`,
     },
@@ -284,7 +282,7 @@ Julius`,
       purpose: "Coffee in person with Julius and Sabrina (Leander area), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Sarah,
 
-You're close enough that Sabrina and I would love to meet you for coffee, no slides. We'd trade notes on running a small school and show you the Invictus version, from an audition to the first monthly payment. If it isn't for you, we'd still be glad to know a neighbor.
+A school just up the road from ours, in a new home of its own. It's so nice to have you nearby! Sabrina and I would love to meet you for coffee, no slides, to swap stories about running a small school and show you the Invictus version, from an audition to the first monthly payment. If it isn't for you, we'd still be glad to know a neighbor.
 
 Would a morning or an afternoon work better for you?
 
@@ -299,8 +297,9 @@ Julius`,
 
 I'll end my notes with a wish: that the families who audition this year find at Invictus what your nephew found at his Acton.
 
-The coffee with Sabrina and me stands whenever you'd like it, and your version stays ready.
+Thank you for bringing that to families around Leander! Sabrina and I would love that coffee whenever you're ready, and your Invictus version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

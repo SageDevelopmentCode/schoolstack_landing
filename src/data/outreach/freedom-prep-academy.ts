@@ -274,21 +274,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up every microschool and learning center as its own location with one enrollment inbox, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each location's own days and openings, one enrollment inbox), and one easy question about growing the network",
       subject: "My note about freedom and spark",
       body: `Hi Sterling,
 
-Last week I sent you a handwritten note about your line on freedom and spark, with a card holding two things I made for Freedom Prep:
+I wrote you a note by hand last week about your line on freedom, spark and guidance. I could read it all day!
 
-Your own version of MudKitchen, set up for Freedom Prep: {demo link}
-A one-page look at Freedom Prep from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Freedom Prep from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so each microschool and learning center shows its own days, grades and openings, and every family's enrollment lands in one inbox, whichever location they found first.
+From there you can open the version I set up for Freedom Prep, where each microschool and learning center shows its own days, grades and openings, and every family's enrollment lands in one inbox.
 
-Would something like this help as Freedom Prep heads into next year's enrollment?
+Are you hoping to add more partner microschools next year, or grow the 29 you have?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -298,9 +296,9 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the 29 microschools and learning centers carrying his line about spark, then the letter's own question about keeping that guidance going",
       body: `Hi Sterling,
 
-Twenty-nine microschools and learning centers across Arizona is a lot of places for the spark you wrote about to catch, and a lot of partners like Liberty carrying it.
+Twenty-nine microschools and learning centers across Arizona! That's a lot of places for the spark you wrote about to catch, and a lot of partners like Liberty carrying it.
 
-In my note I asked how you keep that guidance going across so many of them. I'd still love to hear, even one thing.
+In my note I asked how you keep that guidance going across so many of them. What's one thing that helps most?
 
 Julius`,
     },
@@ -319,7 +317,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides, framed humbly (one small school vs 29 locations), with an easy way out and a this-month-or-next question",
       body: `Hi Sterling,
 
-Sabrina and I run one small school, and you have 29 microschools and learning centers, so I suspect we'd learn more from you than you would from us. We'd love 15 minutes anyway, no slides: swap notes and walk you through the Freedom Prep version. If it isn't for you, we'd still be glad we met.
+Sabrina and I run one small school, and you have 29 microschools and learning centers, so I suspect we'd learn more from you than you would from us!
+
+We'd love 15 minutes anyway, no slides, to swap stories and walk you through the Freedom Prep version. If it isn't for you, we'd still be glad we met.
 
 Would this month or next suit you better?
 
@@ -334,8 +334,9 @@ Julius`,
 
 I'll end my notes here, with a wish: that the freedom, spark and guidance you wrote about keep catching at every one of your microschools and learning centers.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and the Freedom Prep version stays ready.
+Thank you for giving so many Arizona families more ways to learn. I'm rooting for Freedom Prep! If you ever want to compare notes, Sabrina and I are a reply away, and your Freedom Prep version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

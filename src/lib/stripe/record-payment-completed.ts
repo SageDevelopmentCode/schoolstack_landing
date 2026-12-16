@@ -1,8 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ACTIVITY_ACTIONS, logActivityEvent } from "@/lib/activity-log";
+import { messageFromCause } from "@/lib/api/error-serialization";
+import { reportOperationalError } from "@/lib/operational-errors";
 import { getChargeById } from "@/lib/tuition/charges";
 import { sendTuitionPaymentReceiptNotifications } from "@/lib/tuition/payment-receipt-notifications";
-import { sendPaymentReceivedAdminNotifications } from "@/lib/notifications/payment-admin-notifications";
+import {
+  notifyInvoicePaymentDiscord,
+  sendPaymentReceivedAdminNotifications,
+} from "@/lib/notifications/payment-admin-notifications";
 import {
   settleTuitionPayment,
   type SettleTuitionPaymentResult,
@@ -167,8 +172,31 @@ export async function recordTuitionPaymentCompleted(
     await sendPaymentReceivedAdminNotifications(admin, payment.id);
   }
 
+  let charge: Awaited<ReturnType<typeof getChargeById>> = null;
+  if (chargeId) {
+    try {
+      charge = await getChargeById(admin, chargeId);
+    } catch (error) {
+      // The payment is already recorded; the activity log reloads the charge itself.
+      await reportOperationalError({
+        supabase: admin,
+        surface: "system",
+        organizationId,
+        operation: "tuition.payment.charge_lookup",
+        error: messageFromCause(error) ?? "Failed to load the paid charge.",
+        entityType: "tuition_charge",
+        entityId: chargeId,
+        actor: { type: "system" },
+        cause: error,
+      }).catch(() => undefined);
+    }
+  }
+
+  // Every newly settled invoice payment, including ones in a combined checkout
+  // (skipReceipt) — the receipt/admin emails above are batched elsewhere for those.
+  await notifyInvoicePaymentDiscord(admin, payment, charge);
+
   if (!skipActivity) {
-    const charge = chargeId ? await getChargeById(admin, chargeId) : null;
     void logTuitionPaymentCompletedActivities(admin, {
       organizationId,
       checkoutSessionId,

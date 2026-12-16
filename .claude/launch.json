@@ -27,6 +27,20 @@
         "cd video/mudkitchen-film && npx remotion studio --port 3123 --no-open"
       ],
       "port": 3123
+    },
+    {
+      "name": "email-previews",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3456",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        ".email-previews"
+      ],
+      "port": 3456
     }
   ]
 }

@@ -15,6 +15,7 @@ import {
   PAY_AHEAD_REDUCTION_LABEL,
 } from "@/lib/tuition/tuition-pay-copy";
 import { pendingCheckoutPaymentHint } from "@/lib/tuition/stripe-provider-status-display";
+import { isCustomInvoice } from "@/lib/tuition/invoice-kind";
 import type { AdminThemeTokens } from "@/lib/organization-settings/theme";
 import type { PaymentRecord } from "@/lib/stripe/application-payments";
 import type { TuitionAdjustment, TuitionCharge } from "@/lib/tuition/types";
@@ -85,8 +86,11 @@ export default function ParentBillingChargeRow({
 
   const remainingCents = chargeRemainingCents(charge);
   const amountDisplay = formatParentChargeAmountLabel(charge);
+  const isInvoice = isCustomInvoice(charge);
   const showBreakdown =
-    charge.chargeType !== "late_fee" && charge.baseAmountCents !== charge.amountCents;
+    charge.chargeType !== "late_fee" &&
+    !isInvoice &&
+    charge.baseAmountCents !== charge.amountCents;
   const totalLine = breakdown.find((line) => line.kind === "total");
   const hasPayAheadReduction = breakdown.some(
     (line) => line.label === PAY_AHEAD_REDUCTION_LABEL,
@@ -124,8 +128,25 @@ export default function ParentBillingChargeRow({
       <div className="min-w-0">
         <p className="m-0 text-[15px] font-extrabold leading-snug text-[var(--sf-ink)]">
           {charge.label}
+          {isInvoice ? (
+            <span className="ml-2 inline-flex align-middle" data-testid="parent-billing-invoice-chip">
+              <GChip tone="info">
+                {charge.metadata.invoiceKind === "tuition_prepayment"
+                  ? "Tuition prepayment"
+                  : "Invoice"}
+              </GChip>
+            </span>
+          ) : null}
         </p>
         <p className="m-0 mt-0.5 text-[13px] font-semibold text-[var(--sf-soft)]">{dueLine}</p>
+        {isInvoice && charge.metadata.description ? (
+          <p
+            className="m-0 mt-1 whitespace-pre-line text-[13px] font-semibold leading-snug text-[var(--sf-soft)]"
+            data-testid="parent-billing-invoice-description"
+          >
+            {charge.metadata.description}
+          </p>
+        ) : null}
         {showAutopayHint ? (
           <p
             className="m-0 mt-1 text-xs font-semibold text-[var(--sf-ink)]/65"

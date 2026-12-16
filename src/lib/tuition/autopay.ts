@@ -13,6 +13,13 @@ import {
 } from "@/lib/stripe/organization-payment-account";
 import { createAdjustment } from "./adjustments";
 import { chargeRemainingCents } from "./billing-splits";
+import { getChargeById } from "./charges";
+import { isTuitionPrepaymentInvoice } from "./invoice-kind";
+import {
+  TUITION_REFUND_BLOCKED_MESSAGES,
+  tuitionRefundBlockReason,
+  type TuitionRefundBlockReason,
+} from "./refund-eligibility";
 import { regenerateFutureCharges } from "./charge-generator";
 import {
   notifyAutopayFailed,
@@ -925,6 +932,17 @@ export async function processAutopayForOrganization(
   };
 }
 
+export class TuitionRefundBlockedError extends Error {
+  status = 409;
+  code: string;
+
+  constructor(reason: TuitionRefundBlockReason) {
+    super(TUITION_REFUND_BLOCKED_MESSAGES[reason]);
+    this.name = "TuitionRefundBlockedError";
+    this.code = `${reason}_refund_blocked`;
+  }
+}
+
 export async function refundTuitionPayment(
   supabase: SupabaseClient,
   paymentId: string,
@@ -932,7 +950,7 @@ export async function refundTuitionPayment(
 ): Promise<void> {
   const { data: payment, error: paymentError } = await supabase
     .from("application_payments")
-    .select("id, organization_id, family_id, tuition_charge_id, status, stripe_payment_intent_id, amount_cents, label")
+    .select("id, organization_id, family_id, tuition_charge_id, status, stripe_payment_intent_id, amount_cents, amount_applied_cents, label")
     .eq("id", paymentId)
     .eq("payment_type", "tuition")
     .maybeSingle();
@@ -942,6 +960,19 @@ export async function refundTuitionPayment(
   if (payment.status !== "succeeded") {
     throw new Error("Only succeeded payments can be refunded.");
   }
+
+  // Checked before Stripe so no money moves on a refund we can't book correctly.
+  const paidCharge = payment.tuition_charge_id
+    ? await getChargeById(supabase, String(payment.tuition_charge_id))
+    : null;
+  const blockReason = tuitionRefundBlockReason({
+    amountCents: Number(payment.amount_cents),
+    amountAppliedCents:
+      payment.amount_applied_cents == null ? null : Number(payment.amount_applied_cents),
+    isPrepayment: paidCharge ? isTuitionPrepaymentInvoice(paidCharge) : false,
+    chargeVoided: paidCharge?.status === "void",
+  });
+  if (blockReason) throw new TuitionRefundBlockedError(blockReason);
 
   if (payment.stripe_payment_intent_id) {
     const stripe = getStripeClient();

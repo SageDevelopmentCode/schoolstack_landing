@@ -79,6 +79,8 @@ import { parentToast } from "@/lib/school-parent/parent-toast";
 import { createClient } from "@/utils/supabase/client";
 import ParentGardenFrame from "@/components/school-parent/garden/ParentGardenFrame";
 import BillingSetupCard from "@/components/school-parent/billing/garden/BillingSetupCard";
+import BillingInvoicesCard from "@/components/school-parent/billing/garden/BillingInvoicesCard";
+import { listOpenInvoices } from "@/lib/tuition/invoice-kind";
 import { PARENT_BILLING_NEXT_PAYMENT_ID } from "@/components/school-parent/billing/ParentBillingDueCard";
 import { PORTAL_EASE, useCelebrate } from "@/components/school-parent/garden/motion";
 import {
@@ -479,8 +481,11 @@ function ParentBillingPageContent({
     return targetCharge;
   }, [deepLinkChargeId, initialLoading, charges]);
 
+  // Invoices have their own card on the page; the email link scrolls to it instead.
   const deepLinkOpensUpcomingChargesPanel =
-    deepLinkTargetCharge !== null && dismissedDeepLinkChargeId !== deepLinkChargeId;
+    deepLinkTargetCharge !== null &&
+    deepLinkTargetCharge.chargeType !== "invoice" &&
+    dismissedDeepLinkChargeId !== deepLinkChargeId;
 
   const upcomingChargesPanelOpen =
     manualUpcomingChargesPanelOpen || deepLinkOpensUpcomingChargesPanel;
@@ -511,8 +516,26 @@ function ParentBillingPageContent({
     };
   }, [deepLinkTargetCharge, deepLinkChargeId]);
 
-  const childViews = familySummary?.children ?? [];
+  const childViews = useMemo(() => familySummary?.children ?? [], [familySummary]);
   const hasMultipleChildren = childViews.length > 1;
+
+  const openInvoices = useMemo(() => listOpenInvoices(charges), [charges]);
+  const invoiceCountByAssignmentId = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const invoice of openInvoices) {
+      counts.set(invoice.assignmentId, (counts.get(invoice.assignmentId) ?? 0) + 1);
+    }
+    return counts;
+  }, [openInvoices]);
+  const childNameByAssignmentId = useMemo(
+    () =>
+      new Map(
+        childViews
+          .filter((child) => child.assignmentId)
+          .map((child) => [child.assignmentId as string, child.studentName.split(" ")[0] ?? child.studentName]),
+      ),
+    [childViews],
+  );
   const deepLinkChildKeyFromCharge = useMemo(() => {
     if (!deepLinkTargetCharge) return null;
     return (
@@ -643,7 +666,12 @@ function ParentBillingPageContent({
             charge.dueDate === familySummary.nextCharge?.dueDate &&
             ["scheduled", "sent", "overdue"].includes(charge.status),
         )
-        .sort((a, b) => (a.installmentNumber ?? 0) - (b.installmentNumber ?? 0))[0]
+        // Prefer an installment over a custom invoice, so "Apply tax credit/lump sum" lands on tuition.
+        .sort(
+          (a, b) =>
+            Number(a.chargeType === "invoice") - Number(b.chargeType === "invoice") ||
+            (a.installmentNumber ?? 0) - (b.installmentNumber ?? 0),
+        )[0]
     : null;
 
   const chargesOnEarliestDueDate = countOpenChargesOnEarliestDueDate(charges);
@@ -715,7 +743,10 @@ function ParentBillingPageContent({
     if (!isChargePayable(charge) || chargeRemainingCents(charge) <= 0) return;
 
     setPayError(null);
-    setPayAmountMode(options?.extra ? "custom" : "balance");
+    // Invoices are paid for exactly the invoiced amount.
+    setPayAmountMode(
+      options?.extra && charge.chargeType !== "invoice" ? "custom" : "balance",
+    );
     setPayCustomDraft(formatCentsForInput(chargeRemainingCents(charge)));
     setPendingPayCharges(null);
     setPendingPayCharge(charge);
@@ -1306,11 +1337,25 @@ function ParentBillingPageContent({
             totalRemainingCents={headerTotalRemainingCents}
             hasAgreements={hasAgreements}
             pendingAgreementCount={pendingAgreementCount}
+            invoiceCountByAssignmentId={invoiceCountByAssignmentId}
             onSelectTab={handleSelectTab}
           />
         ) : null}
 
         {pageBanners}
+
+        {!isAgreementsTab ? (
+          <BillingInvoicesCard
+            invoices={openInvoices}
+            childNameByAssignmentId={childNameByAssignmentId}
+            showChildNames={hasMultipleChildren}
+            payingChargeId={payingChargeId}
+            highlightedChargeId={highlightedChargeId}
+            pendingPaymentByChargeId={pendingPaymentByChargeId}
+            readOnly={previewMode}
+            onPay={handlePay}
+          />
+        ) : null}
 
         {!familySummary && loadFailed && !previewMode ? (
           <GCard
@@ -1510,7 +1555,18 @@ function ParentBillingPageContent({
         error={payError}
         confirmDisabled={Boolean(pendingPayResolution.error)}
         beforeSummary={
-          pendingPayCharge && !pendingPayCharges?.length ? (
+          pendingPayCharge &&
+          !pendingPayCharges?.length &&
+          pendingPayCharge.chargeType === "invoice" ? (
+            pendingPayCharge.metadata.description ? (
+              <p
+                className="m-0 whitespace-pre-line rounded-[14px] border-[1.5px] border-[var(--sf-ink)]/10 bg-[var(--sf-paper)] px-3.5 py-2.5 text-[13px] font-semibold leading-snug text-[var(--sf-ink)]/80"
+                data-testid="parent-billing-invoice-pay-description"
+              >
+                {pendingPayCharge.metadata.description}
+              </p>
+            ) : null
+          ) : pendingPayCharge && !pendingPayCharges?.length ? (
             <TuitionPayAmountField
               C={C}
               remainingCents={chargeRemainingCents(pendingPayCharge)}

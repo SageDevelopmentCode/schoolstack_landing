@@ -8,9 +8,11 @@ import {
 } from "@/lib/admissions/enrollment-agreement-incomplete-banner";
 import type { ParentFormAttentionItem } from "@/lib/school-parent/forms-documents/load-parent-form-attention-items";
 import { formatFormDueDate } from "@/lib/school-teacher/forms-documents/utils";
+import type { ParentInvoiceAttentionItem } from "@/lib/tuition/parent-invoice-attention";
 
 export type ParentPortalAttentionIconKind =
   | "form"
+  | "invoice"
   | "signup"
   | "enrollment-incomplete"
   | "enrollment-amendment"
@@ -31,6 +33,8 @@ export type BuildParentPortalAttentionInput = {
   enrollmentAmendmentBannerItems: EnrollmentAgreementAmendmentBannerItem[];
   enrollmentIncompleteBannerItems: EnrollmentAgreementIncompleteBannerItem[];
   formAttentionItems: ParentFormAttentionItem[];
+  /** Unpaid custom invoices (field trips, prepayments) from the school. */
+  invoiceAttentionItems?: ParentInvoiceAttentionItem[];
   classroomSignupAttentionItems: ParentSignupAttentionItem[];
   schoolSlug: string;
   previewBasePath?: string;
@@ -51,6 +55,18 @@ export function buildPortalAttentionItems(
       href: form.formsHref,
       urgent: true,
       iconKind: "form",
+    });
+  }
+
+  for (const invoice of input.invoiceAttentionItems ?? []) {
+    items.push({
+      key: `invoice-${invoice.chargeId}`,
+      title: invoice.title,
+      subtitle: invoice.subtitle,
+      href: invoice.href,
+      urgent: invoice.overdue,
+      iconKind: "invoice",
+      iconBg: "#FFF3C4",
     });
   }
 

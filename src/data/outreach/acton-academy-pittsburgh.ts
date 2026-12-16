@@ -261,33 +261,31 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it follows a family through their five steps, and one question about Launchpad opening in 2027",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (families through the five steps), and one easy either-or about next fall",
       subject: "My note about the commute",
       body: `Hi Ronnie,
 
-A week ago I mailed you a handwritten note about the podcast on your drive to work, with a card holding two things I made for Acton Pittsburgh:
+My handwritten note should have reached Wexford last week, about the podcast on your drive to work. A school that began with one commute makes me smile!
 
-Your own version of MudKitchen, set up for Acton Pittsburgh: {demo link}
-A one-page look at Acton Pittsburgh from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your school from a parent's side, starting with what you already do well: {snapshot link}
 
-It follows each family through your five steps, from the first call to the learner's visit, then on into enrollment and tuition for every studio.
+From there you can open the version I set up for Acton Pittsburgh, which follows each family through your five steps, from the first call into enrollment for every studio.
 
-Would something like this help as Launchpad opens in 2027?
+Is next fall's enrollment already under way, or does that start after the new year?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the podcast story from the Team page, then the letter's own Launchpad question made easy",
+      purpose: "Warmth, no ask about gaps: The Brian Hess Show and Launchpad opening five years on, then an easy question about the Middle School learners moving up",
       body: `Hi Ronnie,
 
-I still smile at the picture of you finishing a podcast on the way to work, then listening to more episodes just to find out which school David Osborne's kids went to.
+You were on The Brian Hess Show back in 2021 talking about learning by doing, and now Acton Pittsburgh is about to open a high school studio. What a five years!
 
-In my note I asked how Launchpad is coming together. Are your Middle School learners excited to be the first ones up?
+Are your Middle School learners excited to be the first ones in Launchpad?
 
 Julius`,
     },
@@ -306,9 +304,9 @@ Julius`,
       purpose: "What we admire (Middle School apprenticeships), then 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Ronnie,
 
-Sabrina and I love that your Middle School learners spend one to three weeks inside a local business.
+Middle School learners spending one to three weeks inside a local business is such a great idea! That's learning by doing for real.
 
-We'd love 15 minutes with you, no slides: swap notes on running a small school, and walk you through the Acton Pittsburgh version from the first call to the enrollment decision. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the Acton Pittsburgh version, from the first call to the enrollment decision. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon suit you better?
 
@@ -321,10 +319,11 @@ Julius`,
       purpose: "A goodbye wish for Launchpad's first learners; the door stays open with Sabrina",
       body: `Hi Ronnie,
 
-I'll let you get back to the studios after this one.
+I'll let you get back to the studios with one wish: that Launchpad opens in 2027 with a room full of learners who came up through your own Middle School.
 
-I hope Launchpad opens in 2027 with a room full of learners who came up through your own Middle School. If you ever want to compare notes, Sabrina and I are a reply away, and your Acton Pittsburgh version stays ready.
+Thank you for following that podcast all the way to a school of your own! If you ever want to compare notes, Sabrina and I are a reply away, and your Acton Pittsburgh version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

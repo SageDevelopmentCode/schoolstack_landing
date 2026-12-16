@@ -10,6 +10,7 @@ import {
   buildTuitionAutopayConfirmationHtml,
   sendTuitionAutopayConfirmationEmail,
   sendTuitionPaymentReceiptEmail,
+  type TuitionPaymentReceiptInvoiceDetail,
   type TuitionPaymentReceiptLineItem,
 } from "@/lib/emails";
 import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
@@ -18,7 +19,14 @@ import {
   type PaymentRecord,
 } from "@/lib/stripe/application-payments";
 import { getRuntimeSiteUrl } from "@/lib/site";
+import { getChargeById } from "./charges";
+import {
+  INVOICE_KIND_LABELS,
+  isCustomInvoice,
+  isTuitionPrepaymentInvoice,
+} from "./invoice-kind";
 import type { SettleTuitionPaymentResult } from "./payment-settlement";
+import type { TuitionCharge } from "./types";
 
 async function resolvePayerContact(
   admin: SupabaseClient,
@@ -205,6 +213,18 @@ function lumpSumBreakdownFromSettleResult(
   };
 }
 
+export function invoiceReceiptDetail(
+  charge: TuitionCharge,
+): TuitionPaymentReceiptInvoiceDetail | null {
+  if (!isCustomInvoice(charge)) return null;
+  const kind = charge.metadata.invoiceKind ?? "incidental";
+  return {
+    kindLabel: INVOICE_KIND_LABELS[kind],
+    description: charge.metadata.description ?? null,
+    appliedToTuition: isTuitionPrepaymentInvoice(charge),
+  };
+}
+
 async function loadOrganization(
   admin: SupabaseClient,
   organizationId: string,
@@ -266,6 +286,11 @@ export async function sendTuitionPaymentReceiptNotifications(
       ? studentNameByChargeId.get(payment.tuitionChargeId)
       : undefined;
 
+    const paidCharge = payment.tuitionChargeId
+      ? await getChargeById(admin, payment.tuitionChargeId)
+      : null;
+    const invoice = paidCharge ? invoiceReceiptDetail(paidCharge) : null;
+
     const chargedAmountCents =
       payment.chargedAmountCents ?? payment.amountCents;
     const paidAt = payment.paidAt ?? new Date().toISOString();
@@ -290,6 +315,7 @@ export async function sendTuitionPaymentReceiptNotifications(
           studentName,
           chargeLabel: payment.label ?? "Tuition",
           lumpSumBreakdown: lumpSumBreakdownFromSettleResult(options?.settleResult),
+          invoice,
           notificationContext: buildEmailNotificationContext({
             organizationId: payment.organizationId,
             organizationSlug: org.slug,

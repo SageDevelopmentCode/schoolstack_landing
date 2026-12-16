@@ -1,10 +1,12 @@
 "use client";
 
 import { Tick } from "@/components/garden/ui";
+import { invoiceBadgeLabel } from "@/lib/tuition/invoice-kind";
 import ParentBillingSidePanel from "@/components/school-parent/billing/ParentBillingSidePanel";
 import { chargeToneToGChip } from "@/components/school-parent/billing/garden/billing-garden-tones";
 import { GChip, GKicker, NOTE_TINTS } from "@/components/school-parent/garden/ui";
-import { formatCents } from "@/lib/tuition/pricing";
+import { formatCents as formatWholeDollars } from "@/lib/tuition/pricing";
+import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import {
   tuitionPaymentStripeStatusBadge,
   tuitionPaymentStripeStatusHint,
@@ -61,6 +63,11 @@ export default function ParentBillingPaymentReceiptPanel({
   onClose,
 }: ParentBillingPaymentReceiptPanelProps) {
   if (!receipt) return null;
+
+  // Invoices keep their cents ($12.50 field trip); tuition-only receipts show whole dollars.
+  const formatCents = receipt.lineItems.some((item) => item.invoiceKind)
+    ? formatFeeAmount
+    : formatWholeDollars;
 
   const stripeStatusBadge = receipt.stripeStatusSource
     ? tuitionPaymentStripeStatusBadge(receipt.stripeStatusSource)
@@ -138,6 +145,11 @@ export default function ParentBillingPaymentReceiptPanel({
                 <span className="font-extrabold">{item.studentName}</span>
                 <span className="text-[var(--sf-soft)]"> — </span>
                 {item.chargeLabel}
+                {item.invoiceKind ? (
+                  <span className="ml-2 inline-flex align-middle" data-testid="parent-billing-receipt-invoice-badge">
+                    <GChip tone="info">{invoiceBadgeLabel(item.invoiceKind)}</GChip>
+                  </span>
+                ) : null}
               </p>
               <span className="shrink-0 font-extrabold tabular-nums text-[var(--sf-ink)]">
                 {formatCents(item.amountCents)}

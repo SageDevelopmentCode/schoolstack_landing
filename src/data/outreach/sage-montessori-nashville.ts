@@ -245,31 +245,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the state's share and the family's co-pay on one bill, and one question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (the CCAP share and the family's co-pay on one bill, whatever their tier), and one easy question about 2027–28 applications",
       subject: "My note about 2nd Ave South",
       body: `Hi Stephanie and Margaret,
 
-Along with last week's handwritten note about your Nashville Voyager interview came a card holding two things I made for Sage:
+My handwritten note to 2nd Ave South last week was about your Nashville Voyager interview. Sage finding its downtown home made me so happy!
 
-Your own version of MudKitchen, set up for Sage Montessori: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your admissions from a parent's side: {snapshot link}
 
-We'd set it up so a family on a co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in.
+From there you can open the version I set up for Sage Montessori, where a family on a CCAP co-pay sees the state's share and their own on one bill, with autopay for their part, whatever tier they're in.
 
-Would something like this help as 2027–28 applications come in?
+Are 2027–28 applications already coming in, or does that pick up after the new year?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the real estate hunt from their Voyager interview and their tiered tuition, then the letter's own question",
+      purpose: "Warmth, no ask about gaps: the first Wildflower school in Tennessee, downtown, then the letter's own question about tiered tuition",
       body: `Hi Stephanie and Margaret,
 
-Your Voyager interview made the real estate hunt sound hard, with spaces expensive and not everyone willing to lease to a childcare program. A home on 2nd Ave South, with tuition tiered to what families earn, is a lot to be proud of.
+The first Wildflower school in Tennessee, right downtown on 2nd Ave South! That's a lot of firsts for one small Montessori school.
 
 How is the tiered tuition working out?
 
@@ -290,7 +288,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina for both founders, no slides, with an easy way out and a before-or-after-school question",
       body: `Hi Stephanie and Margaret,
 
-Would you both be up for 15 minutes with Sabrina and me, no slides? We'd swap notes on running a small school and show you how a family would go from application to first bill in your version. If it isn't for you, we'd still be glad we met.
+A Hundred Board Fundraiser where donors pick a tile from 1 to 100 is such a clever, Montessori way to raise money!
+
+Sabrina and I would love 15 minutes with you both, no slides, to swap stories about running a small school and show you how a family would go from application to first bill in your version. If it isn't for you, we'd still be glad we met.
 
 Would before school or after pickup be easier for you two?
 
@@ -305,8 +305,9 @@ Julius`,
 
 Here's what I wish for Sage: a classroom on 2nd Ave South full of children from every tier, just as you planned it.
 
-If you'd ever like to compare notes, Sabrina and I are a reply away, and your version stays ready.
+Thank you for making Montessori possible for families whatever they earn! From one Sage to another, Sabrina and I are a reply away if you ever want to compare notes, and your Sage Montessori version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

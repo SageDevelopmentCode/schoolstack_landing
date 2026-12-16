@@ -186,6 +186,8 @@ export async function loadParentNewForYou(input: {
   bulletinPosts: Promise<BulletinInput[]> | BulletinInput[];
   newslettersEnabled: boolean;
   now?: Date;
+  /** Max items returned (default {@link NEW_FOR_YOU_MAX_ITEMS}); the app badge counts them all. */
+  limit?: number;
 }): Promise<ParentNewForYou> {
   const now = input.now ?? new Date();
   const cutoffIso = new Date(
@@ -214,7 +216,13 @@ export async function loadParentNewForYou(input: {
   );
 
   return {
-    items: buildNewForYouItems({ bulletinPosts, newsletters, readKeys, now }),
+    items: buildNewForYouItems({
+      bulletinPosts,
+      newsletters,
+      readKeys,
+      now,
+      limit: input.limit,
+    }),
   };
 }
 

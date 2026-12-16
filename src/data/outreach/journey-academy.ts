@@ -215,31 +215,27 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up every application step on one checklist, and one question about fall 2027",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about the fall 2027 waitlist",
       subject: "My note about Courage to Grow",
       body: `Hi Andie,
 
-After my email in June, I mailed you a handwritten note last week, and its card held two things I made for Journey:
+My handwritten note last week was about the TED talk and Courage to Grow that families meet before applying to Journey. I loved how much care goes into that! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Journey: {demo link}
-A one-page look at Journey from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Journey from a parent's side, from the Hero Application to the Parent-Owner Contract, starting with what you already do well: {snapshot link}
 
-We'd set it up so every step of applying, from the Hero Application to the Parent-Owner Contract and interviews, sits on one checklist, with the $500 fee and 10 payments alongside.
+With every studio full, is the waitlist for fall 2027 already long?
 
-Would that help as families apply for fall 2027?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the care in asking families to watch the TED talk and read Courage to Grow, then the letter's own question about keeping tuition at $7,000",
+      purpose: "Warmth, no ask about gaps: five full studios three days a week, then the letter's own question about keeping tuition affordable",
       body: `Hi Andie,
 
-It says a lot about Journey that families watch the TED talk and read Courage to Grow before they apply. They must arrive already knowing what a studio is about, from Sparks to Launch Pad.
+Five studios, all full, three days a week at Journey Life Center in Littleton. That's a school families are waiting to get into, and I love that!
 
 In my note I asked how you keep tuition at $7,000 a year. I'd still love to hear the short version.
 
@@ -260,7 +256,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, on a day the studios don't meet, with an easy way out and a Thursday-or-Friday question",
       body: `Hi Andie,
 
-Journey's studios meet Monday to Wednesday, so maybe a quieter day suits a short call: 15 minutes with Sabrina and me, no slides. We'd trade notes on running a small school and walk you through your Journey version, from a Hero Application to the first of the 10 payments. If it isn't for you, we'd still be glad we met.
+From Sparks to Launch Pad, five Acton studios in one place. What a place to grow up! Journey's studios meet Monday to Wednesday, so maybe a quieter day suits a short call: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small school and walk you through your Journey version, from a Hero Application to the first of the 10 payments. If it isn't for you, we'd still be glad we met.
 
 Would a Thursday or a Friday be easier?
 
@@ -275,8 +271,9 @@ Julius`,
 
 I'll let this be my goodbye for now, with a wish: that every Journey studio stays full of heroes, and the families hoping for fall 2027 find their spot.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Journey version stays ready.
+Thank you for keeping an Acton school within reach at $7,000 a year! If you ever want to compare notes, Sabrina and I would love to, and your Journey version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

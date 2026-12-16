@@ -262,31 +262,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run Morgan, Murphy and Anderson from one account with TEFA shown, and one question about Murphy Prep's first families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each school's own enrollment under one account, TEFA's share shown), and one easy question about Murphy Prep's pre-enrollment",
       subject: "My note about Murphy Prep",
       body: `Hi Consuelo,
 
-Inside the handwritten note I mailed you last week was a card with two things I made for Morgan Prep:
+I hope my note reached Plano, about teaching behavior as a skill. A whole school day built around that belief, with two more schools on the way, is so exciting!
 
-Your own version of MudKitchen, set up for Morgan Prep: {demo link}
-A one-page look at Morgan Prep from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Morgan Prep from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so Morgan, Murphy and Anderson each have their own enrollment under one account, and TEFA families see the state's share and their own.
+From there you can open the version I set up for Morgan Prep, where Morgan, Murphy and Anderson each have their own enrollment under one account, and TEFA families see the state's share and their own.
 
-Would something like this help as Murphy Prep welcomes its first families?
+Are families already asking about Murphy Prep's pre-enrollment?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her belief that behavior is a skill, then a friendly question about Murphy Prep",
+      purpose: "Warmth, no ask about gaps: Murphy Prep and Anderson Academy on the way, then an easy question about Murphy Prep",
       body: `Hi Consuelo,
 
-Your belief that behavior is a skill you can teach, without giving up academic growth, is one I wish more schools shared. Building a whole school day around it, and now a sister school, says a lot.
+A Brilliant Chaos Enrichment Day every month might be the best name for a school day I've ever read! I hope it's as fun as it sounds.
 
 What are you most looking forward to as Murphy Prep gets ready to open?
 
@@ -307,9 +305,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-3:30 question",
       body: `Hi Consuelo,
 
-Opening a sister school while running the first is a big season, and Sabrina and I would love to hear how you're approaching it.
-
-Could we have 15 minutes, no slides? We'd swap notes on running a small school and walk you through the Morgan Prep version. If it isn't for you, we'd still be glad we met.
+Opening a sister school while running the first is such an exciting season! Sabrina and I would love 15 minutes with you, no slides, to hear how you're approaching it, swap stories about running a small school and walk you through the Morgan Prep version. If it isn't for you, we'd still be glad we met.
 
 Would a Friday or an afternoon after 3:30 be easier?
 
@@ -324,8 +320,9 @@ Julius`,
 
 My wish for you is a full first class at Murphy Prep in 2027–28, with Anderson Academy close behind.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Morgan Prep version stays ready.
+Thank you for building a school around the belief that behavior is a skill that can be taught. I'm rooting for all three schools! If you ever want to compare notes, Sabrina and I are a reply away, and your Morgan Prep version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

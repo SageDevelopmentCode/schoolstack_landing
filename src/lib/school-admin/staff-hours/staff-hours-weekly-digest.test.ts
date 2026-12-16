@@ -85,7 +85,8 @@ describe("staff hours weekly digest email copy", () => {
     assert.match(html, /8h 30m/);
     assert.doesNotMatch(html, /\d+ session/i);
     assert.match(html, /Completed sessions/);
-    assert.match(html, /email-digest-section/);
+    // Each staff member opens a mint digest section strip.
+    assert.match(html, /bgcolor="#DDEBD5"[^]*?>Alex Teacher</);
     assert.match(html, /Open Staff hours/);
   });
 });

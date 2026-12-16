@@ -2,14 +2,19 @@ import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { CHIP_TONES, Garden, GardenFonts, useGardenAccent, type GChipTone } from '@/components/parent/garden/tokens';
-import { DateStamp, GChip, GDashedRule, GPressable, GTick } from '@/components/parent/garden/ui';
+import { DateStamp, GChip, GDashedRule, GIcon, GPressable, GTick } from '@/components/parent/garden/ui';
 import type { ParentTuitionPaymentRecord, TuitionCharge } from '@/lib/parent/parent-portal-api';
 import { chargeRemainingCents, OPEN_CHARGE_STATUSES } from '@/lib/tuition/billing-helpers';
 import {
   formatParentChargeStatusBadge,
   type ChargeStatusBadgeTone,
 } from '@/lib/tuition/charge-status-display';
-import { formatBillingDueDate, formatCents, formatDueCountdown } from '@/lib/tuition/format-cents';
+import {
+  formatBillingDueDate,
+  formatCents,
+  formatCentsExact,
+  formatDueCountdown,
+} from '@/lib/tuition/format-cents';
 import {
   tuitionPaymentStripeStatusBadge,
   tuitionPaymentStripeStatusHint,
@@ -42,6 +47,7 @@ export function BillingChargeTicket({
   paying,
   onPay,
   surface = Garden.white,
+  variant = 'ticket',
 }: {
   charge: TuitionCharge;
   studentName: string | null;
@@ -50,15 +56,32 @@ export function BillingChargeTicket({
   onPay: () => void;
   /** Colour behind the ticket, used for the notches. */
   surface?: string;
+  /**
+   * `invoice`: the "From your school" card. A receipt icon instead of the date
+   * stamp (the due date is in the meta line), so the title and tag get room; an
+   * outline Pay, because the due card holds the screen's one toy button; and a
+   * status chip only when overdue (matches the web card).
+   */
+  variant?: 'ticket' | 'invoice';
 }) {
   const accent = useGardenAccent();
   const remaining = chargeRemainingCents(charge);
   const countdown = formatDueCountdown(charge.dueDate);
   const label = studentName ? `${studentName} — ${charge.label}` : charge.label;
+  const isInvoice = charge.chargeType === 'invoice';
+  const money = isInvoice ? formatCentsExact : formatCents;
+  const invoiceTag =
+    isInvoice && charge.metadata?.invoiceKind === 'tuition_prepayment'
+      ? 'Tuition prepayment'
+      : isInvoice
+        ? 'Invoice'
+        : null;
   const partialPaid = charge.paidCents > 0 && remaining > 0;
   const canPay = OPEN_CHARGE_STATUSES.has(charge.status) && remaining > 0;
   const showAutopayHint = autopayEnabled && canPay;
   const status = formatParentChargeStatusBadge(charge);
+  const invoiceCard = variant === 'invoice';
+  const showStatus = !invoiceCard || charge.status === 'overdue';
   const countdownColor =
     countdown.urgency === 'overdue'
       ? CHIP_TONES.alert.fg
@@ -67,30 +90,44 @@ export function BillingChargeTicket({
         : Garden.soft;
 
   return (
-    <View style={styles.ticket}>
-      <View style={[styles.notch, styles.notchLeft, { backgroundColor: surface }]} />
-      <View style={[styles.notch, styles.notchRight, { backgroundColor: surface }]} />
-      <DateStamp date={charge.dueDate} />
-      {/* Absolute so the 60 dashes never set the row height; the wrapper clips them. */}
-      <View style={styles.tear}>
-        <GDashedRule vertical color={Garden.ink25} style={styles.tearRule} />
-      </View>
+    <View style={[styles.ticket, invoiceCard && styles.invoiceTicket]}>
+      {invoiceCard ? (
+        <View style={styles.invoiceIcon}>
+          <GIcon name="receipt-outline" size="sm" />
+        </View>
+      ) : (
+        <>
+          <View style={[styles.notch, styles.notchLeft, { backgroundColor: surface }]} />
+          <View style={[styles.notch, styles.notchRight, { backgroundColor: surface }]} />
+          <DateStamp date={charge.dueDate} />
+          {/* Absolute so the 60 dashes never set the row height; the wrapper clips them. */}
+          <View style={styles.tear}>
+            <GDashedRule vertical color={Garden.ink25} style={styles.tearRule} />
+          </View>
+        </>
+      )}
       <View style={styles.ticketCopy}>
         <Text style={styles.ticketTitle} numberOfLines={2}>
           {label}
         </Text>
+        {invoiceTag ? <GChip tone="info" label={invoiceTag} style={styles.invoiceChip} /> : null}
         <Text style={styles.ticketMeta}>Due {formatBillingDueDate(charge.dueDate)}</Text>
         <Text style={[styles.ticketMeta, { color: countdownColor }]}>{countdown.label}</Text>
         {partialPaid ? (
           <Text style={styles.ticketMeta}>
-            {formatCents(charge.paidCents)} paid · {formatCents(remaining)} remaining
+            {money(charge.paidCents)} paid · {money(remaining)} remaining
           </Text>
         ) : null}
         {showAutopayHint ? <Text style={styles.ticketMeta}>Autopay on due date</Text> : null}
+        {isInvoice && charge.metadata?.description ? (
+          <Text style={styles.ticketMeta} numberOfLines={3}>
+            {charge.metadata.description}
+          </Text>
+        ) : null}
       </View>
       <View style={styles.ticketRight}>
-        <Text style={styles.ticketAmount}>{formatCents(remaining)}</Text>
-        <GChip tone={chipToneFor(status.tone)} label={status.label} />
+        <Text style={styles.ticketAmount}>{money(remaining)}</Text>
+        {showStatus ? <GChip tone={chipToneFor(status.tone)} label={status.label} /> : null}
         {canPay ? (
           <GPressable
             accessibilityLabel={showAutopayHint ? `Pay ${label} early` : `Pay ${label}`}
@@ -99,11 +136,14 @@ export function BillingChargeTicket({
             haptic="press"
             hitSlop={8}
             onPress={onPay}
-            style={[styles.payPill, { backgroundColor: accent.clay }]}>
+            style={[
+              styles.payPill,
+              invoiceCard ? styles.payPillQuiet : { backgroundColor: accent.clay },
+            ]}>
             {paying ? (
-              <ActivityIndicator size="small" color={Garden.white} />
+              <ActivityIndicator size="small" color={invoiceCard ? Garden.ink : Garden.white} />
             ) : (
-              <Text style={styles.payPillText}>Pay</Text>
+              <Text style={[styles.payPillText, invoiceCard && styles.payPillQuietText]}>Pay</Text>
             )}
           </GPressable>
         ) : null}
@@ -132,6 +172,13 @@ export function BillingPaymentRow({
   onPress: () => void;
 }) {
   const amount = payment.chargedAmountCents ?? payment.amountCents;
+  // Invoices keep their cents ($12.50 for a field trip); tuition shows whole dollars.
+  const money = payment.invoiceKind ? formatCentsExact : formatCents;
+  const invoiceTag = payment.invoiceKind
+    ? payment.invoiceKind === 'tuition_prepayment'
+      ? 'Tuition prepayment'
+      : 'Invoice'
+    : null;
   const subtitle = payment.studentFirstName
     ? `${payment.studentFirstName} · ${payment.label ?? 'Tuition'}`
     : (payment.label ?? 'Tuition');
@@ -147,7 +194,7 @@ export function BillingPaymentRow({
 
   return (
     <GPressable
-      accessibilityLabel={`${formatCents(amount)}, ${subtitle}, ${date}${badge ? `, ${badge.label}` : ''}. Open receipt`}
+      accessibilityLabel={`${money(amount)}, ${invoiceTag ? `${invoiceTag}, ` : ''}${subtitle}, ${date}${badge ? `, ${badge.label}` : ''}. Open receipt`}
       pressedScale={0.99}
       onPress={onPress}
       style={[styles.paymentRow, !first && styles.paymentRowDivider]}>
@@ -164,7 +211,12 @@ export function BillingPaymentRow({
       )}
       <View style={styles.paymentCopy}>
         <View style={styles.paymentTop}>
-          <Text style={styles.paymentAmount}>{formatCents(amount)}</Text>
+          <Text style={styles.paymentAmount}>{money(amount)}</Text>
+          {invoiceTag ? (
+            <View testID="parent-billing-payment-invoice-badge">
+              <GChip tone="info" label={invoiceTag} />
+            </View>
+          ) : null}
           {badge ? (
             <View testID={badge.testId} accessibilityLabel={badge.label}>
               <GChip tone={chipToneFor(badge.tone)} label={badge.label} />
@@ -233,6 +285,11 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: Garden.ink,
   },
+  invoiceChip: {
+    alignSelf: 'flex-start',
+    marginTop: 2,
+    marginBottom: 2,
+  },
   ticketMeta: {
     fontFamily: GardenFonts.bodySemi,
     fontSize: 12,
@@ -257,6 +314,21 @@ const styles = StyleSheet.create({
     borderColor: Garden.ink,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  payPillQuiet: {
+    borderWidth: 1.5,
+    borderColor: Garden.ink25,
+    backgroundColor: Garden.white,
+  },
+  payPillQuietText: {
+    color: Garden.ink,
+  },
+  invoiceTicket: {
+    alignItems: 'flex-start',
+    paddingLeft: 14,
+  },
+  invoiceIcon: {
+    paddingTop: 2,
   },
   payPillText: {
     fontFamily: GardenFonts.bodyExtra,

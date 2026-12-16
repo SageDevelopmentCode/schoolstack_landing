@@ -269,31 +269,27 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how home-day plans would sit in each family's login, and one question about next year's sign-ups",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about whether Zoe grows past 5th grade",
       subject: "My handwritten note to Algiers",
       body: `Hi Emily,
 
-After my email in June, I mailed you a handwritten note last week, with a card holding two things I made for Zoe:
+My handwritten note went to Algiers last week, to Zoe at Woodland Presbyterian. A homeschooler from K-12 building the balance between homeschool and a private school? I love it! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Zoe: {demo link}
-A one-page look at Zoe from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Zoe from a parent's side, starting with what you already do well: {snapshot link}
 
-It gives each family one login for their days, the calendar and photos, and we'd set it up so each week's learning plan for home days sits right there too.
+Now in its third year, is Zoe thinking about adding grades past 5th, or staying K–5?
 
-Would something like this help as families sign up for next year at Zoe?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her homeschool and teaching story from the About page, then a friendly question about Zoe days",
+      purpose: "Warmth, no ask about gaps: Zoe's networks and shared space in Algiers, then an easy question about school days",
       body: `Hi Emily,
 
-Growing up homeschooled, then teaching for 15 years in public, international and museum settings, you've seen both sides, and Zoe feels like the best of each.
+HSLDA, VELA, Child Light Schools, the Balance Project and the National Microschooling Center. Zoe keeps such good company for a school that opened in 2024!
 
 What do your students look forward to most on their days at Zoe?
 
@@ -314,9 +310,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina (an outdoor school too), no slides, with an easy way out and a before-or-after-school question",
       body: `Hi Emily,
 
-Since Sabrina and I run an outdoor school too, Zoe's daily nature study and gardening caught our eye.
+Daily outdoor learning, nature study and gardening at Zoe caught our eye, since Sabrina and I run an outdoor school too. Kindred spirits!
 
-We'd love 15 minutes with you, no slides: swap notes on running a small school and walk you through the Zoe version. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Zoe version. If it isn't for you, we'd still be glad we met.
 
 Would before school or after school work better?
 
@@ -331,8 +327,9 @@ Julius`,
 
 One wish for Zoe before I go: that it keeps being the balance you describe, the freedom of homeschool with the community of a school, for many more New Orleans families.
 
-If you ever want to compare notes, Sabrina and I would love that, and your Zoe version stays ready.
+Thank you for bringing your years in classrooms and museums back to families like the one you grew up in. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Zoe version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

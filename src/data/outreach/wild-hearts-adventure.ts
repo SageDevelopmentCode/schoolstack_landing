@@ -259,21 +259,17 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say the handwritten note went to Roekmini and what its card held (their demo and snapshot, both linked), how we'd split charter funds from the family's part, and one question about both locations' enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about how families choose between Visalia and Selma",
       subject: "My note to Wild Hearts",
       body: `Hi Cara,
 
-I first emailed you in July, and last week I mailed Roekmini a handwritten note with a card holding two things I made for Wild Hearts:
+Last week I mailed Roekmini a handwritten note about Wild Hearts in Visalia and Selma. Starting a second learning community, after the one in San Diego that's still running strong, is so inspiring! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Wild Hearts: {demo link}
-A one-page look at Wild Hearts from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Wild Hearts from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so each family sees what their charter covers and pays only their part, with tuition and afternoon classes on one account.
+Do most families pick Visalia or Selma by where they live, or by the program?
 
-Would something like this help as Visalia and Selma head into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -283,7 +279,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the hands-on projects, then an easy, friendly question about what the kids love",
       body: `Hi Cara,
 
-Woodworking, cooking, mechanics and homesteading all in one program is the kind of week kids remember.
+Woodworking, cooking, mechanics and homesteading, all in one program! That's the kind of week kids remember.
 
 Which project do the kids talk about most at pickup?
 
@@ -304,7 +300,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina (Roekmini welcome), no slides: swap notes and walk through the Wild Hearts version, with an easy way out and a before-or-after-program question",
       body: `Hi Cara,
 
-Sabrina and I would love to meet the people behind Wild Hearts, for 15 minutes and no slides, with Roekmini too if she'd like. We'd swap notes on running a small school and walk you through the Wild Hearts version, from an application to a charter family's monthly bill. If it isn't for you, we'd still be glad we met.
+Two places, Visalia and Selma, each with its own staff. That's a lot of wild hearts!
+
+Sabrina and I would love 15 minutes with you, no slides, with Roekmini too if she'd like. We'd swap stories about running a small school and walk you through the Wild Hearts version, from an application to a charter family's monthly bill. If it isn't for you, we'd still be glad we met.
 
 Would you rather talk before the program starts at 9:30 or after it ends at 2:30?
 
@@ -319,8 +317,9 @@ Julius`,
 
 Wishing Wild Hearts a full year in both Visalia and Selma, and a run as long and strong as Roekmini's community in San Diego.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Wild Hearts version stays ready.
+Thank you for keeping it all running as Director of Operations. I'm rooting for you both! If you ever want to compare notes, Sabrina and I are a reply away, and your Wild Hearts version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

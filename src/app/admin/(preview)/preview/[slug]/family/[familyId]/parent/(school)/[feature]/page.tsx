@@ -230,6 +230,11 @@ export default async function FamilyPreviewParentFeaturePage({
               previewBasePath={previewParentBasePath}
               fridayBranchSettings={org.fridayBranchSettings}
               bulletinEnabled={bulletinEnabled}
+              previewGuardianId={
+                typeof resolvedSearchParams.guardianId === "string"
+                  ? resolvedSearchParams.guardianId
+                  : null
+              }
             />
           </Suspense>
         </ParentHomePageShell>

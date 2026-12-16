@@ -258,21 +258,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it helps her as Admissions Director with grades near capacity, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (every inquiry in one place, fee and paperwork together), and one easy question about next year",
       subject: "My note about parent co-teachers",
       body: `Hi Rachel,
 
-Last week I mailed you a handwritten note about AHA's parent co-teachers, and tucked in a card with two things I made for your school:
+I sent a note to Asheboro last week about AHA's parent co-teachers. "Education happens together" is such a lovely line!
 
-Your own version of MudKitchen, set up for AHA: {demo link}
-A one-page look at AHA from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at AHA from a parent's side, starting with what you already do well: {snapshot link}
 
-With most grades close to full, it keeps every elementary, middle and high school inquiry in one inbox, so when a spot opens the $125 fee and paperwork go out together.
+From there you can open the version I set up for AHA, which keeps every elementary, middle and high school inquiry in one place, so when a spot opens the $125 fee and paperwork go out together.
 
-Would something like this help as AHA heads into next year's enrollment?
+With most grades close to full, are families already asking about next year?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -282,7 +280,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the FAQ's parent-governed, many-traditions line, then an easy question in the spirit of the letter's admissions ask",
       body: `Hi Rachel,
 
-I keep coming back to the way your FAQ describes AHA: parent-governed, and open to families from many Christian traditions. That takes a lot of trust between families.
+Parent-governed, and open to families from many Christian traditions. What a beautiful thing to build together!
 
 In my note I wondered what admissions looks like at a school parents run together. What's your favorite part of welcoming a new family?
 
@@ -303,9 +301,9 @@ Julius`,
       purpose: "What we admire (two or three days on campus, the rest at home with a parent), then 15 minutes with Julius and Sabrina, no slides; before or after the campus day",
       body: `Hi Rachel,
 
-Two or three days on campus and a parent as co-teacher the rest of the week is a rhythm Sabrina and I find really lovely.
+Two or three days on campus and a parent as co-teacher the rest of the week. What a lovely rhythm for a family!
 
-We'd love 15 minutes with you, no slides, to swap notes on running a small school and walk you through the AHA version, from a first inquiry to an enrolled family. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the AHA version, from a first inquiry to an enrolled family. If it isn't for you, we'd still be glad we met.
 
 Would a campus day or a home day be easier for you?
 
@@ -318,10 +316,11 @@ Julius`,
       purpose: "A goodbye wish for the rest of AHA's year through graduation on May 20; the door stays open",
       body: `Hi Rachel,
 
-Before I let you go, one wish for AHA.
+Before I let you go, one wish for AHA: that the rest of the year goes beautifully, right through graduation on May 20, and that next year's families feel what your About page promises, that education happens together.
 
-I hope the rest of the year goes beautifully, right through graduation on May 20, and that next year's families feel what your About page promises, that education happens together. If you ever want to compare notes, Sabrina and I would love that, and the AHA version stays ready.
+Thank you for the trust and care it takes to run a school with parents! If you ever want to compare notes, Sabrina and I would love that, and your AHA version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -32,6 +32,7 @@ type ChargeRow = {
   status: string;
   charge_type: string;
   installment_number: number | null;
+  paid_cents?: number;
   metadata?: Record<string, unknown>;
 };
 
@@ -51,6 +52,15 @@ type GuardianRow = {
   last_name: string;
 };
 
+/** PostgREST list literal "(a,b)" → ["a", "b"]. */
+function parseInList(value: unknown): string[] {
+  return String(value)
+    .replace(/^\(|\)$/g, "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function chargeMatchesFilters(
   charge: ChargeRow,
   filters: Record<string, unknown>,
@@ -62,8 +72,27 @@ function chargeMatchesFilters(
     return false;
   }
   if (
+    typeof filters.guardian_id === "string" &&
+    charge.guardian_id !== filters.guardian_id
+  ) {
+    return false;
+  }
+  if (
+    "guardian_id__is" in filters &&
+    filters.guardian_id__is === null &&
+    (charge.guardian_id ?? null) !== null
+  ) {
+    return false;
+  }
+  if (
     typeof filters.charge_type__neq === "string" &&
     charge.charge_type === filters.charge_type__neq
+  ) {
+    return false;
+  }
+  if (
+    Array.isArray(filters.charge_type__notin) &&
+    filters.charge_type__notin.includes(charge.charge_type)
   ) {
     return false;
   }
@@ -136,6 +165,7 @@ function createRegenerationMockSupabase(options: {
   const charges = [...existingCharges];
   const voidedChargeIds: string[] = [];
   const insertedCharges: Array<Record<string, unknown>> = [];
+  const billingAccounts: Array<Record<string, unknown>> = [];
 
   function createFilterBuilder(table: string, filters: Record<string, unknown> = {}) {
     const nextFilters = { ...filters };
@@ -156,8 +186,16 @@ function createRegenerationMockSupabase(options: {
         nextFilters[`${column}__neq`] = value;
         return filterBuilder;
       },
-      not(column: string, _op: string, value: unknown) {
-        nextFilters[`${column}__not`] = value;
+      is(column: string, value: unknown) {
+        nextFilters[`${column}__is`] = value;
+        return filterBuilder;
+      },
+      not(column: string, op: string, value: unknown) {
+        if (op === "in") {
+          nextFilters[`${column}__notin`] = parseInList(value);
+        } else {
+          nextFilters[`${column}__not`] = value;
+        }
         return filterBuilder;
       },
       lt(_column: string, _value: unknown) {
@@ -218,6 +256,12 @@ function createRegenerationMockSupabase(options: {
             pendingUpdate.filters[`${column}__neq`] = value;
             return updateBuilder;
           },
+          not(column: string, op: string, value: unknown) {
+            if (op === "in") {
+              pendingUpdate.filters[`${column}__notin`] = parseInList(value);
+            }
+            return updateBuilder;
+          },
           select() {
             return updateBuilder;
           },
@@ -241,6 +285,9 @@ function createRegenerationMockSupabase(options: {
               const excludedChargeType = pendingUpdate.filters.charge_type__neq as
                 | string
                 | undefined;
+              const excludedChargeTypes = pendingUpdate.filters.charge_type__notin as
+                | string[]
+                | undefined;
               const targetIds = pendingUpdate.filters.id__in as string[] | undefined;
 
               for (const charge of charges) {
@@ -258,7 +305,9 @@ function createRegenerationMockSupabase(options: {
                   charge.assignment_id === pendingUpdate.filters.assignment_id &&
                   (!targetStatus || targetStatus.includes(charge.status)) &&
                   (excludedChargeType == null ||
-                    charge.charge_type !== excludedChargeType)
+                    charge.charge_type !== excludedChargeType) &&
+                  (excludedChargeTypes == null ||
+                    !excludedChargeTypes.includes(charge.charge_type))
                 ) {
                   Object.assign(charge, pendingUpdate.values);
                   if (pendingUpdate.values.status === "void") {
@@ -275,6 +324,10 @@ function createRegenerationMockSupabase(options: {
       },
       insert(rows: Array<Record<string, unknown>> | Record<string, unknown>) {
         const payload = Array.isArray(rows) ? rows : [rows];
+        if (table === "tuition_billing_accounts") {
+          billingAccounts.push(...payload);
+          return Promise.resolve({ data: null, error: null });
+        }
         insertedCharges.push(...payload);
         for (const row of payload) {
           charges.push({
@@ -369,6 +422,7 @@ function createRegenerationMockSupabase(options: {
     supabase,
     voidedChargeIds,
     insertedCharges,
+    billingAccounts,
     getCharges: () => charges,
   };
 }
@@ -557,6 +611,61 @@ describe("regenerateFutureCharges", () => {
     assert.equal(
       getCharges().find((charge) => charge.id === "charge-late-fee")?.status,
       "scheduled",
+    );
+    assert.ok(voidedChargeIds.includes("charge-tuition"));
+  });
+
+  it("preserves open custom invoices when regenerating", async () => {
+    const { supabase, voidedChargeIds, getCharges } = createRegenerationMockSupabase({
+      assignments: [
+        {
+          id: "assign-1",
+          organization_id: "org-1",
+          family_id: "family-1",
+          payment_plan_id: "plan-1",
+          rate_plan_id: "rate-1",
+          rate_tier_id: "tier-1",
+          effective_start: "2026-08-01",
+          metadata: {},
+          status: "active",
+        },
+      ],
+      existingCharges: [
+        {
+          id: "charge-tuition",
+          assignment_id: "assign-1",
+          organization_id: "org-1",
+          family_id: "family-1",
+          label: "Aug Tuition",
+          base_amount_cents: 72000,
+          amount_cents: 72000,
+          due_date: "2026-08-01",
+          status: "scheduled",
+          charge_type: "tuition",
+          installment_number: 1,
+        },
+        {
+          id: "charge-invoice",
+          assignment_id: "assign-1",
+          organization_id: "org-1",
+          family_id: "family-1",
+          label: "Tuition prepayment",
+          base_amount_cents: 500000,
+          amount_cents: 500000,
+          due_date: "2026-08-15",
+          status: "sent",
+          charge_type: "invoice",
+          installment_number: null,
+        },
+      ],
+    });
+
+    await regenerateFutureCharges(supabase, "assign-1");
+
+    assert.equal(voidedChargeIds.includes("charge-invoice"), false);
+    assert.equal(
+      getCharges().find((charge) => charge.id === "charge-invoice")?.status,
+      "sent",
     );
     assert.ok(voidedChargeIds.includes("charge-tuition"));
   });
@@ -812,5 +921,184 @@ describe("regenerateFutureCharges", () => {
     assert.deepEqual(result, []);
     assert.equal(voidedChargeIds.length, 0);
     assert.equal(insertedCharges.length, 0);
+  });
+
+  const prepaidAssignment: AssignmentRow = {
+    id: "assign-1",
+    organization_id: "org-1",
+    family_id: "family-1",
+    payment_plan_id: "plan-1",
+    rate_plan_id: "rate-1",
+    rate_tier_id: "tier-1",
+    effective_start: "2026-08-01",
+    metadata: {},
+    status: "active",
+  };
+
+  function tuitionRow(
+    overrides: Partial<ChargeRow> & Pick<ChargeRow, "id" | "due_date">,
+  ): ChargeRow {
+    return {
+      assignment_id: "assign-1",
+      organization_id: "org-1",
+      family_id: "family-1",
+      label: "Tuition",
+      base_amount_cents: 72000,
+      amount_cents: 72000,
+      status: "scheduled",
+      charge_type: "tuition",
+      installment_number: null,
+      ...overrides,
+    };
+  }
+
+  function creditStillOnOpenTuition(charges: ChargeRow[]) {
+    const open = charges.filter(
+      (charge) =>
+        charge.charge_type === "tuition" &&
+        ["scheduled", "sent", "overdue"].includes(charge.status),
+    );
+    const lowered = open.reduce(
+      (sum, charge) => sum + charge.base_amount_cents - charge.amount_cents,
+      0,
+    );
+    const recorded = open.reduce(
+      (sum, charge) =>
+        sum + Number(charge.metadata?.redistributedCreditCents ?? 0),
+      0,
+    );
+    return { lowered, recorded, openCount: open.length };
+  }
+
+  it("keeps a paid tuition prepayment off the regenerated installments", async () => {
+    const { supabase, getCharges, voidedChargeIds } = createRegenerationMockSupabase({
+      assignments: [prepaidAssignment],
+      existingCharges: [
+        tuitionRow({
+          id: "aug",
+          due_date: "2026-08-01",
+          amount_cents: 42000,
+          metadata: { redistributedCreditCents: 30000 },
+        }),
+        {
+          ...tuitionRow({ id: "prepayment", due_date: "2026-07-15" }),
+          charge_type: "invoice",
+          label: "Tuition prepayment",
+          base_amount_cents: 30000,
+          amount_cents: 30000,
+          paid_cents: 30000,
+          status: "paid",
+          metadata: { invoiceKind: "tuition_prepayment" },
+        },
+      ],
+    });
+
+    await regenerateFutureCharges(supabase, "assign-1");
+
+    assert.ok(voidedChargeIds.includes("aug"));
+    assert.equal(getCharges().find((c) => c.id === "prepayment")?.status, "paid");
+    const first = creditStillOnOpenTuition(getCharges());
+    assert.ok(first.openCount > 1);
+    assert.equal(first.lowered, 30000);
+    assert.equal(first.recorded, 30000);
+
+    // A second regeneration (another adjustment) still keeps it.
+    await regenerateFutureCharges(supabase, "assign-1");
+    const second = creditStillOnOpenTuition(getCharges());
+    assert.equal(second.lowered, 30000);
+    assert.equal(second.recorded, 30000);
+  });
+
+  it("does not carry credit already used by a paid installment", async () => {
+    const { supabase, getCharges } = createRegenerationMockSupabase({
+      assignments: [prepaidAssignment],
+      existingCharges: [
+        tuitionRow({
+          id: "aug-paid",
+          due_date: "2026-08-01",
+          installment_number: 1,
+          amount_cents: 57000,
+          paid_cents: 57000,
+          status: "paid",
+          metadata: { redistributedCreditCents: 15000 },
+        }),
+        tuitionRow({
+          id: "sep-open",
+          due_date: "2026-09-01",
+          installment_number: 2,
+          amount_cents: 57000,
+          metadata: { redistributedCreditCents: 15000 },
+        }),
+      ],
+    });
+
+    await regenerateFutureCharges(supabase, "assign-1");
+
+    assert.equal(getCharges().find((c) => c.id === "aug-paid")?.amount_cents, 57000);
+    assert.equal(creditStillOnOpenTuition(getCharges()).lowered, 15000);
+  });
+
+  it("carries partial payments on voided installments onto the new ones", async () => {
+    const { supabase, getCharges, voidedChargeIds } = createRegenerationMockSupabase({
+      assignments: [prepaidAssignment],
+      existingCharges: [
+        tuitionRow({
+          id: "aug-partial",
+          due_date: "2026-08-01",
+          installment_number: 1,
+          status: "overdue",
+          paid_cents: 20000,
+        }),
+        tuitionRow({
+          id: "sep-lowered",
+          due_date: "2026-09-01",
+          installment_number: 2,
+          amount_cents: 62000,
+          metadata: { redistributedCreditCents: 10000 },
+        }),
+      ],
+    });
+
+    await regenerateFutureCharges(supabase, "assign-1");
+
+    assert.ok(voidedChargeIds.includes("aug-partial"));
+    const carried = creditStillOnOpenTuition(getCharges());
+    assert.equal(carried.lowered, 30000);
+    assert.equal(carried.recorded, 30000);
+  });
+
+  it("stores carried credit on the account when no installments stay open", async () => {
+    const first = createRegenerationMockSupabase({ assignments: [prepaidAssignment] });
+    await regenerateFutureCharges(first.supabase, "assign-1");
+    const paidSchedule = first
+      .getCharges()
+      .filter((charge) => charge.status !== "void")
+      .map((charge) => ({
+        ...charge,
+        status: "paid",
+        paid_cents: charge.amount_cents,
+      }));
+
+    const { supabase, getCharges, billingAccounts } = createRegenerationMockSupabase({
+      assignments: [prepaidAssignment],
+      existingCharges: [
+        ...paidSchedule,
+        tuitionRow({
+          id: "off-schedule",
+          due_date: "2027-12-01",
+          amount_cents: 67000,
+          metadata: { redistributedCreditCents: 5000 },
+        }),
+      ],
+    });
+
+    await regenerateFutureCharges(supabase, "assign-1");
+
+    assert.equal(getCharges().find((c) => c.id === "off-schedule")?.status, "void");
+    assert.equal(creditStillOnOpenTuition(getCharges()).openCount, 0);
+    assert.equal(billingAccounts.length, 1);
+    const metadata = billingAccounts[0]?.metadata as Record<string, unknown>;
+    assert.equal(metadata.creditBalanceCents, 5000);
+    assert.deepEqual(metadata.creditByGuardian, { family: 5000 });
   });
 });

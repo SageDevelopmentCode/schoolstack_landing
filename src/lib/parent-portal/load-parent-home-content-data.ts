@@ -8,7 +8,7 @@ import {
 } from "@/lib/admissions/enrollment-checklist-materialization";
 import { buildEnrollmentAgreementAmendmentBannerItems } from "@/lib/admissions/enrollment-agreement-amendment-banner";
 import { buildEnrollmentAgreementIncompleteBannerItems } from "@/lib/admissions/enrollment-agreement-incomplete-banner";
-import { listFamilyChildrenForHomeByFamilyId, getFamilyPreviewGuardianUserId } from "@/lib/admissions/family-preview-access";
+import { listFamilyChildrenForHomeByFamilyId, resolveFamilyPreviewGuardian } from "@/lib/admissions/family-preview-access";
 import { listFamilyChildrenForHome } from "@/lib/admissions/parent-portal-access";
 import { loadResolvedParentOnboardingItems } from "@/lib/admissions/parent-onboarding-status";
 import { filterFamilyChildrenForProgramPortal } from "@/components/school-parent/children/parent-children-utils";
@@ -30,7 +30,14 @@ import type { ParentFormAttentionItem } from "@/lib/school-parent/forms-document
 import { buildParentFormHomeSnapshotFromBundle } from "@/lib/school-parent/forms-documents/load-parent-form-home-snapshot";
 import type { ParentFormHomeSnapshot } from "@/lib/school-parent/forms-documents/load-parent-form-home-snapshot";
 import { loadParentFormsDocumentsPageBundle } from "@/lib/school-parent/forms-documents/load-parent-forms";
+import { messageFromCause } from "@/lib/api/error-serialization";
 import { getRequestUserFromClaims } from "@/lib/auth/session";
+import { reportOperationalError } from "@/lib/operational-errors";
+import {
+  loadParentInvoiceAttentionItems,
+  loadPreviewParentInvoiceAttentionItems,
+  type ParentInvoiceAttentionItem,
+} from "@/lib/tuition/parent-invoice-attention";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 
@@ -40,6 +47,8 @@ export type ParentHomeContentData = {
   enrollmentAmendmentBannerItems: ReturnType<typeof buildEnrollmentAgreementAmendmentBannerItems>;
   enrollmentIncompleteBannerItems: ReturnType<typeof buildEnrollmentAgreementIncompleteBannerItems>;
   formAttentionItems: ParentFormAttentionItem[];
+  /** Unpaid custom invoices; empty when billing is off or the read fails. */
+  invoiceAttentionItems: ParentInvoiceAttentionItem[];
   formSnapshot: ParentFormHomeSnapshot | null;
   coopFamilies?: ProgramCoopFamily[];
   fridayBranchHome?: ParentFridayBranchPageBundle | null;
@@ -96,6 +105,53 @@ async function loadCoopFamiliesForHome(input: {
   });
 }
 
+/** A missing invoice to-do must never break Home: report it and show the rest. */
+function loadInvoiceAttentionForHome(
+  supabase: SupabaseClient,
+  input: {
+    organizationId: string;
+    familyId: string;
+    slug: string;
+    userId?: string | null;
+    features: OrganizationFeatures;
+    previewBasePath?: string;
+  },
+  /** Set for admin preview, which can read the other payer's invoices. */
+  previewGuardianId?: string | null,
+): Promise<ParentInvoiceAttentionItem[]> {
+  if (!isParentFeatureEnabled(input.features, "billing")) return Promise.resolve([]);
+  return Sentry.startSpan(
+    { name: "parent_home.content.invoices", op: "parent_home.content.invoices" },
+    () =>
+      previewGuardianId === undefined
+        ? loadParentInvoiceAttentionItems(supabase, {
+            familyId: input.familyId,
+            slug: input.slug,
+            previewBasePath: input.previewBasePath,
+          })
+        : loadPreviewParentInvoiceAttentionItems(supabase, {
+            familyId: input.familyId,
+            slug: input.slug,
+            previewBasePath: input.previewBasePath,
+            guardianId: previewGuardianId,
+          }),
+  ).catch(async (error: unknown) => {
+    await reportOperationalError({
+      supabase,
+      surface: "parent_portal",
+      organizationId: input.organizationId,
+      organizationSlug: input.slug,
+      operation: "parent_home.content.invoices",
+      error: messageFromCause(error) ?? "Failed to load open invoices for Home.",
+      entityType: "family",
+      entityId: input.familyId,
+      actor: { type: "parent", userId: input.userId ?? null },
+      cause: error,
+    }).catch(() => undefined);
+    return [];
+  });
+}
+
 export async function loadParentHomeContentData(input: {
   organizationId: string;
   familyId: string;
@@ -129,6 +185,7 @@ function emptyParentHomeContentData(): ParentHomeContentData {
     enrollmentAmendmentBannerItems: [],
     enrollmentIncompleteBannerItems: [],
     formAttentionItems: [],
+    invoiceAttentionItems: [],
     formSnapshot: null,
     fridayBranchHome: null,
   };
@@ -252,6 +309,8 @@ export async function loadParentHomeContentDataForAuthUser(input: {
     ),
   );
 
+  const invoiceAttentionPromise = loadInvoiceAttentionForHome(input.supabase, input);
+
   const coopFamiliesPromise = programAccessPromise.then((hasProgramAccess) =>
     loadCoopFamiliesForHome({
       organizationId: input.organizationId,
@@ -269,6 +328,7 @@ export async function loadParentHomeContentDataForAuthUser(input: {
     coopFamilies,
     formsBundle,
     fridayBranchHome,
+    invoiceAttentionItems,
   ] = await Promise.all([
     familyChildrenPromise,
     onboardingItemsPromise,
@@ -276,6 +336,7 @@ export async function loadParentHomeContentDataForAuthUser(input: {
     coopFamiliesPromise,
     formsBundlePromise,
     fridayBranchPromise,
+    invoiceAttentionPromise,
   ]);
 
   const formAttentionItems =
@@ -311,6 +372,7 @@ export async function loadParentHomeContentDataForAuthUser(input: {
       previewBasePath: input.previewBasePath,
     }),
     formAttentionItems,
+    invoiceAttentionItems,
     formSnapshot,
     coopFamilies,
     fridayBranchHome,
@@ -359,12 +421,16 @@ export async function loadParentHomePreviewContentData(input: {
         { checklistSnapshotLoader },
       );
 
-  const previewGuardianUserId = await getFamilyPreviewGuardianUserId(
+  const previewGuardian = await resolveFamilyPreviewGuardian(
     input.supabase,
     input.organizationId,
     input.familyId,
     input.previewGuardianId ?? null,
   );
+  const previewGuardianUserId = previewGuardian?.user_id
+    ? String(previewGuardian.user_id).trim() || null
+    : null;
+  const previewPayerGuardianId = previewGuardian?.id ? String(previewGuardian.id) : null;
   const onboardingItems = await loadResolvedParentOnboardingItems({
     supabase: input.supabase,
     organizationId: input.organizationId,
@@ -390,6 +456,7 @@ export async function loadParentHomePreviewContentData(input: {
     coopFamilies,
     formsBundle,
     fridayBranchHome,
+    invoiceAttentionItems,
   ] = await Promise.all([
     listEnrollmentAgreementAmendmentsForApplications(
       input.supabase,
@@ -418,6 +485,7 @@ export async function loadParentHomePreviewContentData(input: {
       familyChildren,
       fridayBranchSettings: input.fridayBranchSettings,
     }),
+    loadInvoiceAttentionForHome(input.supabase, input, previewPayerGuardianId),
   ]);
 
   const formAttentionItems =
@@ -453,6 +521,7 @@ export async function loadParentHomePreviewContentData(input: {
       previewBasePath: input.previewBasePath,
     }),
     formAttentionItems,
+    invoiceAttentionItems,
     formSnapshot,
     coopFamilies,
     fridayBranchHome,

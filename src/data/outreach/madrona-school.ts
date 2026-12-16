@@ -289,31 +289,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how families get one login from inquiry to monthly tuition, and one question about next fall",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one Madrona login from inquiry to monthly payments), and one easy question about when families start looking at next fall",
       subject: "My note about handwork",
       body: `Hi Toni,
 
-Last week I mailed Madrona a handwritten note about handwork, with a card holding two things I made for you:
+A handwritten note about handwork should have reached Bainbridge Island last week. Months-long projects are such a beautiful thing to teach!
 
-Your own version of MudKitchen, set up for Madrona: {demo link}
-A one-page look at Madrona from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Madrona from a parent's side, starting with what you already do well: {snapshot link}
 
-It gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments.
+From there you can open the version I set up for Madrona, which gives each family one login under the Madrona name, from the first inquiry and tour to the tuition contract and monthly payments.
 
-Would something like this help as families start looking at Madrona for next fall?
+Do families start looking at Madrona for next fall around now, or more in the new year?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: what she wrote about handwork, then the letter's own question about going from architecture to running a school",
+      purpose: "Warmth, no ask about gaps: her years on the board and in handwork before Head of School, then the letter's own question about designing schools",
       body: `Hi Toni,
 
-What you wrote about handwork, students working through boredom and frustration on projects that take months, is a rare kind of patience to teach.
+Board chair, board member and handwork assistant since 2020, and now Head of School. You've helped Madrona from just about every seat, after 20 years designing places to learn!
 
 I'd still love to hear how you went from designing school buildings to running a school.
 
@@ -334,9 +332,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question (Pacific time)",
       body: `Hi Toni,
 
-Twenty-seven years of Waldorf education on Bainbridge Island holds a lot of wisdom, and Sabrina and I would love to hear some of it.
+Twenty-seven years of Waldorf education on Bainbridge Island! That holds a lot of wisdom, and Sabrina and I would love to hear some of it.
 
-Could we have 15 minutes, no slides? We'd swap notes on running a school and walk you through the Madrona version. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Madrona version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon, Pacific time, work better?
 
@@ -351,8 +349,9 @@ Julius`,
 
 Before I go quiet, a wish: that every family who tours Madrona finds the patience and handwork you wrote about, and stays for years.
 
-If you ever want to compare notes, Sabrina and I would be glad to, and your Madrona version stays ready.
+Thank you for all you've given Madrona since 2020! If you ever want to compare notes, Sabrina and I are a reply away, and your Madrona version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

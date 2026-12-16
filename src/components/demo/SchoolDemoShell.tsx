@@ -449,17 +449,7 @@ function SchoolDemoShellInner({
             letter={letter}
           />
         ) : activePreview === "mobile" ? (
-          <ScaledMobileAppPreview
-            key={steps[activeStep].id}
-            school={{
-              name: schoolName,
-              logo: config.logo,
-              accent: config.theme.dark,
-              accentSoft: config.theme.lightBg,
-            }}
-            family={story?.family}
-            tuition={story?.tuition}
-          />
+          <ScaledMobileAppPreview key={steps[activeStep].id} />
         ) : activePreview === "phone" ? (
           <ScaledMobileAppPreview
             key={steps[activeStep].id}

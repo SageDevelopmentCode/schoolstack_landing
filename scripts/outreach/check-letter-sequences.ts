@@ -1,9 +1,10 @@
 /**
- * Checks letter-plan sequences against the Dec 2026 "letter sequence" rules (school-outreach-research
+ * Checks letter-plan sequences against the Dec 2026 "letter sequence" rules (reworked Dec 14) (school-outreach-research
  * reference.md). Usage: npx tsx --require ./src/test/integration/mock-server-only.cjs \
  *   scripts/outreach/check-letter-sequences.ts <slug> [<slug> …]   (no slugs: every letter plan)
  */
 import { listOutreachPlans } from "@/data/outreach";
+import { OLD_FIRST_EMAIL_TEMPLATE } from "@/data/outreach/letter-first-email";
 import { DEMO_LINK_TOKEN, SNAPSHOT_LINK_TOKEN } from "@/data/outreach/types";
 import { countWords, outreachWarnings } from "@/lib/admin-crm/outreach-email";
 
@@ -50,10 +51,12 @@ for (const plan of plans) {
   const subjectKey = `subject: ${subject.toLowerCase()}`;
   if (seen.has(subjectKey)) bad(`subject also used by ${seen.get(subjectKey)}`);
   seen.set(subjectKey, plan.slug);
-  if (!first.body.includes(DEMO_LINK_TOKEN) || !first.body.includes(SNAPSHOT_LINK_TOKEN)) bad("first email must link {demo link} and {snapshot link}");
+  if (!first.body.includes(SNAPSHOT_LINK_TOKEN)) bad("first email must link {snapshot link}");
+  // The snapshot opens their demo, so the first email links the snapshot only.
+  if (first.body.includes(DEMO_LINK_TOKEN)) bad("first email links the snapshot only: drop {demo link}");
+  if (OLD_FIRST_EMAIL_TEMPLATE.test(first.body)) bad("first email uses a line from the old template");
   if (!first.body.includes("MudKitchen")) bad("first email must name MudKitchen");
   if (!/\b(note|letter)\b/i.test(first.body)) bad("first email must mention the note");
-  if (plan.priorContact && !first.body.includes(plan.priorContact.when)) bad(`first email must mention "${plan.priorContact.when}"`);
   if (!/\?/.test(first.body)) bad("first email should end with one question about their goal");
   console.log(`${plan.slug} · "${subject}" · first ${countWords(first.body)} words`);
 }

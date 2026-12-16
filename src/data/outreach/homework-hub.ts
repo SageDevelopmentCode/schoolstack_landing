@@ -253,31 +253,27 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how accepted families get one checklist and a payment plan filled in for them, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about whether HwH Academy is still enrolling this year",
       subject: "My letter from Texas to Melville",
       body: `Hi Tracy,
 
-You heard from me by email in June, and last week by handwritten note, with a card holding two things I made for Homework Hub:
+A handwritten letter from me should have reached Melville by now. A Manhattan classroom, a tutoring practice, then Homework Hub and now a full-day microschool. What a story! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Homework Hub: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-Once a family is accepted, it gives them one checklist for their forms and first payment, then a payment plan with every date and amount filled in.
+Are you still taking students at HwH Academy for this year, or already looking at next fall?
 
-Would something like this help as HwH Academy heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: Tracy's path from a Manhattan classroom to Homework Hub, then the letter's own question about starting HwH Academy",
+      purpose: "Warmth, no ask about gaps: her training and 30 years with children, then the letter's own question about starting HwH Academy",
       body: `Hi Tracy,
 
-I loved reading how Homework Hub began: a classroom in Manhattan, a tutoring practice that took off in the city, then Long Island and your own center in 2012. Adding a full-day microschool after all that is a lovely next chapter.
+Two master's degrees, Orton-Gillingham and Lindamood-Bell training, and over 30 years with children. Families on Long Island are so lucky to have you!
 
 What led you to start HwH Academy?
 
@@ -298,7 +294,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-late-afternoon question around tutoring",
       body: `Hi Tracy,
 
-Sabrina and I would love to hear the Homework Hub story in your own words, over 15 minutes and no slides. We'd swap notes on running a small school and show you how a Learning Pod family would go from acceptance to their first payment in your version. If it isn't for you, we'd still be glad we met.
+A 6:1 room for grades 5 to 8 is such a gift at that age! Sabrina and I would love to hear the Homework Hub story in your own words, over 15 minutes and no slides. We'd swap stories about running a small school and show you how a Learning Pod family would go from acceptance to their first payment in your version. If it isn't for you, we'd still be glad we met.
 
 Is a morning or a late afternoon easier around tutoring?
 
@@ -313,8 +309,9 @@ Julius`,
 
 One wish before I stop writing: that HwH Academy's 6:1 classrooms fill with students who thrive in a room that small.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Homework Hub version stays ready.
+Thank you for over 30 years of teaching children, from a Manhattan classroom to a school of your own! If you ever want to compare notes, Sabrina and I are a reply away, and your Homework Hub version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

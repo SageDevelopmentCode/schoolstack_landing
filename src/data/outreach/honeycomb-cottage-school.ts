@@ -282,33 +282,31 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up UFA and Carson Smith billing next to monthly tuition, and one question about becoming a vendor",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (UFA and Carson Smith next to monthly tuition), and one question about becoming a vendor",
       subject: "My note about carrying Abella forward",
       body: `Hi Honeycomb team,
 
-Last week I sent a handwritten note to Honeycomb about carrying Abella forward, and its card held two things I made for you:
+A week ago I mailed you a note about carrying Abella forward. Rachael Sparhawk at Rooted Meadows is the one who told me about you, and I'm so glad she did!
 
-Your own version of MudKitchen, set up for Honeycomb: {demo link}
-A one-page look at Honeycomb from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Honeycomb from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so families paying through UFA or Carson Smith see what the program covers, and everyone else pays the $320 on the 1st by autopay.
+From there you can open the version I set up for Honeycomb, where UFA and Carson Smith families see what their program covers, and everyone else pays the $320 on the 1st by autopay.
 
-Would that help as Honeycomb becomes a UFA and Carson Smith vendor?
+How is the UFA and Carson Smith vendor process going?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: their head, heart and hands way of running the school, then the letter's own question about taking it over",
+      purpose: "Warmth, no ask about gaps: their head, heart and hands way of running the school, then an easy question about which part is busiest",
       body: `Hi Honeycomb team,
 
-I loved how your About page describes running the school: the Board as the head, teachers as the heart, and parent volunteers as the hands. It's a lovely way to carry 21 years of Abella forward.
+Your About page describes the school as head, heart and hands: the Board, the teachers and the parent volunteers. It's such a warm way to explain a cooperative school! And it sounds like Julene's 21 years are in good hands.
 
-What was it like taking the school over in 2022? A sentence or two would be wonderful.
+Which of the three keeps you busiest this time of year?
 
 Julius`,
     },
@@ -327,9 +325,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, for whoever looks after enrollment and tuition, with an easy way out and a day outside their Tuesday-to-Thursday week",
       body: `Hi Honeycomb team,
 
-With the board, teachers and parents sharing the work, it may be easiest to look at your version together. Sabrina and I would love 15 minutes with whoever looks after enrollment and tuition, no slides, to swap notes on running a small school and walk you through it. If it isn't for you, we'd still be glad we met.
+With the board, teachers and parents sharing the work, it may be easiest to look at your version together. Sabrina and I would love 15 minutes with whoever looks after enrollment and tuition, no slides, to swap stories about running a small school and walk you through it. It would be a treat to meet you all! And if it isn't for you, we'd still be so glad we met.
 
-Would a Monday or a Friday be easier?
+Would a Monday or a Friday be easier, away from your class days?
 
 Julius`,
     },
@@ -340,10 +338,11 @@ Julius`,
       purpose: "A goodbye wish for a smooth move to UFA and Carson Smith and many more years of Abella's legacy; the door stays open",
       body: `Hi Honeycomb team,
 
-Before I go quiet, one wish: that becoming a UFA and Carson Smith vendor goes smoothly, and that Honeycomb keeps Abella's 21 years growing for many more.
+Before I go quiet, one wish: that becoming a UFA and Carson Smith vendor goes smoothly, and that Honeycomb carries Abella's 21 years forward for many more.
 
-If you ever want to compare notes, Sabrina and I are glad to, and your Honeycomb version stays ready.
+Thank you for keeping a school like this going! If you ever want to compare notes, Sabrina and I are glad to, and your Honeycomb version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

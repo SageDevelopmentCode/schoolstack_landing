@@ -242,31 +242,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd run all three campuses from one admissions inbox, and one question about her goal of reaching more families",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one admissions inbox across three campuses), and one easy question about her own goal of reaching more families",
       subject: "My note about the Hero's Journey",
       body: `Hi Kelsy,
 
-My handwritten note last week, about your years with Acton, came with a card holding two things I made for Acton Placer:
+Last week I wrote you a note by hand about your years with Acton. I love that you call the Hero's Journey your life's work!
 
-Your own version of MudKitchen, set up for Acton Placer: {demo link}
-A one-page look at Acton Placer from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Acton Placer from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so Roseville, Sacramento and Rocklin share one admissions inbox, with each family's campus, studio and stage in one list.
+From there you can open the version I set up for Acton Placer, where all three campuses share one admissions list, with each family's campus and studio.
 
-Would that help as you bring Acton to more families?
+You want to bring Acton to as many families as possible. What does that look like over the next year or two?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it. We went from 0 to 35 students in under 3 months.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Story page line about the Hero's Journey as her life's work, then the letter's three-campus thread as an easy question",
+      purpose: "Warmth, no ask about gaps: the work she does with heroes, families and guides across campuses, then an easy question about a shared tradition",
       body: `Hi Kelsy,
 
-You wrote on your Story page that the Hero's Journey isn't just a philosophy for you, it's your life's work. After more than a decade with Acton, since the fall of 2014, that comes through.
+Young heroes, families, Heads of Program and Guides across three campuses and four studios, and you're in the middle of all of it. What a lot of joy to hold!
 
 Is there one tradition all three campuses share?
 
@@ -287,7 +285,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the Acton Placer version, with an easy way out and a morning-or-afternoon question",
       body: `Hi Kelsy,
 
-Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Acton Placer version, from a Parent Info Session to a family locking in their spot. If it isn't for you, we'd still be glad we met.
+Kids pricing and selling their own products at the Children's Business Fair, with no coaching from adults on the day, is such a brave and fun idea!
+
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the Acton Placer version, from a Parent Info Session to a family locking in their spot. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon suit you better?
 
@@ -300,10 +300,11 @@ Julius`,
       purpose: "A goodbye wish for the Hero's Journey reaching more families at all three campuses; the door stays open with Sabrina",
       body: `Hi Kelsy,
 
-I'll leave you to the young heroes after this one.
+I'll leave you to the young heroes with one wish: that Acton Placer keeps bringing the Hero's Journey to more families, at all three campuses and in every studio.
 
-I hope Acton Placer keeps bringing the Hero's Journey to more families, at all three campuses and in every studio. If you ever want to compare notes, Sabrina and I would love to, and your Acton Placer version stays ready.
+Thank you for making it your life's work since 2014! If you ever want to compare notes, Sabrina and I would love to, and your Acton Placer version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

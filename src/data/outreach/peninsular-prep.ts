@@ -259,31 +259,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing with receipts and one family login, and one question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (Step Up's direct pay and the family's with a receipt each time, one family login), and one easy question about where 2027–28 interest is coming from",
       subject: "My note about your learning pod",
       body: `Hi Angela,
 
-When I sent you a handwritten note last week about Conversations with GIPR, I tucked in a card with two things I made for Pen Prep:
+Last week I mailed a handwritten note to South Tampa about your Conversations with GIPR episode. A learning pod in your home growing into a K–8 school, what a story!
 
-Your own version of MudKitchen, set up for Pen Prep: {demo link}
-A one-page look at Pen Prep from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Pen Prep from a parent's side: {snapshot link}
 
-We'd set it up so each Step Up family sees what's paid directly and what they pay, with a receipt for every installment, and tuition, after-school and camps share one family login.
+From there you can open the version I set up for Pen Prep, where each Step Up family sees what's paid directly and what they pay, and tuition, after-school and camps share one family login.
 
-Would something like this help while 2027–28 applications are open?
+With 2027–28 applications open, are you seeing more interest in Elementary or the Middle Division?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the learning pod in her home growing into Pen Prep, then the letter's own question about the bigger space",
+      purpose: "Warmth, no ask about gaps: about 90 elementary and almost 50 middle school students, then the letter's own question about the bigger space",
       body: `Hi Angela,
 
-I keep thinking about how Pen Prep started: a few friends learning together in your home during the pandemic. By last year that pod had grown to about 90 elementary students and almost 50 in the Middle Division.
+About 90 elementary students and almost 50 in the Middle Division last year, all from a small pod of friends in your home! That's a lot of families to have earned in five years.
 
 How has the bigger space been treating you this year?
 
@@ -304,7 +302,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides, framed as learning from a bigger school, with an easy way out and a morning-or-evening question",
       body: `Hi Angela,
 
-A K–8 school the size of Pen Prep has things to teach a small one like ours. Sabrina and I would love 15 minutes with you, no slides, to swap notes and walk you through the Pen Prep version. If it isn't for you, we'd still be glad we met.
+A K–8 school the size of Pen Prep has a lot to teach a small one like ours, and Sabrina and I would love to learn from you!
+
+We'd love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Pen Prep version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an evening be easier for you?
 
@@ -319,8 +319,9 @@ Julius`,
 
 I'll let you get back to Pen Prep after this, with a wish: that the school keeps the feel of that first learning pod in its bigger home.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Pen Prep version stays ready.
+Thank you for opening your home to those first families, and for everything it grew into. I'm cheering for you from Texas! If you ever want to compare notes, Sabrina and I are a reply away, and your Pen Prep version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

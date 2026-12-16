@@ -241,31 +241,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how families pick a plan and pay their way with ESA shown, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (full-time or part-time on any schedule, ESA next to ClassWallet), and one easy question about growing the elementary group",
       subject: "My note about City High",
       body: `Hi Annie,
 
-I mailed you a handwritten note from Round Rock last week, and tucked in a card with two things I made for Desert Dragon:
+Last week I mailed a note to Tucson about City High, and the different school you built after it. What a story!
 
-Your own version of MudKitchen, set up for Desert Dragon: {demo link}
-A one-page look at Desert Dragon from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Desert Dragon from a parent's side, starting with what you already do well: {snapshot link}
 
-Families pick full-time or part-time and pay by the year, quarter or month on their own, and we'd set it up so ESA families see their share next to ClassWallet's.
+From there you can open the version I set up for Desert Dragon, where families pick full-time or part-time and pay by the year, quarter or month, and ESA families see their share next to ClassWallet's.
 
-Would something like this help as Desert Dragon plans next year's enrollment?
+Now that elementary has begun, will you add spots next year, or keep it small?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her City High years from Who We Are, then the letter's own question about the first elementary group",
+      purpose: "Warmth, no ask about gaps: her fellowship and founder networks, then the letter's own question about the first elementary group",
       body: `Hi Annie,
 
-Your Who We Are page has stayed with me. Ten years teaching English at City High, a school already doing things differently, and you still saw the need for another way.
+The ASU Prep Microschool Fellowship, then the VELA and KaiPod Founders Networks. What a circle of good people to build Desert Dragon inside! No wonder the parents' words on your site are so warm.
 
 How is your first elementary group settling in?
 
@@ -286,9 +284,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a before-9:30-or-after-3:00 question",
       body: `Hi Annie,
 
-Building a neuroaffirming, trauma-informed school from the ground up takes a lot, and Sabrina and I would love to hear how it's going.
+Building a neuroaffirming, trauma-informed school from the ground up takes so much heart, and Desert Dragon has it!
 
-We'd like 15 minutes with you, no slides: swap notes on running a small school and walk you through the Desert Dragon version. If it isn't for you, no harm done.
+Sabrina and I would love 15 minutes with you, no slides, to hear how it's going, swap stories about running a small school and walk you through the Desert Dragon version. If it isn't for you, we'd still be glad we met.
 
 Would before 9:30 or after 3:00 suit you better?
 
@@ -303,8 +301,9 @@ Julius`,
 
 Here's my wish for Desert Dragon: a wonderful year for your first elementary group, and the best passion projects yet in May.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Desert Dragon version stays ready.
+Thank you for building the different way to do school you saw was needed. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Desert Dragon version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

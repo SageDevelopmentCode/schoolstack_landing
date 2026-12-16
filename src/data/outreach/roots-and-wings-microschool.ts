@@ -256,21 +256,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up quarterly invoices with each family's ESA payment marked while she teaches, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each quarter's invoice with the family's ESA payment marked against it), and one easy question about next year's ten",
       subject: "My note about your schoolhouse",
       body: `Hi Julie,
 
-A handwritten note about the little red schoolhouse went out to you last week, with a card holding two things I made for Roots and Wings:
+Last week a note about the little red schoolhouse went out to you, written by hand from Texas. A class of ten, with tutoring when a child needs it. How wonderful!
 
-Your own version of MudKitchen, set up for Roots and Wings: {demo link}
-A one-page look at Roots and Wings from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Roots and Wings from a parent's side, starting with what you already do well: {snapshot link}
 
-With you teaching every day, we'd set it up so each quarter's invoice goes out on its own, with each family's ESA payment marked against it.
+From there you can open the version I set up for Roots and Wings, where each quarter's invoice goes out on its own, with each family's ESA payment marked against it.
 
-Would something like this help as Roots and Wings heads into next year's enrollment?
+Do most of this year's ten plan to stay on next year?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -280,7 +278,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the first year's three-grade gain, then the letter's own question about keeping it to ten students",
       body: `Hi Julie,
 
-Some of your first-year kids started five grades behind, and by the end of that year the whole group had moved up an average of three grades in reading and math. That's what a small class and a teacher who knows each child can do.
+Some of your first-year kids started five grades behind, and by the end of that year the whole group had moved up an average of three grades in reading and math. What a year! That's what a small class and a teacher who knows each child can do.
 
 How did you settle on ten as the right number?
 
@@ -301,7 +299,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides, after her school day, with an easy way out and a Friday-or-after-1:45 question",
       body: `Hi Julie,
 
-Once your school day wraps up, Sabrina and I would love 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the Roots and Wings version. If it isn't for you, we'd still be glad we met.
+Four field trips a year, with you covering every student's entry fee, is such a generous touch!
+
+Once your school day wraps up, Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the Roots and Wings version. If it isn't for you, we'd still be glad we met.
 
 Would a Friday or an afternoon after 1:45 suit you better?
 
@@ -316,8 +316,9 @@ Julius`,
 
 I'll stop writing after this, with a wish: that every class you teach has a year like that first one.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Roots and Wings version stays ready.
+Thank you for giving ten kids at a time a teacher who knows them this well! If you ever want to compare notes, Sabrina and I are a reply away, and your Roots and Wings version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

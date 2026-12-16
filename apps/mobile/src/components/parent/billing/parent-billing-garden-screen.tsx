@@ -10,6 +10,7 @@ import { BillingDueCard } from '@/components/parent/billing/sections/billing-due
 import { BillingHeader } from '@/components/parent/billing/sections/billing-header';
 import {
   BillingChargesSection,
+  BillingInvoicesSection,
   BillingPaymentsSection,
 } from '@/components/parent/billing/sections/billing-lists';
 import { BillingScheduleSetup } from '@/components/parent/billing/sections/billing-schedule-setup';
@@ -232,6 +233,7 @@ function BillingContent({
         }>
         <BillingHeader ctx={ctx} />
         <BillingAttention ctx={ctx} />
+        {!view.isAgreementsTab ? <BillingInvoicesSection ctx={ctx} /> : null}
         <View
           key={view.activeTabKey}
           testID={!activeChild && !view.isAgreementsTab ? 'parent-billing-summary-panel' : undefined}

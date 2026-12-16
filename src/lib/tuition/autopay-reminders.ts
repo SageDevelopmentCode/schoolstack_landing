@@ -13,6 +13,7 @@ import {
   getAutopayTargets,
 } from "./autopay-targets";
 import { getTuitionReminderTargetDate } from "./reminders";
+import { getRuntimeSiteUrl } from "@/lib/site";
 
 export const DEFAULT_AUTOPAY_REMINDER_DAYS_BEFORE = 1;
 
@@ -154,7 +155,7 @@ export async function sendAutopayUpcomingReminders(
     });
 
     const billingUrl = orgSlug
-      ? `${process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "")}/school/${orgSlug}/parent/billing`
+      ? `${getRuntimeSiteUrl()}/school/${orgSlug}/parent/billing`
       : undefined;
 
     const html = buildTuitionAutopayUpcomingHtml({

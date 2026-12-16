@@ -2,49 +2,60 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   composeEmail,
+  emailCta,
   emailDetailCard,
+  emailHeading,
   emailDigestActivityCard,
   emailDigestSectionHeader,
 } from "./email-layout";
 import { PRODUCTION_SITE_URL } from "./site";
 
-describe("committee digest email dark mode", () => {
-  it("includes semantic digest classes on section headers and activity cards", () => {
+describe("Garden email layout", () => {
+  it("draws digest sections as pastel strips and activity cards as ink-bordered cards", () => {
     const section = emailDigestSectionHeader("Calendar");
     const card = emailDigestActivityCard({
-      title: "Harvest festival planning meeting",
+      title: "Harvest festival <planning> meeting",
       actionLabel: "Added",
       details: ["Saturday, September 27, 2026"],
       actorName: "Ms. Taylor Reyes",
       occurredAtLabel: "Yesterday at 3:15 PM",
     });
 
-    assert.match(section, /class="email-digest-section"/);
-    assert.match(section, /class="email-digest-section-label"/);
-    assert.match(card, /class="email-digest-card"/);
-    assert.match(card, /class="email-digest-card-title"/);
-    assert.match(card, /class="email-digest-badge"/);
+    assert.match(section, /bgcolor="#FFE58A"/);
+    assert.match(section, />Calendar</);
+    assert.match(card, /border:2px solid #2B241D/);
+    assert.match(card, /Harvest festival &lt;planning&gt; meeting/);
+    assert.match(card, /By Ms\. Taylor Reyes · Yesterday at 3:15 PM/);
   });
 
-  it("includes dark mode overrides for digest classes in composed email shell", () => {
+  it("composes a light-only cream email with no dark-mode overrides", () => {
     const html = composeEmail({
       preheader: "Committee activity update",
-      contentHtml: `${emailDigestSectionHeader("Members")}${emailDigestActivityCard({
-        title: "Holly Evensen",
-        actionLabel: "Invited",
-        details: ["Member"],
-        actorName: "Julius Cecilia",
-        occurredAtLabel: "Yesterday at 2:40 PM",
+      contentHtml: `${emailDigestSectionHeader("Members")}${emailCta({
+        label: "Open committee",
+        href: "https://example.com/a?b=1&c=2",
       })}`,
     });
 
-    assert.match(html, /\.email-digest-section \{/);
-    assert.match(html, /\.email-digest-section-label \{/);
-    assert.match(html, /\.email-digest-card \{/);
-    assert.match(html, /\.email-digest-card-title \{/);
-    assert.match(html, /\.email-digest-badge \{/);
-    assert.match(html, /prefers-color-scheme: dark/);
-    assert.match(html, /#F3F4F6/);
+    assert.match(html, /bgcolor="#F7F1E7"/);
+    assert.match(html, /<meta name="color-scheme" content="light">/);
+    assert.doesNotMatch(html, /prefers-color-scheme: dark/);
+    assert.doesNotMatch(html, /box-shadow/);
+    // The clay button sits in a bgcolor cell so Outlook draws it; the href is escaped.
+    assert.match(html, /bgcolor="#A05C45"/);
+    assert.match(html, /href="https:\/\/example\.com\/a\?b=1&amp;c=2"/);
+  });
+
+  it("keeps MudKitchen's phone and inbox out of the footer unless asked", () => {
+    const school = composeEmail({ preheader: "x", contentHtml: "<p>Body</p>" });
+    const prospect = composeEmail({ preheader: "x", contentHtml: "<p>Body</p>", footer: "contact" });
+    assert.doesNotMatch(school, /mailto:/);
+    assert.match(prospect, /mailto:/);
+  });
+
+  it("puts the heading accent phrase in clay after a space", () => {
+    const html = emailHeading("You're all set,", "Jane");
+    assert.match(html, /You're all set, <span style="color:#A05C45;">Jane<\/span>/);
   });
 });
 

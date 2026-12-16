@@ -275,21 +275,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing and put classes in the same family login, and one question about Homeschool Commons' first year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (Step Up's share on each bill, Homeschool Commons and clubs in the same login), and one easy question about her Microschool Florida list",
       subject: "My note to Boca Raton",
       body: `Hi Candace,
 
-I sent a handwritten note to Boca Raton last week, and the card inside held two things I made for Tapestry:
+Last week a handwritten note from Texas went to Boca Raton, about your Living Boca episode. Microschools within reach of every Florida family? So hopeful!
 
-Your own version of MudKitchen, set up for Tapestry: {demo link}
-A one-page look at Tapestry from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Tapestry from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so each Step Up family's bill shows what the scholarship covers and what they owe, with Homeschool Commons and clubs in the same family login as the microschool.
+From there you can open the version I set up for Tapestry, where each Step Up family's bill shows what the scholarship covers and what they owe, with Homeschool Commons and clubs in the same family login as the microschool.
 
-Would something like this help as Homeschool Commons grows through its first year?
+Is your Microschool Florida list still growing past 200?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -299,7 +297,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Microschool Florida and her list of 200+ microschools, then the letter's own question about Homeschool Commons",
       body: `Hi Candace,
 
-Starting Microschool Florida and building a list of more than 200 Florida microschools is a generous thing to do for families and for other founders.
+Starting Microschool Florida and listing more than 200 Florida microschools is such a generous thing to do for families and other founders!
 
 In my note I asked how the first months of Homeschool Commons are going. I'd love to hear, even in a line.
 
@@ -320,7 +318,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes with someone who's helped many founders and walk through her version, with an easy way out and a this-week-or-next question",
       body: `Hi Candace,
 
-You've spent years helping other Florida founders, so Sabrina and I would love to hear what you've learned. We'd love 15 minutes with you, no slides, to swap notes and walk you through the Tapestry version. If it isn't for you, we'd still be glad we met.
+A Wednesday enrichment day with the Boys & Girls Club of Boca Raton is such a fun way to bring homeschool families together!
+
+You've spent years helping other Florida founders, so Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small school and walk you through the Tapestry version. If it isn't for you, we'd still be glad we met.
 
 Would this week or next be easier?
 
@@ -333,10 +333,11 @@ Julius`,
       purpose: "A kind goodbye wishing Homeschool Commons a first year that families ask to repeat; the door stays open with Sabrina",
       body: `Hi Candace,
 
-I'll leave you to Tapestry after this, with a wish: that Homeschool Commons ends its first year in May with families asking for a second.
+My wish for Tapestry: that Homeschool Commons ends its first year in May with families asking for a second.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Tapestry version stays ready.
+Thank you for all you do to help Florida families find schools like yours. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your Tapestry version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

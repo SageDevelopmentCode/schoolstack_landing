@@ -7,6 +7,7 @@ import {
 import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
 import { formatDateOnlyLongLabel } from "@/lib/admissions/admissions-availability";
 import { formatCents } from "./pricing";
+import { getRuntimeSiteUrl } from "@/lib/site";
 
 type DueChargeRow = {
   id: string;
@@ -91,7 +92,7 @@ export async function sendTuitionDueReminders(
     );
 
     const billingUrl = orgSlug
-      ? `${process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "")}/school/${orgSlug}/parent/billing`
+      ? `${getRuntimeSiteUrl()}/school/${orgSlug}/parent/billing`
       : undefined;
 
     const html = buildTuitionDueReminderHtml({

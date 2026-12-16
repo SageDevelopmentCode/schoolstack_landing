@@ -293,31 +293,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how her ESA steps sit on each family's checklist, and one question about filling her ten seats",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (her ESA steps on each family's enrollment checklist), and one easy question about next year's ten seats",
       subject: "My note about building Kat's",
       body: `Hi Kathleen,
 
-Last week I wrote you a note by hand, with a card holding two things I made for Kat's:
+I hope my note about why you built Kat's reached you in Phoenix. Homeschooling your own two and then opening a school for more Phoenix families is such a good story!
 
-Your own version of MudKitchen, set up for Kat's: {demo link}
-A one-page look at Kat's from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Kat's from a parent's side, starting with what you already do well: {snapshot link}
 
-With you walking each family through AZ ESA yourself, it puts your ESA steps on each family's enrollment checklist, so they can see what's done and what's next between your conversations.
+From there you can open the version I set up for Kat's, which puts your ESA steps on each family's enrollment checklist, so they can see what's done and what's next.
 
-Would something like this help as you fill your ten seats for next year?
+With seats limited to 10, are next year's already spoken for?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Meet your guide story (homeschooling her own two kids), then a friendly question about the year",
+      purpose: "Warmth, no ask about gaps: her 15 years teaching from 3rd grade to 10th, then an easy question about this year",
       body: `Hi Kathleen,
 
-Homeschooling your own two kids through fifth grade, then building a school so more Phoenix families have that choice, is a lovely way to start one.
+Fifteen years of teaching, from 3rd grade reading and math to 10th grade world history! You've seen kids at just about every stage, and now Kat's families get you as their guide.
 
 What's been the best part of this year at Kat's for you?
 
@@ -338,9 +336,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and an after-school-or-Saturday question",
       body: `Hi Kathleen,
 
-Sabrina and I would love to meet you, if you have 15 minutes.
-
-No slides: we'd swap notes on running a small school and walk you through the Kat's version, from a family's first message to their first day. If it isn't for you, we'd still be glad we met.
+Breakfast, lunch, a garden planting day, and a guide who'll walk every family through ESA herself. Kat's sounds like such a warm place to land! Sabrina and I would love to meet you, if you have 15 minutes. No slides: we'd swap stories about running a small school and walk you through the Kat's version, from a family's first message to their first day. If it isn't for you, we'd still be glad we met.
 
 Is after school or a Saturday easier for you?
 
@@ -355,8 +351,9 @@ Julius`,
 
 My wish for Kat's is that your ten seats fill with families who find what you went looking for for your own kids.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Kat's version stays ready.
+Thank you for building something better for Phoenix families! If you ever want to compare notes, Sabrina and I are a reply away, and your Kat's version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -42,7 +42,8 @@ Notifications.setNotificationHandler({
   }),
 });
 
-function isPushSupportedEnvironment(): boolean {
+/** Real device, not Expo Go: the only place a push token can be issued. */
+export function isPushSupportedEnvironment(): boolean {
   if (!Device.isDevice) return false;
   return Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;
 }

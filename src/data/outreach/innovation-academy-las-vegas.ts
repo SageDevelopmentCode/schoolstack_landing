@@ -203,21 +203,17 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up online tour booking and registration, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about when tours pick up",
       subject: "My note about your nut-free campus",
       body: `Hi Mary,
 
-You heard from me by email in May, and last week by handwritten note, with a card holding two things I made for Innovation Academy:
+My handwritten note last week was about your peanut and tree-nut free campus, where every student gets to eat together. I still love that! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Innovation Academy: {demo link}
-A one-page look at Innovation Academy from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Innovation Academy from a parent's side, from booking a tour to signing registration, starting with what you already do well: {snapshot link}
 
-We'd set it up so families book a tour online, any time of day, then fill in and sign registration in one online checklist.
+When do tours for next fall usually pick up, in winter or in spring?
 
-Would something like this help as Innovation Academy heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -227,7 +223,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the Purple Star designation, then the letter's how-families-find-you question as an easy either-or",
       body: `Hi Mary,
 
-I hadn't heard of Purple Star schools before reading your site. Being recognized by the Military Child Education Coalition says a lot about how you welcome military families.
+I hadn't heard of Purple Star schools before reading your site. Being recognized by the Military Child Education Coalition says so much about how you welcome military families, and it made me smile!
 
 Do more families find you for the nut-free campus or for Montessori?
 
@@ -248,7 +244,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through their version, with an easy way out and an early-or-late-in-the-week question",
       body: `Hi Mary,
 
-A Montessori K–8 with STEAM is a school Sabrina and I would love to hear more about, and 15 minutes with you would do it, no slides. We'd swap notes on running a small school and walk you through the Innovation Academy version, from a tour request to registration. If it isn't for you, we'd still be glad we met.
+A Montessori K–8 with STEAM, on a campus where every child eats together. What a combination! Sabrina and I would love to hear more, and 15 minutes with you would do it, no slides. We'd swap stories about running a small school and walk you through the Innovation Academy version, from a tour request to registration. If it isn't for you, we'd still be glad we met.
 
 Is early in the week or later in the week easier for you?
 
@@ -263,8 +259,9 @@ Julius`,
 
 My parting wish is that every family looking for a safe place for their child to eat with friends finds Innovation Academy.
 
-If you ever want to compare notes, Sabrina and I would love to, and your version stays ready.
+Thank you for building a campus where no child has to sit apart! If you ever want to compare notes, Sabrina and I would love to, and your Innovation Academy version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -249,21 +249,17 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up the waitlist, forms, tuition and gatherings in one place, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about when the board plans next year",
       subject: "My note about your Fridays",
       body: `Hi Cat,
 
-In June I emailed you about Monarch Hills, and last week mailed a handwritten note about your Fridays, with a card holding two things I made for you:
+My handwritten note last week was about Monarch Hills' Fridays, a new spot around San Luis Obispo every week, which might be the happiest school schedule I've read! I'm Julius. My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Monarch Hills: {demo link}
-A one-page look at Monarch Hills from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Monarch Hills from a parent's side, from joining the waitlist to the first gathering, starting with what you already do well: {snapshot link}
 
-We'd set it up so families join the waitlist from your site, then find forms, tuition and every gathering in one place.
+Does the board plan next year's calendar in the spring, or earlier?
 
-Would that help with next year's enrollment?
-
-My fiancée Sabrina and I were told growing up we were too playful, so our school, Sage Field in Round Rock, Texas, is built around time outside. I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -273,7 +269,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: time outside as the main event and the Cal Poly interns, then the letter's Friday question made playful",
       body: `Hi Cat,
 
-I love that Monarch Hills treats time outside as the main part of the day, not just recess, and that Cal Poly interns let the children go deep in smaller groups.
+Monarch Hills says time outside should be an integral and plentiful part of the day, not just recess. As someone who was told growing up that I was too playful, that line made me very happy! Cal Poly interns letting the children go deep in smaller groups is a lovely touch too.
 
 Of all the Friday spots around San Luis Obispo, which one do the kids love most?
 
@@ -294,7 +290,7 @@ Julius`,
       purpose: "Offer a 15-minute video call with Julius and Sabrina, no slides, like the board's own Zoom meetings, with an easy way out and an evening-or-weekend question",
       body: `Hi Cat,
 
-Your board meets by Zoom, so a video call may be easiest: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small outdoor program and walk you through your Monarch Hills version, from the waitlist to a family's monthly tuition. If it isn't for you, we'd still be glad we met.
+Your board meets by Zoom, so a video call may be easiest: 15 minutes with Sabrina and me, no slides. We'd swap stories about running a small outdoor program and walk you through your Monarch Hills version, from the waitlist to a family's monthly tuition. If it isn't for you, we'd still be glad we met. It'd be so fun to meet another outdoor school!
 
 Would a weekday evening or a weekend be easier?
 
@@ -307,10 +303,11 @@ Julius`,
       purpose: "A goodbye wish for the Friday spots and outdoor days that are more than recess; the door stays open with Sabrina",
       body: `Hi Cat,
 
-I hope Monarch Hills keeps finding new Friday spots around San Luis Obispo, and that every child gets the outdoor days you describe, much more than recess.
+I hope Monarch Hills keeps finding new Friday spots around San Luis Obispo, and that every child gets the outdoor days you describe, much more than recess!
 
-If you ever want to compare notes, Sabrina and I would love to, and your Monarch Hills version stays ready.
+Thank you for the care you and the board put into it. If you ever want to compare notes, Sabrina and I would love to, and your Monarch Hills version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

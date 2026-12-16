@@ -102,8 +102,9 @@ export function appendUnsubscribeFooter(html: string, email: string): string {
     return html;
   }
 
-  const footer = `<p style="margin:20px 0 0;font-family:${FONT_BODY};font-size:10px;line-height:1.4;text-align:center;opacity:0.45;">
-  <a href="${url}" style="color:inherit;text-decoration:underline;">Unsubscribe from non-essential emails</a>
+  // Soft on the Garden cream page (no opacity, so it stays readable when apps recolour).
+  const footer = `<p style="margin:0;padding:0 12px 28px;font-family:${FONT_BODY};font-size:12px;line-height:1.5;text-align:center;color:#6D6257;">
+  <a href="${url}" style="color:#6D6257;text-decoration:underline;">Unsubscribe from non-essential emails</a>
 </p>`;
 
   if (html.includes("</body>")) {

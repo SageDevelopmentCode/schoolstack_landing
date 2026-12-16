@@ -122,7 +122,9 @@ export function getAssignmentPaymentContext(
   const assignmentCharges = charges.filter(
     (charge) =>
       charge.assignmentId === assignmentId &&
-      OPEN_CHARGE_STATUSES.has(charge.status),
+      OPEN_CHARGE_STATUSES.has(charge.status) &&
+      // Custom invoices are paid on their own and never absorb a lump sum.
+      (charge.chargeType !== "invoice" || charge.id === currentChargeId),
   );
 
   const payRemainingYearCents = assignmentCharges.reduce(

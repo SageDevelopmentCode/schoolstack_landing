@@ -237,31 +237,27 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how each applicant's pieces sit together and Shadow Days get booked, and one question about the March 1 window",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about the March 1 application deadline",
       subject: "My note about the 8th+ year",
       body: `Hi Amanda,
 
-After my email in May, I mailed you a handwritten note last week with a card holding two things I made for Praxis Elite:
+My handwritten note last week was a small congratulations on Praxis Elite's Year 5 class. Five years of school days split between the classroom and training is something to celebrate! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Praxis Elite: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at your admissions from a parent's side, from the application and coach recommendation to Shadow Day, starting with what you already do well: {snapshot link}
 
-It keeps each applicant's form, essay and coach recommendation together in one place, and we'd set it up so families book a Shadow Day from your open slots.
+With 2027–28 applications due March 1, do most come in early or near the deadline?
 
-Would something like this help as 2027–28 applications come in ahead of March 1?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: two academic and two athletic periods a day and the 8th+ year, then the letter's own question about the 8th+ year",
+      purpose: "Warmth, no ask about gaps: the 8th+ year as a kind option, then the letter's own question about how it has grown",
       body: `Hi Amanda,
 
-Two periods of academics and two of training every day is such a clear idea, and an 8th+ year for students who want one more year before high school is a kind one.
+An extra year for students who have finished 8th grade and want one more before high school is such a kind thing to offer! Not many schools give kids that room.
 
 How has the 8th+ year grown since you started it?
 
@@ -282,7 +278,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question around training",
       body: `Hi Amanda,
 
-Sabrina and I would love to hear how Praxis Elite came together, over 15 minutes and no slides. We'd trade notes on running a small school and walk you through the Praxis Elite version, from a Shadow Day to the $1,000 deposit. If it isn't for you, we'd still be glad we met.
+Having Nick Barnett, an 11-year NFL veteran, leading athletics is quite a gift to your student athletes!
+
+Sabrina and I would love to hear how Praxis Elite came together, over 15 minutes and no slides. We'd swap stories about running a small school and walk you through the Praxis Elite version, from a Shadow Day to the $1,000 deposit. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon fit better around training?
 
@@ -297,8 +295,9 @@ Julius`,
 
 I'll sign off with a wish: that the 2027–28 class fills by March 1 with kids who love the classroom and the field equally.
 
-If you ever want to compare notes, Sabrina and I are glad to, and your Praxis Elite version stays ready.
+Thank you for building a school where student athletes get both, every day. Congratulations again on five years! If you ever want to compare notes, Sabrina and I are glad to, and your Praxis Elite version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import type { PaymentRecord } from "@/lib/stripe/application-payments";
 import {
   applyChargeLabelsToTuitionPayments,
+  invoiceKindFromChargeRow,
   mapParentTuitionPaymentRows,
   resolveLastPaymentDaySummary,
   resolveMostRecentTuitionPayment,
@@ -128,6 +129,22 @@ function paymentRecord(
 }
 
 describe("applyChargeLabelsToTuitionPayments", () => {
+  it("flags payments whose charge has since been voided", () => {
+    const payments = applyChargeLabelsToTuitionPayments(
+      [
+        paymentRecord({ id: "p-void", tuitionChargeId: "charge-void" }),
+        paymentRecord({ id: "p-open", tuitionChargeId: "charge-open" }),
+      ],
+      new Map([
+        ["charge-void", { label: "Aug Tuition", invoiceKind: null, voided: true }],
+        ["charge-open", { label: "Sep Tuition", invoiceKind: null, voided: false }],
+      ]),
+    );
+
+    assert.equal(payments[0]?.chargeVoided, true);
+    assert.equal(payments[1]?.chargeVoided, undefined);
+  });
+
   it("replaces stale payment labels when a charge label is available", () => {
     const payments = applyChargeLabelsToTuitionPayments(
       [
@@ -140,6 +157,41 @@ describe("applyChargeLabelsToTuitionPayments", () => {
     );
 
     assert.equal(payments[0]?.label, "Sep Tuition (Zachary)");
+  });
+
+  it("marks payments for custom invoices with their kind, and tuition with none", () => {
+    const payments = applyChargeLabelsToTuitionPayments(
+      [
+        paymentRecord({ id: "p-trip", tuitionChargeId: "charge-trip" }),
+        paymentRecord({ id: "p-pre", tuitionChargeId: "charge-pre" }),
+        paymentRecord({ id: "p-sep", tuitionChargeId: "charge-sep" }),
+      ],
+      new Map([
+        ["charge-trip", { label: "Field trip", invoiceKind: "incidental" as const }],
+        ["charge-pre", { label: "Tax credit prepayment", invoiceKind: "tuition_prepayment" as const }],
+        ["charge-sep", { label: "Sep Tuition", invoiceKind: null }],
+      ]),
+    );
+
+    assert.deepEqual(
+      payments.map((payment) => [payment.label, payment.invoiceKind]),
+      [
+        ["Field trip", "incidental"],
+        ["Tax credit prepayment", "tuition_prepayment"],
+        ["Sep Tuition", null],
+      ],
+    );
+  });
+});
+
+describe("invoiceKindFromChargeRow", () => {
+  it("reads the kind from invoice metadata, defaulting old invoices to incidental", () => {
+    assert.equal(
+      invoiceKindFromChargeRow({ charge_type: "invoice", metadata: { invoiceKind: "tuition_prepayment" } }),
+      "tuition_prepayment",
+    );
+    assert.equal(invoiceKindFromChargeRow({ charge_type: "invoice", metadata: {} }), "incidental");
+    assert.equal(invoiceKindFromChargeRow({ charge_type: "tuition", metadata: { invoiceKind: "incidental" } }), null);
   });
 });
 

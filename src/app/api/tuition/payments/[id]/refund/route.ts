@@ -5,7 +5,10 @@ import {
   AuthError,
 } from "@/lib/admissions/application-auth";
 import { requireAuthenticatedUser } from "@/lib/admissions/application-auth-server";
-import { refundTuitionPayment } from "@/lib/tuition/autopay";
+import {
+  refundTuitionPayment,
+  TuitionRefundBlockedError,
+} from "@/lib/tuition/autopay";
 import { schoolAdminActivityContext } from "@/lib/tuition/tuition-activity";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
@@ -64,7 +67,7 @@ export async function POST(request: Request, context: RouteContext) {
     });
     return NextResponse.json({ ok: true });
   } catch (error) {
-    if (error instanceof AuthError) {
+    if (error instanceof AuthError || error instanceof TuitionRefundBlockedError) {
       return apiError(ROUTE, {
         request,
         status: error.status,

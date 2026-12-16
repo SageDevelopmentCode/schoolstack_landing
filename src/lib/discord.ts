@@ -1676,6 +1676,57 @@ export async function notifyPaymentCompleted(payload: {
   });
 }
 
+/** A family paid a custom invoice (incidental or tuition prepayment). */
+export async function notifyInvoicePaymentReceived(payload: {
+  schoolName: string;
+  schoolSlug?: string;
+  payerLabel: string;
+  studentName?: string | null;
+  invoiceLabel: string;
+  /** "Invoice" or "Tuition prepayment". */
+  kindLabel: string;
+  amountCents: number;
+  chargedAmountCents: number;
+  paymentMethodType?: "card" | "us_bank_account" | null;
+  paymentId: string;
+  chargeId: string;
+  paidAt?: string | null;
+}) {
+  const methodLabel =
+    payload.paymentMethodType === "card"
+      ? "Card"
+      : payload.paymentMethodType === "us_bank_account"
+        ? "ACH"
+        : "Manual";
+
+  const fields: DiscordEmbedField[] = [
+    schoolField(payload.schoolName, payload.schoolSlug),
+    embedField("Family", truncate(payload.payerLabel), true),
+    embedField("Type", payload.kindLabel, true),
+    embedField("Invoice", truncate(payload.invoiceLabel), false),
+    embedField("School amount", formatMoneyCents(payload.amountCents), true),
+    embedField("Charged total", formatMoneyCents(payload.chargedAmountCents), true),
+    embedField("Method", methodLabel, true),
+  ];
+  if (payload.studentName) {
+    fields.splice(2, 0, embedField("Student", truncate(payload.studentName), true));
+  }
+  fields.push(
+    embedField("Payment ID", formatId(payload.paymentId), true),
+    embedField("Charge ID", formatId(payload.chargeId), true),
+  );
+  if (payload.paidAt) {
+    fields.push(embedField("Paid", formatDateTime(payload.paidAt), true));
+  }
+
+  await sendAdmissionsDiscordEmbed({
+    title: `💳 ${payload.kindLabel} paid · ${truncate(payload.invoiceLabel, 200)}`,
+    description: `**${payload.schoolName}** · ${payload.kindLabel} · ${formatMoneyCents(payload.amountCents)}`,
+    color: DISCORD_EMBED_COLORS.payment,
+    fields,
+  });
+}
+
 export async function notifyAchBankVerificationRequired(payload: {
   schoolName: string;
   payerLabel: string;

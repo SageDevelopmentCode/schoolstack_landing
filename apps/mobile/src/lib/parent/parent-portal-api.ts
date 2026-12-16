@@ -276,6 +276,15 @@ export type ParentFormAttentionItem = {
   formsHref: string;
 };
 
+/** An unpaid custom invoice, as a Home to-do (web builds the copy). */
+export type ParentInvoiceAttentionItem = {
+  chargeId: string;
+  title: string;
+  subtitle: string;
+  overdue: boolean;
+  href: string;
+};
+
 export type ParentFormHomeSnapshotItem = {
   formId: string;
   formTitle: string;
@@ -307,6 +316,8 @@ export type ParentHomeData = {
   enrollmentAmendmentBannerItems: EnrollmentAgreementAmendmentBannerItem[];
   enrollmentIncompleteBannerItems?: EnrollmentAgreementIncompleteBannerItem[];
   formAttentionItems?: ParentFormAttentionItem[];
+  /** Older servers omit it. */
+  invoiceAttentionItems?: ParentInvoiceAttentionItem[];
   formSnapshot?: ParentFormHomeSnapshot | null;
   bulletinEnabled: boolean;
   schoolGalleryEnabled?: boolean;
@@ -545,7 +556,13 @@ export type ChargeStatus =
   | 'waived'
   | 'void';
 
-export type ChargeType = 'tuition' | 'fee' | 'adjustment_credit' | 'late_fee';
+export type ChargeType = 'tuition' | 'fee' | 'adjustment_credit' | 'late_fee' | 'invoice';
+
+/** Set on custom invoices a school admin writes by hand. */
+export type TuitionChargeMetadata = {
+  invoiceKind?: 'incidental' | 'tuition_prepayment';
+  description?: string;
+};
 
 export type TuitionCharge = {
   id: string;
@@ -562,6 +579,7 @@ export type TuitionCharge = {
   status: ChargeStatus;
   chargeType: ChargeType;
   installmentNumber: number | null;
+  metadata?: TuitionChargeMetadata;
   sentAt: string | null;
   paidAt: string | null;
   createdAt: string;
@@ -584,6 +602,8 @@ export type ParentTuitionPaymentRecord = {
   stripeProviderStatus: string | null;
   studentFirstName: string | null;
   enrollmentId: string | null;
+  /** Set when the payment paid a custom invoice; older servers omit it. */
+  invoiceKind?: 'incidental' | 'tuition_prepayment' | null;
 };
 
 export type SavedPaymentMethodSummary = {

@@ -261,31 +261,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how a billing page with the additional-child rate and autopay handles monthly tuition, and one question about next school year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one monthly billing page with the additional-child rate and autopay), and one easy question about when next year's enrollment starts",
       subject: "My note about the two-day model",
       body: `Hi Lisa,
 
-My letter last week, about True North growing from 62 students to more than 150, held a card with two things I made for you:
+I hope my letter about True North's growth, from 62 students to more than 150, made it to you. That's growth worth celebrating!
 
-Your own version of MudKitchen, set up for True North: {demo link}
-A one-page look at True North from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at True North from a parent's side, starting with what you already do well: {snapshot link}
 
-It gives every family one billing page for monthly tuition, with the additional-child rate built in and autopay, so each month's payment happens on its own.
+From there you can open the version I set up for True North, which gives every family one billing page for monthly tuition, with the additional-child rate built in and autopay.
 
-Would something like this help as True North heads into next school year?
+Does enrollment for next school year start in the winter, or closer to spring?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her school board service in Buckalew Elementary's founding year, then the letter's own two-day question made easy",
+      purpose: "Warmth, no ask about gaps: her board service in Buckalew Elementary's founding year, then the letter's own question about the two-day model",
       body: `Hi Lisa,
 
-I loved reading on your Staff page that you served on the school board at Buckalew Elementary in its founding year. True North wasn't your first time helping a school begin.
+Your Staff page says you served on the school board at Buckalew Elementary in its founding year. So True North wasn't your first time helping a school begin, and it shows!
 
 In my note I asked about keeping the two-day model as the school grew. What's the one thing you'd never change about it?
 
@@ -306,9 +304,9 @@ Julius`,
       purpose: "What we admire (Thursday dual credit with Lone Star College), then 15 minutes with Julius and Sabrina, no slides; a Monday or a Friday",
       body: `Hi Lisa,
 
-Dual credit with Lone Star College on Thursdays is something Sabrina and I wish more small schools could offer.
+Dual credit with Lone Star College on Thursdays, plus foreign language and enrichment. What a full day for your students!
 
-We'd love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through the True North version, from a family's first visit to their monthly tuition. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small Texas school and walk you through the True North version, from a family's first visit to their monthly tuition. If it isn't for you, we'd still be glad we met.
 
 Would a Monday or a Friday be easier?
 
@@ -321,10 +319,11 @@ Julius`,
       purpose: "A goodbye wish for True North's next chapter, from 62 students in 2017; the door stays open",
       body: `Hi Lisa,
 
-I'll stop writing after this, with a wish for True North.
+My wish for True North is that the next years go as well as the ones since fall 2017, when 62 students first walked in.
 
-I hope the next years go as well as the ones since 2017, when 62 students first walked in. If you ever want to compare notes, Sabrina and I would love to, and your True North version stays ready.
+Thank you for helping build a school where families still come together two days a week. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your True North version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

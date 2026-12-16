@@ -262,21 +262,17 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up scholarship billing for the microschool and hybrid, and one question about 2027–28 applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about 2027–28 applications",
       subject: "My note about the farm campus",
       body: `Hi Jasmine,
 
-Last week's handwritten note about the farm campus followed my email in July, and its card held two things I made for Creation Acres:
+My note to Mint Hill last week was about the Allen Black Road farm, and that unanimous rezoning vote still makes me grin! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Creation Acres: {demo link}
-A one-page look at Creation Acres from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Creation Acres from a parent's side, for the microschool and the hybrid alike, starting with what you already do well: {snapshot link}
 
-We'd set it up so Opportunity Scholarship and ESA+ families see what their scholarship covers and pay only what's left, in the microschool and the hybrid alike.
+Are 2027–28 applications already coming in, or does that start after the new year?
 
-Would that help as 2027–28 applications come in?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -286,7 +282,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: what she told the Charlotte Weekly about never planning to open a school, then the letter's own question about the farm campus",
       body: `Hi Jasmine,
 
-I keep thinking about what you told the Charlotte Weekly: you hadn't planned to open a school, but what you were doing with your own children felt like a blessing, and you wanted it for more families. From a 1945 house in Mint Hill to 19.9 acres is a lovely way to share it.
+What you told the Charlotte Weekly keeps coming back to me: you hadn't planned to open a school, but what you were doing with your own children felt like a blessing, and you wanted it for more families. From a 1945 house in Mint Hill to 19.9 acres. What a way to share it!
 
 Has the farm campus started to take shape yet?
 
@@ -307,7 +303,7 @@ Julius`,
       purpose: "Their welcome for scholarship families, then 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Jasmine,
 
-Scholarship families get such a warm welcome on your site, and that's the part Sabrina and I would most like to hear about. We'd love 15 minutes with you, no slides, to swap notes on running a small school and show you how a scholarship family would go from information request to enrolled in your version. If it isn't for you, we'd still be glad we met.
+Scholarship families get such a warm welcome on your site, and it made me so happy to see! That's the part Sabrina and I would most like to hear about, and 15 minutes would do it, no slides. We'd swap stories about running a small school and walk you through the Creation Acres version, from an information request to a scholarship family enrolled. If it isn't for you, we'd still be glad we met.
 
 Is a weekday morning or afternoon easier?
 
@@ -322,8 +318,9 @@ Julius`,
 
 My wish for Creation Acres is simple: that the farm on Allen Black Road becomes the campus you described to the commissioners, a legacy that stays in Mint Hill.
 
-If you ever want to compare notes, Sabrina and I would love to, and your Creation Acres version stays ready.
+Thank you for sharing with so many families what started with your own children. I'll be cheering from Round Rock! If you ever want to compare notes, Sabrina and I are a reply away, and your Creation Acres version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

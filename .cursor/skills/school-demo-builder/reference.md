@@ -16,9 +16,10 @@ Given school **Luff Learning Fine Arts Academy** and slug **`luff-learning`**:
 | Teacher data | `luff-learning-teacher-demo.ts` → `LUFF_LEARNING_TEACHER_*`, `luffLearningTeacherDemoConfig` |
 | Walkthrough admin (steps 3–4) | `src/components/demo/shared/DemoAdminGardenAdmissions.tsx` (real Garden admin portal) |
 | Walkthrough parent (steps 5–6) | `DemoParentEnrollmentChecklist.tsx`, `DemoParentGardenPortal.tsx` (real Garden parent pages) |
-| Walkthrough teacher (step 7) | `DemoTeacherGardenPortal.tsx` (real Garden staff portal) |
+| Walkthrough admin (steps 7–8) | `DemoAdminGardenTuition.tsx`, `DemoAdminGardenCommittees.tsx` (real Garden admin pages; committees from `generic-committees-fixtures.ts`) |
+| Walkthrough teacher (steps 9–10) | `DemoTeacherGardenPortal.tsx` (real Garden staff portal), shared teacher demo for Messages |
 | Walkthrough chrome (Garden, no per-school edits) | `src/components/demo/DemoWalkthroughPanel.tsx`, `DemoWalkthroughStepList.tsx`, `DemoWalkthroughMobileSheet.tsx`, `src/lib/marketing/school-concept-walkthrough-theme.ts` |
-| Shared portal demos | `SchoolAdminDashboardDemo.tsx` (Story) — other admin steps (committees, tuition, My School); `SchoolParentDashboardDemo.tsx` / `SchoolTeacherDashboardDemo.tsx` — Garden header (`DemoPortalGardenHeader`) with a mix of Garden and Story pages, for the non-Garden parent/teacher tabs and `/demo-school` |
+| Shared portal demos | `SchoolAdminDashboardDemo.tsx` (Story) — other admin pages (My School); `SchoolParentDashboardDemo.tsx` / `SchoolTeacherDashboardDemo.tsx` — Garden header (`DemoPortalGardenHeader`) with a mix of Garden and Story pages, for the non-Garden parent/teacher tabs and `/demo-school` |
 | Shared loaders | `lazySchoolAdminDemo.tsx`, `lazySchoolParentDemo.tsx`, `lazySchoolParentGardenDemo.tsx`, `lazySchoolTeacherDemo.tsx` |
 | Website template | `src/components/sections/WebsiteDashboardDemo.tsx` + `website-demo/site-garden-theme.ts` + `website-demo/garden/SiteKit.tsx` |
 | Config types | `src/data/school-demos/demo-dashboard-types.ts` |
@@ -73,7 +74,7 @@ No edits needed to `ScaledAdminDemoPreview.tsx`, `ScaledParentDemoPreview.tsx`, 
 
 ### Walkthrough (1 touch point)
 
-- [ ] `src/data/school-demos/walkthroughs/{slug}.ts` exports `{camelCase}WalkthroughPlaceholder` (9 steps, with `createMobileAppWalkthroughStep()` just before contact). Add `export * from "./walkthroughs/{slug}";` to the barrel `walkthrough-placeholder.ts` (for tooling and tests), but import the per-school file from the page. Steps have no colour fields; the sidebar is themed from `config.theme`
+- [ ] `src/data/school-demos/walkthroughs/{slug}.ts` exports `{camelCase}WalkthroughPlaceholder` (12 steps: the 9 classic ones plus `createAdminTuitionWalkthroughStep()` and `createCommitteesWalkthroughStep()` after parent-pays-tuition and `createTeacherMessagesWalkthroughStep()` after teacher-attendance, with `createMobileAppWalkthroughStep()` just before contact and `interactivePayment: true` on parent-enrollment; see SKILL.md Phase 4). Add `export * from "./walkthroughs/{slug}";` to the barrel `walkthrough-placeholder.ts` (for tooling and tests), but import the per-school file from the page. Steps have no colour fields; the sidebar is themed from `config.theme`
 
 ### Assets
 

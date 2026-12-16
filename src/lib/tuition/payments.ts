@@ -10,6 +10,8 @@ import {
   summarizePaymentAction,
   type TuitionActivityOptions,
 } from "./tuition-activity";
+import { isInvoiceKind } from "./invoice-kind";
+import type { InvoiceKind } from "./types";
 
 export type ParentTuitionPaymentRecord = PaymentRecord & {
   studentFirstName: string | null;
@@ -332,34 +334,67 @@ function tuitionChargeIdsFromPayments(payments: PaymentRecord[]): string[] {
     .filter((id): id is string => Boolean(id));
 }
 
+/** A charge's current label, its invoice kind when it's a custom invoice, and whether it's voided. */
+export type ChargeLabelInfo = {
+  label: string;
+  invoiceKind: InvoiceKind | null;
+  voided?: boolean;
+};
+
 export function applyChargeLabelsToTuitionPayments<T extends PaymentRecord>(
   payments: T[],
-  chargeLabelById: Map<string, string>,
+  chargeLabelById: Map<string, string | ChargeLabelInfo>,
 ): T[] {
   return payments.map((payment) => {
     if (!payment.tuitionChargeId) return payment;
-    const chargeLabel = chargeLabelById.get(payment.tuitionChargeId);
-    if (!chargeLabel) return payment;
-    return { ...payment, label: chargeLabel };
+    const entry = chargeLabelById.get(payment.tuitionChargeId);
+    if (!entry) return payment;
+    if (typeof entry === "string") return { ...payment, label: entry };
+    return {
+      ...payment,
+      label: entry.label,
+      invoiceKind: entry.invoiceKind,
+      ...(entry.voided ? { chargeVoided: true } : {}),
+    };
   });
+}
+
+/** Invoice kind of a charge row: null for tuition, late fees and the like. */
+export function invoiceKindFromChargeRow(row: {
+  charge_type?: unknown;
+  metadata?: unknown;
+}): InvoiceKind | null {
+  if (row.charge_type !== "invoice") return null;
+  const kind =
+    row.metadata && typeof row.metadata === "object"
+      ? (row.metadata as Record<string, unknown>).invoiceKind
+      : null;
+  return isInvoiceKind(kind) ? kind : "incidental";
 }
 
 async function fetchChargeLabelsById(
   supabase: SupabaseClient,
   chargeIds: string[],
-): Promise<Map<string, string>> {
+): Promise<Map<string, ChargeLabelInfo>> {
   const uniqueChargeIds = [...new Set(chargeIds)];
   if (uniqueChargeIds.length === 0) return new Map();
 
   const { data, error } = await supabase
     .from("tuition_charges")
-    .select("id, label")
+    .select("id, label, charge_type, metadata, status")
     .in("id", uniqueChargeIds);
 
   if (error) throw error;
 
   return new Map(
-    (data ?? []).map((charge) => [String(charge.id), String(charge.label)]),
+    (data ?? []).map((charge) => [
+      String(charge.id),
+      {
+        label: String(charge.label),
+        invoiceKind: invoiceKindFromChargeRow(charge),
+        voided: charge.status === "void",
+      },
+    ]),
   );
 }
 
@@ -526,7 +561,7 @@ export function mapParentTuitionPaymentRows(
   rows: Record<string, unknown>[],
   familyId: string,
   studentContextByChargeId: Map<string, StudentPaymentContext> = new Map(),
-  chargeLabelById: Map<string, string> = new Map(),
+  chargeLabelById: Map<string, string | ChargeLabelInfo> = new Map(),
 ): ParentTuitionPaymentRecord[] {
   return applyChargeLabelsToTuitionPayments(
     mapTuitionPaymentRows(rows, familyId),

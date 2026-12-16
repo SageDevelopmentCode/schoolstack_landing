@@ -118,6 +118,7 @@ export default function ParentHomePageShell({
         enrollmentAmendmentBannerItems={homeContent?.enrollmentAmendmentBannerItems ?? []}
         enrollmentIncompleteBannerItems={homeContent?.enrollmentIncompleteBannerItems ?? []}
         formAttentionItems={homeContent?.formAttentionItems ?? []}
+        invoiceAttentionItems={homeContent?.invoiceAttentionItems ?? []}
         formSnapshot={homeContent?.formSnapshot ?? null}
         contentDeferred={!contentHydrated}
         deferSignupAttentionLoad={!previewMode}

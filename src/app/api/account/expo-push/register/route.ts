@@ -5,6 +5,7 @@ import {
   getUserFromRequest,
   signedInErrorForRequest,
 } from "@/lib/supabase/request-client";
+import { createAdminClient } from "@/utils/supabase/admin";
 
 const ROUTE = "/api/account/expo-push/register";
 
@@ -61,7 +62,12 @@ export async function POST(request: Request) {
       });
     }
 
-    const { error } = await supabase.from("expo_push_tokens").upsert(
+    // One row per device (push_token is the primary key). If another account
+    // signed in on this phone before and its sign-out cleanup never ran, the
+    // row still belongs to that account, and RLS (user_id = auth.uid()) blocks
+    // the ON CONFLICT update. Holding the token proves this device, so the
+    // signed-in caller takes the row over via the service role.
+    const { error } = await createAdminClient().from("expo_push_tokens").upsert(
       {
         user_id: user.id,
         organization_id: null,

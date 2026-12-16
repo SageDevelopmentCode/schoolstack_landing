@@ -284,21 +284,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one form and inbox serves all her programs, and one question about March enrollment",
+      purpose: "A short hello on the fort episode, who we are (the too-playful line) with MudKitchen introduced plainly, their snapshot linked, which opens their demo (every program on one form), and one question about March enrollment",
       subject: "My note about the fort",
       body: `Hi Sheri,
 
-Last week's handwritten note about the fort episode had a card with two things I made for Piedmont Forest School:
+I sent you a note last week about the fort episode, and I'm still grinning at the idea that getting along is harder than building the fort!
 
-Your own version of MudKitchen, set up for PFS: {demo link}
-A one-page look at PFS from a family's side, starting with what you already do well: {snapshot link}
+Sabrina, my fiancée, and I were both told growing up that we were too playful, so our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I wrote a short look at PFS from a family's side: {snapshot link}
 
-It brings every program, from Forest Kindergarten to the ALC and camps, into one enrollment form and one inbox, with billing and a family app alongside.
+From there you can open the version I set up for PFS, which puts Forest Kindergarten, the ALC and camps on one enrollment form.
 
-Would that help when 2027–28 enrollment opens in March?
+Is March still when 2027–28 enrollment opens?
 
-My fiancée Sabrina and I were both told growing up that we were too playful, which is why our school, Sage Field in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -308,7 +306,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: the dock the Nature Explorers found, as the sequel to the fort, with a playful one-line question",
       body: `Hi Sheri,
 
-Since my note, I saw on Instagram that the Nature Explorers found an old dock tangled in vines at the creek and want it at base camp for a treehouse. It felt like the sequel to the fort.
+Since my note, I saw on Instagram that the Nature Explorers found an old dock tangled in vines at the creek and want it at base camp for a treehouse. It felt like the sequel to the fort, and it made my morning!
 
 So I have to ask: did the dock make it to base camp?
 
@@ -329,9 +327,9 @@ Julius`,
       purpose: "Spring semester: her scholarship mission (ESA+, Opportunity Scholarship), then 15 minutes with Julius and Sabrina, no slides, and an easy timing question",
       body: `Hi Sheri,
 
-Welcome back to the woods for spring semester.
+Welcome back to Little Creek Park for spring semester!
 
-The part of PFS I keep coming back to is how you open the door with ESA+ and the Opportunity Scholarship. Sabrina and I would love 15 minutes with you, no slides, to hear how that works for your families and show you how we'd set up a scholarship and the family's share side by side.
+The part of PFS I keep coming back to is how you open the door with ESA+ and the Opportunity Scholarship. Sabrina and I would love 15 minutes with you, no slides, to hear how that works for your families and show you how we'd set up a scholarship and the family's share side by side. If it isn't for you, we'd still be glad we met.
 
 Is there a week this month that's calmer for you?
 
@@ -344,10 +342,11 @@ Julius`,
       purpose: "A muddy, happy goodbye that closes the dock story; the door stays open",
       body: `Hi Sheri,
 
-I'll leave you to the woods after this.
+I'll leave you to the woods after this, with a thank-you. Thirty years in early childhood, and then a forest school where children learn to get along over a fort nobody assigned. That's a beautiful thing to have built.
 
-I hope spring is off to a muddy, happy start, and that the dock found its treehouse. If you ever want to talk forest schools, scholarships or anything else, Sabrina and I would love to, and your version stays set up for whenever it's useful.
+I hope spring is off to a muddy, happy start, and that the dock found its treehouse! If you ever want to talk forest schools, Sabrina and I would love to, and your version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

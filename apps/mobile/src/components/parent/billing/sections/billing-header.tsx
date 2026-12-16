@@ -57,11 +57,28 @@ export function BillingHeader({ ctx }: { ctx: BillingCtx }) {
       testID: 'parent-billing-summary-nav',
     });
   }
+  // Open custom invoices per child, so a parent on Family view sees whose tab holds one.
+  const invoiceCountByAssignment = new Map<string, number>();
+  for (const charge of view.data.charges) {
+    if (
+      charge.chargeType === 'invoice' &&
+      ['scheduled', 'sent', 'overdue'].includes(charge.status) &&
+      charge.amountCents - charge.paidCents > 0
+    ) {
+      invoiceCountByAssignment.set(
+        charge.assignmentId,
+        (invoiceCountByAssignment.get(charge.assignmentId) ?? 0) + 1,
+      );
+    }
+  }
   for (const child of view.childViews) {
+    const invoiceCount = child.assignmentId
+      ? (invoiceCountByAssignment.get(child.assignmentId) ?? 0)
+      : 0;
     items.push({
       id: child.childKey,
       label: childFirstNameFromFullName(child.studentName),
-      badge: child.status === 'needs_schedule' ? 1 : undefined,
+      badge: invoiceCount > 0 ? invoiceCount : child.status === 'needs_schedule' ? 1 : undefined,
       testID: `parent-billing-child-summary-${child.childKey}`,
     });
   }

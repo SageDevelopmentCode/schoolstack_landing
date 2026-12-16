@@ -1,5 +1,9 @@
 import type { BillingCtx } from '@/components/parent/billing/billing-ctx';
-import { BillingChargeList, BillingPaymentList } from '@/components/parent/billing/sections/billing-lists';
+import {
+  BillingChargeList,
+  BillingPaymentList,
+  listScheduleCharges,
+} from '@/components/parent/billing/sections/billing-lists';
 import { closeThen } from '@/components/parent/billing/use-parent-billing-model';
 import { ParentBottomSheet } from '@/components/parent/parent-bottom-sheet';
 import { useAdminTheme } from '@/contexts/admin-theme-context';
@@ -10,9 +14,7 @@ export function BillingChargesSheet({ ctx }: { ctx: BillingCtx }) {
   const { view, model } = ctx;
   const sheetTheme = useAdminTheme();
   const close = () => model.setChargesOpen(false);
-  const charges = view.displayedCharges.filter((charge) =>
-    ['scheduled', 'sent', 'overdue'].includes(charge.status),
-  );
+  const charges = listScheduleCharges(view.displayedCharges);
   const payFromSheet: BillingCtx = {
     ...ctx,
     view: { ...view, payCharge: (id) => closeThen(close, () => view.payCharge(id)) },

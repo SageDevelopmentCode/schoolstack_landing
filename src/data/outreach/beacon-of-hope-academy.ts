@@ -260,21 +260,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it keeps each family's application, IEP details and fees in one place while she teaches, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each family's application, IEP details and fees in one place), and one easy timing question",
       subject: "My note about your LiberatED interview",
       body: `Hi Cassandra,
 
-Last week I sent you a handwritten note about your LiberatED interview, and the card inside held two things I made for Beacon of Hope:
+I hope my handwritten note about your LiberatED interview reached Greenacres safely. Therapy right in the middle of the school day is such a caring idea!
 
-Your own version of MudKitchen, set up for Beacon of Hope: {demo link}
-A one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-With you teaching as well as leading, it brings each family's application, IEP details, agreement and fees into one place you can check between lessons.
+From there you can open the version I set up for Beacon of Hope, which brings each family's application, IEP details, agreement and fees into one place you can check between lessons.
 
-Would something like this help as Beacon of Hope heads into next year's enrollment?
+Are next year's families already reaching out, or does that pick up in spring?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -284,7 +282,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her welcome message and the daily therapy hour, then a friendly question about why she built therapy into the day",
       body: `Hi Cassandra,
 
-Your welcome message stayed with me, especially the hope that every student feels safe, supported and encouraged to reach their full potential. Putting the 10:15 therapy hour right in the middle of the day shows you mean it.
+Your welcome message stayed with me, especially the hope that every student feels safe, supported and encouraged to reach their full potential. That 10:15 therapy hour shows you mean every word!
 
 What led you to build therapy into the school day itself?
 
@@ -305,7 +303,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a before-or-after-school question built on her 8:30 to 3:00 day",
       body: `Hi Cassandra,
 
-Sabrina and I would love to meet you on a 15-minute call, no slides. We'd trade notes on running a small school and walk you through the Beacon of Hope version, from a family's application to their first payment. If it isn't for you, we'd still be glad we met.
+From a pre-launch interview on LiberatED to a school now enrolling for 2026–2027. What a journey!
+
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the Beacon of Hope version, from a family's application to their first payment. If it isn't for you, we'd still be glad we met.
 
 Would before 8:30 or after 3:00 be easier, around your school day?
 
@@ -320,8 +320,9 @@ Julius`,
 
 My wish for Beacon of Hope is a simple one: that every child who walks in feels what your welcome message promises, safe, supported and encouraged.
 
-Whenever you'd like to compare notes, Sabrina and I are a reply away, and your version stays ready for you.
+Thank you for giving your career to students with special needs! If you'd ever like to compare notes, Sabrina and I are a reply away, and your Beacon of Hope version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

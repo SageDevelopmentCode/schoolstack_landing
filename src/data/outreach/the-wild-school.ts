@@ -271,33 +271,31 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up all seven locations in one account, and one question about the next round of applications",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (seven locations on one account, each family's own site, weather notices), and one easy question about finding the right places, from her Founder's Story",
       subject: "My note about your seven locations",
       body: `Hi Lindsay,
 
-From one Texas outdoor school to another: last week I mailed you a handwritten note, with a card holding two things I made for The Wild School:
+My note from one Texas outdoor school to another should have reached Houston last week. The largest private nature school in Texas makes my heart happy!
 
-Your own version of MudKitchen, set up for The Wild School: {demo link}
-A one-page look at The Wild School from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at The Wild School from a parent's side: {snapshot link}
 
-We'd set it up so all seven locations run from one account, and each family applies, enrolls and gets weather notices in one login for their own site.
+From there you can open the version I set up for The Wild School, where all seven locations run from one account, and each family applies, enrolls and gets weather notices in one login for their own site.
 
-Would that help when Wild Preschool applications next open?
+With seven locations running now, is finding the right places across Houston still the hardest part?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her path from nature-based educator to Master Naturalist to seven locations, then the letter's land question made easy",
+      purpose: "Warmth, no ask about gaps: the largest private nature school in Texas, then an easy question about finding the locations",
       body: `Hi Lindsay,
 
-Going from nature-based educator training in 2023 to Texas Master Naturalist the next year, and now seven Wild Preschool locations, is a remarkable few years. Your founder's story says finding the right places across Houston was one of the hard parts.
+Trained as a nature-based educator in 2023, a Texas Master Naturalist the next year, and now Wild Preschool at seven Houston locations. What a few years!
 
-Which location took the longest to find?
+Which of the seven locations took the longest to find?
 
 Julius`,
     },
@@ -316,7 +314,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, to hear how The Wild School grew and walk through every location in one place, with an easy way out and an early-or-late-week question",
       body: `Hi Lindsay,
 
-Sabrina and I would love to hear how The Wild School grew to seven locations, and we're happy to share how Sage Field runs. Fifteen minutes would do it, no slides, and we'd walk you through your version with every location in one place. If it isn't for you, we'd still be glad we met.
+Fully outdoor programs from infancy through adolescence! Sabrina and I run an outdoor school too, and we'd love to hear how The Wild School grew to seven locations.
+
+Fifteen minutes would do it, no slides. We'd swap stories about running an outdoor school in Texas and walk you through your version, with every location in one place. If it isn't for you, we'd still be glad we met.
 
 Would early or late in the week suit you better?
 
@@ -331,8 +331,9 @@ Julius`,
 
 One last wish from Round Rock: that every Wild Preschool site has a muddy, happy year, and that the next location is easier to find than the first.
 
-If you ever want to compare notes on outdoor schools in Texas, Sabrina and I would love to, and your version of The Wild School stays ready.
+Thank you for getting so many Houston kids outside. I'm cheering you on! If you ever want to compare notes on outdoor schools in Texas, Sabrina and I are a reply away, and your Wild School version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

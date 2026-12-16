@@ -1,5 +1,6 @@
 import { formatInstantDateTimeInTimezone } from "@/lib/admissions/admissions-availability";
 import type { ParentTuitionPaymentRecord } from "./payments";
+import type { InvoiceKind } from "./types";
 import { pickStripeStatusSourceForPayments } from "./stripe-provider-status-display";
 
 export type TuitionPaymentReceiptLineItem = {
@@ -7,6 +8,8 @@ export type TuitionPaymentReceiptLineItem = {
   chargeLabel: string;
   amountCents: number;
   enrollmentId: string | null;
+  /** Set when this line paid a custom invoice. */
+  invoiceKind?: InvoiceKind | null;
 };
 
 export type TuitionPaymentReceiptDetail = {
@@ -93,6 +96,7 @@ export function buildTuitionPaymentReceiptDetail(
     chargeLabel: payment.label ?? "Tuition",
     amountCents: payment.amountCents,
     enrollmentId: payment.enrollmentId,
+    invoiceKind: payment.invoiceKind ?? null,
   }));
 
   const schoolAmountCents = succeeded.reduce(

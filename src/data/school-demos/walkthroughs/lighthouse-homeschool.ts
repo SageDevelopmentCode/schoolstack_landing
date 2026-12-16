@@ -1,4 +1,10 @@
-import { createMobileAppWalkthroughStep, type DemoWalkthroughStep } from "./shared";
+import {
+  createAdminTuitionWalkthroughStep,
+  createCommitteesWalkthroughStep,
+  createMobileAppWalkthroughStep,
+  createTeacherMessagesWalkthroughStep,
+  type DemoWalkthroughStep,
+} from "./shared";
 
 export const lighthouseHomeschoolWalkthroughPlaceholder: DemoWalkthroughStep[] = [
   {
@@ -40,6 +46,8 @@ export const lighthouseHomeschoolWalkthroughPlaceholder: DemoWalkthroughStep[] =
     description: "Families complete the enrollment checklist and pay the $40 application fee.",
     preview: "parent",
     initialParentTab: "enrollment",
+    interactivePayment: true,
+    tryThis: "When the fee comes up, tap Pay.",
     icon: "clipboardCheck",
   },
   {
@@ -50,6 +58,8 @@ export const lighthouseHomeschoolWalkthroughPlaceholder: DemoWalkthroughStep[] =
     initialParentTab: "billing",
     icon: "creditCard",
   },
+  createAdminTuitionWalkthroughStep(),
+  createCommitteesWalkthroughStep(),
   {
     id: "teacher-attendance",
     title: "Teachers take attendance",
@@ -58,6 +68,7 @@ export const lighthouseHomeschoolWalkthroughPlaceholder: DemoWalkthroughStep[] =
     initialTeacherTab: "attendance",
     icon: "clipboardList",
   },
+  createTeacherMessagesWalkthroughStep(),
   createMobileAppWalkthroughStep(),
   {
     id: "get-in-touch",

@@ -283,21 +283,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd put their four apply steps on their own site in one inbox, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (the call, tour and application moving through one inbox), and one easy question about when new learners start",
       subject: "My note about the woodworking",
       body: `Hi Vince,
 
-Last week I mailed you a handwritten note about the woodworking at River Oak, along with a card holding two things I made for the school:
+I hope my note about the woodworking at River Oak made it to St Johns. Real tools in kids' hands, how wonderful!
 
-Your own version of MudKitchen, set up for River Oak: {demo link}
-A one-page look at River Oak from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at River Oak from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so families book the phone call and tour on your own site, then apply, moving from call to trial to decision in one inbox.
+From there you can open the version I set up for River Oak, where families book the phone call and tour on your site, then apply, moving from call to trial to decision in one inbox.
 
-Would something like this help as River Oak opens next year's enrollment?
+With sessions running 11 months a year, do new learners usually start when a session begins?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -307,7 +305,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: Fun Fridays carrying each session's project into music, art or field trips, then the letter's own what-did-they-build question",
       body: `Hi Vince,
 
-Fun Fridays sound like the best day of the week at River Oak, with each session's project carried into music, art or a field trip.
+Fun Fridays sound like the best day of the week at River Oak, with each session's project carried into music, art or a field trip!
 
 What's the best thing a learner has made with real tools this year?
 
@@ -328,7 +326,7 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: swap notes and walk through the River Oak version, with an easy way out and a question that fits their session rhythm",
       body: `Hi Vince,
 
-Sabrina and I have a small offer: 15 minutes with you, no slides. We'd swap notes on running a small school and walk you through the River Oak version, from the phone call to Learner for a Week. If it isn't for you, we'd still be glad we met.
+Badges and public exhibitions instead of tests is such a great way to let learners show what they can do! Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through the River Oak version, from the phone call to Learner for a Week. If it isn't for you, we'd still be glad we met.
 
 Would the week off between sessions or a regular school week suit you better?
 
@@ -343,8 +341,9 @@ Julius`,
 
 This one's a goodbye, with a wish: that River Oak's learners keep making real things with real tools, and that the next exhibition is the best one yet.
 
-If you ever want to compare notes, Sabrina and I would love to, and your River Oak version stays ready.
+Thank you for handing kids real tools and trusting them to make something! If you ever want to compare notes, Sabrina and I would love to, and your River Oak version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

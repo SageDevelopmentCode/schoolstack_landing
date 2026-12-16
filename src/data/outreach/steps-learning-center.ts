@@ -238,21 +238,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the FES-UA share and the family's own on one billing page, and one question about her next school year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (the FES-UA share and the family's on one billing page, with autopay), and one easy question about next school year",
       subject: "My note about bridging the gap",
       body: `Hi Alexandra,
 
-The handwritten note I mailed you last week, about bridging the gap, had a card with two things I made for Steps:
+I hope my note about bridging the gap reached you in Orlando. Building Steps so families don't have to piece support together on their own? I love that!
 
-Your own version of MudKitchen, set up for Steps: {demo link}
-A one-page look at Steps from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Steps from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so each family's billing page shows the FES-UA share and their own, with autopay by card or ACH for their part.
+From there you can open the version I set up for Steps, where each family's billing page shows the FES-UA share and their own, with autopay by card or ACH for their part.
 
-Would that help as Steps plans its next school year?
+Is next school year already on your mind, or is it still early at Steps?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -262,7 +260,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her 10+ years as an ESE teacher and why she started Steps in 2022, then a friendly question about families",
       body: `Hi Alexandra,
 
-More than ten years as an ESE teacher, then starting Steps in 2022 so families wouldn't have to piece support together on their own, says a lot about you.
+More than ten years as an ESE teacher, then starting Steps in 2022 so families wouldn't have to piece support together on their own. What a gift to those families!
 
 What do families tell you most often after their first month at Steps?
 
@@ -283,7 +281,9 @@ Julius`,
       purpose: "15 minutes with Julius and Sabrina, no slides: hear the story of Steps and walk through their version, with an easy way out and a lunchtime-or-after-school question",
       body: `Hi Alexandra,
 
-Sabrina and I would love to hear the story of Steps from you, in 15 minutes with no slides. We'd swap notes on running something small for families and walk you through the Steps version, from a first inquiry to a family's FES-UA share and their own. If it isn't for you, we'd still be glad we met.
+A K-8 microschool for learners with moderate to significant needs, made affordable through Florida's school-choice programs, is such a needed thing!
+
+Sabrina and I would love 15 minutes with you, no slides, to hear the story of Steps and walk you through your version, from a first inquiry to a family's FES-UA share and their own. If it isn't for you, we'd still be glad we met.
 
 Would lunchtime or after the school day suit you better?
 
@@ -296,10 +296,11 @@ Julius`,
       purpose: "A goodbye wish in the words of their own header, every learner thriving; the door stays open",
       body: `Hi Alexandra,
 
-I hope every family who finds Steps gets the support that helps their learner thrive.
+I hope every family who finds Steps gets the support that helps their learner thrive, without having to piece it together on their own.
 
-I'll leave your inbox be after this, but if you ever want to compare notes, Sabrina and I would love to, and your Steps version stays ready.
+Thank you for building Steps for the learners who need it most. I'm cheering you on from Texas! If you ever want to compare notes, Sabrina and I are a reply away, and your Steps version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

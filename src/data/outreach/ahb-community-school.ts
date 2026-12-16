@@ -238,31 +238,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one family login would help AHB families, and one question about March 5 acceptances",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one family login on web and phone), and one easy question about the March 5 acceptances",
       subject: "My note about Crestview",
       body: `Hi Shari,
 
-My handwritten note from just up the road came with a card holding two things I made for AHB:
+I mailed you a note last week from just up the road, about AHB's new home in Crestview. A teachers' lounge shared with parents is my favorite detail!
 
-Your own version of MudKitchen, set up for AHB: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so AHB families find the calendar, directory, handbook and their bills in one login, on the web and on their phones.
+From there you can open the version I set up for AHB, where families find the calendar, directory, handbook and their bills in one login, on the web and on their phones.
 
-Would something like this help when acceptances go out on March 5?
+With acceptances going out March 5, is admissions season already in full swing?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: Shari's path from AHB parent to Humanities teacher to Head, then the letter's own question about the move to Crestview",
+      purpose: "Warmth, no ask about gaps: she came to AHB as a parent in 2014, then the letter's own question about the move to Crestview",
       body: `Hi Shari,
 
-I loved learning that you first came to AHB as a parent in 2014, then taught Humanities before joining the administrative team. Now you're leading it into a new home with a lounge shared with parents, which feels right for someone who started as one.
+You first came to AHB as a parent in 2014, taught Humanities, and now lead the school. A lounge shared with parents feels just right for a head who started as one!
 
 How has the move to Crestview gone so far?
 
@@ -283,7 +281,9 @@ Julius`,
       purpose: "Coffee in person with Julius and Sabrina (Austin), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Shari,
 
-With Sage Field just up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and show you the AHB version. If it isn't for you, we'd still be glad to have met a neighbor.
+More than twenty years of project-based learning in Austin, and now a gym and a real kitchen to go with it. What a new chapter for AHB!
+
+With Sage Field just up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap stories about running a small school and walk you through the AHB version. If it isn't for you, we'd still be glad to have met a neighbor.
 
 Would a morning or an afternoon suit you better?
 
@@ -298,8 +298,9 @@ Julius`,
 
 I'll leave you to admissions season with a wish: that first-round applications come in strong by January 31, and that the lounge you share with parents stays busy all year.
 
-If you'd ever like that coffee, just reply and Sabrina and I will make the time. Your AHB version stays ready.
+Here's to Crestview, and many more years of AHB! If you'd ever like that coffee, Sabrina and I are just up the road, and your AHB version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

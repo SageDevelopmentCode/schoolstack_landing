@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Learning & progress · Micah's Mission · MudKitchen mockup</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; }
+@font-face { font-family: "Gochi"; src: url("fonts/gochi-hand-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --cream: #f7f1e7; --paper: #fffaf4; --ink: #2b241d; --soft: #6d6257;
+  --butter: #ffe58a; --peach: #f8ddcf; --mint: #ddebd5; --sky: #e3edfb; --lav: #ece2f3;
+  --forest: #2e4a3c; --moss: #a6b89a;
+  --accent: #2F5496; --accent-deep: #244273;
+  --accent-tint: color-mix(in srgb, var(--accent) 16%, white);
+  --accent-wash: color-mix(in srgb, var(--accent) 8%, white);
+  --gold: #C28A2E;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Nunito", system-ui, sans-serif; color: var(--ink); background: var(--cream); font-size: 14px; -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+.display { font-family: "Bricolage", "Nunito", sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+.tnum { font-variant-numeric: tabular-nums; }
+.kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.18em; color: var(--soft); }
+.meta { font-size: 13px; font-weight: 600; color: var(--soft); }
+
+/* Mock banner */
+.mockbar { background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700; padding: 7px 16px; display: flex; gap: 10px; align-items: center; justify-content: center; text-align: center; }
+.mockbar b { color: var(--butter); }
+
+/* Shell */
+.shell { display: grid; grid-template-columns: 208px 1fr; min-height: calc(100vh - 32px); }
+.side { background: var(--paper); border-right: 1.5px solid rgba(43,36,29,.1); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: calc(100vh - 32px); }
+.side img { width: 160px; margin: 4px 8px 16px; }
+.nav { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-weight: 700; color: var(--soft); text-decoration: none; }
+.nav span.ic { width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; background: white; border: 1.5px solid rgba(43,36,29,.15); font-size: 13px; }
+.nav.on { background: var(--accent-wash); color: var(--accent-deep); }
+.nav.on span.ic { background: var(--accent); color: white; border-color: var(--accent); }
+.nav .new { margin-left: auto; font-size: 10.5px; font-weight: 800; background: var(--butter); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 99px; padding: 0 7px; }
+.side .grow { flex: 1; }
+.side .mk { font-size: 12px; color: var(--soft); font-weight: 700; padding: 8px 12px; }
+
+main { min-width: 0; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 26px 28px 60px; display: flex; flex-direction: column; gap: 20px; }
+
+/* Header */
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.head h1 { font-size: 2rem; margin: 6px 0 4px; line-height: 1.05; }
+.head h1 em { font-style: normal; color: var(--accent); }
+.status { font-size: 14px; font-weight: 700; color: var(--soft); }
+.status b { color: var(--ink); }
+.head-actions { display: flex; gap: 10px; align-items: center; }
+
+/* Tabs */
+.tabs { display: inline-flex; gap: 4px; background: white; border: 1.5px solid rgba(43,36,29,.12); border-radius: 99px; padding: 4px; flex-wrap: wrap; }
+.tab { border: 0; background: transparent; padding: 8px 16px; border-radius: 99px; font-weight: 800; color: var(--soft); }
+.tab[aria-selected="true"] { background: var(--accent); color: white; }
+
+/* Cards */
+.card { background: white; border: 1.5px solid rgba(43,36,29,.12); border-radius: 24px; box-shadow: 3px 3px 0 rgba(43,36,29,.08); padding: 20px 22px; min-width: 0; }
+.card.paper { background: var(--paper); }
+.card.dark { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+.card.dark .kicker { color: var(--moss); }
+.card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.card-h h2 { font-size: 1.4rem; margin: 4px 0 0; }
+.grid2 { display: grid; gap: 20px; grid-template-columns: 1.55fr 1fr; align-items: start; }
+.grid2.wide { grid-template-columns: minmax(0,1fr) 290px; }
+.card.tight { padding: 18px 14px; }
+
+/* Buttons */
+.btn-pop { background: var(--accent); color: white; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 99px; padding: 9px 18px; font-weight: 800; transition: transform .15s, box-shadow .15s; }
+.btn-pop:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn-pop:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-out { background: white; border: 1.5px solid rgba(43,36,29,.25); border-radius: 99px; padding: 8px 15px; font-weight: 800; }
+.btn-out:hover { background: var(--accent-wash); border-color: var(--accent); }
+.link { background: none; border: 0; padding: 0; font-weight: 800; color: var(--accent); }
+.link:hover { text-decoration: underline; }
+
+/* Chips */
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 800; border: 1.5px solid rgba(43,36,29,.14); white-space: nowrap; }
+.s-not { background: white; color: var(--soft); border-style: dashed; }
+.s-intro { background: var(--sky); }
+.s-prog { background: var(--butter); }
+.s-mast { background: var(--mint); }
+.s-reteach { background: var(--peach); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.fchip { border: 1.5px solid rgba(43,36,29,.18); background: white; border-radius: 99px; padding: 5px 13px; font-weight: 800; font-size: 13px; }
+.fchip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Matrix */
+.scroller { overflow-x: auto; border-radius: 16px; border: 1.5px solid rgba(43,36,29,.1); }
+table.mx { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 720px; }
+.mx th, .mx td { padding: 7px 4px; border-bottom: 1px solid rgba(43,36,29,.08); text-align: left; vertical-align: middle; }
+.mx thead th { background: var(--paper); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); font-weight: 800; position: sticky; top: 0; }
+.mx th.stu { text-transform: none; letter-spacing: 0; }
+.stu-btn { border: 1.5px solid transparent; background: none; border-radius: 12px; padding: 4px 8px; display: flex; align-items: center; gap: 7px; font-weight: 800; color: var(--ink); font-size: 13px; }
+.stu-btn[aria-pressed="true"] { background: var(--accent-wash); border-color: var(--accent); color: var(--accent-deep); }
+.av { width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; font-size: 11px; font-weight: 900; border: 1.5px solid var(--ink); flex: none; }
+.mx td.skill { font-weight: 800; font-size: 13.5px; min-width: 150px; padding-left: 12px; }
+.mx td.skill .meta { font-size: 12px; display: block; }
+.mx tr.grp td { background: var(--cream); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); padding: 6px 12px; }
+.cell { border: 1.5px solid rgba(43,36,29,.14); border-radius: 99px; padding: 3px 9px; font-size: 11.5px; font-weight: 800; min-width: 92px; text-align: left; display: inline-flex; gap: 6px; align-items: center; justify-content: space-between; transition: transform .12s; }
+.cell:hover { transform: translateY(-1px); border-color: var(--ink); }
+.cell .pct { font-weight: 700; color: var(--soft); }
+.cell.sel-col { outline: 2px solid color-mix(in srgb, var(--accent) 30%, transparent); outline-offset: 1px; }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 6px var(--mint); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Popover */
+.pop { position: fixed; z-index: 50; width: 300px; background: white; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); border-radius: 18px; padding: 14px; display: none; }
+.pop.open { display: block; }
+.pop h3 { margin: 2px 0 10px; font-size: 1.05rem; }
+.pop .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pop .opt { border-radius: 12px; padding: 7px 9px; font-weight: 800; font-size: 12.5px; text-align: left; border: 1.5px solid rgba(43,36,29,.14); }
+.pop .opt[aria-pressed="true"] { border: 2px solid var(--ink); }
+.pop .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.pop input[type=number] { width: 72px; border: 1.5px solid rgba(43,36,29,.2); border-radius: 10px; padding: 5px 8px; }
+.tchip { border: 1.5px solid rgba(43,36,29,.18); background: white; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; }
+.tchip[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* Rail */
+.bar { height: 12px; border-radius: 99px; border: 1.5px solid var(--ink); background: white; overflow: hidden; display: flex; }
+.bar > i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--soft); }
+.legend i { width: 11px; height: 11px; border-radius: 4px; border: 1.5px solid rgba(43,36,29,.3); display: inline-block; }
+.rows { display: flex; flex-direction: column; gap: 4px; }
+.r { display: flex; gap: 12px; align-items: center; padding: 9px 10px; border-radius: 14px; }
+.r:hover { background: var(--accent-wash); }
+.r .ic { width: 32px; height: 32px; border-radius: 99px; display: grid; place-items: center; border: 1.5px solid var(--ink); flex: none; font-size: 15px; }
+.r .t { font-weight: 800; font-size: 14px; }
+.r .grow { flex: 1; min-width: 0; }
+.big { font-size: 2.4rem; line-height: 1; }
+
+/* Rubric */
+table.rb { width: 100%; border-collapse: separate; border-spacing: 0; }
+.rb th { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); text-align: left; padding: 8px 10px; background: var(--paper); }
+.rb td { padding: 10px; border-bottom: 1px solid rgba(43,36,29,.08); vertical-align: middle; }
+.rb td.task { font-weight: 800; }
+.rb td.sc { white-space: nowrap; }
+.rb input[type=range] { width: 150px; vertical-align: middle; accent-color: var(--accent); }
+.score { font-weight: 900; min-width: 40px; display: inline-block; text-align: right; }
+.subj { display: flex; gap: 4px; flex-wrap: wrap; }
+.subj .chip { font-size: 11px; padding: 1px 8px; background: var(--paper); }
+textarea { width: 100%; border: 1.5px solid rgba(43,36,29,.2); border-radius: 14px; padding: 10px 12px; min-height: 92px; resize: vertical; background: white; }
+.traits { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.trait { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--paper); border: 1.5px solid rgba(43,36,29,.08); }
+.trait .t { font-weight: 800; }
+.seg { display: inline-flex; background: white; border: 1.5px solid rgba(43,36,29,.15); border-radius: 99px; padding: 2px; }
+.seg button { border: 0; background: none; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; color: var(--soft); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* Summary sheet */
+.sheet-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+.sheet { background: white; border: 1.5px solid rgba(43,36,29,.12); border-radius: 8px; box-shadow: 0 10px 30px rgba(43,36,29,.12); padding: 40px 46px; max-width: 820px; width: 100%; margin: 0 auto; }
+.sheet .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 3px solid var(--accent); padding-bottom: 16px; }
+.sheet .top img { width: 150px; }
+.sheet h2.title { font-size: 2.6rem; margin: 0; line-height: .95; color: var(--accent-deep); }
+.sheet .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+.sheet .fact { background: var(--accent-wash); border-radius: 12px; padding: 10px 12px; }
+.sheet .fact b { display: block; font-size: 1.05rem; }
+.sheet h3 { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 1.25rem; margin: 26px 0 10px; color: var(--accent-deep); }
+.donuts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.donut-box { display: flex; gap: 14px; align-items: center; border: 1.5px solid rgba(43,36,29,.1); border-radius: 16px; padding: 14px; }
+.donut { width: 118px; height: 118px; border-radius: 50%; position: relative; flex: none; }
+.donut::after { content: ""; position: absolute; inset: 26%; background: white; border-radius: 50%; }
+.donut-box .lg { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 700; }
+.donut-box .lg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
+table.sk { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sk th { text-align: left; border-bottom: 2.5px solid var(--ink); padding: 6px 6px; font-size: 12px; }
+.sk td { border-bottom: 1px solid rgba(43,36,29,.12); padding: 6px; }
+.sk td.c { font-weight: 800; color: var(--accent); width: 60px; }
+.full { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.full > div { border-radius: 14px; padding: 12px; background: var(--paper); border: 1.5px solid rgba(43,36,29,.08); }
+.full b { display: block; margin-bottom: 4px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.badge { background: var(--butter); border: 1.5px solid var(--ink); border-radius: 99px; padding: 3px 10px; font-weight: 800; font-size: 12px; }
+.badge.steady { background: var(--sky); }
+.badge.growing { background: white; border-style: dashed; }
+.notes { background: var(--paper); border-left: 4px solid var(--gold); padding: 10px 14px; border-radius: 6px; font-size: 13.5px; white-space: pre-wrap; }
+.windows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; }
+.windows > div { border: 1.5px dashed rgba(43,36,29,.2); border-radius: 12px; padding: 10px 12px; }
+.sheet .foot { margin-top: 26px; padding-top: 12px; border-top: 1.5px solid rgba(43,36,29,.12); display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); font-weight: 700; }
+
+/* Impact */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tile { background: white; border: 1.5px solid rgba(43,36,29,.12); border-radius: 20px; padding: 16px 18px; position: relative; overflow: hidden; }
+.tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c, var(--accent)); }
+.tile .v { font-size: 2.3rem; line-height: 1; margin: 8px 0 6px; }
+.tile .h { font-size: 12.5px; font-weight: 700; color: var(--soft); }
+.up { color: var(--forest); font-weight: 900; }
+.band { display: grid; grid-template-columns: 90px 1fr 60px; gap: 12px; align-items: center; padding: 8px 0; }
+.band .bar { height: 16px; }
+
+/* Toasts */
+.toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 80; }
+.toast { background: white; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: 16px; padding: 12px 14px; width: 340px; display: flex; gap: 10px; animation: tin .25s ease-out; }
+.toast .ok { width: 26px; height: 26px; border-radius: 99px; background: var(--mint); border: 1.5px solid var(--ink); display: grid; place-items: center; flex: none; font-weight: 900; }
+.toast b { display: block; font-size: 14px; }
+.toast span { font-size: 13px; color: var(--soft); font-weight: 600; }
+@keyframes tin { from { transform: translateY(10px); opacity: 0; } }
+
+.hand { font-family: "Gochi", cursive; font-size: 1.25rem; color: var(--accent); }
+[hidden] { display: none !important; }
+
+@media (max-width: 1100px) {
+  .grid2, .sheet-wrap { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .wrap { padding: 18px 16px 50px; }
+  .sheet { padding: 24px 18px; }
+  .sheet .facts, .full { grid-template-columns: 1fr 1fr; }
+  .donuts, .windows { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: white; }
+  .mockbar, .side, .head, .tab-panel:not(#p-summary), .sheet-wrap > aside, .toasts, .pop { display: none !important; }
+  .shell { display: block; }
+  .wrap { padding: 0; }
+  .sheet { box-shadow: none; border: 0; padding: 0; max-width: none; }
+  #p-summary { display: block !important; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="mockbar"><b>Mockup</b> · Built for Micah's Mission · Sample students and numbers · Not live in MudKitchen yet</div>
+
+<div class="shell">
+  <nav class="side" aria-label="Admin">
+    <img src="logo.webp" alt="Micah's Mission School, Inc." />
+    <a class="nav" href="#"><span class="ic">⌂</span>Dashboard</a>
+    <a class="nav" href="#"><span class="ic">✎</span>Admissions</a>
+    <a class="nav" href="#"><span class="ic">☺</span>My School</a>
+    <a class="nav on" href="#" aria-current="page"><span class="ic">★</span>Learning <span class="new">New</span></a>
+    <a class="nav" href="#"><span class="ic">✉</span>Communication</a>
+    <a class="nav" href="#"><span class="ic">$</span>Finances</a>
+    <div class="grow"></div>
+    <div class="mk">Powered by MudKitchen</div>
+  </nav>
+
+  <main>
+    <div class="wrap">
+      <header class="head">
+        <div>
+          <div class="kicker">School workspace · <span id="today"></span></div>
+          <h1 class="display">Learning &amp; <em>progress</em></h1>
+          <div class="status" id="status"></div>
+        </div>
+        <div class="head-actions">
+          <span class="meta">Updated just now</span>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Learning sections">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-skills" id="t-skills">Skills tracker</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-living" id="t-living">Daily living &amp; character</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-summary" id="t-summary">Student Summary</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-impact" id="t-impact">Impact report</button>
+      </div>
+
+      <!-- SKILLS -->
+      <section class="tab-panel" id="p-skills" role="tabpanel" aria-labelledby="t-skills">
+        <div class="grid2 wide">
+          <div class="card tight">
+            <div class="card-h">
+              <div>
+                <div class="kicker">Lower Mission · Ms. Harber's group · Fall window (first 40 days)</div>
+                <h2 class="display">Skills by student</h2>
+                <div class="meta" style="margin-top:4px">Tap a skill to mark it. Pick a student's name to see their progress on the right.</div>
+              </div>
+            </div>
+            <div class="filters" id="courseFilters" style="margin-bottom:12px"></div>
+            <div class="scroller"><table class="mx" id="matrix"></table></div>
+          </div>
+
+          <aside style="display:flex;flex-direction:column;gap:20px">
+            <div class="card" id="railStudent"></div>
+            <div class="card dark">
+              <div class="kicker">How it helps</div>
+              <h2 class="display" style="font-size:1.3rem;margin:6px 0 8px">Mark it once. It's in every report.</h2>
+              <p style="margin:0 0 12px;font-weight:600;opacity:.9">Every mark here fills the Student Summary, the transcript and the Impact Report, so nothing gets typed twice.</p>
+              <button class="btn-out" style="background:var(--butter);color:var(--ink);border:2px solid var(--ink)" data-go="summary">See the Student Summary</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- DAILY LIVING -->
+      <section class="tab-panel" id="p-living" role="tabpanel" aria-labelledby="t-living" hidden>
+        <div class="filters" id="livingStudents"></div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="card">
+            <div class="card-h">
+              <div>
+                <div class="kicker">Rubric · Daily Living Real-World</div>
+                <h2 class="display" id="rubricTitle">Daily living rubric</h2>
+              </div>
+              <div style="text-align:right">
+                <div class="kicker">Total score</div>
+                <div class="display big tnum" id="rubricTotal">0</div>
+              </div>
+            </div>
+            <table class="rb" id="rubric"></table>
+          </div>
+          <aside style="display:flex;flex-direction:column;gap:20px">
+            <div class="card">
+              <div class="kicker">Learning full circle</div>
+              <h2 class="display" style="font-size:1.3rem;margin:4px 0 12px">Character &amp; Fruits of the Spirit</h2>
+              <div class="traits" id="traits"></div>
+            </div>
+            <div class="card">
+              <div class="kicker">For the summary</div>
+              <h2 class="display" style="font-size:1.3rem;margin:4px 0 10px">Teacher notes</h2>
+              <textarea id="notes" aria-label="Teacher notes"></textarea>
+              <div class="meta" style="margin-top:6px">Saves as you type. Shows on the Student Summary.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="tab-panel" id="p-summary" role="tabpanel" aria-labelledby="t-summary" hidden>
+        <div class="sheet-wrap">
+          <article class="sheet" id="sheet" aria-label="Student Summary"></article>
+          <aside style="display:flex;flex-direction:column;gap:20px;position:sticky;top:20px">
+            <div class="card">
+              <div class="kicker">Student</div>
+              <div class="filters" id="summaryStudents" style="margin:8px 0 14px"></div>
+              <button class="btn-pop" style="width:100%" id="shareBtn">Share with family</button>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn-out" style="flex:1" id="printBtn">Download PDF</button>
+              </div>
+              <div class="meta" style="margin-top:12px">Families see it in their parent app, and you see when they've read it.</div>
+            </div>
+            <div class="card paper">
+              <div class="kicker">Whole school</div>
+              <h2 class="display" style="font-size:1.2rem;margin:4px 0 8px">All 95 summaries</h2>
+              <p class="meta" style="margin:0 0 12px">Make every student's summary at once, at the end of each data window.</p>
+              <button class="btn-out" id="allBtn">Make all summaries</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- IMPACT -->
+      <section class="tab-panel" id="p-impact" role="tabpanel" aria-labelledby="t-impact" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div class="meta">2026–27 school year so far · compared with your 2025–26 Impact Report</div>
+          <button class="btn-pop" id="exportBtn">Download impact numbers</button>
+        </div>
+        <div class="tiles" style="margin-top:14px" id="tiles"></div>
+        <div class="grid2" style="margin-top:20px">
+          <div class="card">
+            <div class="card-h"><div><div class="kicker">Across the academics</div><h2 class="display">Mastery by grade band</h2></div></div>
+            <div id="bands"></div>
+            <div class="meta" style="margin-top:10px">Counted from every skill teachers mark in the Skills tracker.</div>
+          </div>
+          <div class="card">
+            <div class="card-h"><div><div class="kicker">Mission highlights</div><h2 class="display">The stories behind the numbers</h2></div><button class="link" id="addHl">+ Add</button></div>
+            <div class="rows" id="highlights"></div>
+            <div class="meta" style="margin-top:10px">You type these in once, and they go straight into the report.</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="card-h"><div><div class="kicker">Every student fully funded</div><h2 class="display">Sponsorships and grants</h2></div></div>
+          <div id="funding"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* ---------------- Sample data (made up) ---------------- */
+const STATUSES = [
+  { id: "not", label: "Not introduced", cls: "s-not" },
+  { id: "intro", label: "Introduced", cls: "s-intro" },
+  { id: "prog", label: "Progressing", cls: "s-prog" },
+  { id: "mast", label: "Mastered", cls: "s-mast" },
+  { id: "reteach", label: "Re-teach", cls: "s-reteach" },
+];
+const STATUS = Object.fromEntries(STATUSES.map(s => [s.id, s]));
+const TAUGHT = [{ id: "V", label: "Visual" }, { id: "A", label: "Auditory" }, { id: "K", label: "Kinesthetic" }];
+
+const STUDENTS = [
+  { id: "jonah", first: "Jonah", last: "Reed", grade: "3rd", functional: "2nd", program: "Private Microschool", tint: "var(--sky)" },
+  { id: "grace", first: "Grace", last: "Mitchell", grade: "4th", functional: "3rd", program: "Hybrid Homeschool", tint: "var(--peach)" },
+  { id: "eli", first: "Eli", last: "Turner", grade: "3rd", functional: "3rd", program: "Private Microschool", tint: "var(--mint)" },
+  { id: "naomi", first: "Naomi", last: "Brooks", grade: "5th", functional: "3rd", program: "Private Microschool", tint: "var(--butter)" },
+  { id: "caleb", first: "Caleb", last: "Ward", grade: "2nd", functional: "2nd", program: "Hybrid Homeschool", tint: "var(--lav)" },
+];
+const STRAND_COLORS = {
+  "Reading Foundations": "#B977DC", "Writing": "#8355F2", "Phonics": "#2E63F0",
+  "Number & Operations": "#8FE0E6", "Patterns": "#4A8BB7", "Measurement & Data": "#5A6E94", "Geometry": "#C28A2E",
+};
+const SKILLS = [
+  ["ELA", "Writing", "Parts of Speech: Nouns & Verbs"],
+  ["ELA", "Reading Foundations", "Synonyms & Antonyms"],
+  ["ELA", "Reading Foundations", "Homonyms & Homophones"],
+  ["ELA", "Phonics", "LETRS: Blends"],
+  ["ELA", "Phonics", "LETRS: Digraphs"],
+  ["ELA", "Phonics", "LETRS: Short a, e, i, o, u"],
+  ["ELA", "Writing", "Capitalization & Punctuation"],
+  ["ELA", "Reading Foundations", "Comprehension: Literature"],
+  ["ELA", "Reading Foundations", "Comprehension: Informational Text"],
+  ["ELA", "Writing", "Short Stories"],
+  ["Math", "Number & Operations", "Addition & Subtraction"],
+  ["Math", "Number & Operations", "Multiplication & Division"],
+  ["Math", "Patterns", "Skip Counting"],
+  ["Math", "Patterns", "Number Patterns"],
+  ["Math", "Number & Operations", "Fractions"],
+  ["Math", "Number & Operations", "Fractions & Decimals"],
+  ["Math", "Geometry", "Properties of Shapes"],
+  ["Math", "Geometry", "Coordinate Geometry"],
+  ["Math", "Measurement & Data", "Time"],
+  ["Math", "Measurement & Data", "Customary & Metric Systems"],
+  ["Math", "Measurement & Data", "Display & Interpret Data"],
+].map(([course, strand, name], i) => ({ id: "k" + i, course, strand, name }));
+
+const TASKS = [
+  { id: "sit", name: "Appropriate sitting", subjects: ["Socio-emotional"] },
+  { id: "draw", name: "Drawing & pre-writing: labeled globe from memory", subjects: ["Writing", "Social Studies"] },
+  { id: "money", name: "Consumer math", subjects: ["ELA", "Math", "Science"] },
+  { id: "body", name: "Body parts ID (receptive)", subjects: ["ELA", "Science"] },
+  { id: "fine", name: "Fine motor skills", subjects: ["ELA", "Science", "Math"] },
+  { id: "gross", name: "Gross motor skills", subjects: ["Science", "Math", "Social Studies"] },
+  { id: "dir", name: "One-step directions for daily skills", subjects: ["ELA", "Science", "Math"] },
+  { id: "eye", name: "Eye contact", subjects: ["Socio-emotional"] },
+  { id: "adv", name: "Self-advocacy", subjects: ["Asking for help"] },
+  { id: "complete", name: "Completing tasks", subjects: ["Mood"] },
+];
+const TRAITS = ["Teamwork", "Self-Control", "Safety First", "Clean Area", "Fruits of the Spirit", "Character Development"];
+const LEVELS = [{ id: "growing", label: "Growing" }, { id: "steady", label: "Steady" }, { id: "shining", label: "Shining" }];
+
+// Deterministic seed
+function rnd(seed) { let x = seed; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
+const state = { marks: {}, fall: {}, rubric: {}, traits: {}, notes: {}, course: "All", student: "jonah", highlights: [
+  { ic: "⛺", t: "Water Walkers at Camp Wesley Pines", m: "12 campers · 1 baptism", tint: "var(--sky)" },
+  { ic: "✈", t: "Civil Air Patrol", m: "8 cadets · 3 senior members · Quality Cadet Unit Award", tint: "var(--butter)" },
+  { ic: "☕", t: "Safe Harbor Sips coffee truck", m: "Workforce training for young adults", tint: "var(--peach)" },
+  { ic: "🍽", t: "Micah's Table", m: "Where meals become ministry", tint: "var(--mint)" },
+] };
+STUDENTS.forEach((s, si) => {
+  const r = rnd(si * 37 + 11);
+  state.marks[s.id] = {}; state.rubric[s.id] = {}; state.traits[s.id] = {};
+  let fallMast = 0;
+  SKILLS.forEach((k, ki) => {
+    const v = r();
+    let st = v < 0.12 ? "not" : v < 0.27 ? "intro" : v < 0.5 ? "prog" : v < 0.9 ? "mast" : "reteach";
+    if (s.id === "jonah" && ki === 11) st = "not";
+    if (s.id === "jonah" && ki === 15) st = "reteach";
+    const pct = st === "mast" ? [70, 80, 85, 90][Math.floor(r() * 4)] : st === "prog" ? [20, 40, 55][Math.floor(r() * 3)] : null;
+    const taught = new Set(TAUGHT.filter(() => r() > 0.35).map(t => t.id));
+    state.marks[s.id][k.id] = { status: st, pct, taught, reteach: st === "reteach" ? 1 + Math.floor(r() * 2) : 0 };
+    if (st === "mast" && r() > 0.55) fallMast++;
+  });
+  state.fall[s.id] = fallMast;
+  TASKS.forEach(t => { state.rubric[s.id][t.id] = Math.round((4 + r() * 6) * 2) / 2; });
+  TRAITS.forEach(t => { state.traits[s.id][t] = LEVELS[Math.floor(r() * 3)].id; });
+  state.notes[s.id] = s.id === "jonah"
+    ? "Cooperation has grown this term. Jonah now asks to step away when it gets noisy, instead of shutting down."
+    : `${s.first} is building confidence in small groups and loves kitchen and garden days.`;
+});
+
+/* ---------------- Helpers ---------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const stu = id => STUDENTS.find(s => s.id === id);
+const initials = s => s.first[0] + s.last[0];
+function stats(sid, course) {
+  const ks = SKILLS.filter(k => !course || course === "All" || k.course === course);
+  const c = { not: 0, intro: 0, prog: 0, mast: 0, reteach: 0 };
+  ks.forEach(k => c[state.marks[sid][k.id].status]++);
+  const taught = ks.length - c.not;
+  return { ...c, total: ks.length, taught, pct: taught ? Math.round((c.mast / taught) * 100) : 0 };
+}
+function toast(title, desc) {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = `<div class="ok">✓</div><div><b>${esc(title)}</b><span>${esc(desc)}</span></div>`;
+  $("#toasts").appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+
+/* ---------------- Header ---------------- */
+$("#today").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+function renderStatus() {
+  let toMark = 0, reteach = 0;
+  STUDENTS.forEach(s => SKILLS.forEach(k => { const m = state.marks[s.id][k.id]; if (m.status === "intro") toMark++; if (m.status === "reteach") reteach++; }));
+  $("#status").innerHTML = `<b class="tnum">${toMark}</b> skills introduced and waiting for a check-in · <b class="tnum">${reteach}</b> to re-teach · Spring window opens in April`;
+}
+
+/* ---------------- Tabs ---------------- */
+const tabs = ["skills", "living", "summary", "impact"];
+function go(name) {
+  tabs.forEach(t => {
+    $("#t-" + t).setAttribute("aria-selected", String(t === name));
+    $("#p-" + t).hidden = t !== name;
+  });
+  closePop();
+  renderAll();
+  window.scrollTo({ top: 0 });
+}
+tabs.forEach(t => $("#t-" + t).addEventListener("click", () => go(t)));
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); });
+$(".tabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const cur = tabs.findIndex(t => $("#t-" + t).getAttribute("aria-selected") === "true");
+  const next = tabs[(cur + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+  go(next); $("#t-" + next).focus();
+});
+
+/* ---------------- Skills tracker ---------------- */
+function renderFilters() {
+  const counts = { All: SKILLS.length, ELA: SKILLS.filter(k => k.course === "ELA").length, Math: SKILLS.filter(k => k.course === "Math").length };
+  $("#courseFilters").innerHTML = Object.entries(counts).map(([c, n]) =>
+    `<button class="fchip" aria-pressed="${state.course === c}" data-course="${c}">${c === "All" ? "All courses" : c} · ${n}</button>`).join("");
+}
+$("#courseFilters").addEventListener("click", e => { const b = e.target.closest("[data-course]"); if (!b) return; state.course = b.dataset.course; renderSkills(); });
+
+function cellHtml(sid, k) {
+  const m = state.marks[sid][k.id];
+  const s = STATUS[m.status];
+  const label = m.status === "reteach" && m.reteach > 1 ? `Re-teach ×${m.reteach}` : s.label;
+  const pct = m.pct != null && (m.status === "mast" || m.status === "prog") ? `<span class="pct tnum">${m.pct}%</span>` : "";
+  const st = stu(sid);
+  return `<button class="cell ${s.cls} ${sid === state.student ? "sel-col" : ""}" data-sid="${sid}" data-kid="${k.id}" aria-label="${esc(k.name)} for ${esc(st.first)}: ${label}. Change">${label}${pct}</button>`;
+}
+function renderMatrix() {
+  const ks = SKILLS.filter(k => state.course === "All" || k.course === state.course);
+  let html = `<thead><tr><th>Skill</th>${STUDENTS.map(s =>
+    `<th class="stu"><button class="stu-btn" aria-pressed="${s.id === state.student}" data-pick="${s.id}"><span class="av" style="background:${s.tint}">${initials(s)}</span>${s.first}</button></th>`).join("")}</tr></thead><tbody>`;
+  let course = null;
+  ks.forEach(k => {
+    if (k.course !== course) { course = k.course; html += `<tr class="grp"><td colspan="${STUDENTS.length + 1}">${course}</td></tr>`; }
+    html += `<tr><td class="skill">${esc(k.name)}<span class="meta">${esc(k.strand)}</span></td>${STUDENTS.map(s => `<td>${cellHtml(s.id, k)}</td>`).join("")}</tr>`;
+  });
+  $("#matrix").innerHTML = html + "</tbody>";
+}
+$("#matrix").addEventListener("click", e => {
+  const p = e.target.closest("[data-pick]");
+  if (p) { state.student = p.dataset.pick; renderSkills(); return; }
+  const c = e.target.closest(".cell");
+  if (c) openPop(c, c.dataset.sid, c.dataset.kid);
+});
+function renderRail() {
+  const s = stu(state.student);
+  const st = stats(s.id);
+  const grow = st.mast - state.fall[s.id];
+  const seg = (n, color) => n ? `<i style="width:${(n / st.total) * 100}%;background:${color}"></i>` : "";
+  $("#railStudent").innerHTML = `
+    <div class="card-h"><div><div class="kicker">${esc(s.program)} · Grade ${s.grade} · Working at ${s.functional}</div>
+    <h2 class="display">${esc(s.first)} ${esc(s.last)}</h2></div><span class="av" style="width:40px;height:40px;font-size:14px;background:${s.tint}">${initials(s)}</span></div>
+    <div style="display:flex;gap:18px;align-items:flex-end;margin-bottom:12px">
+      <div><div class="display big tnum">${st.pct}%</div><div class="meta">of skills taught are mastered</div></div>
+      <div><div class="display tnum" style="font-size:1.6rem" ><span class="up">+${Math.max(grow, 0)}</span></div><div class="meta">mastered since fall</div></div>
+    </div>
+    <div class="bar" role="img" aria-label="${st.mast} mastered, ${st.prog} progressing, ${st.intro} introduced, ${st.reteach} re-teach, ${st.not} not introduced">
+      ${seg(st.mast, "var(--mint)")}${seg(st.prog, "var(--butter)")}${seg(st.intro, "var(--sky)")}${seg(st.reteach, "var(--peach)")}
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--mint)"></i>${st.mast} mastered</span>
+      <span><i style="background:var(--butter)"></i>${st.prog} progressing</span>
+      <span><i style="background:var(--sky)"></i>${st.intro} introduced</span>
+      <span><i style="background:var(--peach)"></i>${st.reteach} re-teach</span>
+      <span><i style="background:white"></i>${st.not} not yet</span>
+    </div>
+    <div class="rows" style="margin-top:14px">
+      ${["ELA", "Math"].map(c => { const x = stats(s.id, c); return `<div class="r"><span class="ic" style="background:${c === "ELA" ? "var(--lav)" : "var(--sky)"}">${c === "ELA" ? "✎" : "∑"}</span><div class="grow"><div class="t">${c}</div><div class="meta">${x.mast} of ${x.taught} taught mastered</div></div><span class="chip s-mast tnum">${x.pct}%</span></div>`; }).join("")}
+    </div>
+    <div style="margin-top:12px"><button class="link" data-go="summary">Open ${esc(s.first)}'s Student Summary →</button></div>`;
+}
+function renderSkills() { renderFilters(); renderMatrix(); renderRail(); renderStatus(); }
+
+/* Popover */
+let popCtx = null;
+function openPop(anchor, sid, kid) {
+  popCtx = { sid, kid, anchor };
+  const k = SKILLS.find(x => x.id === kid), s = stu(sid), m = state.marks[sid][kid];
+  const pop = $("#pop");
+  pop.innerHTML = `
+    <div class="kicker">${esc(s.first)} · ${k.course}</div>
+    <h3 class="display" id="popTitle">${esc(k.name)}</h3>
+    <div class="opts">${STATUSES.map(o => `<button class="opt ${o.cls}" aria-pressed="${m.status === o.id}" data-st="${o.id}">${o.label}</button>`).join("")}</div>
+    <div class="row"><label class="meta" for="pctIn">Accuracy</label><input id="pctIn" type="number" min="0" max="100" step="5" value="${m.pct ?? ""}" placeholder="—" /><span class="meta">%</span></div>
+    <div class="row"><span class="meta">Taught</span>${TAUGHT.map(t => `<button class="tchip" aria-pressed="${m.taught.has(t.id)}" data-t="${t.id}">${t.label}</button>`).join("")}</div>`;
+  const r = anchor.getBoundingClientRect();
+  pop.classList.add("open");
+  const left = Math.min(window.innerWidth - 316, Math.max(12, r.left));
+  const top = r.bottom + 8 + 260 > window.innerHeight ? Math.max(12, r.top - 8 - pop.offsetHeight) : r.bottom + 8;
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+  pop.querySelector(`[aria-pressed="true"]`)?.focus();
+}
+function closePop() { $("#pop").classList.remove("open"); if (popCtx?.anchor?.isConnected) popCtx.anchor.focus(); popCtx = null; }
+$("#pop").addEventListener("click", e => {
+  if (!popCtx) return;
+  const { sid, kid } = popCtx; const m = state.marks[sid][kid]; const s = stu(sid); const k = SKILLS.find(x => x.id === kid);
+  const b = e.target.closest("[data-st]");
+  if (b) {
+    const prev = m.status;
+    m.status = b.dataset.st;
+    if (m.status === "reteach") m.reteach = prev === "reteach" ? m.reteach + 1 : 1;
+    if (m.status === "not" || m.status === "intro") m.pct = null;
+    if (m.status === "mast" && (m.pct == null || m.pct < 70)) m.pct = 80;
+    afterMark(sid, kid, `${k.name} marked ${STATUS[m.status].label.toLowerCase()} for ${s.first}.`);
+    return;
+  }
+  const t = e.target.closest("[data-t]");
+  if (t) { m.taught.has(t.dataset.t) ? m.taught.delete(t.dataset.t) : m.taught.add(t.dataset.t); t.setAttribute("aria-pressed", String(m.taught.has(t.dataset.t))); }
+});
+$("#pop").addEventListener("change", e => {
+  if (e.target.id !== "pctIn" || !popCtx) return;
+  const v = e.target.value === "" ? null : Math.max(0, Math.min(100, Number(e.target.value)));
+  state.marks[popCtx.sid][popCtx.kid].pct = v;
+  const k = SKILLS.find(x => x.id === popCtx.kid);
+  afterMark(popCtx.sid, popCtx.kid, `${k.name}: ${v ?? "no"}% accuracy saved for ${stu(popCtx.sid).first}.`, true);
+});
+function afterMark(sid, kid, title, keepOpen) {
+  const st = stats(sid);
+  if (!keepOpen) { $("#pop").classList.remove("open"); popCtx = null; }
+  renderSkills();
+  const cell = $(`.cell[data-sid="${sid}"][data-kid="${kid}"]`);
+  if (cell) { cell.classList.add("flash"); if (!keepOpen) cell.focus(); }
+  toast(title, `${stu(sid).first} has mastered ${st.mast} of ${st.taught} skills taught. Their Student Summary is up to date.`);
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && popCtx) closePop(); });
+document.addEventListener("mousedown", e => { if (popCtx && !e.target.closest("#pop") && !e.target.closest(".cell")) closePop(); });
+
+/* ---------------- Daily living ---------------- */
+function studentChips(el, onPick) {
+  el.innerHTML = STUDENTS.map(s => `<button class="fchip" aria-pressed="${s.id === state.student}" data-pick="${s.id}">${s.first} ${s.last}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("[data-pick]"); if (b) { state.student = b.dataset.pick; onPick(); } };
+}
+function rubricTotal(sid) { const v = Object.values(state.rubric[sid]); return (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1); }
+function renderLiving() {
+  studentChips($("#livingStudents"), renderLiving);
+  const s = stu(state.student);
+  $("#rubricTitle").textContent = `${s.first}'s daily living rubric`;
+  $("#rubricTotal").textContent = rubricTotal(s.id);
+  $("#rubric").innerHTML = `<thead><tr><th>Task</th><th>Score (out of 10)</th><th>Subjects</th></tr></thead><tbody>${TASKS.map(t => `
+    <tr><td class="task">${esc(t.name)}</td>
+    <td class="sc"><input type="range" min="0" max="10" step="0.5" value="${state.rubric[s.id][t.id]}" data-task="${t.id}" aria-label="${esc(t.name)} score" /> <span class="score tnum" id="sc-${t.id}">${state.rubric[s.id][t.id]}</span></td>
+    <td><div class="subj">${t.subjects.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></td></tr>`).join("")}</tbody>`;
+  $("#traits").innerHTML = TRAITS.map(t => `<div class="trait"><span class="t">${t}</span><span class="seg" role="group" aria-label="${t}">${LEVELS.map(l => `<button aria-pressed="${state.traits[s.id][t] === l.id}" data-trait="${t}" data-level="${l.id}">${l.label}</button>`).join("")}</span></div>`).join("");
+  $("#notes").value = state.notes[s.id];
+}
+$("#rubric").addEventListener("input", e => {
+  const t = e.target.dataset.task; if (!t) return;
+  state.rubric[state.student][t] = Number(e.target.value);
+  $("#sc-" + t).textContent = e.target.value;
+  $("#rubricTotal").textContent = rubricTotal(state.student);
+});
+$("#rubric").addEventListener("change", e => {
+  const t = TASKS.find(x => x.id === e.target.dataset.task); if (!t) return;
+  toast(`${t.name}: ${e.target.value} saved.`, `${stu(state.student).first}'s total score is now ${rubricTotal(state.student)}.`);
+});
+$("#traits").addEventListener("click", e => {
+  const b = e.target.closest("[data-trait]"); if (!b) return;
+  state.traits[state.student][b.dataset.trait] = b.dataset.level;
+  renderLiving();
+  toast(`${b.dataset.trait}: ${b.textContent.toLowerCase()}.`, `It shows on ${stu(state.student).first}'s Student Summary.`);
+});
+$("#notes").addEventListener("input", e => { state.notes[state.student] = e.target.value; });
+
+/* ---------------- Student Summary ---------------- */
+function donut(sid, course) {
+  const ks = SKILLS.filter(k => k.course === course && state.marks[sid][k.id].status !== "not");
+  const by = {}; ks.forEach(k => by[k.strand] = (by[k.strand] || 0) + 1);
+  let acc = 0; const stops = [];
+  const parts = Object.entries(by).map(([strand, n]) => { const pct = (n / ks.length) * 100; stops.push(`${STRAND_COLORS[strand]} ${acc}% ${acc + pct}%`); acc += pct; return { strand, pct }; });
+  const st = stats(sid, course);
+  return `<div class="donut-box"><div class="donut" style="background:conic-gradient(${stops.join(",")})" role="img" aria-label="${course} skills taught by area: ${parts.map(p => `${p.strand} ${p.pct.toFixed(1)}%`).join(", ")}"></div>
+    <div><div class="display" style="font-size:1.25rem">${course}</div><div class="meta" style="margin-bottom:6px">${st.mast} of ${st.taught} skills taught mastered</div>
+    <div class="lg">${parts.map(p => `<span><i style="background:${STRAND_COLORS[p.strand]}"></i>${p.strand} ${p.pct.toFixed(1)}%</span>`).join("")}</div></div></div>`;
+}
+function renderSummary() {
+  studentChips($("#summaryStudents"), renderSummary);
+  const s = stu(state.student), st = stats(s.id), grow = Math.max(st.mast - state.fall[s.id], 0);
+  const methods = { V: 0, A: 0, K: 0 };
+  SKILLS.forEach(k => state.marks[s.id][k.id].taught.forEach(t => methods[t]++));
+  const shining = TRAITS.filter(t => state.traits[s.id][t] === "shining");
+  const steady = TRAITS.filter(t => state.traits[s.id][t] === "steady");
+  const growing = TRAITS.filter(t => state.traits[s.id][t] === "growing");
+  $("#shareBtn").textContent = `Share with the ${s.last} family`;
+  $("#sheet").innerHTML = `
+    <div class="top">
+      <div><div class="kicker">2026–27 · Fall</div><h2 class="title display">Student<br>Summary</h2></div>
+      <img src="logo.webp" alt="Micah's Mission School, Inc." />
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="meta">Student</span><b>${esc(s.first)} ${esc(s.last)}</b></div>
+      <div class="fact"><span class="meta">Grade level</span><b>${s.grade} grade</b></div>
+      <div class="fact"><span class="meta">Functional level</span><b>${s.functional} grade</b></div>
+      <div class="fact"><span class="meta">Program</span><b>${esc(s.program)}</b></div>
+    </div>
+    <h3>Overall growth</h3>
+    <p style="margin:0;font-weight:600">${esc(s.first)} has mastered <b>${st.mast} of ${st.taught}</b> skills taught so far (${st.pct}%), <b>${grow} more</b> than at the start of the fall window. ${st.prog} skills are progressing and ${st.reteach} are being re-taught.</p>
+    <h3>Skills taught by area <span class="meta" style="font-family:Nunito">(percentages are based on skills taught)</span></h3>
+    <div class="donuts">${donut(s.id, "ELA")}${donut(s.id, "Math")}</div>
+    <h3>How skills were taught</h3>
+    <div class="badges"><span class="badge steady">Visually · ${methods.V}</span><span class="badge steady">Auditorily · ${methods.A}</span><span class="badge steady">Kinesthetically · ${methods.K}</span></div>
+    <h3>Course skill progress</h3>
+    <table class="sk"><thead><tr><th>Course</th><th>Skill</th><th>Progress</th></tr></thead><tbody>
+      ${SKILLS.map(k => { const m = state.marks[s.id][k.id]; const lab = m.status === "reteach" && m.reteach > 1 ? `Re-teach ×${m.reteach}` : STATUS[m.status].label; return `<tr><td class="c">${k.course}</td><td>${esc(k.name)}${m.pct != null && (m.status === "mast" || m.status === "prog") ? ` <span class="meta tnum">${m.pct}%</span>` : ""}</td><td><span class="chip ${STATUS[m.status].cls}">${lab}</span></td></tr>`; }).join("")}
+    </tbody></table>
+    <h3>Learning full circle to serve full circle</h3>
+    <div class="full">
+      <div><b>Social-emotional</b><span class="meta">Small groups, whole groups &amp; outside activities</span></div>
+      <div><b>Daily living skills</b><span class="meta">Kitchen, gardening &amp; classroom space</span></div>
+      <div><b>Spiritual</b><span class="meta">How to be better today than I was yesterday</span></div>
+    </div>
+    <div class="badges">${shining.map(t => `<span class="badge">★ ${t}</span>`).join("")}${steady.map(t => `<span class="badge steady">${t}</span>`).join("")}${growing.map(t => `<span class="badge growing">${t} · growing</span>`).join("")}</div>
+    <h3>Rubric · Daily living real-world</h3>
+    <table class="sk"><thead><tr><th>Task</th><th>Rubric</th><th>Score</th></tr></thead><tbody>
+      ${TASKS.map(t => `<tr><td>${esc(t.name)}</td><td class="tnum">10</td><td class="tnum"><b>${state.rubric[s.id][t.id]}</b></td></tr>`).join("")}
+      <tr><td><b>Total score</b></td><td></td><td class="tnum"><b>${rubricTotal(s.id)}</b></td></tr>
+    </tbody></table>
+    <h3>Teacher notes</h3>
+    <div class="notes">${esc(state.notes[s.id])}</div>
+    <h3>Data collection</h3>
+    <div class="windows">
+      <div><b>Fall · first 40 days</b><br><span class="meta">Reviews mastery from last semester against the current functional level.</span></div>
+      <div><b>Spring · final month</b><br><span class="meta">Collected with the final PBL assessment.</span></div>
+    </div>
+    <div class="foot"><span>Micah's Mission School, Inc. · Vicksburg, MS</span><span>Made in MudKitchen from this term's marks</span></div>`;
+}
+$("#shareBtn").addEventListener("click", () => {
+  const s = stu(state.student);
+  toast(`Shared with the ${s.last} family.`, `It's in their parent app under ${s.first}'s documents. You'll see when they've read it.`);
+});
+$("#printBtn").addEventListener("click", () => window.print());
+$("#allBtn").addEventListener("click", () => toast("95 Student Summaries ready.", "Review them in Student documents before sharing with families."));
+
+/* ---------------- Impact ---------------- */
+function renderImpact() {
+  const tiles = [
+    { k: "Students served", v: "95", h: `<span class="up">+16%</span> from 82 last year`, c: "var(--accent)" },
+    { k: "Programs", v: "3", h: "Microschool · Hybrid · Online", c: "var(--gold)" },
+    { k: "Student Summaries", v: "95", h: "Fall summaries shared · 88 read by families", c: "#4A8BB7" },
+    { k: "Attendance", v: "94%", h: "Average daily, Aug–Dec", c: "var(--forest)" },
+  ];
+  $("#tiles").innerHTML = tiles.map(t => `<div class="tile" style="--c:${t.c}"><div class="kicker">${t.k}</div><div class="v display tnum">${t.v}</div><div class="h">${t.h}</div></div>`).join("");
+  const bands = [
+    { b: "K – 7th", acc: 84, grow: 9, last: 86 },
+    { b: "8th – 12th", acc: 83, grow: 2, last: 85 },
+  ];
+  $("#bands").innerHTML = bands.map(x => `
+    <div class="band"><b>${x.b}</b>
+      <div class="bar" role="img" aria-label="${x.b}: ${x.acc}% accuracy of mastery"><i style="width:${x.acc}%;background:var(--mint)"></i></div>
+      <b class="tnum">${x.acc}%</b></div>
+    <div class="meta" style="margin:-4px 0 10px 102px">Accuracy of mastery · <span class="up">+${x.grow}% growth</span> so far · last year ${x.last}%</div>`).join("");
+  $("#highlights").innerHTML = state.highlights.map(h => `<div class="r"><span class="ic" style="background:${h.tint}">${h.ic}</span><div class="grow"><div class="t">${esc(h.t)}</div><div class="meta">${esc(h.m)}</div></div></div>`).join("");
+  $("#funding").innerHTML = `
+    <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:flex-end">
+      <div><div class="display big tnum">31 <span style="font-size:1.2rem;color:var(--soft)">of 95</span></div><div class="meta">students with a sponsor or grant this year</div></div>
+      <div style="flex:1;min-width:240px"><div class="bar" style="height:16px" role="img" aria-label="31 of 95 students sponsored"><i style="width:${31 / 95 * 100}%;background:var(--accent)"></i></div>
+      <div class="meta" style="margin-top:6px">Each gift comes off that student's tuition, so the family only sees what's left.</div></div>
+    </div>`;
+}
+$("#addHl").addEventListener("click", () => {
+  const t = prompt("Highlight (for example: Graduation 2027)");
+  if (!t) return;
+  state.highlights.push({ ic: "✿", t, m: "Added just now", tint: "var(--lav)" });
+  renderImpact();
+  toast("Highlight added.", "It'll show in this year's Impact Report.");
+});
+$("#exportBtn").addEventListener("click", () => {
+  const rows = [["Measure", "2026-27 so far", "2025-26"], ["Students served", "95", "82"], ["Programs", "3", "3"], ["Attendance", "94%", ""],
+    ["Mastery accuracy K-7", "84%", "86%"], ["Mastery accuracy 8-12", "83%", "85%"], ["Students sponsored", "31", ""],
+    ...state.highlights.map(h => ["Highlight: " + h.t, h.m, ""])];
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "micahs-mission-impact-numbers-2026-27.csv";
+  a.click();
+  toast("Impact numbers downloaded.", "Drop them into your report, or we'll lay out the whole report for you.");
+});
+
+function renderAll() { renderSkills(); renderLiving(); renderSummary(); renderImpact(); }
+renderAll();
+</script>
+</body>
+</html>

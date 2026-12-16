@@ -33,6 +33,42 @@ describe("demo walkthroughs", () => {
   }
 });
 
+/** The standard 12 steps; `null` is the inquiry form, whose id varies by school. */
+const STANDARD_STEP_IDS: (string | null)[] = [
+  "discover",
+  null,
+  "view-lead",
+  "send-application-link",
+  "parent-enrollment",
+  "parent-pays-tuition",
+  "admin-tuition",
+  "committees",
+  "teacher-attendance",
+  "teacher-messages",
+  "mobile-app",
+  "get-in-touch",
+];
+
+describe("standard demo walkthroughs", () => {
+  // Rooted Meadows keeps its own custom walkthroughs.
+  const standard = entries.filter(([name]) => !name.startsWith("rootedMeadows"));
+
+  for (const [name, steps] of standard) {
+    it(`${name} has the 12 standard steps in order`, () => {
+      const ids = steps.map((step) => step.id);
+      assert.equal(ids.length, STANDARD_STEP_IDS.length, ids.join(", "));
+      STANDARD_STEP_IDS.forEach((expected, index) => {
+        if (expected) assert.equal(ids[index], expected, `step ${index + 1}`);
+      });
+    });
+
+    it(`${name} lets the visitor pay the enrollment fee`, () => {
+      const enrollment = steps.find((step) => step.id === "parent-enrollment");
+      assert.equal(enrollment?.interactivePayment, true);
+    });
+  }
+});
+
 /**
  * Product tours (DemoRoute mode "tour"): shared with a school, so no booking shortcuts; they may
  * end on one "Ready for next steps?" contact step.

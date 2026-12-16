@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { InvoiceKind } from "@/lib/tuition/types";
 
 /** `canceled`: the payer abandoned Checkout (session expired or replaced by a newer checkout). */
 export type PaymentStatus =
@@ -34,6 +35,10 @@ export type PaymentRecord = {
   stripeProviderStatus: string | null;
   paidAt: string | null;
   createdAt: string;
+  /** Set when the tuition payment paid a custom invoice (shown as an Invoice badge). */
+  invoiceKind?: InvoiceKind | null;
+  /** Set when the charge this payment paid has since been voided (it can't be refunded here). */
+  chargeVoided?: boolean;
 };
 
 /** @deprecated Use PaymentRecord */

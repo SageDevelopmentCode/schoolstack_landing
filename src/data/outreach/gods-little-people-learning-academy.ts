@@ -217,21 +217,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd show the TEFA share and the family's share on one billing page, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (TEFA share and the family's on one page, monthly autopay), and one easy question about next year's enrollment",
       subject: "My note to you and Jacqueline",
       body: `Hi Mar'Keda,
 
-I wrote you and Jacqueline a handwritten note last week, and its card held two things I made for God's Little People:
+Last week I wrote you and Jacqueline a note by hand, about how God's Little People began. Four months from childcare to microschool: what a start!
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at God's Little People from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your school from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so TEFA families see the state's share and their own on one billing page, with a monthly plan and autopay for their part.
+From there you can open the version I set up for God's Little People, where TEFA families see the state's share and their own on one billing page, with autopay for their part.
 
-Would something like this help as God's Little People heads into next year's enrollment?
+Is next year's enrollment already on your minds, or is that a spring thing?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -241,7 +239,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: four decades in early childhood between them, then the letter's own question about the first stretch",
       body: `Hi Mar'Keda,
 
-Over four decades in early childhood between you and Jacqueline is a rare thing for a young school to start with.
+Over four decades in early childhood between you and Jacqueline! That's a rare thing for a young school to start with, and your families are lucky to have it.
 
 In my note I asked how the first stretch has gone for you both. What's been the best surprise so far?
 
@@ -262,9 +260,9 @@ Julius`,
       purpose: "What we admire (a mother-daughter team), then 15 minutes with Julius and Sabrina, no slides; a morning or an afternoon",
       body: `Hi Mar'Keda,
 
-A mother and daughter building a school together is a story Sabrina and I love, since we run Sage Field as a team too.
+A mother and daughter building a school together! It's a story Sabrina and I love, since we run Sage Field as a team too.
 
-We'd love 15 minutes with you, no slides: swap notes on running a small Texas school, and walk you through your version from a first inquiry to a TEFA family's billing page. If it isn't for you, we'd still be glad we met.
+We'd love 15 minutes with you, no slides, to swap stories about running a small Texas school and walk you through your God's Little People version, from a first inquiry to a TEFA family's billing page. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon work better?
 
@@ -277,10 +275,11 @@ Julius`,
       purpose: "A goodbye wish for the school to keep growing the way it started, with the two of them side by side; the door stays open",
       body: `Hi Mar'Keda,
 
-I'll end my notes with a wish for you and Jacqueline.
+I'll end my notes with a wish for you and Jacqueline: that God's Little People keeps growing the way it started, with the two of you side by side and families who feel at home from the first day.
 
-I hope God's Little People keeps growing the way it started, with the two of you side by side and families who feel at home from the first day. If you ever want to compare notes, Sabrina and I are glad to, and your version stays ready.
+Thank you for all the years you've both given to young children. I'm rooting for you both! If you ever want to compare notes, Sabrina and I are a reply away, and your God's Little People version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

@@ -273,31 +273,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd bring each Grades application together, and one question about 2027–28 applications opening",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (each Grades application with its forms and observation days in one place), and one easy question about when 2027–28 applications open",
       subject: "My note about your 14 acres",
       body: `Hi Ashley,
 
-Last week's handwritten note about the Austin Waldorf connection came with a card holding two things I made for The Garden School:
+A handwritten note from Round Rock should have reached Marietta last week, about your founder's Austin Waldorf roots. That's just down the road from us!
 
-Your own version of MudKitchen, set up for your school: {demo link}
-A one-page look at your admissions from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen, a microschool software, to run it. I wrote a one-page look at your admissions from a parent's side: {snapshot link}
 
-We'd set it up so each Grades application, with its forms and observation days, comes together in one place for you and the family.
+From there you can open the version I set up for The Garden School, where each Grades application, forms and observation days included, sits in one place for you and the family.
 
-Would something like this help when 2027–28 applications open?
+Do 2027–28 applications open before the new year, or after?
 
-My fiancée Sabrina and I were both told growing up we were too playful, so Sage Field, our school in Round Rock, Texas, is built around play outside. I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the 14 acres of wetlands, farm and garden, then the letter's own question about the Grades program",
+      purpose: "Warmth, no ask about gaps: a childhood from Joyful Beginnings through Grade 8 on the 14 acres, then the letter's own question about the Grades program",
       body: `Hi Ashley,
 
-Toddlers through 8th graders learning across 14 acres of wetlands, farm and garden, rain or shine, is the kind of school Sabrina and I love to hear about.
+Joyful Beginnings at two, then Forest Kindergarten, then Grades all the way to 8th. A child could spend most of their childhood on those 14 acres, rain or shine, and what a childhood that would be!
 
 How has the Grades program grown over the years?
 
@@ -318,7 +316,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, two outdoor schools, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Ashley,
 
-Since our school lives outdoors too, Sabrina and I would love 15 minutes with you, no slides. We'd trade notes on running a school outside and walk you through The Garden School version, from a Grades application to the first tuition payment. If it isn't for you, we'll still be glad we met.
+Outdoor classrooms across wetlands, farm and garden: that's our kind of school!
+
+Since we live outdoors too, Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a school outside and walk you through The Garden School version, from a Grades application to the first tuition payment. If it isn't for you, we'll still be glad we met.
 
 Would a morning or an afternoon be easier for you?
 
@@ -333,8 +333,9 @@ Julius`,
 
 Rather than write again, I'll leave you with a wish: that 2027–28 applications bring families who love the wetlands and the farm as much as your students do.
 
-If you ever want to talk outdoor schools, Sabrina and I are glad to, and your Garden School version stays ready.
+Thank you for keeping school outside, rain or shine. It makes me so happy that a school like yours exists! If you ever want to talk outdoor schools, Sabrina and I are a reply away, and your Garden School version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

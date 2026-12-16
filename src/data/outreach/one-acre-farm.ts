@@ -252,31 +252,27 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge July, say what the handwritten note's card held (their demo and snapshot, both linked), how both pods and every enrollment step sit on their own site, and one question about next year's pods",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of July), and one easy question about next year's Farm School pods",
       subject: "My note about backyard chickens",
       body: `Hi Catherine,
 
-Since my email in July, I've mailed you a handwritten note about backyard chickens, and its card held two things I made for One Acre Farm:
+My note to Porter last week was about One Acre Farm's first class on backyard chickens. From a few chickens to the dream of a thousand One Acre Farms, what a story! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for One Acre Farm: {demo link}
-A one-page look at Farm School enrollment from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Farm School enrollment from a parent's side, starting with what you already do well: {snapshot link}
 
-It puts both Farm School pods and their tuition on your own site, then takes accepted families through the agreement, waiver, deposit and monthly payments in one place.
+Are next year's Farm School pods already filling, or is it early?
 
-Would that help as you plan next year's pods?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her Community Impact line about learning away from a table, then the letter's mentoring question made easy",
+      purpose: "Warmth, no ask about gaps: her Community Impact line about tables and chairs, then an easy question about mentoring new farms",
       body: `Hi Catherine,
 
-I loved your line to Community Impact: "let's not think that everything has to be done at a table or in a chair." It could hang on the wall of any outdoor school.
+Your line to Community Impact made me smile: "let's not think that everything has to be done at a table or in a chair." It could hang on the wall of any outdoor school, ours included!
 
 What's the first thing you tell someone who wants to start their own One Acre Farm?
 
@@ -297,7 +293,7 @@ Julius`,
       purpose: "15 minutes with Julius, Sabrina, Catherine and Nicole, no slides: swap notes and walk through their version, with an easy way out and a timing question away from the pod days",
       body: `Hi Catherine,
 
-From one outdoor school to another, Sabrina and I would love 15 minutes with you and Nicole, no slides. We'd swap notes on running a small school and walk you through the One Acre Farm version, from a tour request to the first monthly payment. If it isn't for you, we'd still be glad we met.
+From one outdoor school to another, it's a joy to see One Acre Farm still teaching kids, with workshops going back to 1999! Sabrina and I would love 15 minutes with you and Nicole, no slides. We'd swap stories about running a small school and walk you through the One Acre Farm version, from a tour request to the first monthly payment. If it isn't for you, we'd still be glad we met.
 
 Would a Monday or a Tuesday morning work better, before the pod days?
 
@@ -312,8 +308,9 @@ Julius`,
 
 My wish for One Acre Farm is that the pods stay full and the thousand One Acre Farms keep growing, one backyard chicken class at a time.
 
-If you ever want to compare notes, Sabrina and I would love that, and your One Acre Farm version stays ready.
+Thank you for all the kids you've let learn away from a table and a chair! If you ever want to compare notes, Sabrina and I would love that, and your One Acre Farm version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

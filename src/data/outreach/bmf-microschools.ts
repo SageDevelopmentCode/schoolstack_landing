@@ -226,33 +226,31 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how it keeps every family across the academies in one place with ESA shown, and one question about next year's microschools",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (every family across four schools, ESA on each billing page), and one easy question about when the schools fill",
       subject: "My note about the community meals",
       body: `Hi Tiffany,
 
-My handwritten note last week, about your students' community meals, had a card with two things I made for Purpose Academies:
+My handwritten note last week was about your students cooking for their neighbors. Free meals, made by kids. What a gift!
 
-Your own version of MudKitchen, set up for Purpose Academies: {demo link}
-A one-page look at Purpose Academies from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at the academies from a parent's side, starting with what you already do well: {snapshot link}
 
-It keeps every family across Moore, King, Love and Hamer in one place, and we'd set it up so each family sees what ESA covers on their own billing page.
+From there you can open the version I set up for Purpose Academies, which keeps every family across Moore, King, Love and Hamer in one place, with what ESA covers on each family's billing page.
 
-Would something like this help as you fill next year's microschools of 10 to 12?
+With 10 to 12 per microschool, do they usually fill by summer, or closer to the first day?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her line on Michael Horn's podcast, then the letter's own question about the cooking",
+      purpose: "Warmth, no ask about gaps: her path from microschool coach to directing the academies, then the letter's own question about the cooking",
       body: `Hi Tiffany,
 
-Since my note, I've thought more about what you said on Michael Horn's podcast, that microschool kids become participants in their education instead of bystanders. Students cooking free meals for their neighbors is exactly that.
+Mother, microschool coach, and now director of School to Purpose Academies and the Black Mothers Forum microschools. What a path! You must hear founders' questions from every side.
 
-How have they taken to the cooking?
+How have your students taken to cooking for their neighbors?
 
 Julius`,
     },
@@ -271,9 +269,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Tiffany,
 
-Directing four academies and a virtual community is a big job, and Sabrina and I would love to hear about it.
+Kids being "more of a participant in their education instead of just a bystander" is a line from your Michael Horn interview I keep coming back to!
 
-Could we have 15 minutes, no slides? We'd swap notes on running small schools and walk you through the Purpose Academies version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running small schools and walk you through the Purpose Academies version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon be easier?
 
@@ -288,8 +286,9 @@ Julius`,
 
 Rather than keep writing, I'll end with a wish: that the Living on Purpose meals keep reaching more of your neighbors, with your students doing the cooking.
 
-If you ever want to compare notes, Sabrina and I are glad to, and your Purpose Academies version stays ready.
+Thank you for everything you've built since January 2021! If you ever want to compare notes, Sabrina and I are a reply away, and your Purpose Academies version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

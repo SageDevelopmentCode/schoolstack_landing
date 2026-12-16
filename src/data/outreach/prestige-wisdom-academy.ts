@@ -238,21 +238,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one admin inbox helps a growing team keep its one-business-day replies, and one question about the new team",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one admin inbox where every tour request arrives with the child's grade), and one easy question about when the new team will be in place",
       subject: "My note about your six pillars",
       body: `Hi Prestige Wisdom team,
 
-Last week I mailed the PWA team a handwritten note, with a card holding two things I made for you:
+My handwritten note went out to you last week, about your six pillars. Four new roles at once means PWA is growing!
 
-Your own version of MudKitchen, set up for PWA: {demo link}
-A one-page look at PWA from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at PWA from a parent's side, starting with what you already do well: {snapshot link}
 
-With four new roles to fill, it gives your team one admin inbox where every tour request and application arrives with the child's grade, so whoever answers can reply within your one business day.
+From there you can open the version I set up for PWA, with one admin inbox where every tour request and application arrives with the child's grade, so whoever answers can reply within a business day.
 
-Would something like this help as your new team comes together?
+Are you hoping to have the new team in place before next school year, or sooner?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -262,7 +260,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: zero tolerance for bullying among the six pillars, then a friendly question about the hiring",
       body: `Hi Prestige Wisdom team,
 
-Zero tolerance for bullying sitting among your six pillars, right beside Faith & Love, tells families a lot about the school you're building.
+Zero tolerance for bullying sitting among your six pillars, right beside Faith & Love, tells families so much about the school you're building. I love that!
 
 Which of the four open roles are you most excited to fill?
 
@@ -283,9 +281,7 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Prestige Wisdom team,
 
-Starting a school in Houston with six clear pillars and a team still growing is an exciting stage.
-
-Sabrina and I would love 15 minutes with whoever leads PWA, no slides, to swap notes on running a small school and walk you through your version. If it isn't for you, we'd still be glad we met.
+Starting a school in Houston with six clear pillars and a team still growing is such an exciting stage! Sabrina and I would love 15 minutes with whoever leads PWA, no slides, to swap stories about running a small school and walk you through your PWA version. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon be easier?
 
@@ -300,8 +296,9 @@ Julius`,
 
 I'll end with a wish: that your four new hires settle in well, and that families find their way to a school built on Faith & Love and Family Partnership.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your PWA version stays ready.
+Thank you for making a school where no child has to put up with bullying. I'm rooting for you! If you ever want to compare notes, Sabrina and I are a reply away, and your PWA version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

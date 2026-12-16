@@ -34,6 +34,7 @@ import { usePortalPreview, useExitPortalPreviewNavigation } from '@/lib/portal-p
 import { useUnreadNewForYou } from '@/lib/parent/parent-content-reads';
 import { useActivePortalNewForYou } from '@/lib/parent/use-active-portal-new-for-you';
 import { useMobileFeatureVisitTracking } from '@/hooks/use-mobile-feature-visit-tracking';
+import { useParentAppBadge } from '@/hooks/use-parent-app-badge';
 
 export function ParentPortalShell() {
   const router = useRouter();
@@ -58,6 +59,13 @@ export function ParentPortalShell() {
     activePortalFeatures,
     organizationId,
   } = useParentPortalContext();
+
+  useParentAppBadge({
+    organizationId,
+    slug,
+    messagesUnreadCount: unreadCount,
+    enabled: !isPreview,
+  });
 
   useMobileFeatureVisitTracking({
     surface: 'parent_portal',

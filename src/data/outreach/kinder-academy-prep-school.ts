@@ -263,31 +263,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how one sign-up covers every KAPS program with Prenda kept for TEFA, and one question about the second year",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (one sign-up and inbox for every program, Prenda kept for TEFA), and one easy question about next year",
       subject: "My note from down the road",
       body: `Hi Kimberly,
 
-The handwritten note I mailed you from Round Rock last week came with a card holding two things I made for KAPS:
+My note from Round Rock last week didn't have far to go to Georgetown. I love that you weren't done with education!
 
-Your own version of MudKitchen, set up for KAPS: {demo link}
-A one-page look at KAPS from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool just down the road, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at KAPS from a parent's side, starting with what you already do well: {snapshot link}
 
-It gives every program, from the microschool to PreK 4, Mother's Day Out and tutoring, one sign-up on your site and one inbox, with Prenda staying where TEFA needs it.
+From there you can open the version I set up for KAPS, which gives every program, from the microschool to PreK 4, Mother's Day Out and tutoring, one sign-up and one inbox, with Prenda staying where TEFA needs it.
 
-Would something like this help as KAPS heads into its second year?
+Are families already asking about next year at KAPS, or is it early?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool just down the road in Round Rock, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: her line about not being done with education and her grandchild, then an easy question about the first year",
+      purpose: "Warmth, no ask about gaps: learning through play with early literacy and math, then an easy question about the first year",
       body: `Hi Kimberly,
 
-Your line about starting KAPS not because you were done with education, but because you weren't, has stayed with me.
+Learning through play, with early literacy and foundational math woven in, and over 30 learning stations to explore. What a lovely way to spend a child's first school years!
 
 How has the first year with your learners been so far?
 
@@ -308,9 +306,9 @@ Julius`,
       purpose: "Coffee in person with Julius and Sabrina (Georgetown is close), no slides, with an easy way out and an after-school-or-Friday question",
       body: `Hi Kimberly,
 
-Georgetown is close enough that Sabrina and I would love to buy you a coffee.
+Thirty-three years in classrooms, and then a school of your own for the youngest learners. I'm so glad KAPS exists! Georgetown is close enough that Sabrina and I would love to buy you a coffee.
 
-No slides: we'd swap notes on running a small school and walk you through the KAPS version on a laptop. If it isn't for you, we'd still be glad to know a neighbor.
+No slides: we'd swap stories about running a small school and walk you through the KAPS version on a laptop. If it isn't for you, we'd still be glad to know a neighbor.
 
 Would an afternoon after the school day be easier, or a Friday?
 
@@ -323,10 +321,11 @@ Julius`,
       purpose: "A goodbye wish for KAPS's second year with TEFA set up; the door stays open just down the road",
       body: `Hi Kimberly,
 
-I won't keep writing, but I didn't want to go without a wish for KAPS.
+I won't keep writing, but I didn't want to go without a wish for KAPS: with TEFA set up and your first year underway, I hope next year fills every seat.
 
-With TEFA set up and your first year underway, I hope next year fills every seat. If you ever want that coffee, Sabrina and I are only down the road, and your KAPS version stays ready.
+Thank you for not being done with education! If you ever want that coffee, Sabrina and I are only down the road, and your KAPS version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

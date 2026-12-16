@@ -1,4 +1,10 @@
-import { createMobileAppWalkthroughStep, type DemoWalkthroughStep } from "./shared";
+import {
+  createAdminTuitionWalkthroughStep,
+  createCommitteesWalkthroughStep,
+  createMobileAppWalkthroughStep,
+  createTeacherMessagesWalkthroughStep,
+  type DemoWalkthroughStep,
+} from "./shared";
 
 export const giftedCollectiveMicroschoolWalkthroughPlaceholder: DemoWalkthroughStep[] = [
   {
@@ -40,6 +46,8 @@ export const giftedCollectiveMicroschoolWalkthroughPlaceholder: DemoWalkthroughS
     description: "Families sign the agreement and pay the enrollment fee to hold their spot, in one checklist.",
     preview: "parent",
     initialParentTab: "enrollment",
+    interactivePayment: true,
+    tryThis: "When the fee comes up, tap Pay.",
     icon: "clipboardCheck",
   },
   {
@@ -50,6 +58,8 @@ export const giftedCollectiveMicroschoolWalkthroughPlaceholder: DemoWalkthroughS
     initialParentTab: "billing",
     icon: "creditCard",
   },
+  createAdminTuitionWalkthroughStep(),
+  createCommitteesWalkthroughStep(),
   {
     id: "teacher-attendance",
     title: "Teachers take attendance",
@@ -58,6 +68,7 @@ export const giftedCollectiveMicroschoolWalkthroughPlaceholder: DemoWalkthroughS
     initialTeacherTab: "attendance",
     icon: "clipboardList",
   },
+  createTeacherMessagesWalkthroughStep(),
   createMobileAppWalkthroughStep(),
   {
     id: "get-in-touch",

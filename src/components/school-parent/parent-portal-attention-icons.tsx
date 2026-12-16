@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CircleAlert, ClipboardList, FileText } from "lucide-react";
+import { CircleAlert, ClipboardList, FileText, Receipt } from "lucide-react";
 import ParentOnboardingItemIcon from "@/components/school-parent/ParentOnboardingItemIcon";
 import type { ParentPortalAttentionItem } from "@/lib/parent-portal/parent-home-attention";
 
@@ -12,6 +12,11 @@ export function parentPortalAttentionIcon(item: ParentPortalAttentionItem): {
     case "form":
       return {
         icon: <FileText className="h-4 w-4" style={{ color: "#B5594A" }} />,
+      };
+    case "invoice":
+      return {
+        icon: <Receipt className="h-4 w-4" style={{ color: "#7A5A12" }} />,
+        iconBg: item.iconBg ?? "#FFF3C4",
       };
     case "signup":
       return {

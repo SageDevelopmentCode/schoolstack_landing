@@ -239,21 +239,17 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge June, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Step Up billing with autopay, and one question about filling classes of 12",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of June), and one easy question about the Monday/Wednesday drop-off",
       subject: "My note about cooking and manners",
       body: `Hi Amber,
 
-You may remember my email from June. Last week I followed it with a handwritten note, and its card held two things I made for Prestige:
+I wrote you a note by hand last week about Prestige's cooking, money and manners. Teaching kids those right alongside their subjects is such a good idea! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Prestige: {demo link}
-A one-page look at Prestige from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Prestige from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so Step Up families see what the scholarship covers and pay only the rest, and every family's monthly tuition can come in by autopay.
+With groups kept to 12, does the Monday/Wednesday drop-off fill first each year?
 
-Would that help as Prestige fills next year's classes of 12?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -263,7 +259,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: their local partners and life skills, then the letter's own question about how the life-skills days came about",
       body: `Hi Amber,
 
-Teaming up with SixPointSurvival and Soundside for science and fitness is such a smart way for a small school to give kids more. Add cooking, money and manners, and Prestige students get a lot more than subjects.
+Teaming up with SixPointSurvival and Soundside for science and fitness is such a smart way for a small school to give kids more! Add cooking, money and manners, and Prestige students get a lot more than subjects.
 
 How did the life-skills days come about? I'd love the story.
 
@@ -284,7 +280,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, outside her 9-to-2 days, with an easy way out and a Friday-or-afternoon question",
       body: `Hi Amber,
 
-Your school days run 9 to 2, so here's an offer for after pickup or a Friday: 15 minutes with Sabrina and me, no slides. We'd swap notes on running a small school and walk you through your Prestige version, from a tour request to monthly tuition with Step Up. If it isn't for you, we'd still be glad we met.
+A few hours of drop-off that make homeschooling work for a whole family is such a lovely idea!
+
+Since your days run 9 to 2, Sabrina and I would love 15 minutes with you after pickup, no slides. We'd swap stories about running a small school and walk you through your Prestige version, from a tour request to monthly tuition with Step Up. If it isn't for you, we'd still be glad we met.
 
 Would a Friday or a weekday afternoon be easier?
 
@@ -299,8 +297,9 @@ Julius`,
 
 Here's my goodbye wish for Prestige: classes of 12 full of kids who can cook a meal, manage their money and lend a hand in their community.
 
-If you ever want to compare notes, Sabrina and I are glad to, and your Prestige version stays ready.
+Thank you for giving homeschool families a place like this! If you ever want to compare notes, Sabrina and I are glad to, and your Prestige version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

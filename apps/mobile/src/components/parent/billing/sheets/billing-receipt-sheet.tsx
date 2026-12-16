@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Garden, GardenFonts } from '@/components/parent/garden/tokens';
 import { GDashedRule, GOutlineButton } from '@/components/parent/garden/ui';
 import { ParentBottomSheet } from '@/components/parent/parent-bottom-sheet';
-import { formatCents } from '@/lib/tuition/format-cents';
+import { formatCents as formatWholeDollars, formatCentsExact } from '@/lib/tuition/format-cents';
 import type { TuitionPaymentReceiptDetail } from '@/lib/tuition/payment-receipt';
 
 /** Payment receipt: same rows as before, laid out as a paper receipt. */
@@ -18,6 +18,10 @@ export function BillingReceiptSheet({
 }) {
   if (!receipt) return null;
 
+  // Invoices keep their cents ($12.50 field trip); tuition-only receipts show whole dollars.
+  const hasInvoice = receipt.lineItems.some((item) => item.invoiceKind);
+  const formatCents = hasInvoice ? formatCentsExact : formatWholeDollars;
+
   return (
     <ParentBottomSheet
       visible={visible}
@@ -30,7 +34,11 @@ export function BillingReceiptSheet({
           <View key={`${item.chargeLabel}-${index}`} style={styles.line}>
             <View style={styles.lineCopy}>
               <Text style={styles.lineTitle}>{item.studentName}</Text>
-              <Text style={styles.lineMeta}>{item.chargeLabel}</Text>
+              <Text style={styles.lineMeta}>
+                {item.invoiceKind
+                  ? `${item.chargeLabel} · ${item.invoiceKind === 'tuition_prepayment' ? 'Tuition prepayment' : 'Invoice'}`
+                  : item.chargeLabel}
+              </Text>
             </View>
             <Text style={styles.lineAmount}>{formatCents(item.amountCents)}</Text>
           </View>
@@ -41,7 +49,7 @@ export function BillingReceiptSheet({
         <Row label="Payment method" value={receipt.paymentMethodLabel} />
         {receipt.processingFeeCents > 0 ? (
           <>
-            <Row label="Tuition" value={formatCents(receipt.schoolAmountCents)} />
+            <Row label={hasInvoice ? 'Amount' : 'Tuition'} value={formatCents(receipt.schoolAmountCents)} />
             <Row label="Processing fee" value={formatCents(receipt.processingFeeCents)} />
           </>
         ) : null}

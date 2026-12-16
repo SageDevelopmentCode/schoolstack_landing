@@ -3,6 +3,7 @@ import {
   formatBillingDueDate,
   formatDueCountdown,
 } from "./due-date-display";
+import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import { formatCents } from "./pricing";
 import type { TuitionCharge } from "./types";
 
@@ -108,6 +109,14 @@ export function formatParentChargeDueLine(
   return `Due ${dueDateLabel} (${countdown.label})`;
 }
 
+/** Tuition amounts show whole dollars; custom invoices keep their cents ($12.50). */
+export function formatChargeMoney(
+  charge: Pick<TuitionCharge, "chargeType">,
+  cents: number,
+): string {
+  return charge.chargeType === "invoice" ? formatFeeAmount(cents) : formatCents(cents);
+}
+
 export type ParentChargeAmountDisplay = {
   text: string;
   isPaid: boolean;
@@ -120,13 +129,13 @@ export function formatParentChargeAmountLabel(
     const paidCents =
       charge.paidCents > 0 ? charge.paidCents : charge.amountCents;
     return {
-      text: `Paid ${formatCents(paidCents)}`,
+      text: `Paid ${formatChargeMoney(charge, paidCents)}`,
       isPaid: true,
     };
   }
 
   return {
-    text: formatCents(chargeRemainingCents(charge)),
+    text: formatChargeMoney(charge, chargeRemainingCents(charge)),
     isPaid: false,
   };
 }

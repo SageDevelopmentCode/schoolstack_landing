@@ -11,7 +11,6 @@ import {
   CreditCard,
   FileSignature,
   Globe,
-  Heart,
   Mail,
   MapPin,
   MessageCircle,
@@ -26,8 +25,8 @@ import SendToDesktop from "@/components/demo/SendToDesktop";
 import { rememberSnapshotPath } from "@/components/demo/useSnapshotLink";
 import { useViewBeacon } from "@/lib/outreach/view-beacon";
 import { sendOutreachEvent } from "@/lib/outreach/outreach-event";
-import { MUDKITCHEN_LOGO, SAGEFIELD_PHOTOS } from "@/components/home-garden/assets";
-import { Pill, Tape, Tick, btnOutline, btnPop } from "@/components/garden/ui";
+import { MUDKITCHEN_LOGO } from "@/components/home-garden/assets";
+import { Tape, Tick, btnOutline, btnPop } from "@/components/garden/ui";
 import {
   type OutreachSnapshot,
   type SnapshotArea,
@@ -35,6 +34,7 @@ import {
 import type { DemoWalkthroughLetter } from "@/data/school-demos/walkthrough-story";
 import { MUDKITCHEN_CONTACT } from "@/lib/site";
 import DemoPreview, { type DemoPreviewData } from "./DemoPreview";
+import SnapshotWhoWeAre from "./SnapshotWhoWeAre";
 import { PHONE_OBSERVATIONS, SNAPSHOT_COPY as COPY, SNAPSHOT_FOUNDERS } from "./snapshot-copy";
 import { orderSnapshotObservations, smsWithBody } from "./snapshot-layout";
 
@@ -275,25 +275,8 @@ export default function SnapshotPage({
         </div>
       </section>
 
-      {/* What they already do well: one line on phones, a row of chips on wider screens */}
-      {snapshot.strengths && snapshot.strengths.length > 0 ? (
-        <section className="pb-10 lg:pb-14" aria-label={COPY.strengthLead}>
-          <ul className="mx-auto m-0 flex max-w-6xl list-none flex-wrap gap-3 px-6 sm:px-10">
-            {snapshot.strengths.map((s, i) => (
-              <li
-                key={s.title}
-                className={`${i > 0 ? "hidden md:flex" : "flex"} items-start gap-2.5 rounded-2xl bg-[var(--sf-mint)] px-4 py-3 ring-2 ring-[var(--sf-ink)]`}
-              >
-                <Heart className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sf-forest)]" strokeWidth={2.4} aria-hidden />
-                <p className="m-0 text-[15px] font-bold leading-snug">
-                  <span className="text-[var(--sf-forest)]">{COPY.strengthLead}: </span>
-                  {s.title}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      {/* Who we are, before the gaps: a thin strip, with the product tour open on laptops */}
+      <SnapshotWhoWeAre greeted={greeted} />
 
       {/* Tools families juggle today → one place (wider screens only; phones keep it short) */}
       {snapshot.toolStack && snapshot.toolStack.length >= 2 ? (
@@ -443,58 +426,6 @@ export default function SnapshotPage({
               </Link>
             </div>
           </aside>
-        </div>
-      </section>
-
-      {/* Proof: the page's one forest panel */}
-      <section className="px-3 pb-14 lg:px-6 lg:pb-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[44px] bg-[var(--sf-forest)] px-6 py-10 text-white sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:px-14 lg:py-16">
-          <div>
-            <Pill tint="ink">🌱 {COPY.proofKicker}</Pill>
-            <h2 className="sf-display mt-5 text-[2.6rem] leading-[0.95] md:text-6xl">
-              {COPY.proofLead} <span className="text-[var(--sf-butter)]">{COPY.proofAccent}</span>
-            </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/85">{COPY.proofBody}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-3">
-                  {SNAPSHOT_FOUNDERS.map((f) => (
-                    <Image
-                      key={f.src}
-                      src={f.src}
-                      alt={f.alt}
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 rounded-full object-cover ring-[3px] ring-[var(--sf-forest)]"
-                    />
-                  ))}
-                </div>
-                <p className="sf-hand ml-1 text-[22px] leading-tight text-[var(--sf-butter)]">{COPY.proofPeople}</p>
-              </div>
-              <a
-                href={COPY.proofStoryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded-full text-sm font-extrabold text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white ${focusRing}`}
-              >
-                {COPY.proofStory}
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden />
-              </a>
-            </div>
-          </div>
-          <div className="relative mx-auto hidden w-full max-w-[300px] lg:block" style={{ rotate: "2deg" }}>
-            <div className="sf-polaroid relative bg-white p-3 pb-10">
-              <Tape color="var(--sf-butter)" className="-top-3 left-1/2 -translate-x-1/2 -rotate-3" />
-              <Image
-                src={SAGEFIELD_PHOTOS.running.src}
-                alt={SAGEFIELD_PHOTOS.running.alt}
-                width={SAGEFIELD_PHOTOS.running.w}
-                height={SAGEFIELD_PHOTOS.running.h}
-                sizes="300px"
-                className="aspect-[4/3] w-full rounded-[3px] object-cover"
-              />
-            </div>
-          </div>
         </div>
       </section>
 

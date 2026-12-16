@@ -1,4 +1,5 @@
 import type { ParentNewForYou } from "@/lib/parent-portal/parent-new-for-you";
+import type { ParentInvoiceAttentionItem } from "@/lib/tuition/parent-invoice-attention";
 import type { ParentSignupAttentionItem } from "@/lib/classroom-signups/types";
 import type { ParentPortalHomeMeta } from "@/lib/parent-portal/parent-portal-home-meta";
 import type {
@@ -36,6 +37,7 @@ export type ParentHomePageProps = {
   enrollmentAmendmentBannerItems?: EnrollmentAgreementAmendmentBannerItem[];
   enrollmentIncompleteBannerItems?: EnrollmentAgreementIncompleteBannerItem[];
   formAttentionItems?: ParentFormAttentionItem[];
+  invoiceAttentionItems?: ParentInvoiceAttentionItem[];
   formSnapshot?: ParentFormHomeSnapshot | null;
   classroomSignupAttentionItems?: ParentSignupAttentionItem[];
   homeMeta?: ParentPortalHomeMeta | null;

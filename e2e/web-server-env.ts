@@ -43,6 +43,11 @@ export function buildE2eWebServerEnv(baseURL: string): Record<string, string> {
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? baseURL,
     DISABLE_OUTBOUND_EMAIL: "1",
+    // The E2E server is a production build, so Sentry would be on and file test
+    // traffic under environment=production. An empty DSN keeps it off; the client
+    // DSN is inlined at build time, so the E2E build reads this too.
+    SENTRY_DSN: "",
+    NEXT_PUBLIC_SENTRY_DSN: "",
     DISCORD_E2E_ALERTS_WEBHOOK_URL: process.env.DISCORD_E2E_ALERTS_WEBHOOK_URL ?? "",
     ROOTED_MEADOWS_WEBSITE_NOTIFICATION_DISCORD_WEBHOOK_URL: "",
     STRIPE_SECRET_KEY: "",

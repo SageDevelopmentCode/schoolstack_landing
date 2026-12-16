@@ -264,31 +264,27 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge August, say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up TEFA billing next to tours and Day Passes, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of August), and one easy either-or about when families join",
       subject: "My note from up the road",
       body: `Hi Matthew,
 
-I first emailed you in August, and last week mailed a handwritten note from up the road, with a card holding two things for Austin Micro:
+My note to South Austin last week was about your Project Blocks, and I'm still picturing kids testing water samples from the garden! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool up in Round Rock, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Austin Micro: {demo link}
-A one-page look at Austin Micro from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Austin Micro from a parent's side, from a tour or Day Pass on into enrollment, starting with what you already do well: {snapshot link}
 
-We'd set it up so a TEFA family sees the state's share and their own payment side by side, with tours, Day Passes and enrollment in one place for you.
+With rolling admissions, do most new families join at the start of a Cycle, or whenever they find you?
 
-Would that help as Austin Micro grows through next year's rolling admissions?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the Project Block post (garden water samples, share-outs), then the letter's own question about six-week Cycles",
+      purpose: "Warmth, no ask about gaps: Middle States accreditation next to hands-on afternoons, then the letter's own question about six-week Cycles",
       body: `Hi Matthew,
 
-Your Project Block post has stayed with me, especially the garden water samples and the share-outs at the end, sometimes with families in the room. Afternoons like that are a big part of our days at Sage Field too.
+Middle States accreditation as a K–12 microschool is a real milestone, and I love that it sits right next to afternoons of hands-on projects!
 
 How did you land on six weeks for each Cycle?
 
@@ -309,7 +305,9 @@ Julius`,
       purpose: "Austin-area: offer coffee in person with Julius and Sabrina, no slides, with an easy way out and a weekday-or-Saturday question",
       body: `Hi Matthew,
 
-Since we're only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap notes on running a small school and show you the Austin Micro version. If it isn't for you, we'd still be glad to know a school nearby.
+Projects that end with a share-out to peers, guides and sometimes families are such a happy way to finish a Cycle!
+
+Since we're only up the road, Sabrina and I would love to buy you a coffee, no slides. We'd swap stories about running a small school and walk you through the Austin Micro version. If it isn't for you, we'd still be glad to know a school nearby.
 
 Would a weekday morning or a Saturday work better?
 
@@ -324,8 +322,9 @@ Julius`,
 
 I'll stop here, with two wishes for the spring: great people in all four roles you're hiring for, and a clean launch for your middle schoolers' SystemsGo rocket.
 
-If coffee ever sounds good, Sabrina and I are a reply away, and your Austin Micro version stays ready.
+I'll be cheering from Round Rock! If coffee ever sounds good, Sabrina and I are a reply away, and your Austin Micro version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

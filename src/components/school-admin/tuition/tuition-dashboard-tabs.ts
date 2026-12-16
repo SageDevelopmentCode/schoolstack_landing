@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  FileSpreadsheet,
   FileText,
   Receipt,
   Scale,
@@ -9,6 +10,7 @@ import {
 
 export type TuitionDashboardTabId =
   | "families"
+  | "invoices"
   | "catalog"
   | "rules"
   | "payment_history"
@@ -20,6 +22,7 @@ export const TUITION_DASHBOARD_TABS: ReadonlyArray<{
   icon: LucideIcon;
 }> = [
   { id: "families", label: "Families", icon: Users },
+  { id: "invoices", label: "Invoices", icon: FileSpreadsheet },
   { id: "catalog", label: "Rate catalog", icon: Tags },
   { id: "rules", label: "Rules", icon: Scale },
   { id: "payment_history", label: "Payment history", icon: Receipt },

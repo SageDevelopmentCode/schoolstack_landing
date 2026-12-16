@@ -255,31 +255,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how weekly tuition, after-school and lunch would land on one statement for Jakeb's books, and one question about year-round enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (weekly tuition, after-school and lunch on one statement), and one easy question about the Envelope Challenge",
       subject: "My note about the envelopes",
       body: `Hi Meg and Jakeb,
 
-Along with last week's handwritten note about the Envelope Challenge, I mailed you both a card holding two things I made for Exodus:
+I hope my note about the Envelope Challenge made it to Inman. Swings, hammocks and a covered spot to eat lunch outside sound wonderful!
 
-Your own version of MudKitchen, set up for Exodus: {demo link}
-A one-page look at Exodus from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Exodus from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so weekly tuition, after-school and lunch land on one statement families pay automatically, with every balance in one place for Jakeb.
+From there you can open the version I set up for Exodus, where weekly tuition, after-school and lunch land on one statement families pay automatically, with every balance in one place for Jakeb.
 
-Would something like this help as Exodus keeps welcoming new students through the year?
+How close is the Envelope Challenge to its goal?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the 1–200 Envelope Challenge, then the letter's own question as an easy either-or",
+      purpose: "Warmth, no ask about gaps: 47 students three years after opening, then an easy either-or about the outdoor campus",
       body: `Hi Meg and Jakeb,
 
-The 1–200 Envelope Challenge is such a fitting way to build an outdoor campus: a little at a time, with the whole Exodus family pitching in, three years after you opened.
+SCISA lists 47 students across K5–12 at Exodus, three years after you opened. That's a whole school's worth of families who found you, and I love that!
 
 What are the students most excited about: the swings, the soccer space or lunch outside?
 
@@ -300,9 +298,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina (a couple running a school too), no slides, with an easy way out and a morning-or-afternoon question",
       body: `Hi Meg and Jakeb,
 
-Sabrina and I run our school together too, so we'd love 15 minutes with you both, no slides.
+From opening in 2023 to an outdoor campus on the way, Exodus has come so far!
 
-We'd swap notes on running a small school and walk you through the Exodus version, from a new family's first visit to their weekly payments. If it isn't for you, we'd still be glad we met.
+Sabrina and I run our school together too, so we'd love 15 minutes with you both, no slides. We'd swap stories about running a small school and walk you through the Exodus version, from a new family's first visit to their weekly payments. If it isn't for you, we'd still be glad we met.
 
 Would a morning or an afternoon work better for you two?
 
@@ -317,8 +315,9 @@ Julius`,
 
 I'll stop here with a wish: that every envelope fills, and the first lunch under the new covered spot comes soon.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your Exodus version stays ready.
+Thank you for giving Inman families a school like Exodus. I'll be cheering for those swings and hammocks from Round Rock! If you ever want to compare notes, Sabrina and I are a reply away, and your Exodus version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

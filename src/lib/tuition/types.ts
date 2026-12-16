@@ -22,7 +22,14 @@ export type ChargeStatus =
   | "overdue"
   | "waived"
   | "void";
-export type ChargeType = "tuition" | "fee" | "adjustment_credit" | "late_fee";
+export type ChargeType =
+  | "tuition"
+  | "fee"
+  | "adjustment_credit"
+  | "late_fee"
+  | "invoice";
+/** What a custom invoice is for. A tuition prepayment lowers the child's open installments when paid. */
+export type InvoiceKind = "incidental" | "tuition_prepayment";
 export type BillingAccountStatus = "active" | "hold" | "collections";
 
 export type TuitionRatePlan = {
@@ -164,6 +171,10 @@ export type TuitionChargeMetadata = {
   periodYear?: number;
   periodMonth?: number;
   guardianId?: string | null;
+  /** Custom invoices only. */
+  invoiceKind?: InvoiceKind;
+  description?: string;
+  createdByUserId?: string;
 };
 
 export type TuitionCharge = {

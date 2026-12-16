@@ -208,21 +208,19 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up charter-fund billing next to the Founders Club, and one question about filling the first 14 seats",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (charter share next to the Founders Club rate), and one easy question about filling the first 14 seats",
       subject: "My note about the foam launchers",
       body: `Hi Danielle,
 
-Along with my handwritten note about the foam launchers at Champions Park, I tucked in a card with two things I made for Blue Horizon:
+My note should have reached you last week, about the foam launchers at Champions Park. What a fun first look at Blue Horizon!
 
-Your own version of MudKitchen, set up for Blue Horizon: {demo link}
-A one-page look at Blue Horizon from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at Blue Horizon from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so charter families see their charter's share and their own on one page, right next to their Founders Club rate.
+From there you can open the version I set up for Blue Horizon, where charter families see their charter's share and their own next to their Founders Club rate.
 
-Would that help as you fill your first 14 seats for August 2027?
+With 14 seats for August 2027, are you hoping to fill them by spring, or leave room for summer families?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -232,7 +230,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her 19 years teaching middle school science, seen in the pop-up, then the letter's own question about the Founders Club",
       body: `Hi Danielle,
 
-I can see your nineteen years of teaching middle school science all through Blue Horizon, from the foam launchers at Champions Park to a studio built around grades 3 to 8.
+I can see your nineteen years of teaching middle school science all through Blue Horizon, from the foam launchers at Champions Park to a studio built for grades 3 to 8. Your future students are lucky!
 
 How is the Founders Club coming together? A line or two would be lovely.
 
@@ -253,7 +251,9 @@ Julius`,
       purpose: "Offer 15 minutes with Julius and Sabrina, no slides, while she gets ready to open, with an easy way out and an earlier-or-later question",
       body: `Hi Danielle,
 
-Opening a school is a lot to hold at once, so here's a light offer: 15 minutes with Sabrina and me, no slides. We'd trade notes on running a small school and walk you through your Blue Horizon version, from an info session RSVP to a charter family's first bill. If it isn't for you, we'll still be glad we met.
+A 14-student cohort, open from 7am to 6pm, sounds like such a good place for kids to spend their days!
+
+Sabrina and I would love 15 minutes with you, no slides. We'd swap stories about running a small school and walk you through your Blue Horizon version, from an info session RSVP to a charter family's first bill. If it isn't for you, we'd still be glad we met.
 
 Would earlier or later in the week be easier?
 
@@ -268,8 +268,9 @@ Julius`,
 
 No more emails from me after this, just a wish for Blue Horizon: a full Founders Club, a home that feels just right, and a first August as fun as that day at Champions Park.
 
-Whenever you want to compare notes, Sabrina and I are glad to, and your Blue Horizon version stays ready for launch.
+Thank you for bringing nineteen years of science teaching to a school of your own! If you ever want to compare notes, Sabrina and I are glad to, and your Blue Horizon version stays ready for launch.
 
+Warmly,
 Julius`,
     },
   ],

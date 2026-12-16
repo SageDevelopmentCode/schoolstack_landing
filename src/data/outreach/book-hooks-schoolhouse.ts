@@ -202,21 +202,17 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Acknowledge May, say what the handwritten note's card held (their demo and snapshot, both linked), how it brings Explorers and Adventurers together on her own site, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot only (no mention of May), and one easy question about when new families join",
       subject: "My note about Christmas pyramids",
       body: `Hi Lara,
 
-I first emailed you in May, and last week mailed a handwritten note about your students' German Christmas pyramids, with a card holding two things I made for Book Hooks:
+Last week a handwritten note from me went to Houston, about your students' German Christmas pyramids. Science and Texas history in one project, what a lovely idea! I'm Julius. My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it.
 
-Your own version of MudKitchen, set up for Book Hooks: {demo link}
-A one-page look at Book Hooks from a parent's side, starting with what you already do well: {snapshot link}
+I put together a one-page look at Book Hooks from a parent's side, from the first meeting with you through the application, starting with what you already do well: {snapshot link}
 
-It brings Explorers and Adventurers together on your own site, from the first meeting with you through the application and registration fee.
+Do new families usually join in the fall, or do some find you partway through the year?
 
-Would something like this help as Book Hooks heads into next year's enrollment?
-
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
@@ -226,7 +222,7 @@ Julius`,
       purpose: "Warmth, no ask about gaps: her 37 years of teaching and the 2023 opening, then the letter's own question about the first group of nine",
       body: `Hi Lara,
 
-Thirty-seven years of teaching mixed-age rooms, and then opening your own schoolhouse in 2023, is a story I love.
+Thirty-seven years of teaching mixed-age rooms, and then a schoolhouse of your own in 2023. That's a story I love!
 
 In my note I asked how Book Hooks has grown since that first group of nine. How many are in the schoolhouse now?
 
@@ -247,9 +243,9 @@ Julius`,
       purpose: "What we admire (two Christian hybrid programs on their own days), then 15 minutes with Julius and Sabrina, no slides; a Friday or an afternoon after class",
       body: `Hi Lara,
 
-Explorers on Mondays and Wednesdays, Adventurers on Tuesdays and Thursdays: Sabrina and I like how simply you've laid out the week.
+Explorers on Mondays and Wednesdays, Adventurers on Tuesdays and Thursdays. I love how simply you've laid out the week!
 
-We'd love 15 minutes with you, no slides, to swap notes on running a small Texas school and walk you through the Book Hooks version. If it isn't for you, we'd still be glad we met.
+Sabrina and I would love 15 minutes with you, no slides, to swap stories about running a small Texas school and walk you through the Book Hooks version. If it isn't for you, we'd still be glad we met.
 
 Would a Friday work, or an afternoon after class?
 
@@ -262,10 +258,11 @@ Julius`,
       purpose: "A goodbye wish for more projects like the Christmas pyramids; the door stays open",
       body: `Hi Lara,
 
-I'll leave you to the schoolhouse with a wish.
+I'll leave you to the schoolhouse with a wish: that Book Hooks keeps filling with projects like those Christmas pyramids, and with families who love them as much as I did hearing about them.
 
-I hope Book Hooks keeps filling with projects like those Christmas pyramids, and with families who love them as much as I did hearing about them. If you ever want to compare notes, Sabrina and I would be glad to, and your Book Hooks version stays ready.
+Thank you for 37 years of mixed-age classrooms, and for opening one more! If you ever want to compare notes, Sabrina and I would be glad to, and your Book Hooks version stays ready.
 
+Warmly,
 Julius`,
     },
   ],

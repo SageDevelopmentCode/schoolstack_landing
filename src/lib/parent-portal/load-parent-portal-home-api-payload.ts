@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nextjs";
+import type { ParentInvoiceAttentionItem } from "@/lib/tuition/parent-invoice-attention";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { messageFromCause } from "@/lib/api/error-serialization";
 import { reportOperationalError } from "@/lib/operational-errors";
@@ -75,6 +76,8 @@ export type ParentPortalHomeApiPayload = {
   enrollmentAmendmentBannerItems: EnrollmentAgreementAmendmentBannerItem[];
   enrollmentIncompleteBannerItems: EnrollmentAgreementIncompleteBannerItem[];
   formAttentionItems: ParentFormAttentionItem[];
+  /** Unpaid custom invoices. Older app builds ignore it. */
+  invoiceAttentionItems: ParentInvoiceAttentionItem[];
   formSnapshot: ParentFormHomeSnapshot | null;
   bulletinEnabled: boolean;
   schoolGalleryEnabled: boolean;
@@ -410,6 +413,7 @@ export async function loadParentPortalHomeApiPayload(input: {
       enrollmentAmendmentBannerItems: contentData?.enrollmentAmendmentBannerItems ?? [],
       enrollmentIncompleteBannerItems: contentData?.enrollmentIncompleteBannerItems ?? [],
       formAttentionItems: contentData?.formAttentionItems ?? [],
+      invoiceAttentionItems: contentData?.invoiceAttentionItems ?? [],
       formSnapshot: contentData?.formSnapshot ?? null,
       bulletinEnabled,
       schoolGalleryEnabled,
@@ -506,6 +510,7 @@ export async function loadParentPortalHomeApiPayload(input: {
     enrollmentAmendmentBannerItems: contentData?.enrollmentAmendmentBannerItems ?? [],
     enrollmentIncompleteBannerItems: contentData?.enrollmentIncompleteBannerItems ?? [],
     formAttentionItems: contentData?.formAttentionItems ?? [],
+    invoiceAttentionItems: contentData?.invoiceAttentionItems ?? [],
     formSnapshot: contentData?.formSnapshot ?? null,
     bulletinEnabled,
     schoolGalleryEnabled,

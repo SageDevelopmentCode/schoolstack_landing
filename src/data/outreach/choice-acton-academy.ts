@@ -208,31 +208,29 @@ Julius`,
       id: "first",
       kind: "email",
       businessDay: 0,
-      purpose: "Say what the handwritten note's card held (their demo and snapshot, both linked), how we'd set up Utah Fits All billing and one agreement per family, and one question about next year's enrollment",
+      purpose: "A short hello pointing at the note, who we are with MudKitchen introduced plainly, their snapshot linked, which opens their demo (Utah Fits All share and the family's side by side, agreement with the deposit), and one easy question about how families move through the studios",
       subject: "My note about your LiberatED story",
       body: `Hi JeVonne and Paul,
 
-Last week I mailed you a handwritten note about how CHOICE began, and its card held two things I made for you:
+I hope my note about CHOICE's beginning reached Woods Cross. Your kids saying "we need to start one" is the best origin story!
 
-Your own version of MudKitchen, set up for CHOICE: {demo link}
-A one-page look at CHOICE from a parent's side, starting with what you already do well: {snapshot link}
+My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen, a microschool software, to run it. I wrote a one-page look at CHOICE from a parent's side, starting with what you already do well: {snapshot link}
 
-We'd set it up so a Utah Fits All family sees the Odyssey share and their own side by side, and every family signs just their own agreement with the deposit, in one place.
+From there you can open the version I set up for CHOICE, where a Utah Fits All family sees the Odyssey share beside their own and signs their agreement with the deposit.
 
-Would something like this help as CHOICE heads into next year's enrollment?
+Do most families start in Spark and grow up through the studios, or join at every age?
 
-My fiancée Sabrina and I run Sage Field, an outdoor microschool in Round Rock, Texas, and I built MudKitchen to run it.
-
+Warmly,
 Julius`,
     },
     {
       id: "follow-1",
       kind: "email",
       businessDay: 3,
-      purpose: "Warmth, no ask about gaps: the LiberatED story of how CHOICE began, then the letter's own question about this year's quests",
+      purpose: "Warmth, no ask about gaps: the Hero's Chronicle whole-school quest, then an easy question about this session's quest",
       body: `Hi JeVonne and Paul,
 
-I still smile at your LiberatED story, and how CHOICE grew from one idea into three studios in six years.
+Your Hero's Chronicle post "Who is your Frodo?" made me so happy: a whole-school quest where every hero helps in someone else's journey, down to planning activities for care center residents!
 
 What quest are your heroes on this session?
 
@@ -253,7 +251,9 @@ Julius`,
       purpose: "Couple to couple: 15 minutes with Julius and Sabrina, no slides, with an easy way out and a Friday-or-after-3:00 question (studios run Monday to Thursday)",
       body: `Hi JeVonne and Paul,
 
-Sabrina and I would love to meet you both, 15 minutes and no slides, to swap notes on running a small school and walk you through the CHOICE version. If it isn't for you, we'd still be glad we met.
+Spark, Fire and DELTA is such a great way to name a journey, from age 4 all the way to 14!
+
+Sabrina and I would love 15 minutes with you both, no slides, to swap stories about running a small school and walk you through the CHOICE version. If it isn't for you, we'd still be glad we met.
 
 Would a Friday, when the studios are closed, or an afternoon after 3:00 be easier?
 
@@ -266,10 +266,11 @@ Julius`,
       purpose: "A kind goodbye wishing the heroes a year of good stories, from Spark to DELTA; the door stays open with Sabrina",
       body: `Hi JeVonne and Paul,
 
-I'll let you get back to the studios after this, with a wish: that this year's quests, from Spark to DELTA, give your heroes plenty of stories for the Hero's Chronicle.
+I'll let you get back to the studios with a wish: that this year's quests, from Spark to DELTA, give your heroes plenty of stories for the Hero's Chronicle.
 
-If you ever want to compare notes, Sabrina and I are a reply away, and your CHOICE version stays ready.
+Thank you for listening when your kids said you should start one! If you ever want to compare notes, Sabrina and I are a reply away, and your CHOICE version stays ready.
 
+Warmly,
 Julius`,
     },
   ],
