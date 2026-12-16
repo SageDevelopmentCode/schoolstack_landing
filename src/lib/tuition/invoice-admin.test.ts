@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CustomInvoiceError } from "./custom-invoices";
 import { createCustomInvoiceBatch, parseInvoiceBatchInput } from "./invoice-admin";
+import { INVOICE_EMAIL_FAILED } from "./send-invoice";
 import {
   groupInvoiceRecipients,
   invoiceStatusesForFilter,
@@ -99,6 +100,26 @@ describe("parseInvoiceBatchInput", () => {
 
 function fakeCharge(id: string, assignmentId: string, status: TuitionCharge["status"] = "scheduled") {
   return { id, assignmentId, status } as TuitionCharge;
+}
+
+/** An invoice a lost attempt saved from `body`, for the child's payer in `body`. */
+function savedCharge(
+  id: string,
+  assignmentId: string,
+  status: TuitionCharge["status"] = "scheduled",
+  overrides: Partial<TuitionCharge> = {},
+): TuitionCharge {
+  const recipient = body.recipients.find((item) => item.assignmentId === assignmentId);
+  return {
+    ...fakeCharge(id, assignmentId, status),
+    guardianId: recipient?.guardianId ?? null,
+    label: "Field trip",
+    baseAmountCents: 2500,
+    amountCents: 2500,
+    dueDate: "2026-12-20",
+    metadata: { invoiceKind: "incidental", description: "Bus and tickets" },
+    ...overrides,
+  };
 }
 
 type BatchDeps = NonNullable<Parameters<typeof createCustomInvoiceBatch>[3]>;
@@ -261,8 +282,10 @@ describe("createCustomInvoiceBatch", () => {
     const result = await createCustomInvoiceBatch({} as never, base, undefined, {
       findExisting: async (_client, organizationId, requestKey) => {
         lookedUp = [organizationId, requestKey];
-        return new Map([["as-1", fakeCharge("c-earlier", "as-1", "sent")]]);
+        return new Map([["as-1", savedCharge("c-earlier", "as-1", "sent")]]);
       },
+      findEmailOutcomes: async () =>
+        new Map([["c-earlier", { emailed: true, emailError: null }]]),
       create: async (_client, invoice) => {
         created.push(invoice.assignmentId);
         assert.equal(invoice.requestKey, REQUEST_KEY);
@@ -291,8 +314,8 @@ describe("createCustomInvoiceBatch", () => {
     const result = await runBatch(base, undefined, {
       findExisting: async () =>
         new Map([
-          ["as-1", fakeCharge("c-1", "as-1")],
-          ["as-2", fakeCharge("c-2", "as-2")],
+          ["as-1", savedCharge("c-1", "as-1")],
+          ["as-2", savedCharge("c-2", "as-2")],
         ]),
       create: async () => assert.fail("nothing is created twice"),
       send: async (_client, chargeId) => {
@@ -303,6 +326,126 @@ describe("createCustomInvoiceBatch", () => {
     assert.deepEqual(sent, ["c-1", "c-2"]);
     assert.equal(result.reused, 2);
     assert.equal(result.created.length, 2);
+  });
+
+  it("sends a reused invoice again when the saved outcome says the email failed", async () => {
+    const sent: string[] = [];
+    const result = await runBatch(base, undefined, {
+      findExisting: async () => new Map([["as-1", savedCharge("c-1", "as-1", "sent")]]),
+      findEmailOutcomes: async () =>
+        new Map([["c-1", { emailed: false, emailError: INVOICE_EMAIL_FAILED }]]),
+      create: async (_client, invoice) =>
+        ({ charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) }) as never,
+      send: async (_client, chargeId) => {
+        sent.push(chargeId);
+        if (chargeId === "c-1") {
+          return {
+            charge: fakeCharge(chargeId, "as-1", "sent"),
+            emailed: false,
+            emailError: INVOICE_EMAIL_FAILED,
+          } as never;
+        }
+        return { charge: fakeCharge(chargeId, "as-2", "sent"), emailed: true } as never;
+      },
+    });
+    assert.deepEqual(sent, ["c-1", "c-as-2"]);
+    assert.equal(result.emailed, 1);
+    assert.equal(result.reused, 1);
+    assert.deepEqual(
+      result.notEmailed.map((entry) => [entry.chargeId, entry.error]),
+      [["c-1", INVOICE_EMAIL_FAILED]],
+    );
+  });
+
+  it("leaves a reused invoice that was paid since the lost attempt unsent", async () => {
+    const sent: string[] = [];
+    const result = await runBatch(base, undefined, {
+      findExisting: async () => new Map([["as-1", savedCharge("c-1", "as-1", "paid")]]),
+      findEmailOutcomes: async () => assert.fail("a settled invoice is not looked up"),
+      create: async (_client, invoice) =>
+        ({ charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) }) as never,
+      send: async (_client, chargeId) => {
+        sent.push(chargeId);
+        return { charge: fakeCharge(chargeId, "as-2", "sent"), emailed: true } as never;
+      },
+    });
+    assert.deepEqual(sent, ["c-as-2"]);
+    assert.equal(result.emailed, 2);
+    assert.equal(result.reused, 1);
+    assert.deepEqual(result.notEmailed, []);
+  });
+
+  it("sends a reused sent invoice again when no email outcome was saved", async () => {
+    const sent: string[] = [];
+    const lookedUp: string[][] = [];
+    const result = await runBatch(base, undefined, {
+      findExisting: async () => new Map([["as-1", savedCharge("c-1", "as-1", "sent")]]),
+      findEmailOutcomes: async (_client, chargeIds) => {
+        lookedUp.push(chargeIds);
+        return new Map();
+      },
+      create: async (_client, invoice) =>
+        ({ charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) }) as never,
+      send: async (_client, chargeId) => {
+        sent.push(chargeId);
+        return { charge: fakeCharge(chargeId, "", "sent"), emailed: true } as never;
+      },
+    });
+    assert.deepEqual(lookedUp, [["c-1"]]);
+    assert.deepEqual(sent, ["c-1", "c-as-2"]);
+    assert.equal(result.emailed, 2);
+    assert.deepEqual(result.notEmailed, []);
+  });
+
+  it("fails a child whose saved invoice no longer matches the retry instead of reporting it", async () => {
+    const created: string[] = [];
+    const sent: string[] = [];
+    // The lost attempt billed $20; the admin went Back and changed it to $25.
+    const result = await runBatch(base, undefined, {
+      findExisting: async () =>
+        new Map([["as-1", savedCharge("c-earlier", "as-1", "sent", { baseAmountCents: 2000, amountCents: 2000 })]]),
+      findEmailOutcomes: async () => new Map(),
+      create: async (_client, invoice) => {
+        created.push(invoice.assignmentId);
+        return { charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) } as never;
+      },
+      send: async (_client, chargeId) => {
+        sent.push(chargeId);
+        return { charge: fakeCharge(chargeId, "as-2", "sent"), emailed: true } as never;
+      },
+      report: async () => assert.fail("a changed retry is the admin's to fix, not an operational error"),
+    });
+    assert.deepEqual(created, ["as-2"]);
+    assert.deepEqual(sent, ["c-as-2"]);
+    assert.deepEqual(
+      result.created.map((charge) => charge.id),
+      ["c-as-2"],
+    );
+    assert.equal(result.reused, 0);
+    assert.equal(result.emailed, 1);
+    assert.equal(result.failed.length, 1);
+    assert.equal(result.failed[0].assignmentId, "as-1");
+    assert.match(result.failed[0].error, /already saved as “Field trip” for \$20\.00/);
+  });
+
+  it("fails a reused child whose payer changed since the lost attempt", async () => {
+    const result = await runBatch({ ...base, sendNow: false }, undefined, {
+      findExisting: async () =>
+        new Map([
+          ["as-1", savedCharge("c-1", "as-1")],
+          ["as-2", savedCharge("c-2", "as-2", "scheduled", { guardianId: "g-other" })],
+        ]),
+      create: async () => assert.fail("nothing is created twice"),
+    });
+    assert.deepEqual(
+      result.created.map((charge) => charge.id),
+      ["c-1"],
+    );
+    assert.equal(result.reused, 1);
+    assert.deepEqual(
+      result.failed.map((failure) => failure.assignmentId),
+      ["as-2"],
+    );
   });
 
   it("counts an invoice the unique key returned mid-race as reused", async () => {

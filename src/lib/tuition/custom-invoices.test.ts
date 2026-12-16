@@ -3,7 +3,12 @@ import { describe, it } from "node:test";
 import { buildTuitionInvoiceHtml, buildTuitionPaymentReceiptHtml } from "@/lib/emails";
 import { formatParentChargeAmountLabel } from "./charge-status-display";
 import { validateChargeCanBeWaived } from "./charge-waive-validation";
-import { CustomInvoiceError, parseCustomInvoiceInput } from "./custom-invoices";
+import {
+  CustomInvoiceError,
+  assertReusableInvoice,
+  createCustomInvoice,
+  parseCustomInvoiceInput,
+} from "./custom-invoices";
 import { getAssignmentPaymentContext } from "./family-checklist-responses";
 import { redistributedCreditCents, settleTuitionPayment } from "./payment-settlement";
 import { invoiceReceiptDetail } from "./payment-receipt-notifications";
@@ -156,6 +161,98 @@ describe("parseCustomInvoiceInput", () => {
         code,
       );
     }
+  });
+});
+
+describe("reusing an invoice saved under the same request key", () => {
+  const input = parseCustomInvoiceInput(validBody);
+  const saved = rowToCharge(
+    chargeRow({
+      id: "invoice-1",
+      label: "Field trip",
+      due_date: "2026-12-20",
+      charge_type: "invoice",
+      base_amount_cents: 1250,
+      amount_cents: 1250,
+      metadata: { invoiceKind: "incidental", description: "Bus and tickets" },
+      request_key: "key-1",
+    }),
+  );
+  const isChanged = (error: unknown) =>
+    error instanceof CustomInvoiceError && error.code === "invoice_request_changed" && error.status === 409;
+
+  it("reuses an invoice saved with the same details", () => {
+    assert.doesNotThrow(() => assertReusableInvoice(saved, input));
+    // A later adjustment changes amount_cents, not what was asked for.
+    assert.doesNotThrow(() => assertReusableInvoice({ ...saved, amountCents: 900 }, input));
+  });
+
+  it("matches an empty description to one that was never stored", () => {
+    const blank = { ...saved, metadata: { invoiceKind: "incidental" as const } };
+    assert.doesNotThrow(() => assertReusableInvoice(blank, { ...input, description: "" }));
+  });
+
+  it("rejects a retry that changed any of the invoice's details", () => {
+    const changes: Array<Partial<typeof input>> = [
+      { amountCents: 4000 },
+      { title: "Museum trip" },
+      { dueDate: "2027-01-05" },
+      { guardianId: "guardian-2" },
+      { kind: "tuition_prepayment" },
+      { description: "Bus only" },
+    ];
+    for (const change of changes) {
+      assert.throws(() => assertReusableInvoice(saved, { ...input, ...change }), isChanged, JSON.stringify(change));
+    }
+  });
+
+  it("rejects a changed retry that races the first attempt into the unique index", async () => {
+    const existing = chargeRow({
+      id: "invoice-1",
+      label: "Field trip",
+      due_date: "2026-12-20",
+      charge_type: "invoice",
+      base_amount_cents: 1250,
+      amount_cents: 1250,
+      metadata: { invoiceKind: "incidental", description: "Bus and tickets" },
+      request_key: "key-1",
+    });
+    const client = {
+      from(table: string) {
+        const builder = {
+          select: () => builder,
+          order: () => builder,
+          eq: () => builder,
+          insert: () => builder,
+          async single() {
+            return { data: null, error: { code: "23505", message: "duplicate key" } };
+          },
+          async maybeSingle() {
+            if (table === "tuition_enrollment_assignments") {
+              return {
+                data: { id: "assign-1", organization_id: "org-1", family_id: "family-1", status: "active" },
+                error: null,
+              };
+            }
+            return { data: existing, error: null };
+          },
+          then(resolve: (value: { data: Row[]; error: null }) => void) {
+            resolve({ data: [], error: null });
+          },
+        };
+        return builder;
+      },
+    };
+    const request = { ...input, organizationId: "org-1", createdByUserId: null, requestKey: "key-1" };
+
+    const same = await createCustomInvoice(client as never, request, { skip: true });
+    assert.equal(same.reused, true);
+    assert.equal(same.charge.id, "invoice-1");
+
+    await assert.rejects(
+      createCustomInvoice(client as never, { ...request, amountCents: 4000 }, { skip: true }),
+      isChanged,
+    );
   });
 });
 

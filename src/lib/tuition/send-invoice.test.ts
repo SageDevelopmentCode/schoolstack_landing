@@ -5,6 +5,7 @@ import {
   INVOICE_EMAIL_NO_ADDRESS,
   buildTuitionBillingDeepLink,
   deliverInvoiceEmails,
+  findInvoiceEmailOutcomes,
 } from "./send-invoice";
 
 describe("buildTuitionBillingDeepLink", () => {
@@ -37,6 +38,43 @@ describe("buildTuitionBillingDeepLink default site", () => {
       else process.env.NEXT_PUBLIC_SITE_URL = previous;
       if (previousOverride !== undefined) process.env.EMAIL_SITE_URL = previousOverride;
     }
+  });
+});
+
+describe("findInvoiceEmailOutcomes", () => {
+  function activityClient(rows: Array<Record<string, unknown>>) {
+    const query = {
+      select: () => query,
+      eq: () => query,
+      in: () => query,
+      order: () => Promise.resolve({ data: rows, error: null }),
+    };
+    return { from: () => query } as never;
+  }
+
+  it("keeps the newest delivery and ignores a row that never recorded one", async () => {
+    const outcomes = await findInvoiceEmailOutcomes(
+      activityClient([
+        { entity_id: "c-1", metadata: { emailed: false, emailError: INVOICE_EMAIL_FAILED } },
+        { entity_id: "c-1", metadata: { emailed: true, emailError: null } },
+        { entity_id: "c-2", metadata: { familyId: "fam" } },
+      ]),
+      ["c-1", "c-2", "c-1"],
+    );
+    assert.deepEqual(outcomes.get("c-1"), {
+      emailed: false,
+      emailError: INVOICE_EMAIL_FAILED,
+    });
+    assert.equal(outcomes.has("c-2"), false);
+    assert.equal(outcomes.size, 1);
+  });
+
+  it("does not query when there are no charges to check", async () => {
+    const outcomes = await findInvoiceEmailOutcomes(
+      { from: () => assert.fail("no lookup") } as never,
+      [],
+    );
+    assert.equal(outcomes.size, 0);
   });
 });
 

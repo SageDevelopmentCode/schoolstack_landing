@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { listBillingSplitsWithGuardians } from "./billing-splits";
 import {
   CustomInvoiceError,
+  assertReusableInvoice,
   createCustomInvoice,
   parseCustomInvoiceInput,
   type CreateCustomInvoiceResult,
@@ -12,7 +13,9 @@ import { messageFromCause } from "@/lib/api/error-serialization";
 import { reportOperationalError } from "@/lib/operational-errors";
 import {
   INVOICE_EMAIL_FAILED,
+  findInvoiceEmailOutcomes,
   sendTuitionInvoice,
+  type InvoiceEmailOutcome,
   type SendTuitionInvoiceResult,
 } from "./send-invoice";
 import type { TuitionActivityOptions } from "./tuition-activity";
@@ -429,6 +432,16 @@ type SendInvoiceFn = (
   activity?: TuitionActivityOptions,
 ) => Promise<SendTuitionInvoiceResult>;
 
+/** Saved delivery for charges a lost attempt already marked sent or overdue. */
+type FindEmailOutcomesFn = (
+  client: SupabaseClient,
+  chargeIds: string[],
+) => Promise<Map<string, InvoiceEmailOutcome>>;
+
+function invoiceIsSettled(status: ChargeStatus): boolean {
+  return status === "paid" || status === "void" || status === "waived";
+}
+
 /**
  * One invoice per child, in order. A failure for one child doesn't stop the
  * rest. Creating and sending are separate steps, so a send failure never
@@ -437,7 +450,9 @@ type SendInvoiceFn = (
  * Safe to retry: a child who already has an invoice under `requestKey` (the
  * first response was lost) gets that one back instead of a second bill, and
  * the unique (assignment_id, request_key) index covers a retry that runs
- * while the first request is still going.
+ * while the first request is still going. The saved invoice is reused only if
+ * the retry asks for the same one; if the admin changed the amount, payer or
+ * details in between, that child fails with a message instead.
  */
 export async function createCustomInvoiceBatch(
   supabase: SupabaseClient,
@@ -447,12 +462,14 @@ export async function createCustomInvoiceBatch(
     create?: CreateInvoiceFn;
     send?: SendInvoiceFn;
     findExisting?: FindExistingFn;
+    findEmailOutcomes?: FindEmailOutcomesFn;
     report?: typeof reportOperationalError;
   } = {},
 ): Promise<InvoiceBatchResult> {
   const create = deps.create ?? createCustomInvoice;
   const send = deps.send ?? sendTuitionInvoice;
   const findExisting = deps.findExisting ?? findInvoicesByRequestKey;
+  const findEmailOutcomes = deps.findEmailOutcomes ?? findInvoiceEmailOutcomes;
   const report = deps.report ?? reportOperationalError;
   const reportFailure = (failure: {
     operation: string;
@@ -477,29 +494,44 @@ export async function createCustomInvoiceBatch(
   const result: InvoiceBatchResult = { created: [], emailed: 0, notEmailed: [], failed: [], reused: 0 };
   // Saved by an earlier attempt whose response never arrived.
   const saved = await findExisting(supabase, input.organizationId, input.requestKey);
+  // "sent" is written before the email is attempted, so only a saved outcome
+  // proves the family was emailed. Settled invoices are not mailed again.
+  const proofChargeIds = input.sendNow
+    ? [...saved.values()]
+        .filter((charge) => charge.status === "sent" || charge.status === "overdue")
+        .map((charge) => charge.id)
+    : [];
+  const emailOutcomes =
+    proofChargeIds.length > 0
+      ? await findEmailOutcomes(supabase, proofChargeIds)
+      : new Map<string, InvoiceEmailOutcome>();
   for (const recipient of input.recipients) {
     let charge: TuitionCharge;
     let reused = false;
     try {
+      const invoice = {
+        organizationId: input.organizationId,
+        createdByUserId: input.createdByUserId,
+        familyId: recipient.familyId,
+        assignmentId: recipient.assignmentId,
+        guardianId: recipient.guardianId,
+        kind: input.kind,
+        title: input.title,
+        description: input.description,
+        amountCents: input.amountCents,
+        dueDate: input.dueDate,
+        sendNow: false,
+        requestKey: input.requestKey,
+      };
       const earlier = saved.get(recipient.assignmentId);
-      ({ charge, reused = false } = earlier ? { charge: earlier, reused: true } : await create(
-        supabase,
-        {
-          organizationId: input.organizationId,
-          createdByUserId: input.createdByUserId,
-          familyId: recipient.familyId,
-          assignmentId: recipient.assignmentId,
-          guardianId: recipient.guardianId,
-          kind: input.kind,
-          title: input.title,
-          description: input.description,
-          amountCents: input.amountCents,
-          dueDate: input.dueDate,
-          sendNow: false,
-          requestKey: input.requestKey,
-        },
-        options,
-      ));
+      if (earlier) {
+        // Throws if the admin changed the invoice since the lost attempt.
+        assertReusableInvoice(earlier, invoice);
+        charge = earlier;
+        reused = true;
+      } else {
+        ({ charge, reused = false } = await create(supabase, invoice, options));
+      }
     } catch (err) {
       const expected = err instanceof CustomInvoiceError && err.status < 500;
       if (!expected) {
@@ -526,9 +558,13 @@ export async function createCustomInvoiceBatch(
 
     if (reused) result.reused += 1;
 
-    // A reused invoice the first attempt already sent (or that's been paid
-    // since) isn't emailed again; one it saved but never sent still goes out.
-    if (input.sendNow && reused && charge.status !== "scheduled") {
+    // Skip only when delivery was recorded, or the invoice is already settled.
+    // A sent charge whose email failed (or was never recorded) still goes out.
+    const alreadyDelivered =
+      input.sendNow &&
+      reused &&
+      (invoiceIsSettled(charge.status) || emailOutcomes.get(charge.id)?.emailed === true);
+    if (alreadyDelivered) {
       result.emailed += 1;
     } else if (input.sendNow) {
       let emailError: string | null;

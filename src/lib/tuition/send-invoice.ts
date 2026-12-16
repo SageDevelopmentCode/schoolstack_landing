@@ -46,6 +46,49 @@ export type InvoiceEmailDelivery = {
   failures: string[];
 };
 
+/** Whether a previous send of this charge actually delivered an email. */
+export type InvoiceEmailOutcome = {
+  emailed: boolean;
+  emailError: string | null;
+};
+
+/**
+ * Latest saved delivery for each charge. Charge status is written before the
+ * email is attempted, so a missing row means delivery was not proven.
+ * The newest invoice-sent event wins when a charge was sent more than once.
+ */
+export async function findInvoiceEmailOutcomes(
+  supabase: SupabaseClient,
+  chargeIds: string[],
+): Promise<Map<string, InvoiceEmailOutcome>> {
+  const ids = [...new Set(chargeIds.filter((id) => id.length > 0))];
+  if (ids.length === 0) return new Map();
+
+  const { data, error } = await supabase
+    .from("activity_events")
+    .select("entity_id, metadata, created_at")
+    .eq("action", ACTIVITY_ACTIONS.TUITION_CHARGE_INVOICE_SENT)
+    .in("entity_id", ids)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+
+  const byCharge = new Map<string, InvoiceEmailOutcome>();
+  for (const row of data ?? []) {
+    const id = typeof row.entity_id === "string" ? row.entity_id : "";
+    if (!id || byCharge.has(id)) continue;
+    const metadata =
+      row.metadata && typeof row.metadata === "object" && !Array.isArray(row.metadata)
+        ? (row.metadata as Record<string, unknown>)
+        : null;
+    if (!metadata || typeof metadata.emailed !== "boolean") continue;
+    byCharge.set(id, {
+      emailed: metadata.emailed,
+      emailError: typeof metadata.emailError === "string" ? metadata.emailError : null,
+    });
+  }
+  return byCharge;
+}
+
 export const INVOICE_EMAIL_NO_ADDRESS =
   "This family has no email address on file.";
 export const INVOICE_EMAIL_FAILED = "The email service didn't accept the invoice.";
@@ -199,7 +242,7 @@ export async function sendTuitionInvoice(
       familyName: family?.name ? String(family.name) : undefined,
       recipientEmail: emails[0] ?? undefined,
     });
-    void logTuitionActivity(supabase, {
+    await logTuitionActivity(supabase, {
       organizationId: charge.organizationId,
       action: ACTIVITY_ACTIONS.TUITION_CHARGE_INVOICE_SENT,
       entityType: "tuition_charge",

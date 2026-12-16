@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import { listBillingSplits } from "./billing-splits";
+import { formatBillingDueDate } from "./due-date-display";
 import { rowToCharge } from "./row-mappers";
 import { sendTuitionInvoice } from "./send-invoice";
 import {
@@ -147,6 +148,31 @@ export type CreateCustomInvoiceResult = {
 /** Postgres unique_violation. */
 const UNIQUE_VIOLATION = "23505";
 
+/**
+ * An invoice saved earlier under the same request key is handed back only if
+ * the retry asks for the same invoice. If the admin went Back and changed the
+ * amount, payer or details, reusing it would report the new invoice while the
+ * family still owes the old one, so this throws instead.
+ */
+export function assertReusableInvoice(
+  saved: TuitionCharge,
+  input: Pick<CustomInvoiceInput, "guardianId" | "kind" | "title" | "description" | "amountCents" | "dueDate">,
+): void {
+  const same =
+    saved.label === input.title &&
+    saved.baseAmountCents === input.amountCents &&
+    saved.dueDate === input.dueDate &&
+    (saved.guardianId ?? null) === (input.guardianId ?? null) &&
+    (saved.metadata.invoiceKind ?? null) === input.kind &&
+    (saved.metadata.description ?? "").trim() === input.description.trim();
+  if (same) return;
+  throw new CustomInvoiceError(
+    `An invoice for this child was already saved as “${saved.label}” for ${formatFeeAmount(saved.baseAmountCents)}, due ${formatBillingDueDate(saved.dueDate)}. It's in Billing: change it there instead of billing again.`,
+    409,
+    "invoice_request_changed",
+  );
+}
+
 export async function createCustomInvoice(
   supabase: SupabaseClient,
   input: CustomInvoiceInput & {
@@ -234,7 +260,11 @@ export async function createCustomInvoice(
         .eq("request_key", input.requestKey)
         .maybeSingle();
       if (existingError) throw existingError;
-      if (existing) return { charge: rowToCharge(existing), emailed: false, reused: true };
+      if (existing) {
+        const charge = rowToCharge(existing);
+        assertReusableInvoice(charge, input);
+        return { charge, emailed: false, reused: true };
+      }
     }
     throw insertError;
   }
