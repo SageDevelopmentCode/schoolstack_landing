@@ -45,6 +45,7 @@ import type {
   OutboundEmailDiscordMeta,
 } from "@/lib/discord";
 import { deliverZohoEmail } from "@/lib/notification-delivery";
+import { isOutboundEmailDisabled } from "@/lib/outbound-email";
 import {
   isZohoConfigured,
   sendZohoEmail,
@@ -4214,7 +4215,9 @@ export async function sendTuitionInvoiceEmail(payload: {
   html: string;
   notificationContext?: OutboundEmailNotificationContext;
 }): Promise<{ ok: boolean }> {
-  if (!(await isZohoConfigured())) {
+  // With outbound email turned off, sendZohoEmail skips the send and reports success;
+  // don't let the config check turn that into "the email service didn't accept it".
+  if (!isOutboundEmailDisabled() && !(await isZohoConfigured())) {
     return { ok: false };
   }
 

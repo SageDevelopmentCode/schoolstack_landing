@@ -129,6 +129,22 @@ function paymentRecord(
 }
 
 describe("applyChargeLabelsToTuitionPayments", () => {
+  it("flags payments whose charge has since been voided", () => {
+    const payments = applyChargeLabelsToTuitionPayments(
+      [
+        paymentRecord({ id: "p-void", tuitionChargeId: "charge-void" }),
+        paymentRecord({ id: "p-open", tuitionChargeId: "charge-open" }),
+      ],
+      new Map([
+        ["charge-void", { label: "Aug Tuition", invoiceKind: null, voided: true }],
+        ["charge-open", { label: "Sep Tuition", invoiceKind: null, voided: false }],
+      ]),
+    );
+
+    assert.equal(payments[0]?.chargeVoided, true);
+    assert.equal(payments[1]?.chargeVoided, undefined);
+  });
+
   it("replaces stale payment labels when a charge label is available", () => {
     const payments = applyChargeLabelsToTuitionPayments(
       [

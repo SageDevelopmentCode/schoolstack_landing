@@ -5,7 +5,7 @@ import { formatParentChargeAmountLabel } from "./charge-status-display";
 import { validateChargeCanBeWaived } from "./charge-waive-validation";
 import { CustomInvoiceError, parseCustomInvoiceInput } from "./custom-invoices";
 import { getAssignmentPaymentContext } from "./family-checklist-responses";
-import { settleTuitionPayment } from "./payment-settlement";
+import { redistributedCreditCents, settleTuitionPayment } from "./payment-settlement";
 import { invoiceReceiptDetail } from "./payment-receipt-notifications";
 import { rowToCharge } from "./row-mappers";
 
@@ -176,6 +176,11 @@ describe("settleTuitionPayment with custom invoices", () => {
     assert.equal(byId.get("feb")?.amount_cents, 45000);
     // Another open invoice keeps its amount.
     assert.equal(byId.get("field-trip")?.amount_cents, 1250);
+    // Each lowered row records its share, so regenerating the schedule keeps it.
+    const recorded = ["jan", "feb"].map((id) =>
+      redistributedCreditCents(byId.get(id)?.metadata),
+    );
+    assert.equal(recorded[0]! + recorded[1]!, 30000);
   });
 
   it("applies a payer-less prepayment to installments that still carry a payer", async () => {

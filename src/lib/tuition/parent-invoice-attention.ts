@@ -1,4 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { listBillingSplits } from "./billing-splits";
+import { filterChargesForFamilyGuardian } from "./charges";
 import { rowToCharge } from "./row-mappers";
 import { formatChargeMoney } from "./charge-status-display";
 import { formatBillingDueDate } from "./due-date-display";
@@ -44,6 +46,22 @@ export function buildParentInvoiceAttentionItems(
   }));
 }
 
+async function fetchOpenInvoiceCharges(
+  supabase: SupabaseClient,
+  familyId: string,
+): Promise<TuitionCharge[]> {
+  const { data, error } = await supabase
+    .from("tuition_charges")
+    .select("*")
+    .eq("family_id", familyId)
+    .eq("charge_type", "invoice")
+    .in("status", ["scheduled", "sent", "overdue"])
+    .order("due_date", { ascending: true })
+    .limit(20);
+  if (error) throw error;
+  return (data ?? []).map(rowToCharge);
+}
+
 /**
  * Open invoices for the Home to-dos. With the parent's own client, row security
  * already hides invoices addressed to the other payer in a split family.
@@ -52,18 +70,30 @@ export async function loadParentInvoiceAttentionItems(
   supabase: SupabaseClient,
   input: { familyId: string; slug: string; previewBasePath?: string },
 ): Promise<ParentInvoiceAttentionItem[]> {
-  const { data, error } = await supabase
-    .from("tuition_charges")
-    .select("*")
-    .eq("family_id", input.familyId)
-    .eq("charge_type", "invoice")
-    .in("status", ["scheduled", "sent", "overdue"])
-    .order("due_date", { ascending: true })
-    .limit(20);
-  if (error) throw error;
-  return buildParentInvoiceAttentionItems(
-    (data ?? []).map(rowToCharge),
-    input.slug,
-    input.previewBasePath,
-  );
+  const charges = await fetchOpenInvoiceCharges(supabase, input.familyId);
+  return buildParentInvoiceAttentionItems(charges, input.slug, input.previewBasePath);
+}
+
+/**
+ * Home preview runs as the signed-in admin, who can read every family invoice.
+ * Apply the same payer filter as Billing preview: shared charges, plus this
+ * guardian's, and only when the family actually splits the bill.
+ */
+export async function loadPreviewParentInvoiceAttentionItems(
+  supabase: SupabaseClient,
+  input: {
+    familyId: string;
+    slug: string;
+    previewBasePath?: string;
+    guardianId: string | null;
+  },
+): Promise<ParentInvoiceAttentionItem[]> {
+  const [splits, charges] = await Promise.all([
+    listBillingSplits(supabase, input.familyId),
+    fetchOpenInvoiceCharges(supabase, input.familyId),
+  ]);
+  const visible = filterChargesForFamilyGuardian(charges, input.guardianId, {
+    hasBillingSplit: splits.length > 0,
+  });
+  return buildParentInvoiceAttentionItems(visible, input.slug, input.previewBasePath);
 }

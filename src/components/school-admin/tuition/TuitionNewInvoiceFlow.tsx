@@ -38,6 +38,8 @@ import type {
 
 const STEPS = ["Details", "Who it's for", "Review & send"] as const;
 const ERROR_TOAST_ID = "tuition-invoice-batch-error";
+const UNCONFIRMED_DESCRIPTION =
+  "Check your connection and press Retry. Retry looks for what was already saved first, so no child is billed twice.";
 const EMAIL_TOAST_ID = "tuition-invoice-email-error";
 
 export type NewInvoiceCreated = { createdCount: number; familyIds: string[] };
@@ -70,20 +72,67 @@ function childCount(count: number): string {
   return `${count} ${count === 1 ? "child" : "children"}`;
 }
 
+/** Append new send failures. A charge already recorded stays as it was. */
+function mergeNotEmailed(current: InvoiceNotEmailed[], batch: InvoiceNotEmailed[]): InvoiceNotEmailed[] {
+  const seen = new Set(current.map((entry) => entry.chargeId));
+  const added: InvoiceNotEmailed[] = [];
+  for (const entry of batch) {
+    if (seen.has(entry.chargeId)) continue;
+    seen.add(entry.chargeId);
+    added.push(entry);
+  }
+  return added.length === 0 ? current : [...current, ...added];
+}
+
 /**
- * Created, but not emailed: say why (the first reason) and offer Resend. Lives
- * outside the dialog, because the dialog has closed by the time it's clicked.
+ * Drop charges this Resend delivered, refresh the ones it still couldn't send,
+ * and leave every other charge (including ones a later create attempt added).
  */
-function toastNotEmailed(title: string, entries: InvoiceNotEmailed[], onResent: () => void) {
+function settleNotEmailed(
+  current: InvoiceNotEmailed[],
+  attempted: InvoiceNotEmailed[],
+  stillNot: InvoiceNotEmailed[],
+): InvoiceNotEmailed[] {
+  const attemptedIds = new Set(attempted.map((entry) => entry.chargeId));
+  const stillById = new Map(stillNot.map((entry) => [entry.chargeId, entry]));
+  const next = current.flatMap((entry) => {
+    if (!attemptedIds.has(entry.chargeId)) return [entry];
+    const updated = stillById.get(entry.chargeId);
+    return updated ? [updated] : [];
+  });
+  const seen = new Set(next.map((entry) => entry.chargeId));
+  for (const entry of stillNot) {
+    if (!seen.has(entry.chargeId)) next.push(entry);
+  }
+  return next;
+}
+
+type SettleNotEmailed = (attempted: InvoiceNotEmailed[], stillNot: InvoiceNotEmailed[]) => InvoiceNotEmailed[];
+
+/**
+ * Created, but not emailed: say why (the first reason) and offer Resend.
+ * The toast sits above the dialog, so Resend stays available while Retry is
+ * still open for children whose invoices were not created.
+ */
+function toastNotEmailed(
+  title: string,
+  entries: InvoiceNotEmailed[],
+  onResent: () => void,
+  onSettled?: SettleNotEmailed,
+) {
   const one = entries.length === 1;
   adminToast.error(title, {
     id: EMAIL_TOAST_ID,
     description: `${entries[0]?.error ?? "The email didn't go out."} ${one ? "It's" : "They're"} in Billing already; Resend emails ${one ? "it" : "them"} again.`,
-    action: { label: "Resend", onClick: () => void resendInvoiceEmails(entries, onResent) },
+    action: { label: "Resend", onClick: () => void resendInvoiceEmails(entries, onResent, onSettled) },
   });
 }
 
-async function resendInvoiceEmails(entries: InvoiceNotEmailed[], onResent: () => void) {
+async function resendInvoiceEmails(
+  entries: InvoiceNotEmailed[],
+  onResent: () => void,
+  onSettled?: SettleNotEmailed,
+) {
   const stillNot: InvoiceNotEmailed[] = [];
   for (const entry of entries) {
     try {
@@ -100,12 +149,17 @@ async function resendInvoiceEmails(entries: InvoiceNotEmailed[], onResent: () =>
     }
   }
   onResent();
-  if (stillNot.length > 0) {
-    toastNotEmailed(
-      stillNot.length === 1 ? "Invoice still not emailed." : `${stillNot.length} invoices still not emailed.`,
-      stillNot,
-      onResent,
-    );
+  const pending = onSettled?.(entries, stillNot) ?? stillNot;
+  if (pending.length > 0) {
+    const title =
+      stillNot.length > 0
+        ? pending.length === 1
+          ? "Invoice still not emailed."
+          : `${pending.length} invoices still not emailed.`
+        : pending.length === 1
+          ? "Invoice created, but not emailed."
+          : `${pending.length} invoices created, but not emailed.`;
+    toastNotEmailed(title, pending, onResent, onSettled);
     return;
   }
   adminToast.dismiss(EMAIL_TOAST_ID);
@@ -217,6 +271,16 @@ function NewInvoiceFlowBody({
   const [failed, setFailed] = useState<InvoiceBatchFailure[]>([]);
   const [createdSoFar, setCreatedSoFar] = useState(0);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
+  // Send failures from earlier attempts. A ref, because Retry on the create-error
+  // toast calls the submit closure from that attempt and would miss a state update.
+  const notEmailedRef = useRef<InvoiceNotEmailed[]>([]);
+  const settleResend = (attempted: InvoiceNotEmailed[], stillNot: InvoiceNotEmailed[]) => {
+    notEmailedRef.current = settleNotEmailed(notEmailedRef.current, attempted, stillNot);
+    return notEmailedRef.current.slice();
+  };
+  // One key per dialog, sent on every attempt: if a response is lost, the
+  // retry gets back the invoices already saved instead of billing twice.
+  const [requestKey] = useState(() => crypto.randomUUID());
 
   const isPrepayment = draft.kind === "tuition_prepayment";
 
@@ -378,12 +442,25 @@ function NewInvoiceFlowBody({
     }
     setSubmitting(true);
     setSubmitError(null);
+    // Whether the server may have saved invoices we never heard about.
+    const unconfirmed = (message: string) => {
+      setSubmitError(`${message} ${UNCONFIRMED_DESCRIPTION}`);
+      adminToast.error(
+        list.length === 1 ? "We couldn't confirm the invoice was created." : "We couldn't confirm the invoices were created.",
+        {
+          id: ERROR_TOAST_ID,
+          description: UNCONFIRMED_DESCRIPTION,
+          action: { label: "Retry", onClick: () => void submit(list) },
+        },
+      );
+    };
     try {
       const response = await fetch("/api/school-admin/tuition/invoices", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           organizationId,
+          requestKey,
           kind: draft.kind,
           title: draft.title.trim(),
           description: draft.description.trim(),
@@ -403,9 +480,23 @@ function NewInvoiceFlowBody({
         emailed?: number;
         notEmailed?: InvoiceNotEmailed[];
         failed?: InvoiceBatchFailure[];
+        reused?: number;
         error?: string;
       };
+      if (response.status >= 500 && !Array.isArray(payload.created)) {
+        // A crash or gateway timeout can land after some invoices were saved.
+        unconfirmed(payload.error ?? "The server didn't finish answering.");
+        void reportPortalOperationalError(
+          "school_admin",
+          { organizationId, operation: "tuition.invoices.create", error: `HTTP ${response.status}` },
+          new Error(payload.error ?? `HTTP ${response.status}`),
+        );
+        return;
+      }
       const created = payload.created ?? [];
+      const reused = payload.reused ?? 0;
+      const reusedNote =
+        reused > 0 ? ` ${reused === 1 ? "One was" : `${reused} were`} already saved on the first try.` : "";
       const failures = payload.failed ?? [];
 
       if (created.length === 0) {
@@ -424,6 +515,10 @@ function NewInvoiceFlowBody({
       const total = createdSoFar + created.length;
       setCreatedSoFar(total);
       onCreated({ createdCount: created.length, familyIds });
+      if (sendNow) {
+        notEmailedRef.current = mergeNotEmailed(notEmailedRef.current, payload.notEmailed ?? []);
+      }
+      const refreshAfterResend = () => onCreated({ createdCount: 0, familyIds });
 
       if (failures.length > 0) {
         setFailed(failures);
@@ -437,36 +532,43 @@ function NewInvoiceFlowBody({
           description: `${childCount(failures.length)} didn't get one. The dialog lists why; Retry sends only those.`,
           action: { label: "Retry", onClick: () => void submit(retryList) },
         });
+        const pending = notEmailedRef.current.slice();
+        if (pending.length > 0) {
+          toastNotEmailed(
+            pending.length === 1
+              ? "Invoice created, but not emailed."
+              : `${pending.length} invoices created, but not emailed.`,
+            pending,
+            refreshAfterResend,
+            settleResend,
+          );
+        }
         return;
       }
 
       adminToast.dismiss(ERROR_TOAST_ID);
-      const notEmailed = payload.notEmailed ?? [];
+      const notEmailed = notEmailedRef.current.slice();
       const one = total === 1;
-      if (!sendNow) {
-        adminToast.success(one ? "Invoice created." : `${total} invoices created.`, {
-          description: `${amountLabel}${one ? "" : " each"}, in ${one ? "the family's" : "each family's"} Billing tab. Send ${one ? "it" : "them"} from the Invoices tab when you're ready.`,
-        });
-      } else if (notEmailed.length === 0) {
-        adminToast.success(one ? "Invoice sent." : `${total} invoices sent.`, {
-          description: `${amountLabel}${one ? "" : " each"}, emailed and in ${one ? "the family's" : "each family's"} Billing tab.`,
-        });
-      } else {
+      if (notEmailed.length > 0) {
         toastNotEmailed(
           one ? "Invoice created, but not emailed." : `${total} invoices created, ${notEmailed.length} not emailed.`,
           notEmailed,
-          () => onCreated({ createdCount: 0, familyIds }),
+          refreshAfterResend,
+          settleResend,
         );
+      } else if (!sendNow) {
+        adminToast.success(one ? "Invoice created." : `${total} invoices created.`, {
+          description: `${amountLabel}${one ? "" : " each"}, in ${one ? "the family's" : "each family's"} Billing tab. Send ${one ? "it" : "them"} from the Invoices tab when you're ready.${reusedNote}`,
+        });
+      } else {
+        adminToast.success(one ? "Invoice sent." : `${total} invoices sent.`, {
+          description: `${amountLabel}${one ? "" : " each"}, emailed and in ${one ? "the family's" : "each family's"} Billing tab.${reusedNote}`,
+        });
       }
       onClose();
     } catch (err) {
-      const message = formatActionError(err, "Couldn't create the invoice.");
-      setSubmitError(message);
-      adminToast.error("Couldn't create the invoice.", {
-        id: ERROR_TOAST_ID,
-        description: `${message} Nothing was billed, and your invoice is still in the form.`,
-        action: { label: "Retry", onClick: () => void submit(list) },
-      });
+      // No answer (dropped connection, timeout): the invoices may be saved.
+      unconfirmed(formatActionError(err, "The connection dropped before the server answered."));
       void reportPortalOperationalError(
         "school_admin",
         { organizationId, operation: "tuition.invoices.create", error: "" },

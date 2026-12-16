@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ACTIVITY_ACTIONS, logActivityEvent } from "@/lib/activity-log";
+import { messageFromCause } from "@/lib/api/error-serialization";
+import { reportOperationalError } from "@/lib/operational-errors";
 import { getChargeById } from "@/lib/tuition/charges";
 import { sendTuitionPaymentReceiptNotifications } from "@/lib/tuition/payment-receipt-notifications";
 import {
@@ -176,7 +178,17 @@ export async function recordTuitionPaymentCompleted(
       charge = await getChargeById(admin, chargeId);
     } catch (error) {
       // The payment is already recorded; the activity log reloads the charge itself.
-      console.warn("recordTuitionPaymentCompleted: charge lookup failed", chargeId, error);
+      await reportOperationalError({
+        supabase: admin,
+        surface: "system",
+        organizationId,
+        operation: "tuition.payment.charge_lookup",
+        error: messageFromCause(error) ?? "Failed to load the paid charge.",
+        entityType: "tuition_charge",
+        entityId: chargeId,
+        actor: { type: "system" },
+        cause: error,
+      }).catch(() => undefined);
     }
   }
 

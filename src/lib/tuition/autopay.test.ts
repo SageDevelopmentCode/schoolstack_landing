@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { setStripeClientForTests } from "@/lib/stripe/client";
-import { processAutopayForOrganization } from "./autopay";
+import {
+  processAutopayForOrganization,
+  refundTuitionPayment,
+  TuitionRefundBlockedError,
+} from "./autopay";
+import { tuitionRefundBlockReason } from "./refund-eligibility";
 
 function applicationPaymentsListMock(extra?: Record<string, unknown>) {
   const emptyList: Record<string, unknown> = {};
@@ -596,5 +601,177 @@ describe("processAutopayForOrganization", () => {
       "expected autopay to attempt the family-level charge",
     );
     assert.equal(result.lines[0]?.chargeLabel, "Sep Tuition");
+  });
+});
+
+describe("tuitionRefundBlockReason", () => {
+  it("allows an ordinary fully applied payment", () => {
+    assert.equal(
+      tuitionRefundBlockReason({ amountCents: 50000, amountAppliedCents: 50000, isPrepayment: false }),
+      null,
+    );
+  });
+
+  it("treats a payment with no applied amount as fully applied", () => {
+    assert.equal(
+      tuitionRefundBlockReason({ amountCents: 50000, amountAppliedCents: null, isPrepayment: false }),
+      null,
+    );
+  });
+
+  it("blocks a tuition prepayment, which lowered the installments", () => {
+    assert.equal(
+      tuitionRefundBlockReason({ amountCents: 30000, amountAppliedCents: 30000, isPrepayment: true }),
+      "prepayment",
+    );
+  });
+
+  it("blocks an overpayment whose surplus went to later installments", () => {
+    assert.equal(
+      tuitionRefundBlockReason({ amountCents: 60000, amountAppliedCents: 50000, isPrepayment: false }),
+      "surplus",
+    );
+  });
+  it("blocks a payment whose charge was voided after it was paid", () => {
+    assert.equal(
+      tuitionRefundBlockReason({
+        amountCents: 20000,
+        amountAppliedCents: 20000,
+        isPrepayment: false,
+        chargeVoided: true,
+      }),
+      "voided",
+    );
+  });
+});
+
+describe("refundTuitionPayment", () => {
+  after(() => {
+    setStripeClientForTests(null);
+  });
+
+  function refundFixture(input: {
+    amountCents: number;
+    amountAppliedCents: number | null;
+    charge: Record<string, unknown>;
+  }) {
+    const updates: Array<{ table: string; patch: Record<string, unknown> }> = [];
+    const rows: Record<string, Record<string, unknown>> = {
+      application_payments: {
+        id: "pay-1",
+        organization_id: "org-1",
+        family_id: "fam-1",
+        tuition_charge_id: "charge-1",
+        status: "succeeded",
+        stripe_payment_intent_id: "pi_1",
+        amount_cents: input.amountCents,
+        amount_applied_cents: input.amountAppliedCents,
+        label: "Charge",
+      },
+      tuition_charges: {
+        id: "charge-1",
+        organization_id: "org-1",
+        family_id: "fam-1",
+        assignment_id: "asg-1",
+        guardian_id: null,
+        label: "Charge",
+        status: "paid",
+        amount_cents: input.amountCents,
+        paid_cents: input.amountCents,
+        due_date: "2026-09-01",
+        metadata: {},
+        ...input.charge,
+      },
+    };
+    const supabase = {
+      from(table: string) {
+        const chain = {
+          select: () => chain,
+          eq: () => chain,
+          maybeSingle: async () => ({ data: rows[table] ?? null, error: null }),
+          update(patch: Record<string, unknown>) {
+            updates.push({ table, patch });
+            return { eq: async () => ({ error: null }) };
+          },
+        };
+        return chain;
+      },
+    };
+    let stripeRefunds = 0;
+    setStripeClientForTests({
+      refunds: {
+        create: async () => {
+          stripeRefunds++;
+          return {};
+        },
+      },
+    } as never);
+    return { supabase, updates, stripeRefunds: () => stripeRefunds };
+  }
+
+  it("refuses a prepayment refund before Stripe is called", async () => {
+    const fixture = refundFixture({
+      amountCents: 30000,
+      amountAppliedCents: 30000,
+      charge: { charge_type: "invoice", metadata: { invoiceKind: "tuition_prepayment" } },
+    });
+
+    await assert.rejects(
+      refundTuitionPayment(fixture.supabase as never, "pay-1", { skip: true }),
+      (error: unknown) =>
+        error instanceof TuitionRefundBlockedError &&
+        error.status === 409 &&
+        error.code === "prepayment_refund_blocked",
+    );
+    assert.equal(fixture.stripeRefunds(), 0);
+    assert.deepEqual(fixture.updates, []);
+  });
+
+  it("refuses an overpayment refund before Stripe is called", async () => {
+    const fixture = refundFixture({
+      amountCents: 60000,
+      amountAppliedCents: 50000,
+      charge: { charge_type: "tuition" },
+    });
+
+    await assert.rejects(
+      refundTuitionPayment(fixture.supabase as never, "pay-1", { skip: true }),
+      (error: unknown) =>
+        error instanceof TuitionRefundBlockedError && error.code === "surplus_refund_blocked",
+    );
+    assert.equal(fixture.stripeRefunds(), 0);
+    assert.deepEqual(fixture.updates, []);
+  });
+
+  it("refuses a refund on a voided charge before Stripe is called", async () => {
+    const fixture = refundFixture({
+      amountCents: 20000,
+      amountAppliedCents: 20000,
+      charge: { charge_type: "tuition", status: "void", amount_cents: 72000 },
+    });
+
+    await assert.rejects(
+      refundTuitionPayment(fixture.supabase as never, "pay-1", { skip: true }),
+      (error: unknown) =>
+        error instanceof TuitionRefundBlockedError && error.code === "voided_refund_blocked",
+    );
+    assert.equal(fixture.stripeRefunds(), 0);
+    assert.deepEqual(fixture.updates, []);
+  });
+
+  it("still refunds an ordinary payment and reopens its charge", async () => {
+    const fixture = refundFixture({
+      amountCents: 50000,
+      amountAppliedCents: 50000,
+      charge: { charge_type: "tuition" },
+    });
+
+    await refundTuitionPayment(fixture.supabase as never, "pay-1", { skip: true });
+
+    assert.equal(fixture.stripeRefunds(), 1);
+    assert.deepEqual(
+      fixture.updates.map((update) => update.table),
+      ["application_payments", "tuition_charges"],
+    );
   });
 });

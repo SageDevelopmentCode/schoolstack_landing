@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { deliverZohoEmail, ensureZohoConfigured } from "@/lib/notification-delivery";
-import { sendApplicationSubmittedConfirmation } from "@/lib/emails";
+import { sendApplicationSubmittedConfirmation, sendTuitionInvoiceEmail } from "@/lib/emails";
 
 describe("notification-delivery", () => {
   it("ensureZohoConfigured throws when outbound email is disabled", async () => {
@@ -22,12 +22,12 @@ describe("notification-delivery", () => {
     }
   });
 
-  it("deliverZohoEmail throws when outbound email is disabled", async () => {
+  it("deliverZohoEmail skips without throwing when outbound email is disabled", async () => {
     const previous = process.env.DISABLE_OUTBOUND_EMAIL;
     process.env.DISABLE_OUTBOUND_EMAIL = "true";
 
     try {
-      await assert.rejects(
+      await assert.doesNotReject(
         () =>
           deliverZohoEmail({
             channel: "Test email",
@@ -39,7 +39,6 @@ describe("notification-delivery", () => {
               audience: "prospect",
             },
           }),
-        /Test email: Zoho outbound email is not configured/,
       );
     } finally {
       if (previous === undefined) {
@@ -50,12 +49,12 @@ describe("notification-delivery", () => {
     }
   });
 
-  it("sendApplicationSubmittedConfirmation throws when outbound email is disabled", async () => {
+  it("sendApplicationSubmittedConfirmation skips without throwing when outbound email is disabled", async () => {
     const previous = process.env.DISABLE_OUTBOUND_EMAIL;
     process.env.DISABLE_OUTBOUND_EMAIL = "1";
 
     try {
-      await assert.rejects(
+      await assert.doesNotReject(
         () =>
           sendApplicationSubmittedConfirmation({
             name: "Emily Bramwell",
@@ -64,8 +63,27 @@ describe("notification-delivery", () => {
             formTitle: "Kindergarten Co-op Application",
             applyDashboardUrl: "https://example.com/apply",
           }),
-        /Application submitted confirmation: Zoho outbound email is not configured/,
       );
+    } finally {
+      if (previous === undefined) {
+        delete process.env.DISABLE_OUTBOUND_EMAIL;
+      } else {
+        process.env.DISABLE_OUTBOUND_EMAIL = previous;
+      }
+    }
+  });
+
+  it("sendTuitionInvoiceEmail reports a skipped send as ok when outbound email is disabled", async () => {
+    const previous = process.env.DISABLE_OUTBOUND_EMAIL;
+    process.env.DISABLE_OUTBOUND_EMAIL = "1";
+
+    try {
+      const result = await sendTuitionInvoiceEmail({
+        to: "parent@example.com",
+        schoolName: "Rooted Meadows Waldorf School",
+        html: "<p>Invoice</p>",
+      });
+      assert.deepEqual(result, { ok: true });
     } finally {
       if (previous === undefined) {
         delete process.env.DISABLE_OUTBOUND_EMAIL;

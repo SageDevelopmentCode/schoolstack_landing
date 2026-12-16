@@ -12,6 +12,10 @@ import {
   isEnrollmentEnrolled,
   resolveAssignmentTier,
 } from "./assignments";
+import {
+  redistributeOpenInstallments,
+  redistributedCreditCents,
+} from "./payment-settlement";
 import { rowToAdjustment, rowToAssignment, rowToCharge } from "./row-mappers";
 import {
   buildInstallmentSchedule,
@@ -33,6 +37,42 @@ import type {
  * source charge) and custom invoices (written by hand, never part of a schedule).
  */
 const PRESERVED_ON_REGENERATE_FILTER = "(late_fee,invoice)";
+
+const FAMILY_GUARDIAN_KEY = "family";
+
+/**
+ * What the family already covered on the open rows a regeneration voids, per payer:
+ * prepayment and overpayment credit taken off them, plus partial payments made on
+ * them. Paid and waived rows keep their amounts, so what they used is not counted.
+ */
+async function loadCarriedCreditByGuardian(
+  supabase: SupabaseClient,
+  assignmentId: string,
+): Promise<Map<string, number>> {
+  const { data, error } = await supabase
+    .from("tuition_charges")
+    .select("guardian_id, metadata, paid_cents")
+    .eq("assignment_id", assignmentId)
+    .in("status", ["scheduled", "sent", "overdue"])
+    .not("charge_type", "in", PRESERVED_ON_REGENERATE_FILTER);
+
+  if (error) throw error;
+
+  const totals = new Map<string, number>();
+  for (const row of data ?? []) {
+    const key =
+      typeof row.guardian_id === "string" ? row.guardian_id : FAMILY_GUARDIAN_KEY;
+    const paidCents = Math.max(0, Number(row.paid_cents ?? 0) || 0);
+    totals.set(
+      key,
+      (totals.get(key) ?? 0) + redistributedCreditCents(row.metadata) + paidCents,
+    );
+  }
+  for (const [key, cents] of totals) {
+    if (cents <= 0) totals.delete(key);
+  }
+  return totals;
+}
 
 export type ChargeDraft = {
   label: string;
@@ -474,6 +514,14 @@ export async function regenerateFutureCharges(
     guardianNames,
   );
 
+  // Every open schedule row is about to be voided (here or in the billing-start
+  // reconcile). Keep what prepayments, overpayments and partial payments covered
+  // on them, so the new rows are lowered by the same amount instead of billing it again.
+  const carriedCreditByGuardian = await loadCarriedCreditByGuardian(
+    supabase,
+    assignmentId,
+  );
+
   await reconcileChargesForBillingStart(supabase, {
     assignmentId,
     billingStart,
@@ -579,39 +627,43 @@ export async function regenerateFutureCharges(
 
   const toInsert = drafts.filter((draft) => !lockedKeys.has(chargeDraftLockKey(draft)));
 
-  if (toInsert.length === 0) {
-    const { data: remaining, error: remainingError } = await supabase
+  if (toInsert.length > 0) {
+    const { error: insertError } = await supabase
       .from("tuition_charges")
-      .select("*")
-      .eq("assignment_id", assignmentId)
-      .not("status", "eq", "void")
-      .order("due_date", { ascending: true });
+      .insert(
+        toInsert.map((draft) => ({
+          organization_id: assignment.organization_id,
+          assignment_id: assignmentId,
+          family_id: assignment.family_id,
+          guardian_id: draft.guardianId ?? null,
+          label: draft.label,
+          base_amount_cents: draft.baseAmountCents,
+          amount_cents: draft.amountCents,
+          paid_cents: 0,
+          due_date: draft.dueDate,
+          status: "scheduled",
+          charge_type: draft.chargeType,
+          installment_number: draft.installmentNumber,
+        })),
+      )
+      .select("*");
 
-    if (remainingError) throw remainingError;
-    return (remaining ?? []).map(rowToCharge);
+    if (insertError) throw insertError;
   }
 
-  const { data: inserted, error: insertError } = await supabase
-    .from("tuition_charges")
-    .insert(
-      toInsert.map((draft) => ({
-        organization_id: assignment.organization_id,
-        assignment_id: assignmentId,
-        family_id: assignment.family_id,
-        guardian_id: draft.guardianId ?? null,
-        label: draft.label,
-        base_amount_cents: draft.baseAmountCents,
-        amount_cents: draft.amountCents,
-        paid_cents: 0,
-        due_date: draft.dueDate,
-        status: "scheduled",
-        charge_type: draft.chargeType,
-        installment_number: draft.installmentNumber,
-      })),
-    )
-    .select("*");
-
-  if (insertError) throw insertError;
+  for (const [guardianKey, carriedCents] of carriedCreditByGuardian) {
+    const guardianId = guardianKey === FAMILY_GUARDIAN_KEY ? null : guardianKey;
+    // Spreads it over the new open rows (recording it on them again), or stores
+    // it as account credit when nothing is left open.
+    await redistributeOpenInstallments(supabase, {
+      assignmentId,
+      guardianId,
+      surplusCents: carriedCents,
+      organizationId: String(assignment.organization_id),
+      familyId: String(assignment.family_id),
+      anyGuardianWhenNull: guardianId === null,
+    });
+  }
 
   const { data: allCharges, error: allError } = await supabase
     .from("tuition_charges")

@@ -11,7 +11,10 @@ import {
 import { invoiceStatusChip } from "./invoice-kind";
 import type { TuitionCharge } from "./types";
 
+const REQUEST_KEY = "3f2b8c1e-6a4d-4e2f-9b1a-7c5d2e8f0a13";
+
 const body = {
+  requestKey: REQUEST_KEY,
   kind: "incidental",
   title: "  Field trip  ",
   description: "Bus and tickets",
@@ -79,6 +82,15 @@ describe("parseInvoiceBatchInput", () => {
     assert.equal(single.recipients.length, 1);
   });
 
+  it("requires a request key, so a retry can't bill twice", () => {
+    rejects({ requestKey: undefined }, "missing_request_key");
+    rejects({ requestKey: "not-a-uuid" }, "missing_request_key");
+    assert.equal(
+      parseInvoiceBatchInput({ ...body, requestKey: REQUEST_KEY.toUpperCase() }).requestKey,
+      REQUEST_KEY,
+    );
+  });
+
   it("applies the single-invoice field rules", () => {
     rejects({ amountCents: 10 }, "invalid_amount");
     rejects({ title: " " }, "missing_title");
@@ -87,6 +99,20 @@ describe("parseInvoiceBatchInput", () => {
 
 function fakeCharge(id: string, assignmentId: string, status: TuitionCharge["status"] = "scheduled") {
   return { id, assignmentId, status } as TuitionCharge;
+}
+
+type BatchDeps = NonNullable<Parameters<typeof createCustomInvoiceBatch>[3]>;
+
+/** No invoices saved under the key yet, unless a test says otherwise. */
+function runBatch(
+  input: Parameters<typeof createCustomInvoiceBatch>[1],
+  options: Parameters<typeof createCustomInvoiceBatch>[2],
+  deps: BatchDeps,
+) {
+  return createCustomInvoiceBatch({} as never, input, options, {
+    findExisting: async () => new Map(),
+    ...deps,
+  });
 }
 
 describe("createCustomInvoiceBatch", () => {
@@ -99,7 +125,7 @@ describe("createCustomInvoiceBatch", () => {
   it("creates one invoice per child without emailing in the create step, then sends each", async () => {
     const created: Array<{ assignmentId: string; sendNow: boolean; guardianId: string | null }> = [];
     const sent: string[] = [];
-    const result = await createCustomInvoiceBatch({} as never, base, undefined, {
+    const result = await runBatch(base, undefined, {
       create: async (_client, invoice) => {
         created.push({
           assignmentId: invoice.assignmentId,
@@ -125,7 +151,7 @@ describe("createCustomInvoiceBatch", () => {
   });
 
   it("keeps going when one child fails and says why", async () => {
-    const result = await createCustomInvoiceBatch({} as never, base, undefined, {
+    const result = await runBatch(base, undefined, {
       create: async (_client, invoice) => {
         if (invoice.assignmentId === "as-1") {
           throw new CustomInvoiceError("That child isn't in this family.", 404, "assignment_not_found");
@@ -134,6 +160,7 @@ describe("createCustomInvoiceBatch", () => {
       },
       send: async (_client, chargeId) =>
         ({ charge: fakeCharge(chargeId, "as-2", "sent"), emailed: false }) as never,
+      report: async () => assert.fail("a missing child is not an outage"),
     });
     assert.equal(result.created.length, 1);
     assert.equal(result.emailed, 0);
@@ -147,19 +174,27 @@ describe("createCustomInvoiceBatch", () => {
     ]);
   });
 
-  it("hides unexpected errors behind a generic message", async () => {
-    const result = await createCustomInvoiceBatch({} as never, { ...base, sendNow: false }, undefined, {
+  it("hides unexpected errors behind a generic message and reports them", async () => {
+    const reported: string[] = [];
+    const result = await runBatch({ ...base, sendNow: false }, undefined, {
       create: async () => {
         throw new Error("connection reset by peer");
+      },
+      report: async (input) => {
+        reported.push(`${input.operation}:${input.entityId}:${input.error}`);
       },
     });
     assert.equal(result.failed.length, 2);
     assert.equal(result.failed[0].error, "Something went wrong creating this invoice.");
+    assert.deepEqual(reported, [
+      "tuition.invoice.create:as-1:connection reset by peer",
+      "tuition.invoice.create:as-2:connection reset by peer",
+    ]);
   });
 
   it("reports a created invoice whose send threw as created, never as failed, and keeps the reason", async () => {
     const reported: string[] = [];
-    const result = await createCustomInvoiceBatch({} as never, base, undefined, {
+    const result = await runBatch(base, undefined, {
       create: async (_client, invoice) =>
         ({ charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) }) as never,
       send: async (_client, chargeId) => {
@@ -180,7 +215,7 @@ describe("createCustomInvoiceBatch", () => {
   });
 
   it("lists an invoice that was sent but not emailed with the email's reason", async () => {
-    const result = await createCustomInvoiceBatch({} as never, base, undefined, {
+    const result = await runBatch(base, undefined, {
       create: async (_client, invoice) =>
         ({ charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) }) as never,
       send: async (_client, chargeId) => ({
@@ -207,7 +242,7 @@ describe("createCustomInvoiceBatch", () => {
 
   it("skips sending when sendNow is off", async () => {
     let sends = 0;
-    const result = await createCustomInvoiceBatch({} as never, { ...base, sendNow: false }, undefined, {
+    const result = await runBatch({ ...base, sendNow: false }, undefined, {
       create: async (_client, invoice) =>
         ({ charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) }) as never,
       send: async () => {
@@ -217,6 +252,70 @@ describe("createCustomInvoiceBatch", () => {
     });
     assert.equal(sends, 0);
     assert.equal(result.created.length, 2);
+  });
+
+  it("hands back a child's invoice saved by a lost attempt instead of billing again", async () => {
+    const created: string[] = [];
+    const sent: string[] = [];
+    let lookedUp: [string, string] | null = null;
+    const result = await createCustomInvoiceBatch({} as never, base, undefined, {
+      findExisting: async (_client, organizationId, requestKey) => {
+        lookedUp = [organizationId, requestKey];
+        return new Map([["as-1", fakeCharge("c-earlier", "as-1", "sent")]]);
+      },
+      create: async (_client, invoice) => {
+        created.push(invoice.assignmentId);
+        assert.equal(invoice.requestKey, REQUEST_KEY);
+        return { charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId) } as never;
+      },
+      send: async (_client, chargeId) => {
+        sent.push(chargeId);
+        return { charge: fakeCharge(chargeId, "as-2", "sent"), emailed: true } as never;
+      },
+    });
+    assert.deepEqual(lookedUp, ["org", REQUEST_KEY]);
+    assert.deepEqual(created, ["as-2"]);
+    // The first attempt already sent Ava's, so the family isn't emailed again.
+    assert.deepEqual(sent, ["c-as-2"]);
+    assert.deepEqual(
+      result.created.map((charge) => charge.id),
+      ["c-earlier", "c-as-2"],
+    );
+    assert.equal(result.reused, 1);
+    assert.equal(result.emailed, 2);
+    assert.deepEqual(result.failed, []);
+  });
+
+  it("still sends a reused invoice the lost attempt saved but never sent", async () => {
+    const sent: string[] = [];
+    const result = await runBatch(base, undefined, {
+      findExisting: async () =>
+        new Map([
+          ["as-1", fakeCharge("c-1", "as-1")],
+          ["as-2", fakeCharge("c-2", "as-2")],
+        ]),
+      create: async () => assert.fail("nothing is created twice"),
+      send: async (_client, chargeId) => {
+        sent.push(chargeId);
+        return { charge: fakeCharge(chargeId, "", "sent"), emailed: true } as never;
+      },
+    });
+    assert.deepEqual(sent, ["c-1", "c-2"]);
+    assert.equal(result.reused, 2);
+    assert.equal(result.created.length, 2);
+  });
+
+  it("counts an invoice the unique key returned mid-race as reused", async () => {
+    const result = await runBatch({ ...base, sendNow: false }, undefined, {
+      create: async (_client, invoice) =>
+        ({
+          charge: fakeCharge(`c-${invoice.assignmentId}`, invoice.assignmentId),
+          emailed: false,
+          reused: invoice.assignmentId === "as-2",
+        }) as never,
+    });
+    assert.equal(result.created.length, 2);
+    assert.equal(result.reused, 1);
   });
 });
 

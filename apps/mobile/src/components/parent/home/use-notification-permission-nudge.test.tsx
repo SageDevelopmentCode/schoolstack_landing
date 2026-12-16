@@ -27,9 +27,15 @@ const probe: { current: NotificationPermissionNudge | null } = { current: null }
 let appStateListener: ((state: string) => void) | null = null;
 const reportError = jest.fn();
 const onEnabled = jest.fn();
+const onEnableFailed = jest.fn();
 
 function Probe({ enabled = true }: { enabled?: boolean }) {
-  const nudge = useNotificationPermissionNudge({ enabled, reportError, onEnabled });
+  const nudge = useNotificationPermissionNudge({
+    enabled,
+    reportError,
+    onEnabled,
+    onEnableFailed,
+  });
   useEffect(() => {
     probe.current = nudge;
   });
@@ -180,7 +186,68 @@ describe('useNotificationPermissionNudge', () => {
       await foreground();
 
       expect(latest().visible).toBe(false);
+      expect(mockSyncPushNotificationsForSession).toHaveBeenCalledTimes(1);
       expect(onEnabled).toHaveBeenCalledTimes(1);
+      expect(mockSyncPushNotificationsForSession.mock.invocationCallOrder[0]).toBeLessThan(
+        onEnabled.mock.invocationCallOrder[0],
+      );
+      expect(onEnableFailed).not.toHaveBeenCalled();
+    });
+
+    it('reports when the token cannot be saved after Settings', async () => {
+      jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+      mockSyncPushNotificationsForSession.mockRejectedValue(new Error('Failed to save push token.'));
+      permission('denied');
+      await mount();
+
+      await act(async () => {
+        await latest().enable();
+      });
+      permission('granted');
+      await foreground();
+
+      expect(reportError).toHaveBeenCalledWith(
+        'parent_notification_settings_token_save',
+        expect.any(Error),
+      );
+      expect(onEnableFailed).toHaveBeenCalledTimes(1);
+      expect(onEnabled).not.toHaveBeenCalled();
+      expect(latest().visible).toBe(false);
+    });
+
+    it('saves the token when turned on in Settings without pressing the button', async () => {
+      permission('denied');
+      await mount();
+
+      permission('granted');
+      await foreground();
+
+      expect(mockSyncPushNotificationsForSession).toHaveBeenCalledTimes(1);
+      expect(onEnabled).not.toHaveBeenCalled();
+      expect(onEnableFailed).not.toHaveBeenCalled();
+      expect(latest().visible).toBe(false);
+    });
+
+    it('saves the token once across repeated foreground events', async () => {
+      permission('denied');
+      await mount();
+
+      permission('granted');
+      await act(async () => {
+        appStateListener?.('active');
+        appStateListener?.('active');
+      });
+      await foreground();
+
+      expect(mockSyncPushNotificationsForSession).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not save a token when the phone already had notifications on', async () => {
+      permission('granted');
+      await mount();
+      await foreground();
+
+      expect(mockSyncPushNotificationsForSession).not.toHaveBeenCalled();
     });
 
     it('stays when the parent comes back without turning them on', async () => {

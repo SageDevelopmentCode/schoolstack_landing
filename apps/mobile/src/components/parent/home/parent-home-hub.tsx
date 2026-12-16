@@ -186,6 +186,12 @@ function NotificationNudgeCard({ ctx }: { ctx: ParentHomeCtx }) {
         id: 'parent-notification-nudge',
         description: "We'll let you know about new messages, newsletters and notices.",
       }),
+    onEnableFailed: () =>
+      toast.error("Couldn't turn on notifications", {
+        id: 'parent-notification-nudge',
+        description:
+          "Notifications are on, but we couldn't connect this phone. Close and reopen the app to try again.",
+      }),
   });
 
   if (!nudge.visible || !nudge.mode) return null;

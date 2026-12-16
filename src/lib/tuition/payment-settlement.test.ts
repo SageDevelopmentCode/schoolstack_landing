@@ -6,6 +6,7 @@ import {
   previewInstallmentRedistribution,
   previewTuitionPaymentRedistribution,
   redistributeOpenInstallments,
+  revertTuitionPaymentAfterAchSettlementFailure,
   settleTuitionPayment,
 } from "./payment-settlement";
 
@@ -363,5 +364,102 @@ describe("settleTuitionPayment", () => {
       charges.find((row) => row.id === "late-fee-sep")?.status,
       "sent",
     );
+  });
+});
+
+describe("revertTuitionPaymentAfterAchSettlementFailure", () => {
+  type Row = Record<string, unknown>;
+
+  /** Minimal chainable table store: eq filters, update, maybeSingle, insert, rpc. */
+  function fakeSupabase(tables: Record<string, Row[]>) {
+    const rpcCalls: string[] = [];
+    function builder(table: string) {
+      const filters: Array<[string, unknown]> = [];
+      let patch: Row | null = null;
+      const rows = () =>
+        (tables[table] ??= []).filter((row) =>
+          filters.every(([column, value]) => row[column] === value),
+        );
+      const run = () => {
+        const matched = rows();
+        if (patch) for (const row of matched) Object.assign(row, patch);
+        return matched;
+      };
+      const chain = {
+        select: () => chain,
+        eq(column: string, value: unknown) {
+          filters.push([column, value]);
+          return chain;
+        },
+        update(values: Row) {
+          patch = values;
+          return chain;
+        },
+        insert: async (row: Row) => {
+          (tables[table] ??= []).push(row);
+          return { data: null, error: null };
+        },
+        maybeSingle: async () => ({ data: run()[0] ?? null, error: null }),
+        then(resolve: (value: { data: Row[]; error: null }) => void) {
+          resolve({ data: run(), error: null });
+        },
+      };
+      return chain;
+    }
+    const supabase = {
+      from: (table: string) => builder(table),
+      rpc: async (name: string) => {
+        rpcCalls.push(name);
+        return { data: null, error: new Error(`unexpected rpc ${name}`) };
+      },
+    };
+    return { supabase: supabase as never, rpcCalls };
+  }
+
+  it("leaves a charge voided by schedule regeneration voided", async () => {
+    const payment = {
+      id: "pay-1",
+      organization_id: "org-1",
+      family_id: "family-1",
+      tuition_charge_id: "aug-old",
+      payment_type: "tuition",
+      status: "succeeded",
+      amount_cents: 20000,
+      amount_applied_cents: 20000,
+    };
+    const charge = {
+      id: "aug-old",
+      organization_id: "org-1",
+      assignment_id: "assign-1",
+      family_id: "family-1",
+      label: "Aug Tuition",
+      base_amount_cents: 72000,
+      amount_cents: 72000,
+      paid_cents: 20000,
+      due_date: "2026-08-01",
+      status: "void",
+      charge_type: "tuition",
+      installment_number: 1,
+      metadata: {},
+    };
+    const { supabase, rpcCalls } = fakeSupabase({
+      application_payments: [payment],
+      tuition_charges: [charge],
+    });
+
+    const result = await revertTuitionPaymentAfterAchSettlementFailure(supabase, {
+      id: "pay-1",
+      organizationId: "org-1",
+      paymentType: "tuition",
+      tuitionChargeId: "aug-old",
+      status: "succeeded",
+      amountCents: 20000,
+    } as never);
+
+    assert.deepEqual(rpcCalls, []);
+    assert.equal(result.chargeReopened, false);
+    assert.equal(payment.status, "failed");
+    assert.equal(charge.status, "void");
+    assert.equal(charge.paid_cents, 20000);
   });
 });

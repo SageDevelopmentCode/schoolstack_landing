@@ -34,6 +34,11 @@ import {
   formatParentChargeStatusBadge,
 } from "@/lib/tuition/charge-status-display";
 import { listChargesForFamily } from "@/lib/tuition/charges";
+import { isTuitionPrepaymentInvoice } from "@/lib/tuition/invoice-kind";
+import {
+  TUITION_REFUND_BLOCKED_MESSAGES,
+  tuitionRefundBlockReason,
+} from "@/lib/tuition/refund-eligibility";
 import { listTuitionPaymentsForFamily } from "@/lib/tuition/payments";
 import { childFirstNameFromFullName } from "@/lib/tuition/parent-billing-summary";
 import { formatCents } from "@/lib/tuition/pricing";
@@ -1669,6 +1674,21 @@ export default function TuitionFamiliesPanel({
                       const studentBadge = resolveStudentBadgeForPayment(
                         payment.tuitionChargeId,
                       );
+                      const paidCharge = payment.tuitionChargeId
+                        ? displayedFamilyCharges.find(
+                            (item) => item.id === payment.tuitionChargeId,
+                          )
+                        : undefined;
+                      const refundBlock = tuitionRefundBlockReason({
+                        amountCents: payment.amountCents,
+                        amountAppliedCents: payment.amountAppliedCents,
+                        isPrepayment: paidCharge
+                          ? isTuitionPrepaymentInvoice(paidCharge)
+                          : false,
+                        // The family's charge list leaves voided rows out.
+                        chargeVoided:
+                          payment.chargeVoided ?? paidCharge?.status === "void",
+                      });
                       return (
                       <div
                         key={payment.id}
@@ -1701,7 +1721,12 @@ export default function TuitionFamiliesPanel({
                             theme={theme}
                             variant="outline"
                             size="compact"
-                            disabled={actionLoading === payment.id}
+                            disabled={actionLoading === payment.id || refundBlock != null}
+                            title={
+                              refundBlock
+                                ? TUITION_REFUND_BLOCKED_MESSAGES[refundBlock]
+                                : undefined
+                            }
                             onClick={() => void handleRefund(payment.id, payment.amountCents)}
                           >
                             Refund

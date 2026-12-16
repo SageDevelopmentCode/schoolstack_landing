@@ -299,7 +299,14 @@ export type InvoiceBatchRecipient = {
 
 export type InvoiceBatchInput = Omit<CustomInvoiceInput, "familyId" | "assignmentId" | "guardianId"> & {
   recipients: InvoiceBatchRecipient[];
+  /**
+   * One key per new-invoice dialog, sent again on every retry. A child who
+   * already has an invoice under it gets that one back, never a second bill.
+   */
+  requestKey: string;
 };
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Parses a batch body: the shared invoice fields plus 1–200 children. */
 export function parseInvoiceBatchInput(body: unknown): InvoiceBatchInput {
@@ -307,6 +314,10 @@ export function parseInvoiceBatchInput(body: unknown): InvoiceBatchInput {
     body && typeof body === "object" && !Array.isArray(body)
       ? (body as Record<string, unknown>)
       : {};
+  const requestKey = typeof record.requestKey === "string" ? record.requestKey.trim().toLowerCase() : "";
+  if (!UUID_PATTERN.test(requestKey)) {
+    throw new CustomInvoiceError("Reload the page and try again.", 400, "missing_request_key");
+  }
   const rawRecipients = Array.isArray(record.recipients) ? record.recipients : [];
   if (rawRecipients.length === 0) {
     throw new CustomInvoiceError("Choose at least one child.", 400, "missing_child");
@@ -361,6 +372,7 @@ export function parseInvoiceBatchInput(body: unknown): InvoiceBatchInput {
     dueDate: details.dueDate,
     sendNow: details.sendNow,
     recipients,
+    requestKey,
   };
 }
 
@@ -371,13 +383,45 @@ export type InvoiceBatchResult = {
   /** Created, but no email went out. They're in Billing; send again from the list. */
   notEmailed: InvoiceNotEmailed[];
   failed: InvoiceBatchFailure[];
+  /** Of `created`, how many were already saved by an earlier attempt with this request key. */
+  reused: number;
 };
 
 type CreateInvoiceFn = (
   client: SupabaseClient,
-  invoice: CustomInvoiceInput & { organizationId: string; createdByUserId: string | null },
+  invoice: CustomInvoiceInput & {
+    organizationId: string;
+    createdByUserId: string | null;
+    requestKey?: string | null;
+  },
   activity?: TuitionActivityOptions,
 ) => Promise<CreateCustomInvoiceResult>;
+
+/** Invoices already saved under this request key, by assignment. */
+type FindExistingFn = (
+  client: SupabaseClient,
+  organizationId: string,
+  requestKey: string,
+) => Promise<Map<string, TuitionCharge>>;
+
+async function findInvoicesByRequestKey(
+  supabase: SupabaseClient,
+  organizationId: string,
+  requestKey: string,
+): Promise<Map<string, TuitionCharge>> {
+  const { data, error } = await supabase
+    .from("tuition_charges")
+    .select("*")
+    .eq("organization_id", organizationId)
+    .eq("request_key", requestKey);
+  if (error) throw error;
+  const byAssignment = new Map<string, TuitionCharge>();
+  for (const row of data ?? []) {
+    const charge = rowToCharge(row);
+    if (charge.assignmentId) byAssignment.set(charge.assignmentId, charge);
+  }
+  return byAssignment;
+}
 
 type SendInvoiceFn = (
   client: SupabaseClient,
@@ -388,7 +432,12 @@ type SendInvoiceFn = (
 /**
  * One invoice per child, in order. A failure for one child doesn't stop the
  * rest. Creating and sending are separate steps, so a send failure never
- * reports an invoice that exists as "not created" (a retry would duplicate it).
+ * reports an invoice that exists as "not created".
+ *
+ * Safe to retry: a child who already has an invoice under `requestKey` (the
+ * first response was lost) gets that one back instead of a second bill, and
+ * the unique (assignment_id, request_key) index covers a retry that runs
+ * while the first request is still going.
  */
 export async function createCustomInvoiceBatch(
   supabase: SupabaseClient,
@@ -397,17 +446,43 @@ export async function createCustomInvoiceBatch(
   deps: {
     create?: CreateInvoiceFn;
     send?: SendInvoiceFn;
+    findExisting?: FindExistingFn;
     report?: typeof reportOperationalError;
   } = {},
 ): Promise<InvoiceBatchResult> {
   const create = deps.create ?? createCustomInvoice;
   const send = deps.send ?? sendTuitionInvoice;
+  const findExisting = deps.findExisting ?? findInvoicesByRequestKey;
   const report = deps.report ?? reportOperationalError;
-  const result: InvoiceBatchResult = { created: [], emailed: 0, notEmailed: [], failed: [] };
+  const reportFailure = (failure: {
+    operation: string;
+    error: string;
+    entityType: string;
+    entityId: string;
+    cause: unknown;
+    metadata?: Record<string, unknown>;
+  }) => {
+    void report({
+      supabase,
+      surface: options?.context?.surface ?? "school_admin",
+      organizationId: input.organizationId,
+      actor: {
+        type: options?.context?.actorType ?? "system",
+        userId: options?.context?.actorUserId ?? null,
+        email: options?.context?.actorEmail ?? null,
+      },
+      ...failure,
+    }).catch(() => undefined);
+  };
+  const result: InvoiceBatchResult = { created: [], emailed: 0, notEmailed: [], failed: [], reused: 0 };
+  // Saved by an earlier attempt whose response never arrived.
+  const saved = await findExisting(supabase, input.organizationId, input.requestKey);
   for (const recipient of input.recipients) {
     let charge: TuitionCharge;
+    let reused = false;
     try {
-      ({ charge } = await create(
+      const earlier = saved.get(recipient.assignmentId);
+      ({ charge, reused = false } = earlier ? { charge: earlier, reused: true } : await create(
         supabase,
         {
           organizationId: input.organizationId,
@@ -421,23 +496,41 @@ export async function createCustomInvoiceBatch(
           amountCents: input.amountCents,
           dueDate: input.dueDate,
           sendNow: false,
+          requestKey: input.requestKey,
         },
         options,
       ));
     } catch (err) {
+      const expected = err instanceof CustomInvoiceError && err.status < 500;
+      if (!expected) {
+        reportFailure({
+          operation: "tuition.invoice.create",
+          error: messageFromCause(err) ?? "Something went wrong creating this invoice.",
+          entityType: "tuition_enrollment_assignment",
+          entityId: recipient.assignmentId,
+          metadata: { familyId: recipient.familyId },
+          cause: err,
+        });
+      }
       result.failed.push({
         assignmentId: recipient.assignmentId,
         familyId: recipient.familyId,
         studentName: recipient.studentName ?? null,
         error:
-          err instanceof CustomInvoiceError
+          err instanceof CustomInvoiceError && err.status < 500
             ? err.message
             : "Something went wrong creating this invoice.",
       });
       continue;
     }
 
-    if (input.sendNow) {
+    if (reused) result.reused += 1;
+
+    // A reused invoice the first attempt already sent (or that's been paid
+    // since) isn't emailed again; one it saved but never sent still goes out.
+    if (input.sendNow && reused && charge.status !== "scheduled") {
+      result.emailed += 1;
+    } else if (input.sendNow) {
       let emailError: string | null;
       try {
         const sent = await send(supabase, charge.id, options);
@@ -445,19 +538,11 @@ export async function createCustomInvoiceBatch(
         emailError = sent.emailed ? null : (sent.emailError ?? INVOICE_EMAIL_FAILED);
       } catch (err) {
         emailError = messageFromCause(err) ?? INVOICE_EMAIL_FAILED;
-        void report({
-          supabase,
-          surface: options?.context?.surface ?? "school_admin",
-          organizationId: input.organizationId,
+        reportFailure({
           operation: "tuition.invoice.send",
           error: emailError,
           entityType: "tuition_charge",
           entityId: charge.id,
-          actor: {
-            type: options?.context?.actorType ?? "system",
-            userId: options?.context?.actorUserId ?? null,
-            email: options?.context?.actorEmail ?? null,
-          },
           cause: err,
         });
       }

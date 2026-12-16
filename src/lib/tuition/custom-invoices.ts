@@ -137,13 +137,23 @@ export function parseCustomInvoiceInput(body: unknown): CustomInvoiceInput {
 export type CreateCustomInvoiceResult = {
   charge: TuitionCharge;
   emailed: boolean;
+  /**
+   * The charge was already saved under this request key (a retry after a lost
+   * response): it's returned as it is, not created, logged or sent again.
+   */
+  reused?: boolean;
 };
+
+/** Postgres unique_violation. */
+const UNIQUE_VIOLATION = "23505";
 
 export async function createCustomInvoice(
   supabase: SupabaseClient,
   input: CustomInvoiceInput & {
     organizationId: string;
     createdByUserId: string | null;
+    /** Same key on a retry → the child's existing invoice comes back instead of a second one. */
+    requestKey?: string | null;
   },
   options?: TuitionActivityOptions,
 ): Promise<CreateCustomInvoiceResult> {
@@ -209,11 +219,25 @@ export async function createCustomInvoice(
       charge_type: "invoice",
       installment_number: null,
       metadata,
+      ...(input.requestKey ? { request_key: input.requestKey } : {}),
     })
     .select("*")
     .single();
 
-  if (insertError) throw insertError;
+  if (insertError) {
+    // A retry raced the first attempt for this child: hand back what it saved.
+    if (input.requestKey && (insertError as { code?: string }).code === UNIQUE_VIOLATION) {
+      const { data: existing, error: existingError } = await supabase
+        .from("tuition_charges")
+        .select("*")
+        .eq("assignment_id", input.assignmentId)
+        .eq("request_key", input.requestKey)
+        .maybeSingle();
+      if (existingError) throw existingError;
+      if (existing) return { charge: rowToCharge(existing), emailed: false, reused: true };
+    }
+    throw insertError;
+  }
   let charge = rowToCharge(inserted);
 
   if (!options?.skip) {

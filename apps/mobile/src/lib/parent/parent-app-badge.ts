@@ -43,18 +43,22 @@ export function createParentAppBadgeSync(options: ParentAppBadgeSyncOptions): Pa
   let lastFetchAt = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let disposed = false;
+  let requestId = 0;
 
   async function refresh(refreshOptions?: { force?: boolean }): Promise<void> {
     if (disposed) return;
     if (!refreshOptions?.force && lastFetchAt > 0 && now() - lastFetchAt < throttleMs) return;
     lastFetchAt = now();
+    const id = ++requestId;
     try {
       const count = await options.fetchCount();
-      // Always set it: a push may have changed the icon number since our last read.
-      if (disposed) return;
+      // A newer refresh may have started while this one was in flight. Writing this count
+      // would put unread items back on the icon after the parent already read them.
+      if (disposed || id !== requestId) return;
       await options.setBadge(count);
     } catch (error) {
-      // Keep the last badge on failures.
+      // Keep the last badge on failures. A superseded request is not the current failure.
+      if (disposed || id !== requestId) return;
       options.onError?.(error);
     }
   }

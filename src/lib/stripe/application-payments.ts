@@ -37,6 +37,8 @@ export type PaymentRecord = {
   createdAt: string;
   /** Set when the tuition payment paid a custom invoice (shown as an Invoice badge). */
   invoiceKind?: InvoiceKind | null;
+  /** Set when the charge this payment paid has since been voided (it can't be refunded here). */
+  chargeVoided?: boolean;
 };
 
 /** @deprecated Use PaymentRecord */

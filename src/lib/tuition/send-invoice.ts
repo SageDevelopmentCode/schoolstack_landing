@@ -39,35 +39,47 @@ export type SendTuitionInvoiceResult = {
   emailError: string | null;
 };
 
+export type InvoiceEmailDelivery = {
+  emailed: boolean;
+  emailError: string | null;
+  /** Addresses that threw or were rejected, even when another address succeeded. */
+  failures: string[];
+};
+
 export const INVOICE_EMAIL_NO_ADDRESS =
   "This family has no email address on file.";
 export const INVOICE_EMAIL_FAILED = "The email service didn't accept the invoice.";
 
 /**
  * Sends one invoice email per address and keeps going past a failure, so one bad
- * address can't hide the others. Returns the first reason when none went out.
+ * address can't hide the others. Returns the first reason when none went out,
+ * and every address that failed even when another one succeeded.
  */
 export async function deliverInvoiceEmails(
   emails: string[],
   send: (email: string) => Promise<{ ok: boolean }>,
-): Promise<{ emailed: boolean; emailError: string | null }> {
+): Promise<InvoiceEmailDelivery> {
   if (emails.length === 0) {
-    return { emailed: false, emailError: INVOICE_EMAIL_NO_ADDRESS };
+    return { emailed: false, emailError: INVOICE_EMAIL_NO_ADDRESS, failures: [] };
   }
 
   let emailed = false;
-  let firstError: string | null = null;
+  const failures: string[] = [];
   for (const email of emails) {
     try {
       const result = await send(email);
       if (result.ok) emailed = true;
-      else firstError ??= INVOICE_EMAIL_FAILED;
+      else failures.push(INVOICE_EMAIL_FAILED);
     } catch (error) {
-      firstError ??= messageFromCause(error) ?? INVOICE_EMAIL_FAILED;
+      failures.push(messageFromCause(error) ?? INVOICE_EMAIL_FAILED);
     }
   }
 
-  return { emailed, emailError: emailed ? null : firstError };
+  return {
+    emailed,
+    emailError: emailed ? null : (failures[0] ?? INVOICE_EMAIL_FAILED),
+    failures,
+  };
 }
 
 export async function sendTuitionInvoice(
@@ -106,9 +118,10 @@ export async function sendTuitionInvoice(
   const emails = await loadFamilyNotificationEmails(supabase, charge.familyId);
   const orgSlug = String(org?.slug ?? "");
   const schoolName = String(org?.name ?? "Your school");
-  let delivery: { emailed: boolean; emailError: string | null } = {
+  let delivery: InvoiceEmailDelivery = {
     emailed: false,
     emailError: INVOICE_EMAIL_NO_ADDRESS,
+    failures: [],
   };
 
   if (emails.length > 0 && orgSlug) {
@@ -147,10 +160,14 @@ export async function sendTuitionInvoice(
     );
   }
 
-  const { emailed, emailError } = delivery;
+  const { emailed, emailError, failures } = delivery;
 
-  // A family with no address isn't an outage; anything else is worth a look.
-  if (!emailed && emailError !== INVOICE_EMAIL_NO_ADDRESS) {
+  // A family with no address isn't an outage. A rejected address is, including
+  // when another address on the same invoice still went out.
+  if (
+    (emailed && failures.length > 0) ||
+    (!emailed && emailError !== INVOICE_EMAIL_NO_ADDRESS)
+  ) {
     void reportOperationalError({
       supabase,
       surface: options?.context?.surface ?? "school_admin",
@@ -158,16 +175,20 @@ export async function sendTuitionInvoice(
       organizationName: org?.name ? String(org.name) : null,
       organizationSlug: orgSlug || null,
       operation: "tuition.invoice.email",
-      error: emailError ?? INVOICE_EMAIL_FAILED,
+      error: failures.length > 0 ? failures.join("; ") : (emailError ?? INVOICE_EMAIL_FAILED),
       entityType: "tuition_charge",
       entityId: charge.id,
-      metadata: { familyId: charge.familyId, recipients: emails.length },
+      metadata: {
+        familyId: charge.familyId,
+        recipients: emails.length,
+        failed: failures.length,
+      },
       actor: {
         type: options?.context?.actorType ?? "system",
         userId: options?.context?.actorUserId ?? null,
         email: options?.context?.actorEmail ?? null,
       },
-    });
+    }).catch(() => undefined);
   }
 
   if (!options?.skip) {

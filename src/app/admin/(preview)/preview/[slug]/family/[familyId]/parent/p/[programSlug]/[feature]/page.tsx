@@ -237,6 +237,11 @@ export default async function FamilyPreviewProgramParentFeaturePage({
               coopModeEnabled={programContext.coopMode}
               fridayBranchSettings={org.fridayBranchSettings}
               bulletinEnabled={bulletinEnabled}
+              previewGuardianId={
+                typeof resolvedSearchParams.guardianId === "string"
+                  ? resolvedSearchParams.guardianId
+                  : null
+              }
             />
           </Suspense>
         </ParentHomePageShell>

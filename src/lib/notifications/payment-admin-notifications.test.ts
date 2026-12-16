@@ -129,4 +129,41 @@ describe("invoice payment admin notifications", () => {
       metadata: {},
     } as never);
   });
+
+  it("reports a Discord failure and still resolves when logging throws", async () => {
+    const { notifyInvoicePaymentDiscord } = await load();
+    const logged: string[] = [];
+    const admin = {
+      from() {
+        return {
+          select() {
+            return {
+              eq() {
+                return {
+                  maybeSingle: async () => ({ data: null, error: { message: "db down" } }),
+                };
+              },
+            };
+          },
+        };
+      },
+    };
+    await notifyInvoicePaymentDiscord(
+      admin as never,
+      { id: "p1", status: "succeeded", organizationId: "org-1" } as never,
+      {
+        id: "c1",
+        chargeType: "invoice",
+        metadata: { invoiceKind: "incidental" },
+        label: "Field trip",
+      } as never,
+      {
+        logFailure: async (_client, input) => {
+          logged.push(`${input.operation}:${input.entityId}`);
+          throw new Error("activity log down");
+        },
+      },
+    );
+    assert.deepEqual(logged, ["invoice_payment_discord:p1"]);
+  });
 });

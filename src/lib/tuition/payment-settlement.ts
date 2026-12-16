@@ -317,15 +317,41 @@ export async function redistributeOpenInstallments(
   for (let index = 0; index < openCharges.length; index++) {
     const charge = openCharges[index]!;
     const nextAmountCents = preview.projectedAmountsCents[index]!;
+    // Even spreading can raise a small row, so a row's share can be negative.
+    const deltaCents = Number(charge.amount_cents) - nextAmountCents;
+    const metadata = chargeMetadataRecord(charge.metadata);
 
     const { error: updateError } = await supabase
       .from("tuition_charges")
-      .update({ amount_cents: nextAmountCents })
+      .update({
+        amount_cents: nextAmountCents,
+        metadata: {
+          ...metadata,
+          [REDISTRIBUTED_CREDIT_KEY]: redistributedCreditCents(metadata) + deltaCents,
+        },
+      })
       .eq("id", charge.id);
     if (updateError) throw updateError;
   }
 
   return true;
+}
+
+/**
+ * How much of a prepayment or overpayment was taken off this row. Regenerating
+ * the schedule voids open rows, so it carries this onto the new ones.
+ */
+const REDISTRIBUTED_CREDIT_KEY = "redistributedCreditCents";
+
+function chargeMetadataRecord(metadata: unknown): Record<string, unknown> {
+  return metadata && typeof metadata === "object" && !Array.isArray(metadata)
+    ? (metadata as Record<string, unknown>)
+    : {};
+}
+
+export function redistributedCreditCents(metadata: unknown): number {
+  const value = chargeMetadataRecord(metadata)[REDISTRIBUTED_CREDIT_KEY];
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
 }
 
 export async function settleTuitionPayment(
@@ -568,6 +594,18 @@ export async function revertTuitionPaymentAfterAchSettlementFailure(
       appliedCents,
       input,
       "ACH settlement failed on a tuition prepayment invoice; installments were already lowered, so the invoice was left paid for manual correction",
+    );
+  }
+
+  // Regenerating the schedule voided this charge and carried what was paid on it
+  // onto the new installments. Reopening the voided row would bill it twice.
+  if (paidCharge?.status === "void") {
+    return failSucceededPaymentWithSurplus(
+      supabase,
+      current,
+      appliedCents,
+      input,
+      "ACH settlement failed on a tuition charge that was voided when the schedule was regenerated; its payment was carried onto the new installments, so it was left for manual correction",
     );
   }
 

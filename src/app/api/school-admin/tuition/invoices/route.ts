@@ -121,6 +121,7 @@ export async function POST(request: Request) {
         emailed: result.emailed,
         notEmailed: result.notEmailed,
         failed: result.failed,
+        reused: result.reused,
         error:
           result.created.length === 0 && result.failed[0]
             ? result.failed[0].error

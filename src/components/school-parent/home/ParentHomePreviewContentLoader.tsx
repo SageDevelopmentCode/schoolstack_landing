@@ -20,6 +20,8 @@ type ParentHomePreviewContentLoaderProps = {
   /** Loads "New for you" as the previewed guardian sees it (read-only). */
   bulletinEnabled?: boolean;
   fridayBranchSettings?: import("@/lib/school-admin/friday-branch/friday-branch-org-settings").OrganizationFridayBranchSettings | null;
+  /** Guardian selected in the preview shell (`?guardianId=`). */
+  previewGuardianId?: string | null;
 };
 
 export default async function ParentHomePreviewContentLoader({
@@ -32,6 +34,7 @@ export default async function ParentHomePreviewContentLoader({
   coopModeEnabled,
   bulletinEnabled = false,
   fridayBranchSettings,
+  previewGuardianId,
 }: ParentHomePreviewContentLoaderProps) {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
@@ -63,6 +66,7 @@ export default async function ParentHomePreviewContentLoader({
     coopModeEnabled,
     fridayBranchSettings,
     supabase,
+    previewGuardianId,
   });
 
   const newForYou = await newForYouPromise;

@@ -1,6 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { resolveApplicantContact } from "@/lib/admissions/application-notifications";
-import { logOutboundEmailSettledFailures } from "@/lib/admissions/notification-logging";
+import {
+  logNotificationFailure,
+  logOutboundEmailSettledFailures,
+} from "@/lib/admissions/notification-logging";
 import { getOrganizationTimezone } from "@/lib/admissions/admissions-availability";
 import {
   PAYMENT_METHOD_LABELS,
@@ -249,8 +252,10 @@ export async function notifyInvoicePaymentDiscord(
   admin: SupabaseClient,
   payment: PaymentRecord,
   charge: TuitionCharge | null,
+  deps: { logFailure?: typeof logNotificationFailure } = {},
 ): Promise<void> {
   if (!charge || !isCustomInvoice(charge) || payment.status !== "succeeded") return;
+  const logFailure = deps.logFailure ?? logNotificationFailure;
   try {
     const { data: org, error: orgError } = await admin
       .from("organizations")
@@ -274,7 +279,14 @@ export async function notifyInvoicePaymentDiscord(
       paidAt: payment.paidAt,
     });
   } catch (error) {
-    console.error("Invoice payment Discord notification failed:", payment.id, error);
+    await logFailure(admin, {
+      organizationId: payment.organizationId,
+      operation: "invoice_payment_discord",
+      error,
+      entityType: "payment",
+      entityId: payment.id,
+      metadata: { chargeId: charge.id },
+    }).catch(() => undefined);
   }
 }
 

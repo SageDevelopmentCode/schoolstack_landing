@@ -334,8 +334,12 @@ function tuitionChargeIdsFromPayments(payments: PaymentRecord[]): string[] {
     .filter((id): id is string => Boolean(id));
 }
 
-/** A charge's current label, and its invoice kind when it's a custom invoice. */
-export type ChargeLabelInfo = { label: string; invoiceKind: InvoiceKind | null };
+/** A charge's current label, its invoice kind when it's a custom invoice, and whether it's voided. */
+export type ChargeLabelInfo = {
+  label: string;
+  invoiceKind: InvoiceKind | null;
+  voided?: boolean;
+};
 
 export function applyChargeLabelsToTuitionPayments<T extends PaymentRecord>(
   payments: T[],
@@ -346,7 +350,12 @@ export function applyChargeLabelsToTuitionPayments<T extends PaymentRecord>(
     const entry = chargeLabelById.get(payment.tuitionChargeId);
     if (!entry) return payment;
     if (typeof entry === "string") return { ...payment, label: entry };
-    return { ...payment, label: entry.label, invoiceKind: entry.invoiceKind };
+    return {
+      ...payment,
+      label: entry.label,
+      invoiceKind: entry.invoiceKind,
+      ...(entry.voided ? { chargeVoided: true } : {}),
+    };
   });
 }
 
@@ -372,7 +381,7 @@ async function fetchChargeLabelsById(
 
   const { data, error } = await supabase
     .from("tuition_charges")
-    .select("id, label, charge_type, metadata")
+    .select("id, label, charge_type, metadata, status")
     .in("id", uniqueChargeIds);
 
   if (error) throw error;
@@ -380,7 +389,11 @@ async function fetchChargeLabelsById(
   return new Map(
     (data ?? []).map((charge) => [
       String(charge.id),
-      { label: String(charge.label), invoiceKind: invoiceKindFromChargeRow(charge) },
+      {
+        label: String(charge.label),
+        invoiceKind: invoiceKindFromChargeRow(charge),
+        voided: charge.status === "void",
+      },
     ]),
   );
 }

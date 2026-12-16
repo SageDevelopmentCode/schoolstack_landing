@@ -47,7 +47,11 @@ describe("deliverInvoiceEmails", () => {
       sends += 1;
       return { ok: true };
     });
-    assert.deepEqual(result, { emailed: false, emailError: INVOICE_EMAIL_NO_ADDRESS });
+    assert.deepEqual(result, {
+      emailed: false,
+      emailError: INVOICE_EMAIL_NO_ADDRESS,
+      failures: [],
+    });
     assert.equal(sends, 0);
   });
 
@@ -57,6 +61,7 @@ describe("deliverInvoiceEmails", () => {
     });
     assert.equal(result.emailed, false);
     assert.match(result.emailError ?? "", /localhost/);
+    assert.deepEqual(result.failures, [result.emailError]);
   });
 
   it("tries every address and counts as emailed when any one goes out", async () => {
@@ -67,11 +72,19 @@ describe("deliverInvoiceEmails", () => {
       return { ok: true };
     });
     assert.deepEqual(tried, ["a@x.test", "b@x.test"]);
-    assert.deepEqual(result, { emailed: true, emailError: null });
+    assert.deepEqual(result, {
+      emailed: true,
+      emailError: null,
+      failures: ["mailbox full"],
+    });
   });
 
   it("uses a plain reason when the mail service just says no", async () => {
     const result = await deliverInvoiceEmails(["a@x.test"], async () => ({ ok: false }));
-    assert.deepEqual(result, { emailed: false, emailError: INVOICE_EMAIL_FAILED });
+    assert.deepEqual(result, {
+      emailed: false,
+      emailError: INVOICE_EMAIL_FAILED,
+      failures: [INVOICE_EMAIL_FAILED],
+    });
   });
 });

@@ -8,6 +8,10 @@ import AdminButton from "@/components/school-admin/ui/story/AdminButton";
 import AdminCard from "@/components/school-admin/ui/story/AdminCard";
 import AdminChip from "@/components/school-admin/ui/story/AdminChip";
 import { invoiceBadgeLabel } from "@/lib/tuition/invoice-kind";
+import {
+  TUITION_REFUND_BLOCKED_MESSAGES,
+  tuitionRefundBlockReason,
+} from "@/lib/tuition/refund-eligibility";
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import TuitionStudentBadge from "@/components/school-admin/tuition/TuitionStudentBadge";
 import { adminToast, formatActionError } from "@/lib/school-admin/admin-toast";
@@ -53,6 +57,15 @@ async function fetchPaymentsPage(
     totalCount: payload.totalCount ?? 0,
     hasMore: payload.hasMore ?? false,
   };
+}
+
+function refundBlockFor(payment: AdminTuitionPaymentRecord) {
+  return tuitionRefundBlockReason({
+    amountCents: payment.amountCents,
+    amountAppliedCents: payment.amountAppliedCents,
+    isPrepayment: payment.invoiceKind === "tuition_prepayment",
+    chargeVoided: payment.chargeVoided ?? false,
+  });
 }
 
 function formatPaymentDate(iso: string | null) {
@@ -271,7 +284,11 @@ export default function TuitionPaymentHistoryPanel({
                         theme={theme}
                         variant="outline"
                         size="compact"
-                        disabled={actionLoading === payment.id}
+                        disabled={actionLoading === payment.id || refundBlockFor(payment) != null}
+                        title={(() => {
+                          const reason = refundBlockFor(payment);
+                          return reason ? TUITION_REFUND_BLOCKED_MESSAGES[reason] : undefined;
+                        })()}
                         onClick={() => void handleRefund(payment.id, payment.amountCents)}
                       >
                         Refund
