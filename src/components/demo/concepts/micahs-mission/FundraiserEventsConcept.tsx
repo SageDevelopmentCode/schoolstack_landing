@@ -76,12 +76,12 @@ const TIER_TINTS: Record<SponsorTierId, string> = {
   hole: "bg-[var(--sf-mint)]",
 };
 
-const DEFAULT_PLACEMENT: Record<SponsorTierId, string> = {
+/** Shared signs. Hole sponsors take one open hole, so they have no fixed placement. */
+const DEFAULT_PLACEMENT: Record<Exclude<SponsorTierId, "hole">, string> = {
   diamond: "Check-in banner",
   platinum: "Cart signs",
   gold: "18th green",
   bronze: "Sponsor board",
-  hole: `Hole ${OPEN_HOLES[0]}`,
 };
 
 /** The ring crosses halfway on the first new sponsor: that's the moment to celebrate. */
@@ -148,6 +148,7 @@ function FundraisersBody({
   const [status, setStatus] = useState<"paid" | "pledged">("paid");
   const [placement, setPlacement] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
+  const [placementError, setPlacementError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
 
   // Receipt dialog
@@ -187,17 +188,31 @@ function FundraisersBody({
     setEmail("");
     setStatus("paid");
     setNameError(null);
+    setPlacementError(null);
   }, []);
 
-  const pickTier = useCallback((id: SponsorTierId) => {
-    setTier(id);
-    setPlacement(DEFAULT_PLACEMENT[id]);
-  }, []);
+  const pickTier = useCallback(
+    (id: SponsorTierId) => {
+      setTier(id);
+      setPlacementError(null);
+      setPlacement(id === "hole" ? (freeHoles[0] ?? "") : DEFAULT_PLACEMENT[id]);
+    },
+    [freeHoles],
+  );
 
   const addSponsor = useCallback(() => {
     if (!tier) return;
     if (name.trim().length < 2) {
       setNameError("Add the sponsor's name as it should read on the sign.");
+      return;
+    }
+    const sign = tier === "hole" ? placement : placement || DEFAULT_PLACEMENT[tier];
+    if (tier === "hole" && !freeHoles.includes(sign)) {
+      setPlacementError(
+        freeHoles.length > 0
+          ? "That hole already has a sign. Pick an open hole."
+          : "Every open hole already has a sponsor.",
+      );
       return;
     }
     setAdding(true);
@@ -207,7 +222,7 @@ function FundraisersBody({
         name: name.trim(),
         tier,
         status,
-        placement: placement || DEFAULT_PLACEMENT[tier],
+        placement: sign,
         contact: email.trim() || "sponsor@example.com",
       };
       setSponsors((list) => [sponsor, ...list]);
@@ -222,7 +237,7 @@ function FundraisersBody({
         description: `${usd(raised)} raised · ${Math.round((raised / golfGoal) * 100)}% of the ${usd(golfGoal)} goal.`,
       });
     });
-  }, [email, golfGoal, golfRaised, later, name, placement, status, tier]);
+  }, [email, freeHoles, golfGoal, golfRaised, later, name, placement, status, tier]);
 
   const sendReceipt = useCallback(() => {
     if (!receiptFor) return;
@@ -859,11 +874,15 @@ function FundraisersBody({
                   ))}
                 </div>
               </div>
-              <GardenField id={placementId} label="Sign">
+              <GardenField id={placementId} label="Sign" error={placementError}>
                 <GardenSelect
                   id={placementId}
                   value={placement}
-                  onChange={setPlacement}
+                  error={placementError}
+                  onChange={(value) => {
+                    setPlacement(value);
+                    setPlacementError(null);
+                  }}
                   options={(tier === "hole" ? freeHoles : [DEFAULT_PLACEMENT[tier ?? "bronze"]]).map((p) => ({ value: p, label: p }))}
                 />
               </GardenField>

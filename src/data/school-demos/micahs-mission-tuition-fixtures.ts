@@ -2,6 +2,7 @@ import { buildTuitionReadinessStatus } from "@/lib/tuition/tuition-readiness";
 import type { TuitionDashboardData } from "@/lib/tuition/load-tuition-dashboard-data";
 import type { FamilyBillingSummary, RatePlanWithDetails } from "@/lib/tuition/types";
 import type { TuitionSetupStatus } from "@/lib/tuition/setup-status";
+import type { DemoAssignmentCharge } from "./demo-tuition-preview";
 import { DEMO_PORTAL_ORG_ID } from "./demo-portal-shared";
 
 /*
@@ -22,7 +23,9 @@ const YEAR_CENTS = SEMESTER_CENTS * INSTALLMENTS;
 const SPONSOR_CENTS = 300000;
 const PLAN_LABEL = "By the semester";
 const RATE_LABEL = "2026–27 Tuition";
-const NEXT_DUE = { date: "2027-01-04", amountCents: SEMESTER_CENTS, label: "Spring semester" };
+const FALL_DUE = "2026-08-04";
+const SPRING_DUE = "2027-01-04";
+const NEXT_DUE = { date: SPRING_DUE, amountCents: SEMESTER_CENTS, label: "Spring semester" };
 
 const PROGRAMS = {
   microschool: "Private Microschool",
@@ -176,7 +179,7 @@ function familySummary(spec: FamilySpec): FamilyBillingSummary {
     balanceDueCents,
     paidYtdCents,
     nextDue: overdue
-      ? { date: "2026-08-04", amountCents: balanceDueCents, label: "Fall semester (balance)" }
+      ? { date: FALL_DUE, amountCents: balanceDueCents, label: "Fall semester (balance)" }
       : { ...NEXT_DUE, amountCents: perChild * spec.children.length },
     autopayEnabled: autopay,
     autopayStatus: autopay ? "on" : "off",
@@ -236,11 +239,32 @@ function familySummary(spec: FamilySpec): FamilyBillingSummary {
   };
 }
 
-/** Each child's Spring payment (less a sponsor's share), for the demo's charges. */
-export function micahsInstallmentCents(assignmentId: string): number | undefined {
+/**
+ * Fall and Spring charges for one child. A sponsor reduces only Spring, and a
+ * family that still owes part of Fall keeps that partial payment on the Fall row.
+ */
+export function micahsSemesterCharges(assignmentId: string): DemoAssignmentCharge[] | undefined {
   for (const spec of FAMILIES) {
     for (const child of spec.children) {
-      if (`micahs-assignment-${child.name.split(" ")[0].toLowerCase()}` === assignmentId) return familySemesterCents(spec);
+      if (`micahs-assignment-${child.name.split(" ")[0].toLowerCase()}` !== assignmentId) continue;
+      const charges: DemoAssignmentCharge[] = [];
+      if (!spec.startsInSpring) {
+        charges.push({
+          dueDate: FALL_DUE,
+          label: "Fall semester",
+          baseAmountCents: SEMESTER_CENTS,
+          amountCents: SEMESTER_CENTS,
+          paidCents: Math.max(0, SEMESTER_CENTS - (spec.owesCents ?? 0)),
+        });
+      }
+      charges.push({
+        dueDate: SPRING_DUE,
+        label: "Spring semester",
+        baseAmountCents: SEMESTER_CENTS,
+        amountCents: familySemesterCents(spec),
+        paidCents: 0,
+      });
+      return charges;
     }
   }
   return undefined;

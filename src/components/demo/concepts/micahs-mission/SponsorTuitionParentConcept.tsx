@@ -84,6 +84,9 @@ function SponsorParentBody({ theme, shortName }: { theme: ParentThemeTokens; sho
       ],
       [],
     ),
+    // willPlay never flips, so a click in the first second must still reveal.
+    // Otherwise the bill stays at the full semester while the dialog charges the rest.
+    { onStop: () => setRevealed(true) },
   );
   // The sponsor's share slides in on the first visit; otherwise it's already there.
   const revealed = revealedOverride ?? !willPlay;

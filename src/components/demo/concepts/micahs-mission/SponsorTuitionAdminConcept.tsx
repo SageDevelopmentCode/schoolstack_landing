@@ -93,6 +93,7 @@ function SponsorAdminBody({
   const [flashId, setFlashId] = useState<string | null>(null);
   const [thanksOpen, setThanksOpen] = useState(false);
   const [sendingThanks, setSendingThanks] = useState(false);
+  const [appliedGiftCents, setAppliedGiftCents] = useState(0);
   const [focus, setFocus] = useState<ScriptFocus>(null);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
@@ -130,6 +131,7 @@ function SponsorAdminBody({
       setPhase("edit");
       setSource("anonymous");
       setShowName(false);
+      setAppliedGiftCents(0);
       setAmount(startAmount ?? Math.max(0, target.requestedCents - target.sponsoredCents));
     },
     [students],
@@ -142,6 +144,7 @@ function SponsorAdminBody({
     const given = amount;
     later(750, () => {
       setStudents((list) => list.map((s) => (s.id === id ? { ...s, sponsoredCents: s.sponsoredCents + given } : s)));
+      setAppliedGiftCents(given);
       setGivenCents((g) => g + given);
       setPhase("done");
       setFlashId(id);
@@ -598,8 +601,8 @@ function SponsorAdminBody({
           >
             <p className="m-0">{sourceMeta.id === "anonymous" ? "Dear friend," : `Dear ${sourceMeta.label.replace(/^The /, "")},`}</p>
             <p className="m-0">
-              Thank you for giving to Sponsor a Student. Your gift of {usd(student.sponsoredCents)} covers{" "}
-              {Math.floor(student.sponsoredCents / SPONSOR_DAY_CENTS)} school days this {SPONSOR_SEMESTER.label} semester for a{" "}
+              Thank you for giving to Sponsor a Student. Your gift of {usd(appliedGiftCents)} covers{" "}
+              {Math.floor(appliedGiftCents / SPONSOR_DAY_CENTS)} school days this {SPONSOR_SEMESTER.label} semester for a{" "}
               {student.grade} student in our {student.program}.
             </p>
             <p className="m-0">

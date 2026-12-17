@@ -29,8 +29,15 @@ function markPlayed(id: string) {
  * session (like the walkthrough's `animateNewSubmission` steps). It never plays under
  * reduced motion, and stops the moment the visitor clicks or types inside the concept
  * (spread `interruptProps` on the concept's root), leaving the state where it is.
+ * Pass `onStop` when a cancelled beat must still settle, such as a reveal the rest
+ * of the screen already assumes. It runs only when an interrupt clears pending beats,
+ * not when the script finishes on its own.
  */
-export function useConceptScript(id: string, beats: ConceptScriptBeat[]) {
+export function useConceptScript(
+  id: string,
+  beats: ConceptScriptBeat[],
+  options?: { onStop?: () => void },
+) {
   const reduce = useReducedMotion() === true;
   const [playing, setPlaying] = useState(false);
   /** Whether the script will run on this mount: start from its first frame, not the end state. */
@@ -42,9 +49,11 @@ export function useConceptScript(id: string, beats: ConceptScriptBeat[]) {
   );
   const timers = useRef<number[]>([]);
   const beatsRef = useRef(beats);
+  const onStopRef = useRef(options?.onStop);
   useEffect(() => {
     beatsRef.current = beats;
-  }, [beats]);
+    onStopRef.current = options?.onStop;
+  }, [beats, options?.onStop]);
 
   const clear = useCallback(() => {
     for (const timer of timers.current) window.clearTimeout(timer);
@@ -73,8 +82,10 @@ export function useConceptScript(id: string, beats: ConceptScriptBeat[]) {
   }, [clear, id, reduce]);
 
   const stop = useCallback(() => {
+    const pending = timers.current.length > 0;
     clear();
     setPlaying(false);
+    if (pending) onStopRef.current?.();
   }, [clear]);
 
   const interruptProps = {

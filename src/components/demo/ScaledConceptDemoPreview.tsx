@@ -21,7 +21,10 @@ function ConceptPill() {
   );
 }
 
-type Loaded = { key: string; Component: ComponentType<DemoConceptProps> } | { key: string; missing: true };
+type Loaded =
+  | { key: string; Component: ComponentType<DemoConceptProps> }
+  | { key: string; missing: true }
+  | { key: string; failed: true };
 
 /**
  * `preview: "concept"` steps: a new-feature mockup drawn in the real Garden portal chrome,
@@ -39,6 +42,7 @@ export default function ScaledConceptDemoPreview({
 }) {
   const key = `${demoSlug}:${concept ?? ""}`;
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const loader = getConceptLoader(demoSlug, concept);
@@ -48,14 +52,18 @@ export default function ScaledConceptDemoPreview({
         if (!cancelled) setLoaded({ key, missing: true });
       });
     } else {
-      void loader().then((mod) => {
-        if (!cancelled) setLoaded({ key, Component: mod.default });
-      });
+      void loader()
+        .then((mod) => {
+          if (!cancelled) setLoaded({ key, Component: mod.default });
+        })
+        .catch(() => {
+          if (!cancelled) setLoaded({ key, failed: true });
+        });
     }
     return () => {
       cancelled = true;
     };
-  }, [concept, demoSlug, key]);
+  }, [attempt, concept, demoSlug, key]);
 
   const current = loaded?.key === key ? loaded : null;
 
@@ -65,6 +73,21 @@ export default function ScaledConceptDemoPreview({
         <DemoScaledCanvas>
           <current.Component demoSlug={demoSlug} />
         </DemoScaledCanvas>
+      ) : current && "failed" in current ? (
+        <div className="grid h-full place-items-center content-center gap-3 bg-[var(--sf-cream)] p-8 text-center text-sm font-bold text-[var(--sf-soft)]">
+          <p>This concept didn’t load.</p>
+          <button
+            type="button"
+            className="inline-flex items-center rounded-full border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] px-3 py-1 text-[12px] font-extrabold leading-none text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)]"
+            style={{ fontFamily: "var(--font-sf-body), ui-rounded, system-ui, sans-serif" }}
+            onClick={() => {
+              setLoaded(null);
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Try again
+          </button>
+        </div>
       ) : current ? (
         <div className="grid h-full place-items-center bg-[var(--sf-cream)] p-8 text-center text-sm font-bold text-[var(--sf-soft)]">
           This concept isn’t ready for this school yet.

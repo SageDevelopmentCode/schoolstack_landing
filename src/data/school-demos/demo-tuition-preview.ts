@@ -36,12 +36,24 @@ import { DEMO_PORTAL_ORG_ID } from "./demo-portal-shared";
  * family fixtures (`buildDemoTuitionFamilies`, `buildHoneycombTuitionFamilies`):
  * each assignment gets its installment charges and the payments that match the
  * family's paid-to-date, so the family tabs, KPI breakdowns and payment history
- * all agree. Actions return a new state; only families they touch are
- * re-summarised, so untouched cards keep the fixture's exact numbers.
+ * all agree. A school can pass its own charges (semester dates, a Spring-only
+ * sponsorship, a partial Fall payment) instead of that monthly schedule.
+ * Actions return a new state; only families they touch are re-summarised, so
+ * untouched cards keep the fixture's exact numbers.
  */
 
 const STAMP = "2026-06-01T12:00:00.000Z";
 const CO_PARENTS = ["Daniel", "James", "Michael", "Ben", "Chris", "Matt", "Sam", "Alex", "Jordan", "Ryan"];
+
+/** One charge on an assignment, used when a school does not bill every month. */
+export type DemoAssignmentCharge = {
+  dueDate: string;
+  label: string;
+  amountCents: number;
+  paidCents: number;
+  /** Catalog amount before a semester-only reduction. Defaults to the assignment's base installment. */
+  baseAmountCents?: number;
+};
 
 export type DemoTuitionAssignment = {
   summary: FamilyAssignmentSummary;
@@ -53,6 +65,8 @@ export type DemoTuitionAssignment = {
   baseInstallmentCents: number;
   installmentCents: number;
   adjustments: TuitionAdjustment[];
+  /** Explicit due dates and labels. When set, charges use these instead of monthly spacing. */
+  semesterSchedule?: Array<{ dueDate: string; label: string }>;
   active: boolean;
 };
 
@@ -157,30 +171,51 @@ function unpaidStatus(due: string, overdueAllowed: boolean): TuitionCharge["stat
   return overdueAllowed ? "overdue" : "sent";
 }
 
+function paidTimestamp(due: string): string {
+  return `${[due, todayIso()].sort()[0]}T15:00:00.000Z`;
+}
+
+/** The installment an explicit schedule is still charging: the first open row, else the last row. */
+function openChargeAmount(charges: DemoAssignmentCharge[], fallback: number): number {
+  const open = charges.find((charge) => charge.paidCents < charge.amountCents);
+  return (open ?? charges[charges.length - 1])?.amountCents ?? fallback;
+}
+
+type ChargeDraft = {
+  label?: string;
+  amountCents?: number;
+  baseAmountCents?: number;
+  paidCents?: number;
+};
+
 function makeCharge(
   assignment: DemoTuitionAssignment,
   due: string,
   index: number,
   overdueAllowed: boolean,
+  draft?: ChargeDraft,
 ): TuitionCharge {
+  const amountCents = draft?.amountCents ?? assignment.installmentCents;
+  const paidCents = Math.min(Math.max(0, draft?.paidCents ?? 0), amountCents);
+  const fullyPaid = amountCents > 0 && paidCents >= amountCents;
   return {
     id: chargeId(assignment.summary.assignmentId, due),
     organizationId: DEMO_PORTAL_ORG_ID,
     assignmentId: assignment.summary.assignmentId,
     familyId: assignment.familyId,
     guardianId: null,
-    label: `${monthName(due)} tuition`,
-    baseAmountCents: assignment.baseInstallmentCents,
-    amountCents: assignment.installmentCents,
-    paidCents: 0,
+    label: draft?.label ?? `${monthName(due)} tuition`,
+    baseAmountCents: draft?.baseAmountCents ?? assignment.baseInstallmentCents,
+    amountCents,
+    paidCents,
     currency: "usd",
     dueDate: due,
-    status: unpaidStatus(due, overdueAllowed),
+    status: fullyPaid ? "paid" : unpaidStatus(due, overdueAllowed),
     chargeType: "tuition",
     installmentNumber: index + 1,
     metadata: { periodYear: utc(due).getUTCFullYear(), periodMonth: utc(due).getUTCMonth() + 1 },
     sentAt: due < todayIso() ? `${addMonths(due, 0)}T15:00:00.000Z` : null,
-    paidAt: null,
+    paidAt: fullyPaid ? paidTimestamp(due) : null,
     createdAt: STAMP,
     updatedAt: STAMP,
   };
@@ -212,6 +247,18 @@ function paymentFor(charge: TuitionCharge, autopay: boolean, amountCents: number
   };
 }
 
+function scheduleSlots(
+  state: DemoTuitionState,
+  assignment: DemoTuitionAssignment,
+): Array<{ due: string; index: number; label?: string }> {
+  if (assignment.semesterSchedule) {
+    return assignment.semesterSchedule.map((row, index) => ({ due: row.dueDate, index, label: row.label }));
+  }
+  const plan = planFor(state, assignment.summary.ratePlanId);
+  const paymentPlan = paymentPlanFor(plan, assignment.paymentPlanId);
+  return dueDates(plan, paymentPlan, assignment.billingStart).map((due, index) => ({ due, index }));
+}
+
 /** Rebuild an assignment's unpaid charges from its current schedule; paid ones stay. */
 function rescheduleCharges(state: DemoTuitionState, assignmentId: string): TuitionCharge[] {
   const assignment = state.assignments[assignmentId];
@@ -219,14 +266,13 @@ function rescheduleCharges(state: DemoTuitionState, assignmentId: string): Tuiti
     (charge) => charge.assignmentId !== assignmentId || charge.paidCents > 0 || charge.status === "waived",
   );
   if (!assignment?.active) return keep;
-  const plan = planFor(state, assignment.summary.ratePlanId);
-  const paymentPlan = paymentPlanFor(plan, assignment.paymentPlanId);
   const family = state.families.find((row) => row.familyId === assignment.familyId);
   const taken = new Set(keep.filter((c) => c.assignmentId === assignmentId).map((c) => c.dueDate.slice(0, 7)));
-  const fresh = dueDates(plan, paymentPlan, assignment.billingStart)
-    .map((due, index) => ({ due, index }))
+  const fresh = scheduleSlots(state, assignment)
     .filter(({ due }) => !taken.has(due.slice(0, 7)))
-    .map(({ due, index }) => makeCharge(assignment, due, index, Boolean(family?.hasOverdueTuition)));
+    .map(({ due, index, label }) =>
+      makeCharge(assignment, due, index, Boolean(family?.hasOverdueTuition), label ? { label } : undefined),
+    );
   return [...keep, ...fresh];
 }
 
@@ -264,6 +310,11 @@ export function createDemoTuitionState(
   options: {
     /** Exact installment for an assignment (e.g. a sibling rate); default: the catalog price scaled by the family's discount. */
     installmentCents?: (assignmentId: string) => number | undefined;
+    /**
+     * Explicit charges for an assignment. When this returns a list, those rows
+     * replace the monthly schedule and the paid-to-date sweep for that assignment.
+     */
+    chargesForAssignment?: (assignmentId: string) => DemoAssignmentCharge[] | undefined;
     reasonOptions?: string[];
   } = {},
 ): DemoTuitionState {
@@ -285,13 +336,19 @@ export function createDemoTuitionState(
       family.catalogTuition && family.catalogTuition.baseCents > 0
         ? family.catalogTuition.adjustedCents / family.catalogTuition.baseCents
         : 1;
+    const explicitByAssignment = new Map<string, DemoAssignmentCharge[]>();
 
     for (const summary of family.assignments) {
       const plan = planFor(state, summary.ratePlanId);
       const tier = tierFor(plan, null, summary.tierLabel);
       const paymentPlan = paymentPlanFor(plan, null, summary.paymentPlanLabel);
       const base = baseInstallment(plan, tier, paymentPlan);
-      const installment = options.installmentCents?.(summary.assignmentId) ?? Math.round(base * ratio);
+      const explicit = options.chargesForAssignment?.(summary.assignmentId);
+      const installment =
+        explicit != null
+          ? openChargeAmount(explicit, base)
+          : (options.installmentCents?.(summary.assignmentId) ?? Math.round(base * ratio));
+      if (explicit) explicitByAssignment.set(summary.assignmentId, explicit);
       const enrolled = summary.enrolledAt?.slice(0, 10) ?? plan.effectiveStart ?? todayIso();
       const start = [plan.effectiveStart ?? enrolled, enrolled].sort().at(-1) ?? enrolled;
       const adjustments: TuitionAdjustment[] =
@@ -328,31 +385,55 @@ export function createDemoTuitionState(
         baseInstallmentCents: base,
         installmentCents: installment,
         adjustments,
+        semesterSchedule: explicit?.map((row) => ({ dueDate: row.dueDate, label: row.label })),
         active: true,
       };
     }
 
-    // Charges for every assignment, then mark paid in date order up to the family's paid-to-date.
-    const familyCharges = family.assignments.flatMap((summary) => {
+    // Explicit charges keep their own amounts and payments. Monthly ones are paid in date order up to paid-to-date.
+    const explicitCharges: TuitionCharge[] = [];
+    const monthlyCharges: TuitionCharge[] = [];
+    for (const summary of family.assignments) {
       const assignment = state.assignments[summary.assignmentId];
+      const specs = explicitByAssignment.get(summary.assignmentId);
+      if (specs) {
+        for (const [index, spec] of specs.entries()) {
+          const charge = makeCharge(assignment, spec.dueDate, index, family.hasOverdueTuition, {
+            label: spec.label,
+            amountCents: spec.amountCents,
+            baseAmountCents: spec.baseAmountCents,
+            paidCents: spec.paidCents,
+          });
+          explicitCharges.push(charge);
+          if (charge.paidCents > 0) {
+            state.payments.push(
+              paymentFor(charge, family.autopayEnabled, charge.paidCents, charge.paidAt ?? paidTimestamp(charge.dueDate)),
+            );
+          }
+        }
+        continue;
+      }
       const plan = planFor(state, summary.ratePlanId);
       const paymentPlan = paymentPlanFor(plan, assignment.paymentPlanId);
-      return dueDates(plan, paymentPlan, assignment.billingStart).map((due, index) =>
-        makeCharge(assignment, due, index, family.hasOverdueTuition),
+      monthlyCharges.push(
+        ...dueDates(plan, paymentPlan, assignment.billingStart).map((due, index) =>
+          makeCharge(assignment, due, index, family.hasOverdueTuition),
+        ),
       );
-    });
-    familyCharges.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.id.localeCompare(b.id));
-    let budget = family.paidYtdCents;
-    for (const charge of familyCharges) {
+    }
+    monthlyCharges.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.id.localeCompare(b.id));
+    let budget =
+      family.paidYtdCents - explicitCharges.reduce((sum, charge) => sum + charge.paidCents, 0);
+    for (const charge of monthlyCharges) {
       if (budget < charge.amountCents) break;
       budget -= charge.amountCents;
-      const paidAt = `${[charge.dueDate, todayIso()].sort()[0]}T15:00:00.000Z`;
+      const paidAt = paidTimestamp(charge.dueDate);
       charge.paidCents = charge.amountCents;
       charge.status = "paid";
       charge.paidAt = paidAt;
       state.payments.push(paymentFor(charge, family.autopayEnabled, charge.amountCents, paidAt));
     }
-    state.charges.push(...familyCharges);
+    state.charges.push(...explicitCharges, ...monthlyCharges);
   });
 
   return state;
@@ -366,15 +447,22 @@ function rateLabels(state: DemoTuitionState, assignment: DemoTuitionAssignment):
   const plan = planFor(state, assignment.summary.ratePlanId);
   const tier = tierFor(plan, assignment.rateTierId);
   const paymentPlan = paymentPlanFor(plan, assignment.paymentPlanId);
-  const dates = dueDates(plan, paymentPlan, assignment.billingStart);
+  const semesterDates = assignment.semesterSchedule?.map((row) => row.dueDate) ?? [];
+  const semester = semesterDates.length > 0;
+  const dates = semester ? semesterDates : dueDates(plan, paymentPlan, assignment.billingStart);
   const many = dates.length > 1;
+  const periodLabel = !dates.length
+    ? assignment.summary.rateCatalogPeriodLabel
+    : many
+      ? `${shortDate(dates[0])} – ${shortDate(dates[dates.length - 1])}`
+      : `Due ${shortDate(dates[0])}`;
   return {
     ratePlanName: plan.name,
     tierLabel: tier?.label ?? null,
     paymentPlanLabel: paymentPlan?.name ?? "",
     pendingPaymentPlanSelection: false,
-    rateCatalogDetailLabel: many ? `${dollars(assignment.installmentCents)}/mo` : dollars(assignment.installmentCents),
-    rateCatalogPeriodLabel: many ? `${shortDate(dates[0])} – ${shortDate(dates[dates.length - 1])}` : `Due ${shortDate(dates[0])}`,
+    rateCatalogDetailLabel: !semester && many ? `${dollars(assignment.installmentCents)}/mo` : dollars(assignment.installmentCents),
+    rateCatalogPeriodLabel: periodLabel,
   };
 }
 

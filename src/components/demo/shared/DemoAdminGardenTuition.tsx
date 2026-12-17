@@ -26,7 +26,7 @@ import {
   buildMicahsTuitionDashboardData,
   buildMicahsTuitionFamilies,
   buildMicahsTuitionSetupStatus,
-  micahsInstallmentCents,
+  micahsSemesterCharges,
 } from "@/data/school-demos/micahs-mission-tuition-fixtures";
 import { adminToast } from "@/lib/school-admin/admin-toast";
 import { schoolAdminPath } from "@/lib/organization-settings/admin-routes";
@@ -40,6 +40,7 @@ type TuitionFixtures = {
   families: () => FamilyBillingSummary[];
   setup: () => TuitionSetupStatus;
   installmentCents?: (assignmentId: string) => number | undefined;
+  chargesForAssignment?: (assignmentId: string) => demoTuition.DemoAssignmentCharge[] | undefined;
 };
 
 /** Schools with their own tuition numbers; everyone else gets the generic fixtures. */
@@ -54,7 +55,7 @@ const TUITION_FIXTURES: Record<string, TuitionFixtures> = {
     dashboard: buildMicahsTuitionDashboardData,
     families: buildMicahsTuitionFamilies,
     setup: buildMicahsTuitionSetupStatus,
-    installmentCents: micahsInstallmentCents,
+    chargesForAssignment: micahsSemesterCharges,
   },
 };
 
@@ -124,6 +125,7 @@ function DemoTuitionState({
       setup: fixtures.setup(),
       state: demoTuition.createDemoTuitionState(fixtures.families(), dashboard.ratePlans, {
         installmentCents: fixtures.installmentCents,
+        chargesForAssignment: fixtures.chargesForAssignment,
       }),
     };
   }, [fixtures]);
