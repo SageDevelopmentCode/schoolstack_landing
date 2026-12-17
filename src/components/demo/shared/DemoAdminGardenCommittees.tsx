@@ -26,6 +26,13 @@ import {
   buildHoneycombCommitteeList,
   HONEYCOMB_FESTIVAL_COMMITTEE_ID,
 } from "@/data/school-demos/honeycomb-committees-fixtures";
+import {
+  buildMicahsCommitteeActivity,
+  buildMicahsCommitteeDetail,
+  buildMicahsCommitteeJoinRequests,
+  buildMicahsCommitteeList,
+  MICAHS_FUNDRAISING_COMMITTEE_ID,
+} from "@/data/school-demos/micahs-mission-committees-fixtures";
 import type { CommitteeActivityItem } from "@/lib/committees/activity-feed";
 import type {
   Committee,
@@ -60,6 +67,25 @@ const COMMITTEE_FIXTURES: Record<string, () => CommitteeFixtures> = {
       details,
       featuredId: HONEYCOMB_FESTIVAL_COMMITTEE_ID,
       joinRequests: buildHoneycombCommitteeJoinRequests(),
+      activityByCommitteeId,
+      orgActivity: activity,
+    };
+  },
+  "micahs-mission-school": () => {
+    const activity = buildMicahsCommitteeActivity();
+    const committees = buildMicahsCommitteeList();
+    const details: Record<string, Committee> = {};
+    const activityByCommitteeId: Record<string, CommitteeActivityItem[]> = {};
+    for (const item of committees) {
+      const detail = buildMicahsCommitteeDetail(item);
+      if (detail) details[item.id] = detail;
+      activityByCommitteeId[item.id] = activity.filter((entry) => entry.committeeId === item.id);
+    }
+    return {
+      committees,
+      details,
+      featuredId: MICAHS_FUNDRAISING_COMMITTEE_ID,
+      joinRequests: buildMicahsCommitteeJoinRequests(),
       activityByCommitteeId,
       orgActivity: activity,
     };

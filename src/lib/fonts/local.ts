@@ -193,3 +193,11 @@ export const dmSans = localFont({
   preload: false,
   variable: "--font-dm-sans",
 });
+
+/** Condensed display caps, from Micah's Mission's Impact Report look (their bespoke demo site only). */
+export const bebasNeue = localFont({
+  src: [{ path: "../../fonts/bebas-neue/bebas-neue-latin-400-normal.woff2", weight: "400" }],
+  display: "swap",
+  preload: false,
+  variable: "--font-bebas-neue",
+});

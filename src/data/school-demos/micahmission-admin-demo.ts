@@ -11,20 +11,20 @@ export const MICAH_MISSION_ADMIN_COMPACT_ROWS = 5;
 
 export const MICAH_MISSION_ADMIN_COLORS = {
   bg: "#FFFFFF",
-  border: "#F2F2F2",
-  borderStrong: "#E5E5E5",
-  accent: "#2F5496",
-  accentBright: "#3A65A8",
-  accentLight: "rgba(47, 84, 150, 0.10)",
-  secondaryBtnBorder: "rgba(47, 84, 150, 0.22)",
-  accentGlow: "rgba(47, 84, 150, 0.12)",
-  accentMid: "#3A65A8",
-  accentDark: "#244273",
-  clay: "#C28A2E",
-  clayBg: "rgba(194, 138, 46, 0.12)",
-  clayBorder: "rgba(194, 138, 46, 0.30)",
-  textPrimary: "#222222",
-  textSecondary: "#333333",
+  border: "#EEE8F7",
+  borderStrong: "#E2D9F2",
+  accent: "#5B2C8C",
+  accentBright: "#6E3BA3",
+  accentLight: "rgba(91, 44, 140, 0.10)",
+  secondaryBtnBorder: "rgba(91, 44, 140, 0.22)",
+  accentGlow: "rgba(91, 44, 140, 0.12)",
+  accentMid: "#6E3BA3",
+  accentDark: "#47206F",
+  clay: "#B79CF0",
+  clayBg: "rgba(183, 156, 240, 0.18)",
+  clayBorder: "rgba(183, 156, 240, 0.45)",
+  textPrimary: "#241C30",
+  textSecondary: "#4F4660",
 } as const;
 
 import { adminContentOverrides as micahsMissionSchoolAdminContentOverrides } from "./admin-content/micahs-mission-school";
@@ -40,7 +40,7 @@ export const micahsMissionSchoolAdminDemoConfig: SchoolAdminDemoConfig = {
     schoolName: "Micah's Mission School, Inc.",
     schoolShortName: "Micah's Mission",
     officeName: "Micah's Mission School, Inc. Office",
-    locationSubtitle: "Mud Kitchen School — Spring / Summer 2026",
+    locationSubtitle: "Vicksburg, Mississippi · Hybrid Learning and Resource Center",
   },
   contentOverrides: micahsMissionSchoolAdminContentOverrides,
 };

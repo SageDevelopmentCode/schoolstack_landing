@@ -26,6 +26,7 @@ export * from "./walkthroughs/lighthouse-homeschool";
 export * from "./walkthroughs/little-sprigs-tampa";
 export * from "./walkthroughs/luff-learning";
 export * from "./walkthroughs/micah-mission";
+export * from "./walkthroughs/micahs-mission-tour";
 export * from "./walkthroughs/monarch-hills";
 export * from "./walkthroughs/naples-microschools";
 export * from "./walkthroughs/natures-schoolhouse";

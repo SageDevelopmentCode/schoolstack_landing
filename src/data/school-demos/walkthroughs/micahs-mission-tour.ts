@@ -1,0 +1,247 @@
+import type { DemoPhoneScreen, DemoWalkthroughStep } from "./shared";
+
+/**
+ * Micah's Mission School's product tour (`/demo/micahs-mission-tour`), for a meeting with
+ * Dr. Em. It follows how Micah's runs: applications for three programs (and dyslexia
+ * support), a Mississippi homeschool step at enrollment, $5,000 semesters, Sponsor a Student,
+ * every child's learning needs, skills and Student Summaries, the fundraisers and the
+ * faith-filled school day.
+ *
+ * Nine steps are concepts (`preview: "concept"`): new features we'd build for Micah's,
+ * labelled as concepts in the frame. Everything else is the real product. The phone steps are
+ * real screenshots of the MudKitchen app set up as Micah's on a local test school with
+ * fictional families (scripts/seed-micahs-mission-showcase-local.ts).
+ */
+const APP = (name: string) => `/images/demo/micahsmissionschool/app/${name}.webp`;
+
+const PARENT_SCREENS: DemoPhoneScreen[] = [
+  { src: APP("parent-home"), title: "Home", alt: "Micah's Mission's family app home screen, with messages, bulletins and what's next" },
+  { src: APP("parent-calendar"), title: "Calendar", alt: "Micah's calendar in the family app, with weekly chapel and the Christmas program" },
+  { src: APP("parent-event"), title: "Christmas program", alt: "The Christmas program event in the family app" },
+  { src: APP("parent-messages"), title: "Messages", alt: "Messages with a Micah's teacher in the family app" },
+  { src: APP("parent-photos"), title: "Photos", alt: "Class photos in the family app" },
+  { src: APP("parent-billing"), title: "Tuition", alt: "Semester tuition and payments in the family app" },
+  { src: APP("parent-committees"), title: "Committees", alt: "Micah's committees in the family app: Fundraising, Chapel & Camp and more" },
+];
+
+const TEACHER_SCREENS: DemoPhoneScreen[] = [
+  { src: APP("teacher-home"), title: "Today", alt: "A Micah's teacher's home screen in the staff app" },
+  { src: APP("teacher-attendance"), title: "Roll call", alt: "Roll call in the staff app" },
+  { src: APP("teacher-students"), title: "My students", alt: "A teacher's student list in the staff app" },
+  { src: APP("teacher-photos"), title: "Class photos", alt: "Class photos in the staff app" },
+  { src: APP("teacher-messages"), title: "Messages", alt: "A teacher's message threads with families in the staff app" },
+  { src: APP("teacher-hours"), title: "My hours", alt: "A teacher's clocked hours in the staff app" },
+];
+
+const ADMIN_SCREENS: DemoPhoneScreen[] = [
+  { src: APP("admin-dashboard"), title: "Dashboard", alt: "Micah's admin dashboard in the app" },
+  { src: APP("admin-admissions"), title: "Applications", alt: "Applications and enrollments in the admin app" },
+  { src: APP("admin-submission"), title: "A family", alt: "One family's application in the admin app, with Accept and Decline" },
+  { src: APP("admin-messages"), title: "Messages", alt: "Messages in the admin app" },
+  { src: APP("admin-bulletin"), title: "Bulletin", alt: "Micah's bulletin posts in the admin app" },
+  { src: APP("admin-schedule"), title: "Schedule", alt: "Micah's schedule in the admin app" },
+  { src: APP("admin-staff"), title: "Staff", alt: "Micah's staff list in the admin app" },
+];
+
+export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
+  {
+    id: "discover",
+    title: "Your website, in your own words",
+    description: "Built from your Impact Report: harbor blue, the gold sailboat, your numbers and your story.",
+    icon: "globe",
+    scrollTarget: "top",
+  },
+  {
+    id: "inquire",
+    title: "Apply online, any hour",
+    description: "Families pick a program and tell you how their child learns. No packet by email.",
+    icon: "clipboardList",
+    scrollTarget: "form",
+  },
+  {
+    id: "view-lead",
+    title: "Every application in one place",
+    description: "Each application lands in your admin, with the program and the family's note.",
+    preview: "admin",
+    initialAdmissionsTab: "submissions",
+    animateNewSubmission: true,
+    icon: "layoutDashboard",
+  },
+  {
+    id: "send-application-link",
+    title: "After the visit, start enrollment",
+    description: "Accept the family and they get their enrollment checklist.",
+    preview: "admin",
+    icon: "link",
+    initialSelectedLeadId: "l0",
+    autoSendEnrollmentLink: true,
+  },
+  {
+    id: "parent-enrollment",
+    title: "Families enroll online",
+    description: "Forms, the enrollment agreement, the Mississippi homeschool step and the fee, in one checklist.",
+    preview: "parent",
+    initialParentTab: "enrollment",
+    interactivePayment: true,
+    tryThis: "When the fee comes up, tap Pay.",
+    icon: "clipboardCheck",
+  },
+  {
+    id: "parent-pays-tuition",
+    title: "Semester tuition, paid online",
+    description: "Families see Fall and Spring, pay by card or bank, and keep every receipt.",
+    preview: "parent",
+    initialParentTab: "billing",
+    icon: "creditCard",
+  },
+  {
+    id: "sponsor-tuition-admin",
+    title: "Sponsor a Student, straight to the bill",
+    description: "A concept: apply a sponsor's gift to a student's semester, and the family owes only the rest.",
+    preview: "concept",
+    concept: "sponsor-tuition-admin",
+    conceptRole: "admin",
+    icon: "heart",
+  },
+  {
+    id: "sponsor-tuition-parent",
+    title: "What a sponsored family sees",
+    description: "A concept: the sponsor's share on the bill, and one balance left to pay.",
+    preview: "concept",
+    concept: "sponsor-tuition-parent",
+    conceptRole: "parent",
+    icon: "creditCard",
+  },
+  {
+    id: "admin-tuition",
+    title: "Your tuition at a glance",
+    description: "See who has paid this semester, who's sponsored, and who needs a nudge.",
+    preview: "admin",
+    initialAdminPage: "myschool",
+    initialMySchoolTab: "tuition",
+    icon: "badgePercent",
+  },
+  {
+    id: "learning-profile",
+    title: "Every child's learning profile",
+    description: "A concept: how each student learns best and the supports that help, for staff only.",
+    preview: "concept",
+    concept: "learning-profile",
+    conceptRole: "teacher",
+    icon: "users",
+  },
+  {
+    id: "skills-tracker",
+    title: "Mark skills as you teach",
+    description: "A concept: tap a status on the phone, and every mark is saved for reports.",
+    preview: "concept",
+    concept: "skills-tracker",
+    conceptRole: "teacher",
+    icon: "clipboardCheck",
+  },
+  {
+    id: "student-summary",
+    title: "Student Summaries, built for you",
+    description: "A concept: your Student Summary format, filled in from what teachers marked.",
+    preview: "concept",
+    concept: "student-summary",
+    conceptRole: "admin",
+    icon: "clipboardList",
+  },
+  {
+    id: "education-plan",
+    title: "Education plans that update themselves",
+    description: "A concept: goals linked to skills, supports saved once, signed online.",
+    preview: "concept",
+    concept: "education-plan",
+    conceptRole: "admin",
+    icon: "clipboardCheck",
+  },
+  {
+    id: "teacher-attendance",
+    title: "Roll call in a few taps",
+    description: "Teachers take attendance each morning, and every day attended is on record.",
+    preview: "teacher",
+    initialTeacherTab: "attendance",
+    icon: "clipboardList",
+  },
+  {
+    id: "homeschool-records",
+    title: "Mississippi homeschool records, ready",
+    description: "A concept: certificates, days attended and portfolios, kept as the year goes.",
+    preview: "concept",
+    concept: "homeschool-records",
+    conceptRole: "admin",
+    icon: "clipboardCheck",
+  },
+  {
+    id: "committees",
+    title: "The Fundraising Committee",
+    description: "Parents and Mr. Dee plan the golf tournament and horse show with tasks, dates and messages.",
+    preview: "admin",
+    initialAdminPage: "committees",
+    tryThis: "Open a task and move it along.",
+    icon: "users",
+  },
+  {
+    id: "fundraiser-events",
+    title: "Fundraisers with sponsors",
+    description: "A concept: every fundraiser's sponsors, tiers and goal, in one place.",
+    preview: "concept",
+    concept: "fundraiser-events",
+    conceptRole: "admin",
+    icon: "badgePercent",
+  },
+  {
+    id: "impact-dashboard",
+    title: "Your Impact Report, counted for you",
+    description: "A concept: growth, mastery and milestones from your own records, ready for Canva.",
+    preview: "concept",
+    concept: "impact-dashboard",
+    conceptRole: "admin",
+    icon: "layoutDashboard",
+  },
+  {
+    id: "teacher-messages",
+    title: "Teachers and families, in one thread",
+    description: "Notes about the day go straight from the teacher to each family.",
+    preview: "teacher",
+    initialTeacherTab: "messages",
+    icon: "messageCircle",
+  },
+  {
+    id: "family-app",
+    title: "The family app",
+    description: "Families carry Micah's in their pocket: calendar, messages, photos and tuition.",
+    preview: "phone",
+    phoneApp: "parent",
+    phoneScreens: PARENT_SCREENS,
+    icon: "smartphone",
+  },
+  {
+    id: "teacher-app",
+    title: "The teacher app",
+    description: "Teachers take roll, share photos and message families, without a laptop.",
+    preview: "phone",
+    phoneApp: "teacher",
+    phoneScreens: TEACHER_SCREENS,
+    icon: "smartphone",
+  },
+  {
+    id: "admin-app",
+    title: "Your school, from your phone",
+    description: "See what needs you, review applications and answer families from anywhere.",
+    preview: "phone",
+    phoneApp: "admin",
+    phoneScreens: ADMIN_SCREENS,
+    phoneStoreBadges: true,
+    icon: "heart",
+  },
+  {
+    id: "get-in-touch",
+    title: "Ready for next steps?",
+    description: "Schedule a meeting, or email or call us to talk through this concept.",
+    preview: "contact",
+    icon: "calendarDays",
+  },
+];

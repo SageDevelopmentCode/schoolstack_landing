@@ -9,8 +9,8 @@ import {
 export const micahMissionWalkthroughPlaceholder: DemoWalkthroughStep[] = [
   {
     id: "discover",
-    title: "Parents discover your school",
-    description: "Families find you online and explore your faith-based K–12 programs.",
+    title: "Your website, in your own words",
+    description: "Micah's photos, purple and sailboat, with your mission, programs, story and fundraisers.",
     icon: "globe",
     scrollTarget: "top",
   },
@@ -76,7 +76,7 @@ export const micahMissionWalkthroughPlaceholder: DemoWalkthroughStep[] = [
     title: "Ready for next steps?",
     description: "Schedule a meeting, or email or call us to talk through this concept.",
     talkingPoint:
-      "Pick a time on the calendar, or reach out directly — we'd love to walk through how this could work for your school.",
+      "Pick a time on the calendar, or reach out directly. We'd love to walk through how this could work for your school.",
     preview: "contact",
     icon: "calendarDays",
   },

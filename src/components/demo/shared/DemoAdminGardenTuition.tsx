@@ -22,6 +22,12 @@ import {
   buildHoneycombTuitionSetupStatus,
   honeycombInstallmentCents,
 } from "@/data/school-demos/honeycomb-tuition-fixtures";
+import {
+  buildMicahsTuitionDashboardData,
+  buildMicahsTuitionFamilies,
+  buildMicahsTuitionSetupStatus,
+  micahsInstallmentCents,
+} from "@/data/school-demos/micahs-mission-tuition-fixtures";
 import { adminToast } from "@/lib/school-admin/admin-toast";
 import { schoolAdminPath } from "@/lib/organization-settings/admin-routes";
 import { buildTuitionReadinessStatus } from "@/lib/tuition/tuition-readiness";
@@ -43,6 +49,12 @@ const TUITION_FIXTURES: Record<string, TuitionFixtures> = {
     families: buildHoneycombTuitionFamilies,
     setup: buildHoneycombTuitionSetupStatus,
     installmentCents: honeycombInstallmentCents,
+  },
+  "micahs-mission-school": {
+    dashboard: buildMicahsTuitionDashboardData,
+    families: buildMicahsTuitionFamilies,
+    setup: buildMicahsTuitionSetupStatus,
+    installmentCents: micahsInstallmentCents,
   },
 };
 

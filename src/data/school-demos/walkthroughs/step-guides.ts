@@ -61,6 +61,43 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
     what: "Real screens from the MudKitchen app, set up as your school.",
     tryThis: "Tap a screen name under the phone to jump to it.",
   }),
+  // `preview: "concept"` steps, by concept id (new-feature mockups, labelled as concepts).
+  "concept:sponsor-tuition-admin": () => ({
+    what: "A concept: sponsor gifts applied straight to a family's semester bill.",
+    tryThis: "Pick a student, drag the slider, then tap “Apply sponsorship”.",
+  }),
+  "concept:sponsor-tuition-parent": () => ({
+    what: "A concept: the family sees the sponsor's share and pays only the rest.",
+    tryThis: "Tap “Pay $2,000” to pay the remaining balance.",
+  }),
+  "concept:fundraiser-events": () => ({
+    what: "A concept: every fundraiser's sponsors, teams and goal in one place.",
+    tryThis: "Open the Golf Scramble and tap “Add sponsor”.",
+  }),
+  "concept:learning-profile": () => ({
+    what: "A concept: how each child learns best, kept for staff only.",
+    tryThis: "Add a “What worked today” note and save it.",
+  }),
+  "concept:homeschool-records": () => ({
+    what: "A concept: Mississippi homeschool records kept as the year goes.",
+    tryThis: "Open a student and tap “Generate portfolio”.",
+  }),
+  "concept:skills-tracker": () => ({
+    what: "A concept: tap a skill's status; MudKitchen saves who and when.",
+    tryThis: "Tap Josiah, then ELA, then Blends. Pick a status and Save.",
+  }),
+  "concept:student-summary": () => ({
+    what: "A concept: your Student Summary, built from what teachers marked.",
+    tryThis: "Pick a student and a window, then tap “Generate summary”.",
+  }),
+  "concept:education-plan": () => ({
+    what: "A concept: a plan whose goals fill in from the latest skill marks.",
+    tryThis: "Tap “Send for signature” and sign as Danielle.",
+  }),
+  "concept:impact-dashboard": () => ({
+    what: "A concept: your impact numbers, counted from your own records.",
+    tryThis: "Switch to 2025-26, open “How we got this”, then export a card.",
+  }),
   "mobile-app": () => ({
     what: "The same tools in the MudKitchen app for families, staff and admins.",
     tryThis: "Tap the arrows to flip through the screens.",
@@ -70,6 +107,7 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
 /** Step 2 has many ids (`inquire`, `discovery-call`, `schedule-tour`, …); they're all the inquiry form. */
 function guideKey(step: DemoWalkthroughStep): string {
   if (GUIDES[step.id]) return step.id;
+  if (step.preview === "concept" && step.concept) return `concept:${step.concept}`;
   if (step.preview === "phone") return "phone";
   if ((step.preview ?? "website") === "website" && step.scrollTarget === "form") return "inquiry";
   return step.id;
