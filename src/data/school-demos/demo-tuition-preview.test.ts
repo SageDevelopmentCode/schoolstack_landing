@@ -6,6 +6,11 @@ import {
   buildHoneycombTuitionFamilies,
   honeycombInstallmentCents,
 } from "./honeycomb-tuition-fixtures";
+import {
+  buildMicahsTuitionDashboardData,
+  buildMicahsTuitionFamilies,
+  micahsSemesterCharges,
+} from "./micahs-mission-tuition-fixtures";
 
 function honeycomb() {
   const dashboard = buildHoneycombTuitionDashboardData();
@@ -116,5 +121,97 @@ describe("demo tuition preview (Honeycomb)", () => {
     );
     assert.equal(family(next, "family-chen").hasBillingSplit, true);
     assert.match(family(next, "family-chen").billingSplitSummary ?? "", /^50% Lily Chen \/ 50% /);
+  });
+});
+
+function micahs() {
+  const dashboard = buildMicahsTuitionDashboardData();
+  const families = buildMicahsTuitionFamilies();
+  return {
+    dashboard,
+    families,
+    state: demo.createDemoTuitionState(families, dashboard.ratePlans, {
+      chargesForAssignment: micahsSemesterCharges,
+    }),
+  };
+}
+
+describe("demo tuition preview (Micah's Mission)", () => {
+  it("uses Fall and Spring charges that match the family cards", () => {
+    const { dashboard, families, state } = micahs();
+    const paid = state.charges.reduce((sum, charge) => sum + charge.paidCents, 0);
+    assert.equal(paid, dashboard.pageMeta.kpis.collectedYtdCents);
+    assert.ok(state.charges.every((charge) => charge.dueDate !== "2026-10-04"));
+    for (const original of families) {
+      assert.deepEqual(family(state, original.familyId), original);
+    }
+
+    const lewis = demo.chargesForFamily(state, "family-lewis");
+    assert.equal(lewis.length, 2);
+    assert.equal(lewis[0].dueDate, "2026-08-04");
+    assert.equal(lewis[0].label, "Fall semester");
+    assert.equal(lewis[0].amountCents, 500_000);
+    assert.equal(lewis[0].paidCents, 500_000);
+    assert.equal(lewis[0].status, "paid");
+    assert.equal(lewis[1].dueDate, "2027-01-04");
+    assert.equal(lewis[1].label, "Spring semester");
+    assert.equal(lewis[1].amountCents, 500_000);
+    assert.equal(lewis[1].paidCents, 0);
+    assert.equal(family(state, "family-lewis").nextDue?.date, "2027-01-04");
+    assert.equal(family(state, "family-lewis").nextDue?.amountCents, 500_000);
+    assert.equal(family(state, "family-lewis").nextDue?.label, "Spring semester");
+
+    const carter = demo.chargesForFamily(state, "family-carter");
+    assert.equal(carter.length, 2);
+    assert.equal(carter[0].amountCents, 500_000);
+    assert.equal(carter[0].paidCents, 500_000);
+    assert.equal(carter[0].status, "paid");
+    assert.equal(carter[1].dueDate, "2027-01-04");
+    assert.equal(carter[1].label, "Spring semester");
+    assert.equal(carter[1].baseAmountCents, 500_000);
+    assert.equal(carter[1].amountCents, 200_000);
+    assert.equal(carter[1].paidCents, 0);
+
+    const whitfield = demo.chargesForFamily(state, "family-whitfield");
+    assert.equal(whitfield[0].dueDate, "2026-08-04");
+    assert.equal(whitfield[0].amountCents, 500_000);
+    assert.equal(whitfield[0].paidCents, 350_000);
+    assert.equal(whitfield[0].status, "overdue");
+    assert.equal(whitfield[1].dueDate, "2027-01-04");
+    assert.equal(whitfield[1].amountCents, 500_000);
+    assert.equal(whitfield[1].paidCents, 0);
+    assert.equal(
+      state.payments.find((payment) => payment.tuitionChargeId === whitfield[0].id)?.amountCents,
+      350_000,
+    );
+
+    const brooks = demo.chargesForFamily(state, "family-brooks");
+    assert.equal(brooks.length, 1);
+    assert.equal(brooks[0].dueDate, "2027-01-04");
+    assert.equal(brooks[0].label, "Spring semester");
+    assert.equal(brooks[0].amountCents, 500_000);
+    assert.equal(brooks[0].paidCents, 0);
+  });
+
+  it("keeps semester dates when a future Spring charge is adjusted", () => {
+    const { state } = micahs();
+    const next = demo.saveAdjustment(state, {
+      assignmentId: "micahs-assignment-josiah",
+      adjustmentType: "fixed_discount",
+      valuePercent: null,
+      valueCents: 50_000,
+      reason: "Financial aid",
+      adjustedInstallmentCents: 150_000,
+    });
+    const charges = demo.chargesForFamily(next, "family-carter");
+    assert.deepEqual(
+      charges.map((charge) => charge.dueDate),
+      ["2026-08-04", "2027-01-04"],
+    );
+    assert.equal(charges[0].amountCents, 500_000);
+    assert.equal(charges[0].status, "paid");
+    assert.equal(charges[1].label, "Spring semester");
+    assert.equal(charges[1].amountCents, 150_000);
+    assert.equal(charges[1].paidCents, 0);
   });
 });

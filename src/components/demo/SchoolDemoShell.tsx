@@ -6,7 +6,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExt
 import GardenRoot from "@/components/garden/GardenRoot";
 import { demoStoryShellStyle } from "@/components/demo/shared/demo-story-theme";
 import { resolveWalkthroughStepIndex } from "@/lib/demo-walkthrough";
-import DemoPreviewFrame, { DEMO_PREVIEW_ROLES } from "@/components/demo/DemoPreviewFrame";
+import DemoPreviewFrame, { demoPreviewRole } from "@/components/demo/DemoPreviewFrame";
 import DemoStepGuide from "@/components/demo/DemoStepGuide";
 import DemoWalkthroughMobileBar from "@/components/demo/DemoWalkthroughMobileBar";
 import DemoWalkthroughPanel from "@/components/demo/DemoWalkthroughPanel";
@@ -54,6 +54,7 @@ const PREVIEW_LOADERS = {
   mobile: () => import("@/components/demo/ScaledMobileAppPreview"),
   application: () => import("@/components/demo/ScaledApplicationDemoPreview"),
   observation: () => import("@/components/demo/ScaledObservationDemoPreview"),
+  concept: () => import("@/components/demo/ScaledConceptDemoPreview"),
 } as const;
 
 /** The pill under a phone step's screenshots, by whose app it is. */
@@ -91,6 +92,9 @@ const ScaledApplicationDemoPreview = dynamic(PREVIEW_LOADERS.application, {
 });
 const ScaledObservationDemoPreview = dynamic(PREVIEW_LOADERS.observation, {
   loading: () => <PreviewLoading variant="observation" />,
+});
+const ScaledConceptDemoPreview = dynamic(PREVIEW_LOADERS.concept, {
+  loading: () => <PreviewLoading variant="concept" />,
 });
 
 /** Start the website chunk as soon as this module runs, not after the preview mounts. */
@@ -208,6 +212,8 @@ function SchoolDemoShellInner({
   } | null>(null);
 
   const activePreview = steps[activeStep]?.preview ?? "website";
+  // Concepts take the label and tint of the view they're drawn in.
+  const activeRole = demoPreviewRole(activePreview, steps[activeStep]?.conceptRole);
   const stepGuide = getStepGuide(steps[activeStep], {
     navCta: config.hero.navCta,
     submitLabel: config.form.submitLabel,
@@ -342,7 +348,7 @@ function SchoolDemoShellInner({
         activeStep={activeStep}
         onStepSelect={handleStepSelect}
         snapshotHref={snapshotHref}
-        preview={activePreview}
+        preview={activePreview === "concept" ? (steps[activeStep]?.conceptRole ?? "admin") : activePreview}
         onBook={onBook}
         bookActive={bookActive}
         tip={
@@ -351,7 +357,7 @@ function SchoolDemoShellInner({
               key={`guide-bar-${steps[activeStep].id}`}
               placement="bar"
               guide={stepGuide}
-              stepLabel={`Step ${activeStep + 1} of ${steps.length} · ${DEMO_PREVIEW_ROLES[activePreview].label}`}
+              stepLabel={`Step ${activeStep + 1} of ${steps.length} · ${activeRole.label}`}
               title={steps[activeStep].title}
             />
           ) : null
@@ -465,6 +471,13 @@ function SchoolDemoShellInner({
           />
         ) : activePreview === "observation" ? (
           <ScaledObservationDemoPreview demoSlug={config.slug} />
+        ) : activePreview === "concept" ? (
+          <ScaledConceptDemoPreview
+            key={steps[activeStep].id}
+            demoSlug={config.slug}
+            concept={steps[activeStep].concept}
+            conceptRole={steps[activeStep].conceptRole ?? "admin"}
+          />
         ) : (
           <ScaledWebsiteDemoPreview
             demoSlug={config.slug}
@@ -477,7 +490,7 @@ function SchoolDemoShellInner({
           <DemoStepGuide
             key={`guide-${steps[activeStep].id}`}
             guide={stepGuide}
-            stepLabel={`Step ${activeStep + 1} of ${steps.length} · ${DEMO_PREVIEW_ROLES[activePreview].label}`}
+            stepLabel={`Step ${activeStep + 1} of ${steps.length} · ${activeRole.label}`}
             title={steps[activeStep].title}
           />
         ) : null}

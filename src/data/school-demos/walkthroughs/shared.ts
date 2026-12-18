@@ -67,7 +67,27 @@ export type DemoWalkthroughPreview =
   | "teacher"
   | "contact"
   | "mobile"
-  | "phone";
+  | "phone"
+  | "concept";
+
+/**
+ * A new-feature concept mockup (`preview: "concept"`): a Garden-styled flow that isn't in
+ * the product yet, labelled as a concept in the frame. Each id is built per school and looked
+ * up in `src/components/demo/concepts/registry.ts` as `${config.slug}:${id}`.
+ */
+export type DemoConceptId =
+  | "sponsor-tuition-admin"
+  | "sponsor-tuition-parent"
+  | "fundraiser-events"
+  | "learning-profile"
+  | "homeschool-records"
+  | "skills-tracker"
+  | "student-summary"
+  | "education-plan"
+  | "impact-dashboard";
+
+/** Whose view a concept is drawn in: sets the frame tint and the step label. */
+export type DemoConceptRole = "admin" | "parent" | "teacher";
 
 /** One real app screenshot on a `preview: "phone"` step (iPhone, 1206×2622). */
 export interface DemoPhoneScreen {
@@ -128,6 +148,10 @@ export interface DemoWalkthroughStep {
   phoneApp?: "parent" | "teacher" | "admin";
   /** `preview: "phone"`: show the App Store / Google Play badges (the last phone step). */
   phoneStoreBadges?: boolean;
+  /** `preview: "concept"`: which concept mockup to show (see `DemoConceptId`). */
+  concept?: DemoConceptId;
+  /** `preview: "concept"`: whose view it is (frame tint and label). Default "admin". */
+  conceptRole?: DemoConceptRole;
   icon: DemoWalkthroughIcon;
 }
 

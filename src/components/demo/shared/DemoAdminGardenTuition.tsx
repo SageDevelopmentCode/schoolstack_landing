@@ -22,6 +22,12 @@ import {
   buildHoneycombTuitionSetupStatus,
   honeycombInstallmentCents,
 } from "@/data/school-demos/honeycomb-tuition-fixtures";
+import {
+  buildMicahsTuitionDashboardData,
+  buildMicahsTuitionFamilies,
+  buildMicahsTuitionSetupStatus,
+  micahsSemesterCharges,
+} from "@/data/school-demos/micahs-mission-tuition-fixtures";
 import { adminToast } from "@/lib/school-admin/admin-toast";
 import { schoolAdminPath } from "@/lib/organization-settings/admin-routes";
 import { buildTuitionReadinessStatus } from "@/lib/tuition/tuition-readiness";
@@ -34,6 +40,7 @@ type TuitionFixtures = {
   families: () => FamilyBillingSummary[];
   setup: () => TuitionSetupStatus;
   installmentCents?: (assignmentId: string) => number | undefined;
+  chargesForAssignment?: (assignmentId: string) => demoTuition.DemoAssignmentCharge[] | undefined;
 };
 
 /** Schools with their own tuition numbers; everyone else gets the generic fixtures. */
@@ -43,6 +50,12 @@ const TUITION_FIXTURES: Record<string, TuitionFixtures> = {
     families: buildHoneycombTuitionFamilies,
     setup: buildHoneycombTuitionSetupStatus,
     installmentCents: honeycombInstallmentCents,
+  },
+  "micahs-mission-school": {
+    dashboard: buildMicahsTuitionDashboardData,
+    families: buildMicahsTuitionFamilies,
+    setup: buildMicahsTuitionSetupStatus,
+    chargesForAssignment: micahsSemesterCharges,
   },
 };
 
@@ -112,6 +125,7 @@ function DemoTuitionState({
       setup: fixtures.setup(),
       state: demoTuition.createDemoTuitionState(fixtures.families(), dashboard.ratePlans, {
         installmentCents: fixtures.installmentCents,
+        chargesForAssignment: fixtures.chargesForAssignment,
       }),
     };
   }, [fixtures]);

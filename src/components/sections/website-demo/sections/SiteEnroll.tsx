@@ -67,7 +67,7 @@ function SelectField({
 
 /** "What happens next" beside the inquiry form, written on notebook paper. Calm: no tilt on the form. */
 export default function SiteEnroll({ form, formRef, onExplorePrograms }: Props) {
-  const [data, setData] = useState({ name: "", email: "", studentName: "", grade: "", program: "" });
+  const [data, setData] = useState({ name: "", email: "", studentName: "", grade: "", program: "", note: "" });
   const [submitted, setSubmitted] = useState(false);
   const reduce = useReducedMotion();
 
@@ -200,6 +200,18 @@ export default function SiteEnroll({ form, formRef, onExplorePrograms }: Props) 
                       options={form.programOptions}
                     />
                   </div>
+                  {form.noteField ? (
+                    <label className="block @3xl/site:col-span-2">
+                      <span className="mb-2 block text-[13px] font-extrabold text-[var(--sf-ink)]">{form.noteField.label}</span>
+                      <textarea
+                        rows={3}
+                        placeholder={form.noteField.placeholder}
+                        value={data.note}
+                        onChange={(e) => setData((p) => ({ ...p, note: e.target.value }))}
+                        className={`${FIELD} !h-auto resize-none py-4 leading-relaxed`}
+                      />
+                    </label>
+                  ) : null}
                   <DemoWebsiteButton
                     type="submit"
                     variant="primary"

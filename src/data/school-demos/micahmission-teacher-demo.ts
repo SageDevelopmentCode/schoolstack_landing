@@ -3,8 +3,8 @@ export {
 } from "./micahmission-admin-demo";
 
 export const MICAH_MISSION_TEACHER_OFFICE = "Micah's Mission School Office";
-export const MICAH_MISSION_TEACHER_ACCENT = "#2F5496";
-export const MICAH_MISSION_TEACHER_ACCENT_HOVER = "#244273";
+export const MICAH_MISSION_TEACHER_ACCENT = "#5B2C8C";
+export const MICAH_MISSION_TEACHER_ACCENT_HOVER = "#47206F";
 
 export const MICAH_MISSION_TEACHER_PROGRAM_LABELS: Record<string, string> = {
   summer_26: "Private Microschool",

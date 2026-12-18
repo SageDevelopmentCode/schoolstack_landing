@@ -18,6 +18,7 @@ import {
   DEMO_ENROLLMENT_CHECKLIST_ID,
   DEMO_WALKTHROUGH_CHECKLIST_NAME,
   type DemoEnrollmentChecklistChildId,
+  type DemoEnrollmentChecklistAcknowledgment,
   type DemoEnrollmentChecklistFee,
 } from "@/data/school-demos/demo-admin-admissions-fixtures";
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
@@ -43,6 +44,21 @@ const REGISTRATION_FEES: Record<string, DemoEnrollmentChecklistFee> = {
     title: "Pay Registration & T-shirt Fee",
     label: "Registration & t-shirt fee",
     amountCents: 12500,
+  },
+  // Their site publishes no registration fee: the generic amount, to confirm with the school.
+  "micahs-mission-school": {
+    title: "Pay Registration Fee",
+    label: "Registration fee",
+    amountCents: 15000,
+  },
+};
+
+/** Schools with their own acknowledgment in the "Assumption of Risk" slot. */
+const ACKNOWLEDGMENTS: Record<string, DemoEnrollmentChecklistAcknowledgment> = {
+  // Mississippi: hybrid learners register with the school attendance officer (their About Us page).
+  "micahs-mission-school": {
+    title: "Mississippi Homeschool Registration",
+    body: "Hybrid Homeschool families: I have filed (or will file before school starts) a Certificate of Enrollment with our county's school attendance officer. Private Microschool families can skip this.",
   },
 };
 
@@ -84,9 +100,10 @@ export default function DemoParentEnrollmentChecklist({
     [family],
   );
   const fee = demoSlug ? REGISTRATION_FEES[demoSlug] : undefined;
+  const acknowledgment = demoSlug ? ACKNOWLEDGMENTS[demoSlug] : undefined;
   const { items, completions } = useMemo(
-    () => buildDemoRequiredEnrollmentChecklist(childId, schoolName, fee),
-    [childId, schoolName, fee],
+    () => buildDemoRequiredEnrollmentChecklist(childId, schoolName, fee, acknowledgment),
+    [childId, schoolName, fee, acknowledgment],
   );
   const frames = useMemo(
     () => buildDemoEnrollmentChecklistTickFrames(childId, items, { target: completions }),

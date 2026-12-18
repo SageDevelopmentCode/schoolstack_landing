@@ -124,6 +124,7 @@ import { meadowsBeeFarmConfig } from "@/data/school-demos/meadows-bee-farm";
 import { meadowsBeeFarmWalkthroughPlaceholder } from "@/data/school-demos/walkthroughs/meadows-bee-farm";
 import { micahsMissionSchoolConfig } from "@/data/school-demos/micahs-mission-school";
 import { micahMissionWalkthroughPlaceholder } from "@/data/school-demos/walkthroughs/micah-mission";
+import { micahsMissionTourWalkthrough } from "@/data/school-demos/walkthroughs/micahs-mission-tour";
 import { mirusAcademyConfig } from "@/data/school-demos/mirus-academy";
 import { mirusAcademyWalkthroughPlaceholder } from "@/data/school-demos/walkthroughs/mirus-academy";
 import { monarchHillsEducationConfig } from "@/data/school-demos/monarch-hills-education";
@@ -657,6 +658,15 @@ export const DEMO_ROUTES: Record<string, DemoRoute> = {
       "A concept admissions landing page for Micah's Mission School, Inc. — a faith-based K–12 hybrid learning and resource center in Vicksburg, Mississippi.",
     config: micahsMissionSchoolConfig,
     steps: micahMissionWalkthroughPlaceholder,
+  },
+  "micahs-mission-tour": {
+    schoolName: "Micah's Mission School, Inc.",
+    title: "Micah's Mission School · A MudKitchen tour",
+    description:
+      "A private tour of MudKitchen set up for Micah's Mission School: their website, applications, enrollment, semester tuition, Sponsor a Student, learning profiles, homeschool records, fundraisers and the mobile apps.",
+    config: micahsMissionSchoolConfig,
+    steps: micahsMissionTourWalkthrough,
+    mode: "tour",
   },
   "mirus-academy": {
     schoolName: "Mirus Academy",

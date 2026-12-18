@@ -66,6 +66,46 @@ export interface WebsiteSiteNav {
   onSelect: (index: number) => void;
 }
 
+/** What a school's own nav, form, FAQ, footer or floating CTA gets from the shell. */
+export interface WebsiteChromeApi {
+  config: SchoolWebsiteDemoConfig;
+  /** Attach to the enroll section: the tour's "form" requests and the floating CTA use it. */
+  formRef: RefObject<HTMLElement | null>;
+  activeNav: number;
+  /** True when the nav links open pages (`siteNav`). */
+  pageNav: boolean;
+  onNavLinkClick: (index: number) => void;
+  onCtaClick: () => void;
+  onSecondaryCtaClick: () => void;
+  scrollToTop: () => boolean;
+  onExplorePrograms: () => void;
+  isWide: boolean;
+}
+
+/**
+ * Optional replacements for the shared Garden chrome, for a school whose bespoke site has its
+ * own look. Anything left out keeps the shared default, so other demos are unchanged.
+ */
+export interface WebsiteChrome {
+  /** Classes and styles on the scroll root (fonts, the site's own CSS variables). */
+  scopeClassName?: string;
+  scopeStyle?: CSSProperties;
+  /** The nav that slides in once the hero scrolls away. */
+  stickyNav?: (api: WebsiteChromeApi) => ReactNode;
+  /** Must attach `api.formRef` and give the form card `id="form-card"` (or the section `id="form"`). */
+  enroll?: (api: WebsiteChromeApi) => ReactNode;
+  faq?: (api: WebsiteChromeApi) => ReactNode;
+  /** Replaces the closing CTA band; return null to drop it. */
+  closing?: (api: WebsiteChromeApi) => ReactNode;
+  footer?: (api: WebsiteChromeApi) => ReactNode;
+  floatingCta?: (api: WebsiteChromeApi) => ReactNode;
+}
+
+/** Renders one chrome slot (a component, so the refs are only handed over, never read in render). */
+function ChromeSlot({ render, ...api }: WebsiteChromeApi & { render: (api: WebsiteChromeApi) => ReactNode }) {
+  return <>{render(api)}</>;
+}
+
 /** Renders a school's `renderMain` (a component, so the refs are only handed over, never read in render). */
 function MainSlot({ render, ...api }: WebsiteMainApi & { render: (api: WebsiteMainApi) => ReactNode }) {
   return <>{render(api)}</>;
@@ -87,6 +127,8 @@ interface Props {
   navSectionTargets?: readonly string[];
   /** Nav and footer links open pages (with `renderMain` swapping the page) instead of scrolling. */
   siteNav?: WebsiteSiteNav;
+  /** A bespoke site's own nav, form, FAQ, footer and floating CTA (see `WebsiteChrome`). */
+  chrome?: WebsiteChrome;
 }
 
 export default function WebsiteDashboardDemo({
@@ -98,6 +140,7 @@ export default function WebsiteDashboardDemo({
   renderMain,
   navSectionTargets = NAV_SECTION_TARGETS,
   siteNav,
+  chrome,
 }: Props) {
   const [showStickyNav, setShowStickyNav] = useState(false);
   const [showFloatingCta, setShowFloatingCta] = useState(false);
@@ -255,12 +298,24 @@ export default function WebsiteDashboardDemo({
   }, []);
 
   const mood = resolveSiteMood(config);
-  const themeStyle: CSSProperties = siteGardenScopeStyle(config.theme, mood);
+  const themeStyle: CSSProperties = { ...siteGardenScopeStyle(config.theme, mood), ...chrome?.scopeStyle };
+  const chromeApi: WebsiteChromeApi = {
+    config,
+    formRef: formSectionRef,
+    activeNav: navActive,
+    pageNav: siteNav != null,
+    onNavLinkClick: handleNavLinkClick,
+    onCtaClick: handleDiscoveryCallClick,
+    onSecondaryCtaClick: handleSecondaryCtaClick,
+    scrollToTop: siteNav ? handleLogoClick : scrollToTop,
+    onExplorePrograms: () => scrollToSectionAnyPage("programs"),
+    isWide,
+  };
 
   return (
     <div
       ref={scrollContainerRef}
-      className={`${SITE_SCOPE_CLASS} ${standalone ? "min-h-screen w-full" : externalScroll ? "w-full" : "h-full overflow-y-auto overflow-x-hidden"}`}
+      className={`${SITE_SCOPE_CLASS} ${chrome?.scopeClassName ?? ""} ${standalone ? "min-h-screen w-full" : externalScroll ? "w-full" : "h-full overflow-y-auto overflow-x-hidden"}`}
       style={themeStyle}
       data-site-mood={mood}
     >
@@ -275,15 +330,19 @@ export default function WebsiteDashboardDemo({
                 exit={{ y: -24, opacity: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                <SiteNavBar
-                  config={config}
-                  activeNav={navActive}
-                  onNavLinkClick={handleNavLinkClick}
-                  onCtaClick={handleDiscoveryCallClick}
-                  onScrollToTop={handleLogoClick}
-                  elevated
-                  pageMenu={siteNav != null}
-                />
+                {chrome?.stickyNav ? (
+                  <ChromeSlot render={chrome.stickyNav} {...chromeApi} />
+                ) : (
+                  <SiteNavBar
+                    config={config}
+                    activeNav={navActive}
+                    onNavLinkClick={handleNavLinkClick}
+                    onCtaClick={handleDiscoveryCallClick}
+                    onScrollToTop={handleLogoClick}
+                    elevated
+                    pageMenu={siteNav != null}
+                  />
+                )}
               </motion.header>
             ) : null}
           </AnimatePresence>
@@ -340,22 +399,36 @@ export default function WebsiteDashboardDemo({
             {sections.showStrip ? <SitePhotoStrip images={config.stripImages} /> : null}
           </>
         )}
-        <SiteEnroll form={config.form} formRef={formSectionRef} onExplorePrograms={() => scrollToSectionAnyPage("programs")} />
-        <SiteFaq faq={config.faq} ctaLabel={hero.navCta} onCtaClick={handleDiscoveryCallClick} />
-        {sections.showClosingCta ? (
+        {chrome?.enroll ? (
+          <ChromeSlot render={chrome.enroll} {...chromeApi} />
+        ) : (
+          <SiteEnroll form={config.form} formRef={formSectionRef} onExplorePrograms={() => scrollToSectionAnyPage("programs")} />
+        )}
+        {chrome?.faq ? (
+          <ChromeSlot render={chrome.faq} {...chromeApi} />
+        ) : (
+          <SiteFaq faq={config.faq} ctaLabel={hero.navCta} onCtaClick={handleDiscoveryCallClick} />
+        )}
+        {chrome?.closing ? (
+          <ChromeSlot render={chrome.closing} {...chromeApi} />
+        ) : sections.showClosingCta ? (
           <SiteClosing
             closingCta={config.closingCta}
             onCtaClick={handleDiscoveryCallClick}
             onSecondaryCtaClick={handleSecondaryCtaClick}
           />
         ) : null}
-        <SiteFooter
-          config={config}
-          onNavLinkClick={handleNavLinkClick}
-          onCtaClick={handleDiscoveryCallClick}
-          onSecondaryCtaClick={handleSecondaryCtaClick}
-          onScrollToTop={scrollToTop}
-        />
+        {chrome?.footer ? (
+          <ChromeSlot render={chrome.footer} {...chromeApi} />
+        ) : (
+          <SiteFooter
+            config={config}
+            onNavLinkClick={handleNavLinkClick}
+            onCtaClick={handleDiscoveryCallClick}
+            onSecondaryCtaClick={handleSecondaryCtaClick}
+            onScrollToTop={scrollToTop}
+          />
+        )}
 
         <AnimatePresence>
           {showFloatingCta ? (
@@ -366,10 +439,14 @@ export default function WebsiteDashboardDemo({
               exit={{ y: 40, opacity: 0 }}
               transition={{ duration: 0.25 }}
             >
-              <DemoWebsiteButton variant="primary" className="w-full" onClick={handleDiscoveryCallClick}>
-                {hero.primaryCta}
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </DemoWebsiteButton>
+              {chrome?.floatingCta ? (
+                <ChromeSlot render={chrome.floatingCta} {...chromeApi} />
+              ) : (
+                <DemoWebsiteButton variant="primary" className="w-full" onClick={handleDiscoveryCallClick}>
+                  {hero.primaryCta}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </DemoWebsiteButton>
+              )}
             </motion.div>
           ) : null}
         </AnimatePresence>

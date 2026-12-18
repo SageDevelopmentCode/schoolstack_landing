@@ -380,6 +380,8 @@ export interface SchoolWebsiteDemoConfig {
       gradePlaceholder: string;
       gradeOptions: DemoFormOption[];
     };
+    /** An optional free-text question under the program choice (e.g. how the child learns). */
+    noteField?: { label: string; placeholder: string };
   };
   faq: {
     eyebrow: string;

@@ -451,9 +451,18 @@ function demoChecklistField(
 /** The checklist's payment item, when a school's fee differs from the generic $150. */
 export type DemoEnrollmentChecklistFee = { title: string; label: string; amountCents: number };
 
+/**
+ * A school's own acknowledgment in place of the generic "Assumption of Risk" (same slot, so
+ * per-child completions still line up), e.g. a state homeschool registration step.
+ */
+export type DemoEnrollmentChecklistAcknowledgment = { title: string; body: string };
+
 export function buildDemoEnrollmentChecklistItems(
   schoolName = resolveDemoSchoolName(),
-  { fee: feeOverride }: { fee?: DemoEnrollmentChecklistFee | null } = {},
+  {
+    fee: feeOverride,
+    acknowledgment: acknowledgmentOverride,
+  }: { fee?: DemoEnrollmentChecklistFee | null; acknowledgment?: DemoEnrollmentChecklistAcknowledgment | null } = {},
 ): EnrollmentChecklistItem[] {
   const policies = createBlankChecklistItem("document_sign", "Program Description & Key Policies");
   policies.document = buildProgramPoliciesDocument(schoolName);
@@ -541,9 +550,11 @@ export function buildDemoEnrollmentChecklistItems(
     ],
   };
 
-  const risk = createBlankChecklistItem("acknowledgment", "Assumption of Risk");
+  const risk = createBlankChecklistItem("acknowledgment", acknowledgmentOverride?.title ?? "Assumption of Risk");
   risk.acknowledgment = {
-    body: "I understand that arts, outdoor and physical activities are part of the program, and I acknowledge the ordinary risks that come with them.",
+    body:
+      acknowledgmentOverride?.body ??
+      "I understand that arts, outdoor and physical activities are part of the program, and I acknowledge the ordinary risks that come with them.",
   };
 
   const pickup = createBlankChecklistItem("form", "Additional Authorized Pickup");
@@ -684,8 +695,9 @@ export function buildDemoRequiredEnrollmentChecklist(
   childId: DemoEnrollmentChecklistChildId,
   schoolName?: string,
   fee?: DemoEnrollmentChecklistFee | null,
+  acknowledgment?: DemoEnrollmentChecklistAcknowledgment | null,
 ): { items: EnrollmentChecklistItem[]; completions: boolean[] } {
-  const all = buildDemoEnrollmentChecklistItems(schoolName, { fee });
+  const all = buildDemoEnrollmentChecklistItems(schoolName, { fee, acknowledgment });
   const target = DEMO_ENROLLMENT_CHECKLIST_COMPLETIONS[childId];
   const kept = all.flatMap((item, index) => (item.required ? [{ item, done: target[index] === true }] : []));
   return {
