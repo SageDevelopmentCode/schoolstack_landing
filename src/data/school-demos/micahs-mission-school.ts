@@ -15,6 +15,7 @@ export const MICAH_PHOTO = (name: string) => `/images/demo/micahsmissionschool/p
 export const micahsMissionSchoolConfig: SchoolWebsiteDemoConfig = {
   slug: "micahs-mission-school",
   schoolName: "Micah's Mission School, Inc.",
+  shortName: "Micah's",
   // Their site lists two prices for the same programs ($30 a day, and $5,000 semesters).
   // The walkthrough family pays Fall and Spring by the semester; summer is its own term.
   tuition: {
@@ -270,7 +271,7 @@ export const micahsMissionSchoolConfig: SchoolWebsiteDemoConfig = {
     heading: "Start your child's application.",
     description:
       "Tell us about your child and the program you're interested in. We'll reach out to set up a visit. No packet to request by email.",
-    submitLabel: "Send application",
+    submitLabel: "Start application",
     disclaimer: "We'll reply from info@micahsmissionschool.org. Questions? Call 601-218-8245, Monday to Friday, 7:45 to 4:00.",
     trustNote: "Everything you share stays with our team.",
     successEmoji: "⛵",

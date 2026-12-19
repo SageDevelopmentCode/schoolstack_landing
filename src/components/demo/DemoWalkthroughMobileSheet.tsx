@@ -41,6 +41,8 @@ type Props = {
   onStepSelect: (index: number) => void;
   /** Their snapshot page, when they opened it on this device. */
   snapshotHref?: string | null;
+  /** The pill above the school name; "Concept walkthrough" unless the demo says otherwise. */
+  kicker?: string;
 };
 
 export default function DemoWalkthroughMobileSheet({
@@ -52,6 +54,7 @@ export default function DemoWalkthroughMobileSheet({
   activeStep,
   onStepSelect,
   snapshotHref,
+  kicker = "Concept walkthrough",
 }: Props) {
   const titleId = useId();
 
@@ -109,7 +112,7 @@ export default function DemoWalkthroughMobileSheet({
             <div className="flex items-start justify-between gap-3 border-b-2 border-[var(--sf-ink)]/10 px-4 pb-4 pt-4">
               <div className="min-w-0">
                 <Pill tint="forest" className="!px-3 !py-1 !text-xs">
-                  <span aria-hidden="true">🧺</span> Concept walkthrough
+                  <span aria-hidden="true">🧺</span> {kicker}
                 </Pill>
                 <p
                   id={titleId}

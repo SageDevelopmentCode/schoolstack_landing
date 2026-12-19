@@ -22,6 +22,8 @@ interface Props {
   bookActive?: boolean;
   /** The step's tip button (DemoStepGuide placement="bar"), when the step has one. */
   tip?: ReactNode;
+  /** The pill above the school name; "Concept walkthrough" unless the demo says otherwise. */
+  kicker?: string;
 }
 
 const FOCUS =
@@ -73,6 +75,7 @@ export default function DemoWalkthroughMobileBar({
   onBook,
   bookActive = false,
   tip,
+  kicker,
 }: Props) {
   const role = DEMO_PREVIEW_ROLES[preview];
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -224,6 +227,7 @@ export default function DemoWalkthroughMobileBar({
         activeStep={activeStep}
         onStepSelect={goTo}
         snapshotHref={snapshotHref}
+        kicker={kicker}
       />
     </>
   );

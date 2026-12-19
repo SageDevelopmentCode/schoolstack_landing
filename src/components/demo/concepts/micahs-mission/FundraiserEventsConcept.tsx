@@ -47,6 +47,7 @@ import { adminToast } from "@/lib/school-admin/admin-toast";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
 import { ConceptAdminFrame } from "../frames";
 import type { DemoConceptProps } from "../registry";
+import { ConceptTapHint } from "../ConceptTapHint";
 import { SCRIPT_RING, useConceptScript } from "../useConceptScript";
 import {
   FUNDRAISERS,
@@ -138,6 +139,8 @@ function FundraisersBody({
   const [tasks, setTasks] = useState(GOLF_TASKS);
   const [flashId, setFlashId] = useState<string | null>(null);
   const [focus, setFocus] = useState<ScriptFocus>(null);
+  /** Set once the visitor opens Add sponsor themselves: the hints have done their job. */
+  const [tried, setTried] = useState(false);
 
   // Add sponsor dialog
   const [addOpen, setAddOpen] = useState(false);
@@ -254,7 +257,7 @@ function FundraisersBody({
     });
   }, [later, receiptFor]);
 
-  const { interruptProps } = useConceptScript(
+  const { interruptProps, done } = useConceptScript(
     "micahs-mission:fundraisers",
     useMemo(
       () => [
@@ -280,6 +283,8 @@ function FundraisersBody({
   );
 
   const ring = (key: ScriptFocus) => (focus === key ? SCRIPT_RING : "");
+  /** The next thing to press, once the script is done: the golf tournament, then Add sponsor. */
+  const hint = !done || tried || addOpen ? null : view === "list" ? "golf" : "add";
   const nameId = useGardenFieldId("sponsor-name");
   const emailId = useGardenFieldId("sponsor-email");
   const placementId = useGardenFieldId("sponsor-placement");
@@ -334,11 +339,12 @@ function FundraisersBody({
                                 description: "This concept fills in the Golf Scramble first.",
                               })
                         }
-                        className={`group flex h-full w-full flex-col gap-4 rounded-[24px] border-[1.5px] border-[var(--sf-ink)]/12 bg-white p-5 text-left shadow-[0_3px_0_0_rgba(43,36,29,0.08)] transition-transform hover:-translate-y-0.5 ${G_FOCUS} ${
+                        className={`group relative flex h-full w-full flex-col gap-4 rounded-[24px] border-[1.5px] border-[var(--sf-ink)]/12 bg-white p-5 text-left shadow-[0_3px_0_0_rgba(43,36,29,0.08)] transition-transform hover:-translate-y-0.5 ${G_FOCUS} ${
                           clickable ? ring("golf") : ""
                         }`}
                         data-testid={`concept-fundraiser-${event.id}`}
                       >
+                        {clickable ? <ConceptTapHint show={hint === "golf"} label="Open the golf tournament" labelSide="left" /> : null}
                         <span className="min-w-0">
                           <span className="flex flex-wrap items-center justify-between gap-2">
                             <GKicker>{event.when.split(" · ")[0]}</GKicker>
@@ -416,7 +422,16 @@ function FundraisersBody({
                   </span>
                 }
                 actions={
-                  <button type="button" className={`${gBtnPopSm} ${ring("add")}`} onClick={openAdd} data-testid="concept-golf-add-sponsor">
+                  <button
+                    type="button"
+                    className={`${gBtnPopSm} relative ${ring("add")}`}
+                    onClick={() => {
+                      if (done) setTried(true);
+                      openAdd();
+                    }}
+                    data-testid="concept-golf-add-sponsor"
+                  >
+                    <ConceptTapHint show={hint === "add"} />
                     <Plus className="h-4 w-4" aria-hidden /> Add sponsor
                   </button>
                 }

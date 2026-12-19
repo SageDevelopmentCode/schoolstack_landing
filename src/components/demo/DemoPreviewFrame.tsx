@@ -13,7 +13,8 @@ export type DemoPreviewVariant =
   | "contact"
   | "mobile"
   | "phone"
-  | "concept";
+  | "concept"
+  | "recap";
 
 /**
  * Whose view each preview is, with its Garden tints (home page role colours:
@@ -79,20 +80,27 @@ export const DEMO_PREVIEW_ROLES: Record<
     wash: "bg-[var(--sf-lav)]/50",
     bar: "bg-[var(--sf-lav)]/80",
   },
+  // A meeting recap: MudKitchen's own page, not a portal.
+  recap: {
+    label: "Meeting recap",
+    short: "Recap",
+    wash: "bg-[var(--sf-butter)]/35",
+    bar: "bg-[var(--sf-butter)]/70",
+  },
   // A concept takes its role's tint (`demoPreviewRole`); this is the fallback.
   concept: {
-    label: "Concept",
-    short: "Concept",
+    label: "Built for you",
+    short: "Built for you",
     wash: "bg-[var(--sf-peach)]/45",
     bar: "bg-[var(--sf-peach)]/75",
   },
 };
 
-/** Concepts wear the same washes as the real view they're drawn in, labelled as concepts. */
+/** Concepts wear the same washes as the real view they're drawn in, labelled as built for this school. */
 const CONCEPT_ROLES: Record<DemoConceptRole, { label: string; short: string; wash: string; bar: string }> = {
-  admin: { ...DEMO_PREVIEW_ROLES.admin, label: "Admin view · concept", short: "Concept" },
-  parent: { ...DEMO_PREVIEW_ROLES.parent, label: "Parent portal · concept", short: "Concept" },
-  teacher: { ...DEMO_PREVIEW_ROLES.teacher, label: "Teacher view · concept", short: "Concept" },
+  admin: { ...DEMO_PREVIEW_ROLES.admin, label: "Admin view · built for you", short: "Built for you" },
+  parent: { ...DEMO_PREVIEW_ROLES.parent, label: "Parent portal · built for you", short: "Built for you" },
+  teacher: { ...DEMO_PREVIEW_ROLES.teacher, label: "Teacher view · built for you", short: "Built for you" },
 };
 
 /** The role (label + tints) for a preview; a concept takes its `conceptRole`'s tints. */

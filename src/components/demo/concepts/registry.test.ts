@@ -17,6 +17,7 @@ const CONCEPT_IDS: DemoConceptId[] = [
   "student-summary",
   "education-plan",
   "impact-dashboard",
+  "mass-text",
 ];
 
 const ROOT = path.resolve(__dirname, "../../../..");
@@ -57,8 +58,8 @@ describe("demo concept registry", () => {
     const tour = Object.values(DEMO_ROUTES).find((demo) => demo.steps.some((step) => step.id === "skills-tracker"));
     assert.ok(tour, "no demo route has the skills-tracker step");
     const ids = tour.steps.map((step) => step.id);
-    assert.equal(ids.length, 23);
-    const order = ["learning-profile", "skills-tracker", "student-summary", "education-plan", "teacher-attendance"];
+    assert.equal(ids.length, 24);
+    const order = ["learning-profile", "skills-tracker", "student-summary", "education-plan", "teacher-hours"];
     const at = ids.indexOf(order[0]);
     assert.deepEqual(ids.slice(at, at + order.length), order);
     assert.equal(ids[ids.indexOf("fundraiser-events") + 1], "impact-dashboard");
@@ -67,6 +68,12 @@ describe("demo concept registry", () => {
     assert.equal(roles["student-summary"], "admin");
     assert.equal(roles["education-plan"], "admin");
     assert.equal(roles["impact-dashboard"], "admin");
+    assert.equal(ids[ids.indexOf("teacher-messages") + 1], "mass-text");
+    assert.equal(roles["mass-text"], "admin");
+    // We've met Dr. Em, so the tour ends on her meeting recap, not a booking step.
+    assert.equal(ids.at(-1), "meeting-recap");
+    assert.equal(tour.steps.at(-1)?.preview, "recap");
+    assert.ok(!tour.steps.some((step) => step.preview === "contact"), "no contact step");
   });
 
   for (const [route, demo] of Object.entries(DEMO_ROUTES)) {

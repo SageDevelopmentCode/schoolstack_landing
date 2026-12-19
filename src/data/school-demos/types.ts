@@ -272,6 +272,8 @@ export interface DemoTuitionConfig {
 export interface SchoolWebsiteDemoConfig {
   slug: string;
   schoolName: string;
+  /** Short name for tight labels, e.g. the tour's "Built for Micah's" pill. */
+  shortName?: string;
   tuition?: DemoTuitionConfig;
   theme: DemoTheme;
   logo: {

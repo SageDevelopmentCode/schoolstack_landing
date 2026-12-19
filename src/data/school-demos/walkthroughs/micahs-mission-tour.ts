@@ -1,16 +1,23 @@
 import type { DemoPhoneScreen, DemoWalkthroughStep } from "./shared";
 
 /**
- * Micah's Mission School's product tour (`/demo/micahs-mission-tour`), for a meeting with
- * Dr. Em. It follows how Micah's runs: applications for three programs (and dyslexia
- * support), a Mississippi homeschool step at enrollment, $5,000 semesters, Sponsor a Student,
- * every child's learning needs, skills and Student Summaries, the fundraisers and the
- * faith-filled school day.
+ * Micah's Mission School's product tour (`/demo/micahs-mission-tour`), retold after the
+ * Dec 18 2026 meeting with Dr. Em around what she said she needs: applications, registration,
+ * student records and the Impact Report all come off paper; tuition paid by checks, cash,
+ * Venmo and PayPal moves to card, bank and autopay; teacher hours and transcripts stop meaning
+ * paperwork and the file room; one text reaches every family; and everyone is on one platform.
+ * It still follows how Micah's runs: three programs (and dyslexia support), a Mississippi
+ * homeschool step at enrollment, $5,000 semesters, Sponsor a Student, skills and Student
+ * Summaries, the fundraisers and the faith-filled school day.
  *
- * Nine steps are concepts (`preview: "concept"`): new features we'd build for Micah's,
+ * Ten steps are concepts (`preview: "concept"`): new features we'd build for Micah's,
  * labelled as concepts in the frame. Everything else is the real product. The phone steps are
  * real screenshots of the MudKitchen app set up as Micah's on a local test school with
  * fictional families (scripts/seed-micahs-mission-showcase-local.ts).
+ *
+ * Since we've already met, the tour ends on a meeting recap (`preview: "recap"`, in
+ * src/components/demo/recaps) instead of a booking step: what we heard, how MudKitchen helps,
+ * and her founding Plus price.
  */
 const APP = (name: string) => `/images/demo/micahsmissionschool/app/${name}.webp`;
 
@@ -47,21 +54,21 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   {
     id: "discover",
     title: "Your website, in your own words",
-    description: "Built from your Impact Report: harbor blue, the gold sailboat, your numbers and your story.",
+    description: "Built from your Impact Report: harbor blue, the gold sailboat and your numbers. Every step after this lives on the same platform.",
     icon: "globe",
     scrollTarget: "top",
   },
   {
     id: "inquire",
-    title: "Apply online, any hour",
-    description: "Families pick a program and tell you how their child learns. No packet by email.",
+    title: "Applications, off paper",
+    description: "Families apply online for any program and tell you how their child learns. No packet to print, mail or file.",
     icon: "clipboardList",
     scrollTarget: "form",
   },
   {
     id: "view-lead",
     title: "Every application in one place",
-    description: "Each application lands in your admin, with the program and the family's note.",
+    description: "Each application lands in your admin with the program and the family's note. Nothing to file, nothing misplaced.",
     preview: "admin",
     initialAdmissionsTab: "submissions",
     animateNewSubmission: true,
@@ -69,8 +76,8 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   },
   {
     id: "send-application-link",
-    title: "After the visit, start enrollment",
-    description: "Accept the family and they get their enrollment checklist.",
+    title: "Accept, and registration starts",
+    description: "Accept the family and their registration checklist goes out. No forms to send home.",
     preview: "admin",
     icon: "link",
     initialSelectedLeadId: "l0",
@@ -78,8 +85,8 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   },
   {
     id: "parent-enrollment",
-    title: "Families enroll online",
-    description: "Forms, the enrollment agreement, the Mississippi homeschool step and the fee, in one checklist.",
+    title: "Registration forms, signed online",
+    description: "Forms, the enrollment agreement, the Mississippi homeschool step and the fee, in one checklist. Nothing to scan or file.",
     preview: "parent",
     initialParentTab: "enrollment",
     interactivePayment: true,
@@ -88,8 +95,10 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   },
   {
     id: "parent-pays-tuition",
-    title: "Semester tuition, paid online",
-    description: "Families see Fall and Spring, pay by card or bank, and keep every receipt.",
+    title: "Tuition, without chasing payments",
+    description: "Families pay Fall and Spring by card or bank, or turn on autopay. No invoices to send, no checks to chase.",
+    talkingPoint:
+      "Instead of checks, cash, Venmo and PayPal, every family pays the same way, and autopay takes it on the due date. A check someone still hands you is recorded in the same ledger.",
     preview: "parent",
     initialParentTab: "billing",
     icon: "creditCard",
@@ -97,7 +106,7 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   {
     id: "sponsor-tuition-admin",
     title: "Sponsor a Student, straight to the bill",
-    description: "A concept: apply a sponsor's gift to a student's semester, and the family owes only the rest.",
+    description: "Apply a sponsor's gift to a student's semester, and the family owes only the rest.",
     preview: "concept",
     concept: "sponsor-tuition-admin",
     conceptRole: "admin",
@@ -106,7 +115,7 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   {
     id: "sponsor-tuition-parent",
     title: "What a sponsored family sees",
-    description: "A concept: the sponsor's share on the bill, and one balance left to pay.",
+    description: "The sponsor's share on the bill, and one balance left to pay.",
     preview: "concept",
     concept: "sponsor-tuition-parent",
     conceptRole: "parent",
@@ -114,17 +123,18 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   },
   {
     id: "admin-tuition",
-    title: "Your tuition at a glance",
-    description: "See who has paid this semester, who's sponsored, and who needs a nudge.",
+    title: "Who's paid, without a spreadsheet",
+    description: "Card, bank, check and cash in one ledger: who has paid this semester, who's sponsored, who needs a nudge.",
     preview: "admin",
     initialAdminPage: "myschool",
     initialMySchoolTab: "tuition",
+    tryThis: "Open Whitfield, then Schedule, and tap Mark paid to record a check.",
     icon: "badgePercent",
   },
   {
     id: "learning-profile",
-    title: "Every child's learning profile",
-    description: "A concept: how each student learns best and the supports that help, for staff only.",
+    title: "Every child's file, off the shelf",
+    description: "How each student learns best and the supports that help, online for staff instead of in a paper file.",
     preview: "concept",
     concept: "learning-profile",
     conceptRole: "teacher",
@@ -133,16 +143,17 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   {
     id: "skills-tracker",
     title: "Mark skills as you teach",
-    description: "A concept: tap a status on the phone, and every mark is saved for reports.",
+    description: "Tap a status on the phone, and every mark is saved for reports. No paper checklists.",
     preview: "concept",
     concept: "skills-tracker",
     conceptRole: "teacher",
+    tryThis: "Tap Josiah, then ELA, then a skill, and mark it.",
     icon: "clipboardCheck",
   },
   {
     id: "student-summary",
     title: "Student Summaries, built for you",
-    description: "A concept: your Student Summary format, filled in from what teachers marked.",
+    description: "Your Student Summary format, filled in from what teachers marked. Nothing to re-type into Canva.",
     preview: "concept",
     concept: "student-summary",
     conceptRole: "admin",
@@ -151,27 +162,28 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   {
     id: "education-plan",
     title: "Education plans that update themselves",
-    description: "A concept: goals linked to skills, supports saved once, signed online.",
+    description: "Goals linked to skills, supports saved once, signed online.",
     preview: "concept",
     concept: "education-plan",
     conceptRole: "admin",
     icon: "clipboardCheck",
   },
   {
-    id: "teacher-attendance",
-    title: "Roll call in a few taps",
-    description: "Teachers take attendance each morning, and every day attended is on record.",
+    id: "teacher-hours",
+    title: "Teacher hours, off the timesheet",
+    description: "Teachers clock in and out on their phone, you approve changes, and each person's totals are ready for payroll.",
     preview: "teacher",
-    initialTeacherTab: "attendance",
+    initialTeacherTab: "hours",
     icon: "clipboardList",
   },
   {
     id: "homeschool-records",
-    title: "Mississippi homeschool records, ready",
-    description: "A concept: certificates, days attended and portfolios, kept as the year goes.",
+    title: "Records and transcripts, on file",
+    description: "Certificates, days attended, portfolios and transcripts, ready without a trip to the file room.",
     preview: "concept",
     concept: "homeschool-records",
     conceptRole: "admin",
+    tryThis: "Open a high schooler, then Transcript, then Generate transcript.",
     icon: "clipboardCheck",
   },
   {
@@ -186,19 +198,21 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   {
     id: "fundraiser-events",
     title: "Fundraisers with sponsors",
-    description: "A concept: every fundraiser's sponsors, tiers and goal, in one place.",
+    description: "Every fundraiser's sponsors, tiers and goal, in one place.",
     preview: "concept",
     concept: "fundraiser-events",
     conceptRole: "admin",
+    tryThis: "Open the golf tournament and add a sponsor.",
     icon: "badgePercent",
   },
   {
     id: "impact-dashboard",
     title: "Your Impact Report, counted for you",
-    description: "A concept: growth, mastery and milestones from your own records, ready for Canva.",
+    description: "Growth, mastery and milestones counted from your records, not tallied from paper. Ready for Canva.",
     preview: "concept",
     concept: "impact-dashboard",
     conceptRole: "admin",
+    tryThis: "Switch the year, or open How we got this on a chart.",
     icon: "layoutDashboard",
   },
   {
@@ -210,9 +224,19 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
     icon: "messageCircle",
   },
   {
+    id: "mass-text",
+    title: "One text to every family",
+    description: "Pick all families, a program or a committee, write once, and it goes out as a text.",
+    preview: "concept",
+    concept: "mass-text",
+    conceptRole: "admin",
+    tryThis: "Pick a program, start from a template, then Send text.",
+    icon: "messageCircle",
+  },
+  {
     id: "family-app",
-    title: "The family app",
-    description: "Families carry Micah's in their pocket: calendar, messages, photos and tuition.",
+    title: "One app for families",
+    description: "Calendar, messages, photos, forms and tuition in one app, instead of paper, email and Venmo.",
     preview: "phone",
     phoneApp: "parent",
     phoneScreens: PARENT_SCREENS,
@@ -220,8 +244,8 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   },
   {
     id: "teacher-app",
-    title: "The teacher app",
-    description: "Teachers take roll, share photos and message families, without a laptop.",
+    title: "One app for teachers",
+    description: "Teachers take roll, clock their hours, share photos and message families, without a laptop or a timesheet.",
     preview: "phone",
     phoneApp: "teacher",
     phoneScreens: TEACHER_SCREENS,
@@ -229,8 +253,8 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
   },
   {
     id: "admin-app",
-    title: "Your school, from your phone",
-    description: "See what needs you, review applications and answer families from anywhere.",
+    title: "Everyone, on one platform",
+    description: "Applications, records, tuition, hours and messages in one place, and on your phone wherever you are.",
     preview: "phone",
     phoneApp: "admin",
     phoneScreens: ADMIN_SCREENS,
@@ -238,10 +262,10 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
     icon: "heart",
   },
   {
-    id: "get-in-touch",
-    title: "Ready for next steps?",
-    description: "Schedule a meeting, or email or call us to talk through this concept.",
-    preview: "contact",
-    icon: "calendarDays",
+    id: "meeting-recap",
+    title: "What we heard, and your plan",
+    description: "Your pains, how MudKitchen helps, and the founding price for Micah's.",
+    preview: "recap",
+    icon: "heart",
   },
 ];

@@ -35,6 +35,8 @@ export const CONCEPT_REGISTRY: Record<string, ConceptLoader> = {
     import("@/components/demo/concepts/micahs-mission/EducationPlanConcept"),
   "micahs-mission-school:impact-dashboard": () =>
     import("@/components/demo/concepts/micahs-mission/ImpactDashboardConcept"),
+  "micahs-mission-school:mass-text": () =>
+    import("@/components/demo/concepts/micahs-mission/MassTextConcept"),
 };
 
 /** The loader for a school's concept, or null when that school has no such concept. */

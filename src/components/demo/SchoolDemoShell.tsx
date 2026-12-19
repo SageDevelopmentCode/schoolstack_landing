@@ -55,6 +55,7 @@ const PREVIEW_LOADERS = {
   application: () => import("@/components/demo/ScaledApplicationDemoPreview"),
   observation: () => import("@/components/demo/ScaledObservationDemoPreview"),
   concept: () => import("@/components/demo/ScaledConceptDemoPreview"),
+  recap: () => import("@/components/demo/DemoRecapPanel"),
 } as const;
 
 /** The pill under a phone step's screenshots, by whose app it is. */
@@ -95,6 +96,9 @@ const ScaledObservationDemoPreview = dynamic(PREVIEW_LOADERS.observation, {
 });
 const ScaledConceptDemoPreview = dynamic(PREVIEW_LOADERS.concept, {
   loading: () => <PreviewLoading variant="concept" />,
+});
+const DemoRecapPanel = dynamic(PREVIEW_LOADERS.recap, {
+  loading: () => <PreviewLoading variant="recap" />,
 });
 
 /** Start the website chunk as soon as this module runs, not after the preview mounts. */
@@ -202,6 +206,8 @@ function SchoolDemoShellInner({
   mode,
 }: Props) {
   const isTour = mode === "tour";
+  // A tour is the real product shown as their school, so it isn't called a concept.
+  const walkthroughKicker = isTour ? "A MudKitchen tour" : undefined;
   prefetchWebsiteOnce(config.slug);
   const [activeStep, setActiveStep] = useState(0);
   const [demoTuitionOverride, setDemoTuitionOverride] =
@@ -351,6 +357,7 @@ function SchoolDemoShellInner({
         preview={activePreview === "concept" ? (steps[activeStep]?.conceptRole ?? "admin") : activePreview}
         onBook={onBook}
         bookActive={bookActive}
+        kicker={walkthroughKicker}
         tip={
           stepGuide?.tryThis ? (
             <DemoStepGuide
@@ -372,6 +379,7 @@ function SchoolDemoShellInner({
         snapshotHref={snapshotHref}
         onBook={onBook}
         bookActive={bookActive}
+        kicker={walkthroughKicker}
       />
       <div className="relative h-full min-h-0 min-w-0 flex-1" style={previewStyle}>
         {activePreview === "admin" ? (
@@ -454,6 +462,8 @@ function SchoolDemoShellInner({
             variant={steps[activeStep].contactPanelVariant ?? "schedule"}
             letter={letter}
           />
+        ) : activePreview === "recap" ? (
+          <DemoRecapPanel key={steps[activeStep].id} demoSlug={config.slug} />
         ) : activePreview === "mobile" ? (
           <ScaledMobileAppPreview key={steps[activeStep].id} />
         ) : activePreview === "phone" ? (
@@ -477,6 +487,7 @@ function SchoolDemoShellInner({
             demoSlug={config.slug}
             concept={steps[activeStep].concept}
             conceptRole={steps[activeStep].conceptRole ?? "admin"}
+            schoolShortName={config.shortName}
           />
         ) : (
           <ScaledWebsiteDemoPreview
