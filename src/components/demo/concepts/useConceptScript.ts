@@ -6,32 +6,18 @@ import { useReducedMotion } from "framer-motion";
 /** One scripted beat: wait `wait` ms after the previous beat, then `run`. */
 export type ConceptScriptBeat = { wait: number; run: () => void };
 
-const PLAYED_KEY = (id: string) => `mk-concept-script:${id}`;
-
-function alreadyPlayed(id: string): boolean {
-  try {
-    return sessionStorage.getItem(PLAYED_KEY(id)) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markPlayed(id: string) {
-  try {
-    sessionStorage.setItem(PLAYED_KEY(id), "1");
-  } catch {
-    // Storage unavailable: it plays again next time, which is fine.
-  }
-}
-
 /**
- * A concept's short guided path, auto-played the first time it opens in this browser
- * session (like the walkthrough's `animateNewSubmission` steps). It never plays under
+ * A concept's short guided path, auto-played every time the concept opens (each tour step
+ * mounts its concept afresh, so going back to a step plays it again). It never plays under
  * reduced motion, and stops the moment the visitor clicks or types inside the concept
  * (spread `interruptProps` on the concept's root), leaving the state where it is.
  * Pass `onStop` when a cancelled beat must still settle, such as a reveal the rest
  * of the screen already assumes. It runs only when an interrupt clears pending beats,
  * not when the script finishes on its own.
+ *
+ * `done` is true once the script has finished, been interrupted, or won't play at all:
+ * the moment hints (`ConceptTapHint`) may show without competing with it.
+ * `id` names the script (handy in logs and tests).
  */
 export function useConceptScript(
   id: string,
@@ -42,11 +28,9 @@ export function useConceptScript(
   const [playing, setPlaying] = useState(false);
   /** Whether the script will run on this mount: start from its first frame, not the end state. */
   const [willPlay] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !alreadyPlayed(id),
+    () => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [finished, setFinished] = useState(false);
   const timers = useRef<number[]>([]);
   const beatsRef = useRef(beats);
   const onStopRef = useRef(options?.onStop);
@@ -61,20 +45,20 @@ export function useConceptScript(
   }, []);
 
   useEffect(() => {
-    if (reduce || alreadyPlayed(id)) return;
+    if (reduce) return;
     const list = beatsRef.current;
     let at = 0;
     list.forEach((beat, index) => {
       at += beat.wait;
       timers.current.push(
         window.setTimeout(() => {
-          // Marked on the first beat, not on mount, so a dev double-mount still plays once.
-          if (index === 0) {
-            markPlayed(id);
-            setPlaying(true);
-          }
+          if (index === 0) setPlaying(true);
           beatsRef.current[index]?.run();
-          if (index === list.length - 1) setPlaying(false);
+          if (index === list.length - 1) {
+            timers.current = [];
+            setPlaying(false);
+            setFinished(true);
+          }
         }, at),
       );
     });
@@ -85,6 +69,7 @@ export function useConceptScript(
     const pending = timers.current.length > 0;
     clear();
     setPlaying(false);
+    setFinished(true);
     if (pending) onStopRef.current?.();
   }, [clear]);
 
@@ -97,7 +82,8 @@ export function useConceptScript(
     },
   };
 
-  return { playing, willPlay, stop, interruptProps };
+  const done = reduce || !willPlay || finished;
+  return { playing, willPlay, done, stop, interruptProps };
 }
 
 /** The ring a scripted beat puts on the control it is "pressing", so viewers can follow along. */

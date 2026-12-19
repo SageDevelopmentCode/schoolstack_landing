@@ -28,6 +28,7 @@ import { adminToast } from "@/lib/school-admin/admin-toast";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
 import { ConceptAdminFrame } from "../frames";
 import type { DemoConceptProps } from "../registry";
+import { ConceptTapHint } from "../ConceptTapHint";
 import { SCRIPT_RING, revealInConcept, useConceptScript } from "../useConceptScript";
 import { ConceptFootnote } from "./parts";
 import { CLASSMATES, DATA_WINDOWS, IMPACT, IMPACT_COLORS, SCHOOL_DAYS_SO_FAR, type ImpactYear } from "./skills-fixtures";
@@ -114,6 +115,8 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
   const [copied, setCopied] = useState(false);
   const [copyFallback, setCopyFallback] = useState<string | null>(null);
   const [focus, setFocus] = useState<Focus>(null);
+  /** Which tap hint the visitor is on: 0 the other year, 1 "How we got this" on growth, 2 Copy, 3 none. */
+  const [hintStep, setHintStep] = useState(0);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
@@ -175,7 +178,7 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
     [year],
   );
 
-  const { interruptProps } = useConceptScript(
+  const { interruptProps, done } = useConceptScript(
     "micahs-mission:impact-dashboard",
     useMemo(
       () => [
@@ -224,10 +227,18 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
     ),
   );
   const ring = (key: Focus) => (focus === key ? SCRIPT_RING : "");
+  const hint = !done ? null : (["year", "how", "copy"] as const)[hintStep] ?? null;
+  /** Pressing a hinted control (or one further along) moves the hint on. */
+  const passHint = (step: number) => {
+    if (done) setHintStep((s) => Math.max(s, step + 1));
+  };
 
   const kpiProps = (id: KpiId) => ({
     howOpen: how === id,
-    onHow: () => setHow(how === id ? null : id),
+    onHow: () => {
+      if (id === "growth") passHint(1);
+      setHow(how === id ? null : id);
+    },
     howText: HOW[id](year),
     onDrill: () => setDrill(id),
   });
@@ -254,15 +265,18 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
                   key: "2026-27",
                   label: "2026-27 so far",
                   testId: "concept-impact-year-2026-27",
+                  suffix: <ConceptTapHint show={hint === "year" && year !== "2026-27"} className="-right-2.5 -top-1" />,
                 },
                 {
                   key: "2025-26",
                   label: "2025-26",
                   testId: "concept-impact-year-2025-26",
+                  suffix: <ConceptTapHint show={hint === "year" && year !== "2025-26"} className="-right-2.5 -top-1" />,
                 },
               ],
               activeKey: year,
               onChange: (key) => {
+                passHint(0);
                 setYear(key as ImpactYear);
                 setHow(null);
               },
@@ -327,6 +341,7 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
                 {...kpiProps("growth")}
                 howRing={ring("how-growth")}
                 drillRing={ring("drill-growth")}
+                howHint={hint === "how" && how !== "growth"}
               >
                 <GrowthBars year={year} />
               </Kpi>
@@ -460,10 +475,14 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
             </div>
             <button
               type="button"
-              className={`${gBtnOutlineSm} ${ring("copy")}`}
-              onClick={() => void copyList()}
+              className={`${gBtnOutlineSm} relative ${ring("copy")}`}
+              onClick={() => {
+                passHint(2);
+                void copyList();
+              }}
               data-testid="concept-impact-copy"
             >
+              <ConceptTapHint show={hint === "copy"} />
               {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
               {copied ? "Copied" : "Copy as list"}
             </button>
@@ -522,8 +541,8 @@ function ImpactBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNam
         </section>
 
         <ConceptFootnote>
-          Concept: 2025-26 numbers are from your published Impact Report. 2026-27 numbers and every student name are made up for this demo.
-          Roll call and enrollments are in MudKitchen today; the skills, milestones and Canva export are what we’d build.
+          2025-26 numbers are from your published Impact Report. 2026-27 numbers and every student name are made up for this demo.
+          Roll call and enrollments are in MudKitchen today; the skills, milestones and Canva export are what we’re building for you.
         </ConceptFootnote>
       </AdminGardenPage>
 
@@ -564,6 +583,7 @@ function Kpi({
   onDrill,
   howRing = "",
   drillRing = "",
+  howHint = false,
 }: {
   id: KpiId;
   icon: typeof Users;
@@ -575,6 +595,8 @@ function Kpi({
   onDrill: () => void;
   howRing?: string;
   drillRing?: string;
+  /** Show the tap hint on "How we got this". */
+  howHint?: boolean;
 }) {
   const reduce = useReducedMotion() === true;
   return (
@@ -605,11 +627,12 @@ function Kpi({
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
-          className={`${gBtnOutlineXs} ${howRing}`}
+          className={`${gBtnOutlineXs} relative ${howRing}`}
           onClick={onHow}
           aria-expanded={howOpen}
           data-testid={`concept-impact-how-toggle-${id}`}
         >
+          <ConceptTapHint show={howHint} />
           <Info className="h-3.5 w-3.5" aria-hidden /> How we got this
           <ChevronDown className={`h-3.5 w-3.5 transition-transform ${howOpen ? "rotate-180" : ""}`} aria-hidden />
         </button>

@@ -8,9 +8,11 @@ import {
   ChevronRight,
   Download,
   FileText,
+  GraduationCap,
   Loader2,
   NotebookPen,
   Plus,
+  Send,
   Share2,
   Upload,
 } from "lucide-react";
@@ -33,18 +35,24 @@ import { adminToast } from "@/lib/school-admin/admin-toast";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
 import { ConceptAdminFrame } from "../frames";
 import type { DemoConceptProps } from "../registry";
+import { ConceptTapHint } from "../ConceptTapHint";
 import { SCRIPT_RING, useConceptScript } from "../useConceptScript";
 import {
   AMAYA_PORTFOLIO,
   DAYS_GOAL,
   PORTFOLIO_STAGES,
   RECORDS_STUDENTS,
+  TRANSCRIPTS,
+  TRANSCRIPT_STAGES,
   daysAttended,
+  isHighSchool,
+  transcriptTotals,
   type PortfolioItem,
   type RecordsStudent,
+  type TranscriptTerm,
 } from "./concept-fixtures";
 
-type PanelTab = "days" | "portfolio" | "certificate";
+type PanelTab = "days" | "portfolio" | "transcript" | "certificate";
 type Filter = "all" | "certificate" | "test";
 type ScriptFocus = "row" | "portfolio" | "generate" | null;
 
@@ -52,15 +60,28 @@ const KIND_ICONS = { "Work sample": FileText, "Project photo": Camera, "Reading 
 const TODAY = "Dec 16";
 const SCHOOL_DAYS_SO_FAR = RECORDS_STUDENTS[0].days.reduce((sum, m) => sum + m.schoolDays, 0);
 
+/** The high schooler the transcript hints lead to. */
+const TRANSCRIPT_STUDENT_ID = "nevaeh";
+
 function portfolioFor(student: RecordsStudent): PortfolioItem[] {
   return AMAYA_PORTFOLIO.slice(0, Math.min(AMAYA_PORTFOLIO.length, student.portfolio));
+}
+
+function transcriptFor(student: RecordsStudent): TranscriptTerm[] {
+  return TRANSCRIPTS[student.id] ?? [];
+}
+
+function formatCredits(n: number): string {
+  return Number.isInteger(n) ? `${n}.0` : `${n}`;
 }
 
 /**
  * Concept D: Mississippi homeschool records for Hybrid and Online families. One row per
  * student: Certificate of Enrollment, days attended (fed by roll call), portfolio items and
  * the achievement test on file. A student opens into the days log, the portfolio by subject,
- * and "Generate portfolio", which compiles a print-ready packet.
+ * and "Generate portfolio", which compiles a print-ready packet. High schoolers also get a
+ * Transcript tab (courses, credits and GPA by year) and "Generate transcript", so a college
+ * transcript never means pulling a paper file.
  */
 export default function HomeschoolRecordsConcept({ demoSlug }: DemoConceptProps) {
   return (
@@ -82,6 +103,12 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
   const [genOpen, setGenOpen] = useState(false);
   const [stage, setStage] = useState(0);
   const [focus, setFocus] = useState<ScriptFocus>(null);
+  /** Set once a portfolio has been generated (by the script or the visitor): the hints move on to the transcript. */
+  const [portfolioSeen, setPortfolioSeen] = useState(false);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
+  const [tStage, setTStage] = useState(0);
+  /** Set once the visitor generates a transcript: the hints have done their job. */
+  const [transcriptTried, setTranscriptTried] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
   const later = useCallback((ms: number, fn: () => void) => {
@@ -122,6 +149,7 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
 
   const generate = useCallback(() => {
     setGenOpen(true);
+    setPortfolioSeen(true);
     if (reduce) {
       setStage(PORTFOLIO_STAGES.length);
       return;
@@ -130,7 +158,23 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
     PORTFOLIO_STAGES.forEach((_, i) => later(650 * (i + 1), () => setStage(i + 1)));
   }, [later, reduce]);
 
-  const { interruptProps } = useConceptScript(
+  const generateTranscript = useCallback(() => {
+    setTranscriptOpen(true);
+    setTranscriptTried(true);
+    if (reduce) {
+      setTStage(TRANSCRIPT_STAGES.length);
+      return;
+    }
+    setTStage(0);
+    TRANSCRIPT_STAGES.forEach((_, i) => later(600 * (i + 1), () => setTStage(i + 1)));
+  }, [later, reduce]);
+
+  const showTranscriptOf = useCallback((id: string) => {
+    setOpenId(id);
+    setTab("transcript");
+  }, []);
+
+  const { interruptProps, done } = useConceptScript(
     "micahs-mission:homeschool-records",
     useMemo(
       () => [
@@ -145,8 +189,32 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
     ),
   );
   const ring = (key: ScriptFocus) => (focus === key ? SCRIPT_RING : "");
+  const highSchool = student ? isHighSchool(student.grade) : false;
+  /**
+   * The next thing to press, once the script is done: a student, their Portfolio tab, then
+   * Generate; after a portfolio, a high schooler, their Transcript tab, then Generate transcript.
+   */
+  const hint =
+    !done || genOpen || transcriptOpen || transcriptTried
+      ? null
+      : !portfolioSeen
+        ? !openId
+          ? "row"
+          : tab !== "portfolio"
+            ? "portfolio"
+            : "generate"
+        : !openId
+          ? "hs-row"
+          : tab !== "transcript"
+            ? "transcript"
+            : highSchool
+              ? "generate-transcript"
+              : "see-hs";
 
   const items = student ? portfolioFor(student) : [];
+  const terms = student ? transcriptFor(student) : [];
+  const transcribing = tStage < TRANSCRIPT_STAGES.length;
+  const hsStudent = students.find((s) => s.id === TRANSCRIPT_STUDENT_ID) ?? null;
   const subjects = Array.from(new Set(items.map((i) => i.subject)));
   const shownItems = subject === "all" ? items : items.filter((i) => i.subject === subject);
   const generating = stage < PORTFOLIO_STAGES.length;
@@ -262,7 +330,7 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
                           <span className="min-w-0">
                             <button
                               type="button"
-                              className={`block whitespace-nowrap rounded text-left text-[14.5px] font-extrabold text-[var(--sf-ink)] hover:underline ${G_FOCUS}`}
+                              className={`relative block whitespace-nowrap rounded text-left text-[14.5px] font-extrabold text-[var(--sf-ink)] hover:underline ${G_FOCUS}`}
                               onClick={(event) => {
                                 event.stopPropagation();
                                 openStudent(s.id);
@@ -270,9 +338,20 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
                               data-testid={`concept-records-row-${s.id}`}
                             >
                               {s.firstName} {s.lastName}
+                              {s.id === "amaya" ? (
+                                <ConceptTapHint show={hint === "row"} label="Open a student" labelSide="above" className="-right-4 top-1/2 -translate-y-1/2" />
+                              ) : null}
+                              {s.id === TRANSCRIPT_STUDENT_ID ? (
+                                <ConceptTapHint show={hint === "hs-row"} label="Open a high schooler" labelSide="above" className="-right-4 top-1/2 -translate-y-1/2" />
+                              ) : null}
                             </button>
-                            <span className="block whitespace-nowrap text-[12px] font-semibold text-[var(--sf-soft)]">
+                            <span className="flex items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-[var(--sf-soft)]">
                               {s.grade} · {s.program}
+                              {isHighSchool(s.grade) ? (
+                                <GChip tone="info">
+                                  <GraduationCap className="h-3 w-3" aria-hidden /> Transcript
+                                </GChip>
+                              ) : null}
                             </span>
                           </span>
                         </span>
@@ -331,7 +410,11 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
       <GSidePanel
         theme={theme}
         open={Boolean(student)}
-        onClose={() => setOpenId(null)}
+        onClose={() => {
+          setOpenId(null);
+          setGenOpen(false);
+          setTranscriptOpen(false);
+        }}
         size="xl"
         testId="concept-records-panel"
         panelId="concept-records-panel"
@@ -355,7 +438,15 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
               onChange={(key) => setTab(key as PanelTab)}
               items={[
                 { key: "days", label: "Days" },
-                { key: "portfolio", label: "Portfolio", suffix: <span className="tabular-nums opacity-70">{items.length}</span>, testId: "concept-records-tab-portfolio" },
+                { key: "portfolio", label: "Portfolio", suffix: (
+                    <>
+                      <span className="tabular-nums opacity-70">{items.length}</span>
+                      <ConceptTapHint show={hint === "portfolio"} className="-right-2.5 -top-1" />
+                    </>
+                  ),
+                  testId: "concept-records-tab-portfolio" },
+                { key: "transcript", label: "Transcript", suffix: <ConceptTapHint show={hint === "transcript"} className="-right-2.5 -top-1" />,
+                  testId: "concept-records-tab-transcript" },
                 { key: "certificate", label: "Certificate & tests" },
               ]}
               className={ring("portfolio")}
@@ -363,16 +454,30 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
           </div>
         }
         footer={
-          student ? (
+          student && tab === "transcript" && highSchool ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="text-[12.5px] font-semibold text-[var(--sf-soft)]">Every year&rsquo;s courses, credits and GPA on one page.</span>
+              <button
+                type="button"
+                className={`${gBtnPopSm} relative`}
+                onClick={generateTranscript}
+                data-testid="concept-records-generate-transcript"
+              >
+                <ConceptTapHint show={hint === "generate-transcript"} />
+                <GraduationCap className="h-4 w-4" aria-hidden /> Generate transcript
+              </button>
+            </div>
+          ) : student ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-[12.5px] font-semibold text-[var(--sf-soft)]">Cover, attendance, work samples and tests in one PDF.</span>
               <button
                 type="button"
-                className={`${gBtnPopSm} ${ring("generate")}`}
+                className={`${gBtnPopSm} relative ${ring("generate")}`}
                 onClick={generate}
                 data-concept-generate
                 data-testid="concept-records-generate"
               >
+                <ConceptTapHint show={hint === "generate"} />
                 <FileText className="h-4 w-4" aria-hidden /> Generate portfolio
               </button>
             </div>
@@ -391,6 +496,25 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
             >
               {tab === "days" ? (
                 <DaysLog student={student} />
+              ) : tab === "transcript" ? (
+                highSchool ? (
+                  <TranscriptView terms={terms} />
+                ) : (
+                  <GardenNotice
+                    tone="info"
+                    title="Transcripts start in 9th grade"
+                    action={
+                      hsStudent ? (
+                        <button type="button" className={`${gBtnOutlineSm} relative`} onClick={() => showTranscriptOf(hsStudent.id)}>
+                          <ConceptTapHint show={hint === "see-hs"} />
+                          See {hsStudent.firstName}&rsquo;s transcript
+                        </button>
+                      ) : null
+                    }
+                  >
+                    When {student.firstName} reaches high school, every course and grade builds the transcript as the year goes.
+                  </GardenNotice>
+                )
               ) : tab === "portfolio" ? (
                 <div className="flex flex-col gap-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -536,6 +660,181 @@ function RecordsBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
           )
         ) : null}
       </GDialog>
+
+      <GDialog
+        theme={theme}
+        open={transcriptOpen && Boolean(student)}
+        onClose={() => setTranscriptOpen(false)}
+        size="2xl"
+        title={transcribing ? "Building the transcript…" : `${student?.firstName ?? ""}'s transcript is ready`}
+        description={transcribing ? undefined : "Send it to a college, save it, or share it to the family's portal."}
+        data-testid="concept-records-transcript-dialog"
+        footer={
+          transcribing ? null : (
+            <div className="flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                className={gBtnOutlineSm}
+                onClick={() =>
+                  adminToast.success("Transcript sent.", {
+                    description: "It went to the admissions office as a PDF, and a copy is saved to the student's records.",
+                  })
+                }
+              >
+                <Send className="h-4 w-4" aria-hidden /> Send to a college
+              </button>
+              <button
+                type="button"
+                className={gBtnPopSm}
+                onClick={() =>
+                  adminToast.success("Transcript PDF saved.", {
+                    description: `${student?.firstName ?? "The student"}'s transcript is in your downloads.`,
+                  })
+                }
+              >
+                <Download className="h-4 w-4" aria-hidden /> Download PDF
+              </button>
+            </div>
+          )
+        }
+      >
+        {student ? (
+          transcribing ? (
+            <ol className="m-0 flex list-none flex-col gap-2 p-0" aria-live="polite">
+              {TRANSCRIPT_STAGES.map((label, i) => {
+                const finished = i < tStage;
+                const current = i === tStage;
+                return (
+                  <li
+                    key={label}
+                    className={`flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-[14px] font-extrabold transition-colors ${
+                      current ? "bg-[var(--sf-accent-wash)] text-[var(--sf-ink)]" : finished ? "text-[var(--sf-ink)]/80" : "text-[var(--sf-soft)]"
+                    }`}
+                  >
+                    {finished ? (
+                      <Tick className="h-6 w-6 shrink-0" />
+                    ) : current ? (
+                      <Loader2 className="h-6 w-6 shrink-0 animate-spin text-[var(--sf-clay)]" aria-hidden />
+                    ) : (
+                      <span aria-hidden className="h-6 w-6 shrink-0 rounded-full border-2 border-[var(--sf-ink)]/20" />
+                    )}
+                    {label}
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <TranscriptPreview student={student} terms={terms} schoolName={schoolName} />
+          )
+        ) : null}
+      </GDialog>
+    </div>
+  );
+}
+
+const GRADE_TONE = { A: "success", B: "info", C: "neutral", D: "warning", IP: "neutral" } as const;
+
+/** The Transcript tab: credits and GPA up top, then each term's courses. */
+function TranscriptView({ terms }: { terms: TranscriptTerm[] }) {
+  const totals = transcriptTotals(terms);
+  return (
+    <div className="flex flex-col gap-4" data-testid="concept-records-transcript">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <GKicker>Cumulative GPA</GKicker>
+          <p className="sf-display m-0 mt-1 text-[2.4rem] leading-none tabular-nums text-[var(--sf-ink)]">
+            {totals.gpa?.toFixed(2) ?? "—"}
+            <span className="text-[1.1rem] text-[var(--sf-soft)]"> of 4.0</span>
+          </p>
+          <p className="m-0 mt-1 text-[12.5px] font-semibold tabular-nums text-[var(--sf-soft)]">
+            {formatCredits(totals.earned)} credits earned · {formatCredits(totals.inProgress)} in progress
+          </p>
+        </div>
+        <GChip tone="info">From teachers&rsquo; grades</GChip>
+      </div>
+      {terms.map((term) => (
+        <div key={term.id} className="overflow-hidden rounded-[16px] border-[1.5px] border-[var(--sf-ink)]/10 bg-white">
+          <p className="m-0 border-b-[1.5px] border-[var(--sf-ink)]/[0.08] bg-[var(--sf-paper)] px-4 py-2 text-[12.5px] font-extrabold text-[var(--sf-ink)]">
+            {term.label}
+          </p>
+          <ul className="m-0 list-none p-0">
+            {term.courses.map((course) => (
+              <li key={course.id} className="flex items-center justify-between gap-3 px-4 py-2 text-[13.5px] font-bold odd:bg-[var(--sf-paper)]/50">
+                <span className="text-[var(--sf-ink)]">{course.name}</span>
+                <span className="flex items-center gap-3 tabular-nums">
+                  <span className="text-[12px] text-[var(--sf-soft)]">{formatCredits(course.credits)} cr</span>
+                  <GChip tone={GRADE_TONE[course.grade]}>{course.grade === "IP" ? "In progress" : course.grade}</GChip>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** One print-style transcript page: school, student, each term's courses, totals and a signature line. */
+function TranscriptPreview({ student, terms, schoolName }: { student: RecordsStudent; terms: TranscriptTerm[]; schoolName: string }) {
+  const reduce = useReducedMotion() === true;
+  const totals = transcriptTotals(terms);
+  return (
+    <div className="rounded-[18px] bg-[var(--sf-ink)]/[0.06] p-4 sm:p-6" data-testid="concept-records-transcript-page">
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 14, rotate: -1 }}
+        animate={{ opacity: 1, y: 0, rotate: 0 }}
+        transition={{ duration: 0.4, ease: PORTAL_EASE }}
+        className="mx-auto flex max-w-[520px] flex-col rounded-[6px] bg-white p-6 text-[10.5px] leading-snug text-[var(--sf-ink)] shadow-[0_10px_24px_-14px_rgba(43,36,29,0.5)] ring-1 ring-[var(--sf-ink)]/10"
+      >
+        <div className="flex items-start justify-between gap-4 border-b-2 border-[var(--sf-ink)]/80 pb-3">
+          <div>
+            <p className="m-0 text-[9px] font-extrabold uppercase tracking-[0.18em] text-[var(--sf-soft)]">{schoolName}</p>
+            <p className="sf-display m-0 mt-1 text-[17px] leading-tight">Official high school transcript</p>
+          </div>
+          <p className="m-0 text-right text-[9.5px] font-semibold text-[var(--sf-soft)]">
+            Issued {TODAY}, 2026
+            <br />
+            Page 1 of 1
+          </p>
+        </div>
+        <dl className="m-0 mt-3 grid grid-cols-[80px_1fr] gap-x-3 gap-y-0.5 text-[10px]">
+          <dt className="font-extrabold text-[var(--sf-soft)]">Student</dt>
+          <dd className="m-0 font-extrabold">
+            {student.firstName} {student.lastName}
+          </dd>
+          <dt className="font-extrabold text-[var(--sf-soft)]">Grade</dt>
+          <dd className="m-0">
+            {student.grade} · {student.program}
+          </dd>
+        </dl>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {terms.map((term) => (
+            <div key={term.id}>
+              <p className="m-0 text-[9px] font-extrabold uppercase tracking-[0.1em] text-[var(--sf-clay-deep)]">{term.label}</p>
+              <table className="mt-1 w-full border-collapse text-[9.5px]">
+                <tbody>
+                  {term.courses.map((course) => (
+                    <tr key={course.id} className="border-b border-[var(--sf-ink)]/10">
+                      <td className="py-0.5">{course.name}</td>
+                      <td className="py-0.5 text-right tabular-nums text-[var(--sf-soft)]">{formatCredits(course.credits)}</td>
+                      <td className="w-7 py-0.5 text-right font-extrabold">{course.grade}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap justify-between gap-2 rounded-[4px] bg-[var(--sf-paper)] px-3 py-2 text-[10px] font-extrabold tabular-nums">
+          <span>Credits earned: {formatCredits(totals.earned)}</span>
+          <span>In progress: {formatCredits(totals.inProgress)}</span>
+          <span>Cumulative GPA: {totals.gpa?.toFixed(2) ?? "—"} / 4.0</span>
+        </div>
+        <div className="mt-6 flex items-end justify-between gap-4">
+          <div className="w-1/2 border-t border-[var(--sf-ink)]/60 pt-1 text-[9px] text-[var(--sf-soft)]">School director signature</div>
+          <p className="m-0 text-right text-[8.5px] text-[var(--sf-soft)]">IP = in progress. Grades on a 4.0 scale.</p>
+        </div>
+      </motion.div>
     </div>
   );
 }

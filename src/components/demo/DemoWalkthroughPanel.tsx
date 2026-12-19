@@ -21,6 +21,8 @@ interface Props {
   /** Jumps to the booking step; hidden while they're on it. */
   onBook?: () => void;
   bookActive?: boolean;
+  /** The pill above the school name; "Concept walkthrough" unless the demo says otherwise. */
+  kicker?: string;
 }
 
 /** Back to the school's "Family experience snapshot" (shown once they've opened it here). */
@@ -126,13 +128,14 @@ export default function DemoWalkthroughPanel({
   snapshotHref,
   onBook,
   bookActive = false,
+  kicker = "Concept walkthrough",
 }: Props) {
   return (
     <aside className="hidden h-dvh w-[20%] min-w-[290px] shrink-0 flex-col overflow-y-auto border-r-2 border-[var(--sf-ink)]/10 bg-[var(--sf-paper)] lg:flex">
       <div className="flex flex-1 flex-col px-5 pb-8 pt-7">
         <header className="mb-6">
           <Pill tint="forest" className="!px-3 !py-1 !text-xs">
-            <span aria-hidden="true">🧺</span> Concept walkthrough
+            <span aria-hidden="true">🧺</span> {kicker}
           </Pill>
           <h1 className="sf-display mt-3 text-[1.75rem] leading-[1] text-[var(--sf-ink)]">
             {schoolName}

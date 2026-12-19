@@ -68,7 +68,8 @@ export type DemoWalkthroughPreview =
   | "contact"
   | "mobile"
   | "phone"
-  | "concept";
+  | "concept"
+  | "recap";
 
 /**
  * A new-feature concept mockup (`preview: "concept"`): a Garden-styled flow that isn't in
@@ -84,7 +85,8 @@ export type DemoConceptId =
   | "skills-tracker"
   | "student-summary"
   | "education-plan"
-  | "impact-dashboard";
+  | "impact-dashboard"
+  | "mass-text";
 
 /** Whose view a concept is drawn in: sets the frame tint and the step label. */
 export type DemoConceptRole = "admin" | "parent" | "teacher";

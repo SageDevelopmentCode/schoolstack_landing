@@ -508,3 +508,136 @@ export const PORTFOLIO_STAGES = [
   "Adding test results",
   "Laying out the pages",
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* D2. High school transcripts (inside the records concept)            */
+/* ------------------------------------------------------------------ */
+
+/** Letter grades on a 4.0 scale; "IP" is a course still in progress (no grade, no GPA). */
+export type TranscriptGrade = "A" | "B" | "C" | "D" | "IP";
+
+export type TranscriptCourse = { id: string; name: string; grade: TranscriptGrade; credits: number };
+
+export type TranscriptTerm = { id: string; label: string; courses: TranscriptCourse[] };
+
+const GRADE_POINTS: Record<Exclude<TranscriptGrade, "IP">, number> = { A: 4, B: 3, C: 2, D: 1 };
+
+/** Transcripts start in 9th grade. */
+export function isHighSchool(grade: string): boolean {
+  const n = Number.parseInt(grade, 10);
+  return Number.isFinite(n) && n >= 9;
+}
+
+/** Nevaeh's courses (fictional): 9th grade finished, fall of 10th graded, spring in progress. */
+export const TRANSCRIPTS: Record<string, TranscriptTerm[]> = {
+  nevaeh: [
+    {
+      id: "2025-26",
+      label: "2025–26 · 9th grade",
+      courses: [
+        { id: "eng1", name: "English I", grade: "A", credits: 1 },
+        { id: "alg1", name: "Algebra I", grade: "B", credits: 1 },
+        { id: "bio", name: "Biology", grade: "A", credits: 1 },
+        { id: "span1", name: "Spanish I", grade: "B", credits: 1 },
+        { id: "geo", name: "World Geography", grade: "A", credits: 0.5 },
+        { id: "ms", name: "Mississippi Studies", grade: "A", credits: 0.5 },
+        { id: "bible1", name: "Bible I", grade: "A", credits: 0.5 },
+        { id: "pe", name: "Physical Education", grade: "A", credits: 0.5 },
+      ],
+    },
+    {
+      id: "2026-27-fall",
+      label: "2026–27 · 10th grade, fall",
+      courses: [
+        { id: "eng2", name: "English II", grade: "A", credits: 0.5 },
+        { id: "geom", name: "Geometry", grade: "B", credits: 0.5 },
+        { id: "chem", name: "Chemistry", grade: "B", credits: 0.5 },
+        { id: "whist", name: "World History", grade: "A", credits: 0.5 },
+        { id: "span2", name: "Spanish II", grade: "A", credits: 0.5 },
+        { id: "bible2", name: "Bible II", grade: "A", credits: 0.5 },
+      ],
+    },
+    {
+      id: "2026-27-spring",
+      label: "2026–27 · 10th grade, spring",
+      courses: [
+        { id: "eng2s", name: "English II", grade: "IP", credits: 0.5 },
+        { id: "geoms", name: "Geometry", grade: "IP", credits: 0.5 },
+        { id: "chems", name: "Chemistry", grade: "IP", credits: 0.5 },
+        { id: "whists", name: "World History", grade: "IP", credits: 0.5 },
+        { id: "span2s", name: "Spanish II", grade: "IP", credits: 0.5 },
+        { id: "cook", name: "Love of Cooking", grade: "IP", credits: 0.5 },
+      ],
+    },
+  ],
+};
+
+/** Credits earned and GPA (credit-weighted, graded courses only) for some terms. */
+export function transcriptTotals(terms: TranscriptTerm[]): { earned: number; inProgress: number; gpa: number | null } {
+  let earned = 0;
+  let inProgress = 0;
+  let points = 0;
+  for (const course of terms.flatMap((t) => t.courses)) {
+    if (course.grade === "IP") {
+      inProgress += course.credits;
+      continue;
+    }
+    earned += course.credits;
+    points += GRADE_POINTS[course.grade] * course.credits;
+  }
+  return { earned, inProgress, gpa: earned > 0 ? Math.round((points / earned) * 100) / 100 : null };
+}
+
+export const TRANSCRIPT_STAGES = [
+  "Adding 9th grade courses and grades",
+  "Adding fall grades for 10th grade",
+  "Counting credits and the GPA",
+  "Laying out the transcript",
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* J. Mass text                                                         */
+/* ------------------------------------------------------------------ */
+
+export type TextAudienceId = "all" | "microschool" | "hybrid" | "online" | "fundraising" | "harbor";
+
+/** Who a text can go to, with SAMPLE family counts (95 students; families with a mobile on file). */
+export const TEXT_AUDIENCES: { id: TextAudienceId; label: string; kind: "School" | "Program" | "Committee" | "Class"; families: number }[] = [
+  { id: "all", label: "All families", kind: "School", families: 72 },
+  { id: "microschool", label: "Private Microschool", kind: "Program", families: 34 },
+  { id: "hybrid", label: "Hybrid Homeschool", kind: "Program", families: 26 },
+  { id: "online", label: "Online Learning", kind: "Program", families: 12 },
+  { id: "fundraising", label: "Fundraising Committee", kind: "Committee", families: 9 },
+  { id: "harbor", label: "Harbor Room", kind: "Class", families: 14 },
+];
+
+/** Families without a mobile number on file, by audience (they get it by email and app instead). */
+export const TEXT_NO_MOBILE: Record<TextAudienceId, number> = { all: 3, microschool: 1, hybrid: 1, online: 1, fundraising: 0, harbor: 0 };
+
+export const TEXT_TEMPLATES: { id: string; label: string; body: string }[] = [
+  {
+    id: "dismissal",
+    label: "Early dismissal",
+    body: "Storms are moving in this afternoon, so school lets out at 12:30 today. Car line opens at 12:15. Reply here with any questions.",
+  },
+  {
+    id: "break",
+    label: "Christmas break",
+    body: "Merry Christmas! School is closed Dec 21 to Jan 4. Classes start back Tuesday, Jan 5. See you in the new year.",
+  },
+  {
+    id: "tuition",
+    label: "Tuition reminder",
+    body: "Spring tuition is due Jan 4. Pay in the family app, or turn on autopay there. Reply here with any questions.",
+  },
+];
+
+export type SentText = { id: string; audience: string; body: string; families: number; when: string };
+
+export const SENT_TEXTS: SentText[] = [
+  { id: "t1", audience: "All families", body: "The Christmas program starts at 10 in the chapel. Students arrive by 9:30.", families: 72, when: "Dec 18" },
+  { id: "t2", audience: "Fundraising Committee", body: "Golf tournament planning meeting moved to Tuesday at 6.", families: 9, when: "Dec 15" },
+];
+
+/** A sample reply that lands in Messages after a text goes out. */
+export const TEXT_REPLY = { family: "Brooks family", text: "Thank you! Amaya's dad will be in the car line at 12:15." };

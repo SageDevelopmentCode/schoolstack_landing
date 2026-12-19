@@ -11,8 +11,8 @@ describe("demo step guides", () => {
       const labels = { navCta: demo.config.hero.navCta, submitLabel: demo.config.form.submitLabel };
       for (const step of demo.steps) {
         const guide = getStepGuide(step, labels);
-        if (step.preview === "contact") {
-          assert.equal(guide, null, `${step.id}: contact step should have no guide`);
+        if (step.preview === "contact" || step.preview === "recap") {
+          assert.equal(guide, null, `${step.id}: ${step.preview} step should have no guide`);
           continue;
         }
         assert.ok(guide, `${step.id}: missing a guide`);

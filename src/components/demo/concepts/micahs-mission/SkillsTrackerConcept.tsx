@@ -10,26 +10,24 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardCheck,
-  FileText,
   Home,
   Menu,
   MessageCircle,
-  MousePointerClick,
   Signal,
   Users,
   Wifi,
 } from "lucide-react";
 import ParentGardenFrame from "@/components/school-parent/garden/ParentGardenFrame";
 import { PORTAL_EASE } from "@/components/school-parent/garden/motion";
-import { GChip, GKicker, G_FOCUS, G_INPUT, gBtnPopSm } from "@/components/school-parent/garden/ui";
+import { G_FOCUS, G_INPUT, gBtnPopSm } from "@/components/school-parent/garden/ui";
 import { BusyLabel } from "@/components/school-admin/garden/kit";
 import { StudentFace } from "@/components/school-teacher/home/garden/parts";
 import { parentToast } from "@/lib/school-parent/parent-toast";
 import type { ParentThemeTokens } from "@/lib/organization-settings/parent-theme";
 import { ConceptPhoneStage } from "../frames";
 import type { DemoConceptProps } from "../registry";
+import { ConceptTapHint } from "../ConceptTapHint";
 import { SCRIPT_RING, revealInConcept, useConceptScript } from "../useConceptScript";
-import { GoalRing } from "./parts";
 import {
   BLENDS_SCRIPTED,
   CLASSMATES,
@@ -47,31 +45,30 @@ import {
   type SkillStatus,
   type SubjectId,
 } from "./skills-fixtures";
-import { HowItWorks, STATUS_STYLES, StatusPill } from "./skills-parts";
+import { STATUS_STYLES, StatusPill } from "./skills-parts";
 
 type Screen = "students" | "student" | "subject" | "skill";
-type Focus = "josiah" | "ela" | "blends" | "mastered" | "note" | "save" | "receipt" | null;
+type Focus = "josiah" | "ela" | "blends" | "mastered" | "note" | "save" | "banner" | null;
 
 type Draft = { status: SkillStatus | null; note: string };
-type Receipt = {
-  id: number;
-  title: string;
-  status: SkillStatus;
-  note?: string;
-  savedAt: string;
-  subject: SubjectId;
-  before: { mastered: number; taught: number };
-};
+/** The in-app "who and when" banner the Subject screen shows after a Save. */
+type SavedBanner = { id: number; title: string; savedBy: string };
 
 /** The four statuses a teacher taps ("Not introduced" is simply where every skill starts). */
 const PICK_STATUSES = TAP_STATUSES.filter((s) => s !== "not-introduced");
+
+/** The status a skill screen opens with: its last mark ("Re-teach x 2" shows as Re-teach), or none. */
+function prefillStatus(current: SkillStatus | undefined): SkillStatus | null {
+  if (current === "reteach-2") return "reteach";
+  return current && current !== "not-introduced" ? current : null;
+}
 const ME = JOSIAH.teacher;
 const PHONE_TIME = "10:42";
 
 /**
- * Skills tracker (teacher app concept), kept to one story: Josiah → ELA → Blends, tap a
- * status, Save. On the right, what MudKitchen saved on its own (who and when) and where
- * the mark shows up. Rubric and Full Circle live on the Student Summary step.
+ * Skills tracker (teacher app concept), kept to one story on one phone: Josiah → ELA →
+ * Blends, tap a status, Save. The Subject screen then shows who saved it and when, in a
+ * small banner above the tab bar. Rubric and Full Circle live on the Student Summary step.
  */
 export default function SkillsTrackerConcept({ demoSlug }: DemoConceptProps) {
   return (
@@ -90,8 +87,10 @@ function TrackerBody({ theme }: { theme: ParentThemeTokens }) {
   const [draft, setDraft] = useState<Draft>({ status: null, note: "" });
   const [saving, setSaving] = useState(false);
   const [flashSkill, setFlashSkill] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [banner, setBanner] = useState<SavedBanner | null>(null);
   const [focus, setFocus] = useState<Focus>(null);
+  /** Set once the visitor saves a mark themselves: the hints have done their job. */
+  const [tried, setTried] = useState(false);
   const saves = useRef(0);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
@@ -106,9 +105,8 @@ function TrackerBody({ theme }: { theme: ParentThemeTokens }) {
   }, []);
   const openSkill = useCallback(
     (id: string) => {
-      const current = marks[id]?.status;
       setSkillId(id);
-      setDraft({ status: current === "reteach-2" ? "reteach" : current && current !== "not-introduced" ? current : null, note: "" });
+      setDraft({ status: prefillStatus(marks[id]?.status), note: "" });
       setScreen("skill");
     },
     [marks],
@@ -120,35 +118,24 @@ function TrackerBody({ theme }: { theme: ParentThemeTokens }) {
     const prev = marks[skillId]?.status;
     // A second Re-teach in a row is recorded as "Re-teach x 2", like the paper summary.
     const status: SkillStatus = draft.status === "reteach" && (prev === "reteach" || prev === "reteach-2") ? "reteach-2" : draft.status;
-    const before = subjectMastery(marks, skill.subject);
     setSaving(true);
     later(650, () => {
       const minute = Math.min(42 + saves.current, 59);
       saves.current += 1;
-      const savedAt = `Wed Dec 16, 10:${String(minute).padStart(2, "0")} AM`;
+      const savedAt = `10:${String(minute).padStart(2, "0")}`;
       const note = draft.note.trim() || undefined;
       setMarks((m) => ({ ...m, [skillId]: { status, note, by: ME, when: "Dec 16" } }));
       setSaving(false);
       setScreen("subject");
       setFlashSkill(skillId);
       later(1900, () => setFlashSkill(null));
-      setReceipt({
-        id: Date.now(),
-        title: `${skill.name}: ${statusLabel(status)}`,
-        status,
-        note,
-        savedAt,
-        subject: skill.subject,
-        before: { mastered: before.mastered, taught: before.taught },
-      });
-      parentToast.success(`${skill.name} marked ${statusLabel(status)}.`, {
-        id: "concept-tracker-save",
-        description: "Saved with your name and the time.",
-      });
+      const id = Date.now();
+      setBanner({ id, title: `${skill.name} marked ${statusLabel(status)}`, savedBy: `Saved by ${ME}, ${savedAt}` });
+      later(3200, () => setBanner((b) => (b?.id === id ? null : b)));
     });
   }, [draft, later, marks, skillId]);
 
-  const { interruptProps } = useConceptScript(
+  const { interruptProps, done } = useConceptScript(
     "micahs-mission:skills-tracker",
     useMemo(
       () => [
@@ -196,189 +183,112 @@ function TrackerBody({ theme }: { theme: ParentThemeTokens }) {
         },
         {
           wait: 1300,
-          run: () => {
-            revealInConcept("[data-testid=concept-tracker-receipt]", "start");
-            setFocus("receipt");
-          },
+          run: () => setFocus("banner"),
         },
-        { wait: 2600, run: () => setFocus(null) },
+        { wait: 1700, run: () => setFocus(null) },
+        // Back to the class list: the visitor's turn, with the "Tap Josiah" hint.
+        { wait: 900, run: () => setScreen("students") },
       ],
       [openSkill, openStudent, openSubject],
     ),
   );
   const ring = (key: Focus) => (focus === key ? SCRIPT_RING : "");
 
-  const ela = subjectMastery(marks, "ela");
+  /** The next thing to press, once the script is done, until the visitor saves a mark of their own. */
+  const hint: Exclude<Focus, "note" | "banner"> | null =
+    !done || tried
+      ? null
+      : screen === "students"
+        ? "josiah"
+        : screen === "student"
+          ? "ela"
+          : screen === "subject"
+            ? subject === "ela"
+              ? "blends"
+              : null
+            : // Point at Mastered until the visitor picks a status (the screen opens on the last mark).
+              draft.status === "mastered" || (draft.status && draft.status !== prefillStatus(marks[skillId]?.status))
+              ? "save"
+              : "mastered";
+  const hintSkill = marks.blends?.status === "mastered" ? "digraphs" : "blends";
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" {...interruptProps}>
-      <ParentGardenFrame theme={theme} className="sf-grid bg-[var(--sf-cream)]">
-        <div className="mx-auto grid w-full max-w-[1180px] items-start gap-x-10 gap-y-5 px-4 py-5 sm:px-8 sm:py-8 lg:grid-cols-[372px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-          {/* Title + how it works (right column on wide screens, first on phones) */}
-          <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1">
-            <div>
-              <GKicker>Teacher app · My Students</GKicker>
-              <h1 className="sf-display m-0 mt-1 text-[1.75rem] leading-[1.05] text-[var(--sf-ink)] sm:text-[2.1rem]">
-                Skills <span className="text-[var(--sf-clay)]">tracker</span>
-              </h1>
-              <p className="m-0 mt-1.5 text-[15px] font-semibold text-[var(--sf-soft)]">Tap a status. MudKitchen saves who and when.</p>
-            </div>
-            <HowItWorks
-              beats={[
-                { icon: Users, title: "Open a student", text: "Josiah, ELA, Blends" },
-                { icon: MousePointerClick, title: "Tap a status", text: "Add a note if you like" },
-                { icon: FileText, title: "Saved for reports", text: "Name and time, on its own" },
-              ]}
-            />
-          </div>
-
-          {/* The phone */}
-          <div className="flex justify-center lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <Phone>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={screen}
-                  initial={reduce ? false : { opacity: 0, x: 14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: -10 }}
-                  transition={{ duration: 0.22, ease: PORTAL_EASE }}
-                  className="flex min-h-0 flex-1 flex-col"
-                >
-                  {screen === "students" ? (
-                    <StudentsScreen onOpen={openStudent} ring={ring("josiah")} />
-                  ) : screen === "student" ? (
-                    <StudentScreen onBack={() => setScreen("students")} marks={marks} onSubject={openSubject} ringEla={ring("ela")} />
-                  ) : screen === "subject" ? (
-                    <SubjectScreen
-                      subject={subject}
-                      marks={marks}
-                      mastery={subjectMastery(marks, subject)}
-                      onBack={() => setScreen("student")}
-                      onSkill={openSkill}
-                      flashSkill={flashSkill}
-                      ringBlends={ring("blends")}
-                    />
-                  ) : (
-                    <SkillScreen
-                      skillId={skillId}
-                      mark={marks[skillId]}
-                      draft={draft}
-                      setDraft={setDraft}
-                      saving={saving}
-                      onSave={saveSkill}
-                      onBack={() => setScreen("subject")}
-                      ring={ring}
-                    />
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </Phone>
-          </div>
-
-          {/* What MudKitchen saved */}
-          <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-2">
-            <section aria-labelledby="tracker-saved" className={`rounded-[24px] ${ring("receipt")}`} data-testid="concept-tracker-receipt">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h2 id="tracker-saved" className="sf-display m-0 text-[1.4rem] leading-none text-[var(--sf-ink)]">
-                  What MudKitchen saved
-                </h2>
-                {receipt ? (
-                  <GChip tone="success">
-                    <Check className="h-3 w-3" aria-hidden /> Saved just now
-                  </GChip>
-                ) : null}
-              </div>
-              <AnimatePresence mode="wait" initial={false}>
-                {receipt ? (
+      <ParentGardenFrame theme={theme} className="sf-grid flex flex-1 flex-col bg-[var(--sf-cream)]">
+        <div className="flex flex-1 items-center justify-center px-4 py-5 sm:px-8 sm:py-8">
+          <Phone
+            banner={
+              <AnimatePresence>
+                {banner && screen === "subject" ? (
                   <motion.div
-                    key={receipt.id}
-                    initial={reduce ? false : { opacity: 0, y: -18, scaleY: 0.92 }}
-                    animate={{ opacity: 1, y: 0, scaleY: 1 }}
-                    transition={{ duration: 0.45, ease: PORTAL_EASE }}
-                    style={{ transformOrigin: "top" }}
-                    className="relative overflow-hidden rounded-[18px] border-[1.5px] border-[var(--sf-ink)]/12 bg-white shadow-[0_3px_0_0_rgba(43,36,29,0.08)]"
+                    key={banner.id}
+                    role="status"
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                    // Waits for the Skill → Subject screen swap (0.22s exit) so it never sits on the old Save bar.
+                    animate={{ opacity: 1, y: 0, transition: { delay: 0.3, duration: 0.32, ease: PORTAL_EASE } }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    transition={{ duration: 0.25, ease: PORTAL_EASE }}
+                    className={`flex items-center gap-2.5 rounded-[16px] border-[1.5px] border-[var(--sf-ink)] bg-[var(--sf-mint)] px-3 py-2 shadow-[0_3px_0_0_var(--sf-ink)] ${ring("banner")}`}
+                    data-testid="concept-tracker-banner"
                   >
-                    <div
+                    <span
                       aria-hidden
-                      className="h-2 w-full bg-[radial-gradient(circle_at_6px_0,transparent_5px,var(--sf-paper)_5.5px)] bg-[length:12px_8px]"
-                    />
-                    <div className="px-5 pb-5 pt-2">
-                      <p className="m-0 text-[19px] font-extrabold text-[var(--sf-ink)]">{receipt.title}</p>
-                      <dl className="m-0 mt-3 grid grid-cols-[96px_1fr] gap-x-4 gap-y-2 text-[14px]">
-                        <dt className="font-extrabold text-[var(--sf-soft)]">Student</dt>
-                        <dd className="m-0 font-semibold text-[var(--sf-ink)]">
-                          {JOSIAH.firstName} {JOSIAH.lastName}
-                        </dd>
-                        <dt className="font-extrabold text-[var(--sf-soft)]">Status</dt>
-                        <dd className="m-0">
-                          <StatusPill status={receipt.status} />
-                        </dd>
-                        <dt className="font-extrabold text-[var(--sf-soft)]">Note</dt>
-                        <dd className="m-0 min-w-0 font-semibold text-[var(--sf-ink)]">{receipt.note ?? "No note"}</dd>
-                      </dl>
-                      <motion.div
-                        initial={reduce ? false : { opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: reduce ? 0 : 0.35, duration: 0.35, ease: PORTAL_EASE }}
-                        className="mt-4 flex items-center gap-3 rounded-[14px] bg-[var(--sf-mint)] px-3.5 py-2.5"
-                        data-testid="concept-tracker-auto"
-                      >
-                        <span
-                          aria-hidden
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--sf-ink)] bg-white"
-                        >
-                          <Check className="h-4 w-4 text-[var(--sf-forest)]" strokeWidth={3} />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[11.5px] font-extrabold uppercase tracking-[0.12em] text-[var(--sf-forest)]">
-                            Saved automatically
-                          </span>
-                          <span className="block text-[14.5px] font-extrabold text-[var(--sf-ink)]">
-                            {ME} · {receipt.savedAt}
-                          </span>
-                        </span>
-                      </motion.div>
-                    </div>
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[var(--sf-ink)] bg-white"
+                    >
+                      <Check className="h-3.5 w-3.5 text-[var(--sf-forest)]" strokeWidth={3} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[13px] font-extrabold leading-tight text-[var(--sf-ink)]">{banner.title}</span>
+                      <span className="block text-[11.5px] font-bold tabular-nums text-[var(--sf-ink)]/70">{banner.savedBy}</span>
+                    </span>
                   </motion.div>
-                ) : (
-                  <motion.p
-                    key="empty"
-                    className="m-0 rounded-[18px] border-[1.5px] border-dashed border-[var(--sf-ink)]/20 bg-white/70 px-5 py-5 text-[14px] font-semibold text-[var(--sf-soft)]"
-                  >
-                    Mark a skill on the phone.
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </section>
-
-            <section
-              aria-label="Where this mark shows up"
-              className="flex flex-wrap items-center gap-4 rounded-[20px] border-[1.5px] border-[var(--sf-ink)]/10 bg-white/80 px-4 py-3.5"
-              data-testid="concept-tracker-ela"
-            >
-              <GoalRing value={ela.mastered} goal={ela.taught} size={72} label="Josiah's ELA skills mastered of skills taught" />
-              <div className="min-w-0 flex-1">
-                <p className="m-0 text-[15px] font-extrabold tabular-nums text-[var(--sf-ink)]">
-                  Josiah&rsquo;s ELA: {ela.mastered} of {ela.taught} mastered
-                </p>
-                {receipt && receipt.subject === "ela" && receipt.before.mastered !== ela.mastered ? (
-                  <p className="m-0 text-[12.5px] font-semibold tabular-nums text-[var(--sf-soft)]">
-                    Was {receipt.before.mastered} of {receipt.before.taught} before this mark.
-                  </p>
                 ) : null}
-                <p className="m-0 mt-2 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[12.5px] font-extrabold text-[var(--sf-soft)]">Shows up in</span>
-                  <GChip tone="info">Student Summary</GChip>
-                  <GChip tone="info">Education plan</GChip>
-                  <GChip tone="info">Impact</GChip>
-                </p>
-              </div>
-            </section>
-
-            <p className="m-0 px-1 text-[12.5px] font-semibold text-[var(--sf-soft)]">
-              Skills come from your own library, set up once by subject and level.
-            </p>
-          </div>
+              </AnimatePresence>
+            }
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={screen}
+                initial={reduce ? false : { opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: -10 }}
+                transition={{ duration: 0.22, ease: PORTAL_EASE }}
+                className="flex min-h-0 flex-1 flex-col"
+              >
+                {screen === "students" ? (
+                  <StudentsScreen onOpen={openStudent} ring={ring("josiah")} hint={hint === "josiah"} />
+                ) : screen === "student" ? (
+                  <StudentScreen onBack={() => setScreen("students")} marks={marks} onSubject={openSubject} ringEla={ring("ela")} hintEla={hint === "ela"} />
+                ) : screen === "subject" ? (
+                  <SubjectScreen
+                    subject={subject}
+                    marks={marks}
+                    mastery={subjectMastery(marks, subject)}
+                    onBack={() => setScreen("student")}
+                    onSkill={openSkill}
+                    flashSkill={flashSkill}
+                    ringBlends={ring("blends")}
+                    hintSkill={hint === "blends" ? hintSkill : null}
+                  />
+                ) : (
+                  <SkillScreen
+                    skillId={skillId}
+                    mark={marks[skillId]}
+                    draft={draft}
+                    setDraft={setDraft}
+                    saving={saving}
+                    onSave={() => {
+                      if (done) setTried(true);
+                      saveSkill();
+                    }}
+                    onBack={() => setScreen("subject")}
+                    ring={ring}
+                    hint={hint === "mastered" || hint === "save" ? hint : null}
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </Phone>
         </div>
       </ParentGardenFrame>
     </div>
@@ -389,10 +299,10 @@ function TrackerBody({ theme }: { theme: ParentThemeTokens }) {
 /* Phone shell                                                         */
 /* ------------------------------------------------------------------ */
 
-function Phone({ children }: { children: ReactNode }) {
+function Phone({ children, banner }: { children: ReactNode; banner?: ReactNode }) {
   return (
     <div
-      className="w-full max-w-[360px] rounded-[46px] bg-[#17191c] p-[9px] shadow-[0_0_0_2px_var(--sf-ink),0_30px_60px_-28px_rgba(43,36,29,0.6)]"
+      className="mx-auto w-full max-w-[360px] rounded-[46px] bg-[#17191c] p-[9px] shadow-[0_0_0_2px_var(--sf-ink),0_30px_60px_-28px_rgba(43,36,29,0.6)]"
       data-testid="concept-tracker-phone"
     >
       <div className="relative flex h-[700px] flex-col overflow-hidden rounded-[38px] bg-[var(--sf-cream)]">
@@ -409,6 +319,7 @@ function Phone({ children }: { children: ReactNode }) {
           </span>
         </div>
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+        <div className="pointer-events-none absolute inset-x-3 bottom-[74px] z-10">{banner}</div>
         <nav
           className="pointer-events-none flex h-[64px] shrink-0 items-start justify-around border-t-[1.5px] border-[var(--sf-ink)]/10 bg-white px-2 pt-2"
           aria-hidden
@@ -483,7 +394,7 @@ function WindowChip() {
 
 const FACE_TINTS = ["bg-[var(--sf-mint)]", "bg-[var(--sf-sky)]", "bg-[var(--sf-butter)]", "bg-[var(--sf-peach)]"];
 
-function StudentsScreen({ onOpen, ring }: { onOpen: () => void; ring: string }) {
+function StudentsScreen({ onOpen, ring, hint }: { onOpen: () => void; ring: string; hint: boolean }) {
   const harbor = CLASSMATES.slice(0, 9);
   return (
     <>
@@ -507,9 +418,10 @@ function StudentsScreen({ onOpen, ring }: { onOpen: () => void; ring: string }) 
                         description: "This concept fills in Josiah's. Tap him to try it.",
                       })
                 }
-                className={`flex w-full flex-col items-center gap-1 rounded-[16px] px-1 py-2.5 ${FACE_TINTS[i % FACE_TINTS.length]} ${G_FOCUS} ${s.id === "josiah" ? ring : ""}`}
+                className={`relative flex w-full flex-col items-center gap-1 rounded-[16px] px-1 py-2.5 ${FACE_TINTS[i % FACE_TINTS.length]} ${G_FOCUS} ${s.id === "josiah" ? ring : ""}`}
                 data-testid={`concept-tracker-student-${s.id}`}
               >
+                {s.id === "josiah" ? <ConceptTapHint show={hint} label="Tap Josiah" labelSide="right" /> : null}
                 <StudentFace student={{ firstName: s.firstName, lastName: s.lastName, profilePhotoUrl: null }} index={i} size="sm" />
                 <span className="text-[12.5px] font-extrabold text-[var(--sf-ink)]">{s.firstName}</span>
                 <span className="text-[10.5px] font-bold text-[var(--sf-ink)]/60">
@@ -529,11 +441,13 @@ function StudentScreen({
   marks,
   onSubject,
   ringEla,
+  hintEla,
 }: {
   onBack: () => void;
   marks: Record<string, SkillMark>;
   onSubject: (id: SubjectId) => void;
   ringEla: string;
+  hintEla: boolean;
 }) {
   return (
     <>
@@ -565,9 +479,10 @@ function StudentScreen({
                 <button
                   type="button"
                   onClick={() => onSubject(s.id)}
-                  className={`flex w-full items-center gap-3 rounded-[18px] border-[1.5px] border-[var(--sf-ink)]/10 bg-white px-3 py-3 text-left ${G_FOCUS} ${s.id === "ela" ? ringEla : ""}`}
+                  className={`relative flex w-full items-center gap-3 rounded-[18px] border-[1.5px] border-[var(--sf-ink)]/10 bg-white px-3 py-3 text-left ${G_FOCUS} ${s.id === "ela" ? ringEla : ""}`}
                   data-testid={`concept-tracker-subject-${s.id}`}
                 >
+                  {s.id === "ela" ? <ConceptTapHint show={hintEla} /> : null}
                   <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sf-accent-wash)]">
                     <BookOpen className="h-4 w-4 text-[var(--sf-clay-deep)]" />
                   </span>
@@ -604,6 +519,7 @@ function SubjectScreen({
   onSkill,
   flashSkill,
   ringBlends,
+  hintSkill,
 }: {
   subject: SubjectId;
   marks: Record<string, SkillMark>;
@@ -612,6 +528,8 @@ function SubjectScreen({
   onSkill: (id: string) => void;
   flashSkill: string | null;
   ringBlends: string;
+  /** The skill row to mark with a tap hint, if any. */
+  hintSkill: string | null;
 }) {
   const meta = SUBJECTS.find((s) => s.id === subject)!;
   return (
@@ -639,11 +557,12 @@ function SubjectScreen({
                     <button
                       type="button"
                       onClick={() => onSkill(skill.id)}
-                      className={`flex min-h-[46px] w-full items-center gap-2 px-3 py-2 text-left transition-colors duration-700 ${G_FOCUS} ${
+                      className={`relative flex min-h-[46px] w-full items-center gap-2 px-3 py-2 text-left transition-colors duration-700 ${G_FOCUS} ${
                         flashSkill === skill.id ? "bg-[var(--sf-mint)]" : "hover:bg-[var(--sf-accent-wash)]"
                       } ${skill.id === "blends" ? ringBlends : ""}`}
                       data-testid={`concept-tracker-skill-${skill.id}`}
                     >
+                      <ConceptTapHint show={hintSkill === skill.id} className="right-1.5 top-1.5" />
                       <span className="min-w-0 flex-1 text-[13.5px] font-extrabold leading-tight text-[var(--sf-ink)]">{skill.name}</span>
                       <StatusPill status={mark?.status ?? "not-introduced"} size="sm" />
                       <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--sf-ink)]/35" aria-hidden />
@@ -668,6 +587,7 @@ function SkillScreen({
   onSave,
   onBack,
   ring,
+  hint,
 }: {
   skillId: string;
   mark: SkillMark | undefined;
@@ -677,6 +597,7 @@ function SkillScreen({
   onSave: () => void;
   onBack: () => void;
   ring: (key: Focus) => string;
+  hint: "mastered" | "save" | null;
 }) {
   const skill = skillById(skillId);
   const subjectLabel = SUBJECTS.find((s) => s.id === skill.subject)?.label ?? "";
@@ -712,11 +633,12 @@ function SkillScreen({
                 role="radio"
                 aria-checked={on}
                 onClick={() => setDraft((d) => ({ ...d, status }))}
-                className={`flex min-h-[64px] flex-col items-start justify-center gap-1 rounded-[16px] border-[1.5px] px-3 text-left text-[14px] font-extrabold transition-all ${G_FOCUS} ${
+                className={`relative flex min-h-[64px] flex-col items-start justify-center gap-1 rounded-[16px] border-[1.5px] px-3 text-left text-[14px] font-extrabold transition-all ${G_FOCUS} ${
                   on ? `border-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)] ${s.pill}` : "border-[var(--sf-ink)]/12 bg-white text-[var(--sf-ink)]/75"
                 } ${status === "mastered" ? ring("mastered") : ""}`}
                 data-testid={`concept-tracker-status-${status}`}
               >
+                {status === "mastered" ? <ConceptTapHint show={hint === "mastered"} /> : null}
                 <span className="flex w-full items-center gap-1.5">
                   <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${s.dot}`} />
                   {statusLabel(status)}
@@ -744,13 +666,14 @@ function SkillScreen({
       <div className="shrink-0 border-t-[1.5px] border-[var(--sf-ink)]/10 bg-[var(--sf-cream)] px-4 py-2.5">
         <button
           type="button"
-          className={`${gBtnPopSm} w-full ${ring("save")}`}
+          className={`${gBtnPopSm} relative w-full ${ring("save")}`}
           onClick={onSave}
           disabled={saving || !draft.status}
           aria-busy={saving || undefined}
           data-concept-tracker-save
           data-testid="concept-tracker-save"
         >
+          <ConceptTapHint show={hint === "save" && !saving} />
           <BusyLabel busy={saving} busyLabel="Saving…" icon={<ClipboardCheck className="h-4 w-4" aria-hidden />}>
             Save
           </BusyLabel>

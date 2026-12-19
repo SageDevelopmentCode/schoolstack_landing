@@ -7,8 +7,8 @@ import DemoScaledCanvas from "@/components/demo/shared/DemoScaledCanvas";
 import { getConceptLoader, type DemoConceptProps } from "@/components/demo/concepts/registry";
 import type { DemoConceptId, DemoConceptRole } from "@/data/school-demos/walkthroughs/shared";
 
-/** Every concept says so, so nothing is passed off as shipped. */
-function ConceptPill() {
+/** Every concept says it's built for this school, so nothing is passed off as shipped. */
+function ConceptPill({ schoolShortName }: { schoolShortName?: string }) {
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--sf-ink)] bg-[var(--sf-butter)] px-3 py-1 text-[12px] font-extrabold leading-none text-[var(--sf-ink)] shadow-[0_3px_0_0_var(--sf-ink)]"
@@ -16,7 +16,7 @@ function ConceptPill() {
       data-testid="demo-concept-pill"
     >
       <Sparkles className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden />
-      Concept · what we’d build for you
+      Built for {schoolShortName ?? "your school"}
     </span>
   );
 }
@@ -35,10 +35,12 @@ export default function ScaledConceptDemoPreview({
   demoSlug,
   concept,
   conceptRole = "admin",
+  schoolShortName,
 }: {
   demoSlug: string;
   concept?: DemoConceptId;
   conceptRole?: DemoConceptRole;
+  schoolShortName?: string;
 }) {
   const key = `${demoSlug}:${concept ?? ""}`;
   const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -68,7 +70,7 @@ export default function ScaledConceptDemoPreview({
   const current = loaded?.key === key ? loaded : null;
 
   return (
-    <DemoPreviewFrame variant="concept" conceptRole={conceptRole} badge={<ConceptPill />}>
+    <DemoPreviewFrame variant="concept" conceptRole={conceptRole} badge={<ConceptPill schoolShortName={schoolShortName} />}>
       {current && "Component" in current ? (
         <DemoScaledCanvas>
           <current.Component demoSlug={demoSlug} />

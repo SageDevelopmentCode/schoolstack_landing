@@ -71,7 +71,7 @@ describe("standard demo walkthroughs", () => {
 
 /**
  * Product tours (DemoRoute mode "tour"): shared with a school, so no booking shortcuts; they may
- * end on one "Ready for next steps?" contact step.
+ * end on one "Ready for next steps?" contact step, or (for a school we've met) one meeting recap.
  */
 const tours = Object.entries(walkthroughs).filter(
   (entry): entry is [string, DemoWalkthroughStep[]] =>
@@ -84,14 +84,15 @@ describe("demo product tours", () => {
   });
 
   for (const [name, steps] of tours) {
-    it(`${name} has at most one contact step, and only last`, () => {
-      const contact = steps.flatMap((step, index) => (step.preview === "contact" ? [index] : []));
-      assert.ok(contact.length <= 1, `${contact.length} contact steps`);
-      if (contact.length === 1) assert.equal(contact[0], steps.length - 1);
+    it(`${name} has at most one contact or recap step, and only last`, () => {
+      const closing = steps.flatMap((step, index) => (step.preview === "contact" || step.preview === "recap" ? [index] : []));
+      assert.ok(closing.length <= 1, `${closing.length} contact or recap steps`);
+      if (closing.length === 1) assert.equal(closing[0], steps.length - 1);
     });
 
     it(`${name} ends its tour on a phone step and every phone step has screenshots`, () => {
-      const tourSteps = steps.at(-1)?.preview === "contact" ? steps.slice(0, -1) : steps;
+      const last = steps.at(-1)?.preview;
+      const tourSteps = last === "contact" || last === "recap" ? steps.slice(0, -1) : steps;
       assert.equal(tourSteps.at(-1)?.preview, "phone");
       for (const step of steps.filter((s) => s.preview === "phone")) {
         assert.ok((step.phoneScreens?.length ?? 0) > 0, `${step.id} has no phoneScreens`);

@@ -46,6 +46,9 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
     what: "Teachers mark attendance from the class roster.",
     tryThis: "Tap Not marked to see who’s left.",
   }),
+  "teacher-hours": () => ({
+    what: "Teachers clock in and out, and you approve any changes.",
+  }),
   "admin-tuition": () => ({
     what: "Every family's tuition and this month's payments in one list.",
     tryThis: "Open a family to see their payments.",
@@ -63,40 +66,44 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
   }),
   // `preview: "concept"` steps, by concept id (new-feature mockups, labelled as concepts).
   "concept:sponsor-tuition-admin": () => ({
-    what: "A concept: sponsor gifts applied straight to a family's semester bill.",
+    what: "Sponsor gifts applied straight to a family's semester bill.",
     tryThis: "Pick a student, drag the slider, then tap “Apply sponsorship”.",
   }),
   "concept:sponsor-tuition-parent": () => ({
-    what: "A concept: the family sees the sponsor's share and pays only the rest.",
+    what: "The family sees the sponsor's share and pays only the rest.",
     tryThis: "Tap “Pay $2,000” to pay the remaining balance.",
   }),
   "concept:fundraiser-events": () => ({
-    what: "A concept: every fundraiser's sponsors, teams and goal in one place.",
+    what: "Every fundraiser's sponsors, teams and goal in one place.",
     tryThis: "Open the Golf Scramble and tap “Add sponsor”.",
   }),
   "concept:learning-profile": () => ({
-    what: "A concept: how each child learns best, kept for staff only.",
+    what: "How each child learns best, kept for staff only.",
     tryThis: "Add a “What worked today” note and save it.",
   }),
   "concept:homeschool-records": () => ({
-    what: "A concept: Mississippi homeschool records kept as the year goes.",
+    what: "Homeschool records and transcripts, kept as the year goes.",
     tryThis: "Open a student and tap “Generate portfolio”.",
   }),
   "concept:skills-tracker": () => ({
-    what: "A concept: tap a skill's status; MudKitchen saves who and when.",
+    what: "Tap a skill's status; MudKitchen saves who and when.",
     tryThis: "Tap Josiah, then ELA, then Blends. Pick a status and Save.",
   }),
   "concept:student-summary": () => ({
-    what: "A concept: your Student Summary, built from what teachers marked.",
+    what: "Your Student Summary, built from what teachers marked.",
     tryThis: "Pick a student and a window, then tap “Generate summary”.",
   }),
   "concept:education-plan": () => ({
-    what: "A concept: a plan whose goals fill in from the latest skill marks.",
+    what: "A plan whose goals fill in from the latest skill marks.",
     tryThis: "Tap “Send for signature” and sign as Danielle.",
   }),
   "concept:impact-dashboard": () => ({
-    what: "A concept: your impact numbers, counted from your own records.",
+    what: "Your impact numbers, counted from your own records.",
     tryThis: "Switch to 2025-26, open “How we got this”, then export a card.",
+  }),
+  "concept:mass-text": () => ({
+    what: "One text to every family, a program or a committee.",
+    tryThis: "Pick a program, then tap “Send text”.",
   }),
   "mobile-app": () => ({
     what: "The same tools in the MudKitchen app for families, staff and admins.",
@@ -113,12 +120,12 @@ function guideKey(step: DemoWalkthroughStep): string {
   return step.id;
 }
 
-/** The guide for a step, or null (the contact step speaks for itself). `previewHint` overrides `what`. */
+/** The guide for a step, or null (the contact and recap steps speak for themselves). `previewHint` overrides `what`. */
 export function getStepGuide(
   step: DemoWalkthroughStep | undefined,
   labels: DemoStepGuideLabels,
 ): DemoStepGuide | null {
-  if (!step) return null;
+  if (!step || step.preview === "recap") return null;
   const build = Object.prototype.hasOwnProperty.call(GUIDES, guideKey(step)) ? GUIDES[guideKey(step)] : null;
   const guide = build ? build(labels) : null;
   const tryThis = step.tryThis ?? guide?.tryThis;

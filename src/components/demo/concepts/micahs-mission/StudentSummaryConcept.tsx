@@ -549,7 +549,7 @@ function SummaryBody({ theme, schoolName }: { theme: ParentThemeTokens; schoolNa
         </div>
 
         <ConceptFootnote>
-          Concept: the pages follow your own Student Summary. Josiah and his classmates are made up for this demo. Families already see
+          The pages follow your own Student Summary. Josiah and his classmates are made up for this demo. Families already see
           shared documents in their portal today.
         </ConceptFootnote>
       </AdminGardenPage>
