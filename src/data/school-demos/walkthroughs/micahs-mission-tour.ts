@@ -230,7 +230,7 @@ export const micahsMissionTourWalkthrough: DemoWalkthroughStep[] = [
     preview: "concept",
     concept: "mass-text",
     conceptRole: "admin",
-    tryThis: "Pick a program, then Send text.",
+    tryThis: "Pick a program, start from a template, then Send text.",
     icon: "messageCircle",
   },
   {

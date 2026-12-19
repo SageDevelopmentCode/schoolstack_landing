@@ -92,6 +92,8 @@ function MassTextBody({ theme, shortName }: { theme: ParentThemeTokens; shortNam
   const length = prefix.length + body.trim().length;
   const parts = smsParts(length);
   const allFamilies = TEXT_AUDIENCES[0].families;
+  /** Phone Delivered/reply belong to the last send, and only while the draft is still that text. */
+  const draftMatchesSent = Boolean(justSent) && body.trim() === justSent?.body;
 
   /** Pick a template, or tap the picked one again to deselect it (clearing its text if unedited). */
   const pickTemplate = useCallback(
@@ -159,8 +161,19 @@ function MassTextBody({ theme, shortName }: { theme: ParentThemeTokens; shortNam
     ),
   );
   const ring = (key: ScriptFocus) => (focus === key ? SCRIPT_RING : "");
-  /** The next thing to press, once the script is done: a program, then Send text. */
-  const hint = !done || tried || sending ? null : !picked ? "audience" : "send";
+  /**
+   * The next thing to press, once the script is done: a program, then a template
+   * (or writing) if the box is still empty, then Send text. Reduced motion skips
+   * the script, so the body starts empty and Send would fail without this step.
+   */
+  const hint =
+    !done || tried || sending
+      ? null
+      : !picked
+        ? "audience"
+        : body.trim().length < 2
+          ? "template"
+          : "send";
 
   return (
     <div className="contents" {...interruptProps}>
@@ -230,14 +243,17 @@ function MassTextBody({ theme, shortName }: { theme: ParentThemeTokens; shortNam
               <div className="flex flex-col gap-4">
                 <div className={`flex flex-wrap items-center gap-2 rounded-full ${ring("template")}`}>
                   <span className="text-[12.5px] font-extrabold text-[var(--sf-soft)]">Start from</span>
-                  {TEXT_TEMPLATES.map((t) => (
+                  {TEXT_TEMPLATES.map((t, index) => (
                     <button
                       key={t.id}
                       type="button"
-                      className={`${G_TOGGLE} ${templateId === t.id ? G_TOGGLE_ON : G_TOGGLE_OFF}`}
+                      className={`relative ${G_TOGGLE} ${templateId === t.id ? G_TOGGLE_ON : G_TOGGLE_OFF}`}
                       aria-pressed={templateId === t.id}
                       onClick={() => pickTemplate(t.id)}
                     >
+                      {index === 0 ? (
+                        <ConceptTapHint show={hint === "template"} />
+                      ) : null}
                       {t.label}
                     </button>
                   ))}
@@ -331,10 +347,10 @@ function MassTextBody({ theme, shortName }: { theme: ParentThemeTokens; shortNam
             <PhonePreview
               shortName={shortName}
               body={body.trim()}
-              sent={Boolean(justSent)}
-              reply={replyShown ? TEXT_REPLY : null}
+              sent={draftMatchesSent}
+              reply={draftMatchesSent && replyShown ? TEXT_REPLY : null}
             />
-            {replyShown ? (
+            {draftMatchesSent && replyShown ? (
               <button
                 type="button"
                 className={`${gLinkSm} self-start`}

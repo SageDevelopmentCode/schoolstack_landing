@@ -38,7 +38,11 @@ async function main() {
     for (const [route, demo] of routes) {
       const url = `${base}/demo/${route}/recap`;
       console.log(`→ ${url}`);
-      await page.goto(url, { waitUntil: "networkidle", timeout: 300_000 });
+      const response = await page.goto(url, { waitUntil: "networkidle", timeout: 300_000 });
+      if (!response || !response.ok()) {
+        throw new Error(`Recap page ${url} returned ${response?.status() ?? "no response"}`);
+      }
+      await page.locator(".recap-print-area").waitFor({ state: "visible", timeout: 30_000 });
       await page.addStyleTag({ content: HIDE_DEV_CHROME });
       await page.emulateMedia({ media: "print" });
       await page.evaluate(() => document.fonts.ready);

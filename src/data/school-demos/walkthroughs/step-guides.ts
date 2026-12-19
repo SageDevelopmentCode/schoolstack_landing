@@ -103,7 +103,7 @@ const GUIDES: Record<string, (labels: DemoStepGuideLabels) => DemoStepGuide> = {
   }),
   "concept:mass-text": () => ({
     what: "One text to every family, a program or a committee.",
-    tryThis: "Pick a program, then tap “Send text”.",
+    tryThis: "Pick a program, start from a template, then tap “Send text”.",
   }),
   "mobile-app": () => ({
     what: "The same tools in the MudKitchen app for families, staff and admins.",
