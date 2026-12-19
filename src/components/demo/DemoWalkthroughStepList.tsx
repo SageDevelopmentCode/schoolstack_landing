@@ -69,6 +69,37 @@ const EYEBROW: Record<StepState, string> = {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+type StepRole = "website" | "admin" | "teacher" | "parent";
+
+/** Subtle role badges, in the same tints as each view's preview frame (DEMO_PREVIEW_ROLES). */
+const ROLE_BADGE: Record<StepRole, { label: string; className: string }> = {
+  website: { label: "Website", className: "bg-[var(--sf-butter)]/70 text-[var(--sf-clay-deep)]" },
+  admin: { label: "Admin", className: "bg-[var(--sf-peach)]/80 text-[var(--sf-clay-deep)]" },
+  teacher: { label: "Teacher", className: "bg-[var(--sf-mint)] text-[var(--sf-forest)]" },
+  parent: { label: "Parent", className: "bg-[var(--sf-sky)] text-[#24507a]" },
+};
+
+/** Whose side of the school a step shows; null for the all-apps, contact and recap steps. */
+function stepRole(step: DemoWalkthroughStep): StepRole | null {
+  switch (step.preview ?? "website") {
+    case "website":
+    case "application":
+    case "observation":
+      return "website";
+    case "admin":
+    case "parent":
+    case "teacher":
+      return step.preview as StepRole;
+    case "concept":
+      return step.conceptRole ?? "admin";
+    case "phone":
+      return step.phoneApp ?? "parent";
+    // "mobile" shows every app at once, so it has no single role.
+    default:
+      return null;
+  }
+}
+
 interface Props {
   steps: DemoWalkthroughStep[];
   activeStep: number;
@@ -94,6 +125,8 @@ export default function DemoWalkthroughStepList({
           const isActive = state === "active";
           const Icon = STEP_ICONS[step.icon];
           const isLast = i === steps.length - 1;
+          const role = stepRole(step);
+          const badge = role ? ROLE_BADGE[role] : null;
 
           return (
             <li key={step.id} className="flex gap-3">
@@ -135,10 +168,22 @@ export default function DemoWalkthroughStepList({
                     className="-top-2.5 right-6 h-5 w-14 rotate-3"
                   />
                 ) : null}
-                <span
-                  className={`block text-[10px] font-extrabold uppercase tracking-[0.18em] ${EYEBROW[state]}`}
-                >
-                  Step {i + 1}
+                <span className="flex items-center gap-2">
+                  <span
+                    className={`block text-[10px] font-extrabold uppercase tracking-[0.18em] ${EYEBROW[state]}`}
+                  >
+                    Step {i + 1}
+                  </span>
+                  {badge ? (
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-px text-[10px] font-extrabold leading-[1.5] ${badge.className} ${
+                        state === "upcoming" ? "opacity-80" : ""
+                      }`}
+                      data-testid="demo-step-role"
+                    >
+                      {badge.label}
+                    </span>
+                  ) : null}
                 </span>
                 <span className="mt-0.5 block text-[15px] font-extrabold leading-snug text-[var(--sf-ink)]">
                   {step.title}
