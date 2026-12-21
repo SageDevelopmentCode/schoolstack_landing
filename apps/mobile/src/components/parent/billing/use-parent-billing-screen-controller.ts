@@ -257,6 +257,8 @@ export function useParentBillingScreenController(
   const checkoutSettlementDoneRef = useRef(false);
   const checkoutMethodRef = useRef<CheckoutPaymentMethod | null>(null);
   const openedInitialFormRef = useRef(false);
+  const selectedPaymentIdRef = useRef<string | null>(null);
+  const receiptPdfRequestRef = useRef(0);
 
   const tuitionAgreements = useMemo(() => data?.tuitionAgreements ?? [], [data?.tuitionAgreements]);
   const hasAgreements = tuitionAgreements.length > 0;
@@ -662,8 +664,12 @@ export function useParentBillingScreenController(
     );
   };
 
+  const isCurrentReceiptPdfRequest = (requestId: number, paymentId: string) =>
+    requestId === receiptPdfRequestRef.current && selectedPaymentIdRef.current === paymentId;
+
   const saveReceiptPdf = async () => {
-    if (!selectedPaymentId || !data?.organizationId || !data.familyId) return;
+    const paymentId = selectedPaymentId;
+    if (!paymentId || !data?.organizationId || !data.familyId) return;
     if (receiptPdf.status === 'saving') return;
     if (isPreviewSessionActive()) {
       setReceiptPdf({
@@ -672,13 +678,15 @@ export function useParentBillingScreenController(
       });
       return;
     }
+    const requestId = ++receiptPdfRequestRef.current;
     setReceiptPdf({ status: 'saving' });
     try {
       const result = await shareParentPaymentReceiptPdf({
         organizationId: data.organizationId,
         familyId: data.familyId,
-        paymentId: selectedPaymentId,
+        paymentId,
       });
+      if (!isCurrentReceiptPdfRequest(requestId, paymentId)) return;
       if (result.outcome === 'dismissed') {
         setReceiptPdf({ status: 'idle' });
         return;
@@ -687,6 +695,7 @@ export function useParentBillingScreenController(
       emit({ type: 'receipt_pdf_finished', outcome: result.outcome });
     } catch (err) {
       reportError('parent_billing_receipt_pdf', err);
+      if (!isCurrentReceiptPdfRequest(requestId, paymentId)) return;
       setReceiptPdf({
         status: 'error',
         message: errorMessage(err, "We couldn't make the PDF. Please try again."),
@@ -817,11 +826,15 @@ export function useParentBillingScreenController(
     receipt,
     receiptOpen,
     openReceipt: (paymentId) => {
+      receiptPdfRequestRef.current += 1;
+      selectedPaymentIdRef.current = paymentId;
       setSelectedPaymentId(paymentId);
       setReceiptPdf({ status: 'idle' });
       setReceiptOpen(true);
     },
     closeReceipt: () => {
+      receiptPdfRequestRef.current += 1;
+      selectedPaymentIdRef.current = null;
       setReceiptOpen(false);
       setSelectedPaymentId(null);
     },

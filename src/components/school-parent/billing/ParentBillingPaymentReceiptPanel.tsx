@@ -7,6 +7,7 @@ import { invoiceBadgeLabel } from "@/lib/tuition/invoice-kind";
 import ParentBillingSidePanel from "@/components/school-parent/billing/ParentBillingSidePanel";
 import { chargeToneToGChip } from "@/components/school-parent/billing/garden/billing-garden-tones";
 import { GChip, GKicker, NOTE_TINTS, gBtnOutlineSm } from "@/components/school-parent/garden/ui";
+import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import { parentToast } from "@/lib/school-parent/parent-toast";
 import { formatCents as formatWholeDollars } from "@/lib/tuition/pricing";
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
@@ -30,6 +31,8 @@ type ParentBillingPaymentReceiptPanelProps = {
    * shows but can't download (the PDF is built for the signed-in family).
    */
   pdfHref: string | null;
+  organizationId: string;
+  paymentId: string | null;
   onClose: () => void;
 };
 
@@ -74,14 +77,24 @@ function fileNameFromDisposition(header: string | null): string {
   return header?.match(/filename="([^"]+)"/i)?.[1] ?? "receipt.pdf";
 }
 
-function DownloadReceiptPdfButton({ href }: { href: string | null }) {
+function DownloadReceiptPdfButton({
+  href,
+  organizationId,
+  paymentId,
+}: {
+  href: string | null;
+  organizationId: string;
+  paymentId: string | null;
+}) {
   const [downloading, setDownloading] = useState(false);
 
   async function download() {
     if (!href || downloading) return;
     setDownloading(true);
+    let responseStatus: number | undefined;
     try {
       const response = await fetch(href);
+      responseStatus = response.status;
       if (!response.ok) throw new Error(`Receipt PDF failed (${response.status})`);
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
@@ -93,8 +106,20 @@ function DownloadReceiptPdfButton({ href }: { href: string | null }) {
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
       parentToast.success("Receipt downloaded.");
-    } catch {
+    } catch (error) {
       parentToast.error("We couldn't make the PDF. Please try again.");
+      void reportPortalOperationalError(
+        "parent_portal",
+        {
+          organizationId,
+          operation: "billing.receipt_pdf",
+          error: "",
+          entityType: "payment",
+          entityId: paymentId ?? undefined,
+        },
+        error,
+        responseStatus,
+      );
     } finally {
       setDownloading(false);
     }
@@ -126,6 +151,8 @@ export default function ParentBillingPaymentReceiptPanel({
   receipt,
   studentColorMap,
   pdfHref,
+  organizationId,
+  paymentId,
   onClose,
 }: ParentBillingPaymentReceiptPanelProps) {
   if (!receipt) return null;
@@ -253,7 +280,11 @@ export default function ParentBillingPaymentReceiptPanel({
         <ReceiptRow label="Payment method" value={receipt.paymentMethodLabel} />
       </section>
 
-      <DownloadReceiptPdfButton href={pdfHref} />
+      <DownloadReceiptPdfButton
+        href={pdfHref}
+        organizationId={organizationId}
+        paymentId={paymentId}
+      />
     </ParentBillingSidePanel>
   );
 }

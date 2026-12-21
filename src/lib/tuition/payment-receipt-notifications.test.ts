@@ -150,7 +150,11 @@ test("attaches one PDF receipt per family and says so in the email", async () =>
     payment({ id: "p1", familyId: "family-a", tuitionChargeId: "c1" }),
     payment({ id: "p3", familyId: "family-b", tuitionChargeId: "c3" }),
   ];
-  const pdfCalls: Array<{ familyId: string | null; paymentIds: string[] }> = [];
+  const pdfCalls: Array<{
+    organizationId: string;
+    familyId: string | null;
+    paymentIds: string[];
+  }> = [];
   const { deps, sends } = buildDeps(payments, async (_admin, input) => {
     pdfCalls.push(input);
     return input.familyId === "family-a"
@@ -165,8 +169,8 @@ test("attaches one PDF receipt per family and says so in the email", async () =>
   );
 
   assert.deepEqual(pdfCalls, [
-    { familyId: "family-a", paymentIds: ["p1"] },
-    { familyId: "family-b", paymentIds: ["p3"] },
+    { organizationId: ORG_ID, familyId: "family-a", paymentIds: ["p1"] },
+    { organizationId: ORG_ID, familyId: "family-b", paymentIds: ["p3"] },
   ]);
   const familyA = sends.filter((s) => s.to.startsWith("a"));
   assert.ok(familyA.every((s) => s.pdfFileName === "receipt-a.pdf"));

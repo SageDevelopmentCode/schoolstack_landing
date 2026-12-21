@@ -140,6 +140,7 @@ export async function sendTuitionPaymentReceiptNotifications(
       payment.organizationId,
     );
     const pdfAttachment = await buildTuitionReceiptPdfAttachment(admin, {
+      organizationId: payment.organizationId,
       familyId: payment.familyId,
       paymentIds: [paymentId],
     });
@@ -275,6 +276,7 @@ export async function sendCombinedTuitionPaymentReceiptNotifications(
       firstPayment.organizationId,
     );
     const pdfAttachment = await buildTuitionReceiptPdfAttachment(admin, {
+      organizationId: firstPayment.organizationId,
       familyId: firstPayment.familyId,
       paymentIds: payments.map((payment) => payment.id),
     });
@@ -474,7 +476,11 @@ export async function sendAutopayConfirmationNotifications(
       showDisregardNote: input.showDisregardNote ?? true,
     };
     const html = buildTuitionAutopayConfirmationHtml(htmlInput);
-    const pdfAttachment = await buildPdf(admin, { familyId, paymentIds });
+    const pdfAttachment = await buildPdf(admin, {
+      organizationId: input.organizationId,
+      familyId,
+      paymentIds,
+    });
     const htmlWithPdf = pdfAttachment
       ? buildTuitionAutopayConfirmationHtml({ ...htmlInput, pdfAttached: true })
       : undefined;

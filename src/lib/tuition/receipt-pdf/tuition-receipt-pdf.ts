@@ -4,6 +4,7 @@ import {
   getOrganizationTimezone,
 } from "@/lib/admissions/admissions-availability";
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
+import { reportOperationalError } from "@/lib/operational-errors";
 import type { EmailAttachment } from "@/lib/zoho-smtp";
 import { invoiceBadgeLabel } from "../invoice-kind";
 import { listFamilyTuitionReceiptPayments, type ParentTuitionPaymentRecord } from "../payments";
@@ -193,7 +194,7 @@ export async function buildTuitionReceiptPdf(
  */
 export async function buildTuitionReceiptPdfAttachment(
   admin: SupabaseClient,
-  input: { familyId: string | null; paymentIds: string[] },
+  input: { organizationId: string; familyId: string | null; paymentIds: string[] },
 ): Promise<EmailAttachment | null> {
   if (!input.familyId) return null;
   try {
@@ -204,7 +205,18 @@ export async function buildTuitionReceiptPdfAttachment(
     if (!pdf) return null;
     return { filename: pdf.fileName, content: pdf.bytes, contentType: "application/pdf" };
   } catch (error) {
-    console.error("Tuition receipt PDF could not be built:", input.paymentIds, error);
+    await reportOperationalError({
+      supabase: admin,
+      surface: "system",
+      operation: "tuition.receipt_pdf.attachment",
+      error: "Tuition receipt PDF could not be built.",
+      organizationId: input.organizationId,
+      entityType: "payment",
+      entityId: input.paymentIds[0] ?? null,
+      actor: { type: "system" },
+      cause: error,
+      metadata: { familyId: input.familyId, paymentIds: input.paymentIds },
+    }).catch(() => undefined);
     return null;
   }
 }

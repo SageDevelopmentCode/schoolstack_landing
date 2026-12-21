@@ -1596,6 +1596,8 @@ function ParentBillingPageContent({
             ? `/api/parent-portal/billing/payments/${encodeURIComponent(selectedPaymentId)}/receipt-pdf?${new URLSearchParams({ organizationId, familyId })}`
             : null
         }
+        organizationId={organizationId}
+        paymentId={selectedPaymentId}
         onClose={() => {
           setPaymentReceiptPanelOpen(false);
           setSelectedPaymentId(null);
