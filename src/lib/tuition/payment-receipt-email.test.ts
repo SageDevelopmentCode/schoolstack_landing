@@ -14,6 +14,13 @@ const basePayload = {
 };
 
 describe("buildTuitionPaymentReceiptHtml", () => {
+  it("mentions the attached PDF only when one is attached", () => {
+    const withPdf = buildTuitionPaymentReceiptHtml({ ...basePayload, pdfAttached: true });
+    const withoutPdf = buildTuitionPaymentReceiptHtml(basePayload);
+    assert.match(withPdf, /A PDF copy of this receipt is attached/);
+    assert.doesNotMatch(withoutPdf, /PDF copy/);
+  });
+
   it("includes standard receipt rows for a single charge", () => {
     const html = buildTuitionPaymentReceiptHtml({
       ...basePayload,

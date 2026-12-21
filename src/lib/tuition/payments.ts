@@ -157,6 +157,62 @@ export async function listParentTuitionPaymentHistory(
   );
 }
 
+/**
+ * The succeeded tuition payments one receipt covers: the given ids plus every other payment from
+ * the same combined Stripe checkout, all scoped to one family (another family's id is ignored).
+ */
+export async function listFamilyTuitionReceiptPayments(
+  supabase: SupabaseClient,
+  familyId: string,
+  paymentIds: string[],
+): Promise<ParentTuitionPaymentRecord[]> {
+  const ids = [...new Set(paymentIds.filter(Boolean))];
+  if (ids.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from("application_payments")
+    .select("*")
+    .eq("family_id", familyId)
+    .eq("payment_type", "tuition")
+    .eq("status", "succeeded")
+    .in("id", ids);
+
+  if (error) throw error;
+
+  const rows = [...(data ?? [])];
+  const sessionIds = [
+    ...new Set(
+      rows
+        .map((row) => row.stripe_checkout_session_id)
+        .filter((id): id is string => typeof id === "string" && id.length > 0),
+    ),
+  ];
+
+  if (sessionIds.length > 0) {
+    const { data: siblings, error: siblingsError } = await supabase
+      .from("application_payments")
+      .select("*")
+      .eq("family_id", familyId)
+      .eq("payment_type", "tuition")
+      .eq("status", "succeeded")
+      .in("stripe_checkout_session_id", sessionIds);
+
+    if (siblingsError) throw siblingsError;
+
+    const seen = new Set(rows.map((row) => String(row.id)));
+    for (const row of siblings ?? []) {
+      if (!seen.has(String(row.id))) {
+        seen.add(String(row.id));
+        rows.push(row);
+      }
+    }
+  }
+
+  rows.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+
+  return enrichParentTuitionPayments(supabase, mapTuitionPaymentRows(rows, familyId));
+}
+
 const IN_FLIGHT_ACH_PROVIDER_STATUSES = ["requires_action", "processing"];
 
 export async function listPendingTuitionPaymentsForFamily(

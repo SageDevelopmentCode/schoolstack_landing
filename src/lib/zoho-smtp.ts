@@ -20,7 +20,8 @@ export function isSmtpConfigured(): boolean {
 
 export type EmailAttachment = {
   filename: string;
-  content: string;
+  /** Text (an .ics invite) or raw bytes (a PDF receipt). */
+  content: string | Buffer;
   contentType?: string;
 };
 

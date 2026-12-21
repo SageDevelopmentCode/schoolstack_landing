@@ -134,6 +134,16 @@ export function useParentBillingFeedback() {
           // The autopay sheet stays open and shows the message inline.
           haptic.error();
           return;
+
+        case 'receipt_pdf_finished':
+          // The receipt sheet shows "Saved" inline; the share sheet / folder picker was the UI.
+          haptic.success();
+          return;
+
+        case 'receipt_pdf_failed':
+          // The receipt sheet stays open and shows the message inline.
+          haptic.error();
+          return;
       }
     },
     [later, toast],

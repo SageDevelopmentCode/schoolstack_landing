@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
+import { Download, LoaderCircle } from "lucide-react";
 import { Tick } from "@/components/garden/ui";
 import { invoiceBadgeLabel } from "@/lib/tuition/invoice-kind";
 import ParentBillingSidePanel from "@/components/school-parent/billing/ParentBillingSidePanel";
 import { chargeToneToGChip } from "@/components/school-parent/billing/garden/billing-garden-tones";
-import { GChip, GKicker, NOTE_TINTS } from "@/components/school-parent/garden/ui";
+import { GChip, GKicker, NOTE_TINTS, gBtnOutlineSm } from "@/components/school-parent/garden/ui";
+import { parentToast } from "@/lib/school-parent/parent-toast";
 import { formatCents as formatWholeDollars } from "@/lib/tuition/pricing";
 import { formatFeeAmount } from "@/lib/admissions/application-form-schema";
 import {
@@ -22,6 +25,11 @@ type ParentBillingPaymentReceiptPanelProps = {
   open: boolean;
   receipt: TuitionPaymentReceiptDetail | null;
   studentColorMap: Map<string, number>;
+  /**
+   * The receipt PDF route for this payment. Null in admin previews and demos, where the button
+   * shows but can't download (the PDF is built for the signed-in family).
+   */
+  pdfHref: string | null;
   onClose: () => void;
 };
 
@@ -54,12 +62,70 @@ function ReceiptRow({
   );
 }
 
+function fileNameFromDisposition(header: string | null): string {
+  const encoded = header?.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+  if (encoded) {
+    try {
+      return decodeURIComponent(encoded);
+    } catch {
+      // fall through to the plain filename
+    }
+  }
+  return header?.match(/filename="([^"]+)"/i)?.[1] ?? "receipt.pdf";
+}
+
+function DownloadReceiptPdfButton({ href }: { href: string | null }) {
+  const [downloading, setDownloading] = useState(false);
+
+  async function download() {
+    if (!href || downloading) return;
+    setDownloading(true);
+    try {
+      const response = await fetch(href);
+      if (!response.ok) throw new Error(`Receipt PDF failed (${response.status})`);
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileNameFromDisposition(response.headers.get("content-disposition"));
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      parentToast.success("Receipt downloaded.");
+    } catch {
+      parentToast.error("We couldn't make the PDF. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      className={`${gBtnOutlineSm} w-full`}
+      onClick={() => void download()}
+      disabled={!href || downloading}
+      title={href ? undefined : "Families can download a PDF copy from their portal."}
+      data-testid="parent-billing-receipt-download-pdf"
+    >
+      {downloading ? (
+        <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />
+      ) : (
+        <Download className="h-4 w-4" aria-hidden />
+      )}
+      {downloading ? "Preparing PDF…" : "Download PDF"}
+    </button>
+  );
+}
+
 /** Receipt drawer for one (possibly combined) tuition payment. */
 export default function ParentBillingPaymentReceiptPanel({
   theme,
   open,
   receipt,
   studentColorMap,
+  pdfHref,
   onClose,
 }: ParentBillingPaymentReceiptPanelProps) {
   if (!receipt) return null;
@@ -186,6 +252,8 @@ export default function ParentBillingPaymentReceiptPanel({
         <ReceiptRow label="Total paid" value={formatCents(receipt.totalPaidCents)} emphasized />
         <ReceiptRow label="Payment method" value={receipt.paymentMethodLabel} />
       </section>
+
+      <DownloadReceiptPdfButton href={pdfHref} />
     </ParentBillingSidePanel>
   );
 }

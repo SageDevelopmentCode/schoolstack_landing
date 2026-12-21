@@ -256,7 +256,13 @@ function BillingContent({
       />
       <BillingChargesSheet ctx={ctx} />
       <BillingPaymentsSheet ctx={ctx} />
-      <BillingReceiptSheet visible={view.receiptOpen} receipt={view.receipt} onClose={view.closeReceipt} />
+      <BillingReceiptSheet
+        visible={view.receiptOpen}
+        receipt={view.receipt}
+        pdf={view.receiptPdf}
+        onSavePdf={view.saveReceiptPdf}
+        onClose={view.closeReceipt}
+      />
     </View>
   );
 }

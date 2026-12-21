@@ -1589,6 +1589,13 @@ function ParentBillingPageContent({
         open={paymentReceiptPanelOpen}
         receipt={selectedPaymentReceipt}
         studentColorMap={studentColorMap}
+        pdfHref={
+          selectedPaymentId &&
+          !previewMode &&
+          !isProgramParentPortalPreviewFamilyId(familyId)
+            ? `/api/parent-portal/billing/payments/${encodeURIComponent(selectedPaymentId)}/receipt-pdf?${new URLSearchParams({ organizationId, familyId })}`
+            : null
+        }
         onClose={() => {
           setPaymentReceiptPanelOpen(false);
           setSelectedPaymentId(null);
