@@ -750,6 +750,16 @@ export type ParentBillingData = {
 
 export type CheckoutPaymentMethod = 'card' | 'us_bank_account';
 
+/** Parent receipt PDF route for one payment (needs the bearer headers from getApiAuthHeaders). */
+export function parentPaymentReceiptPdfUrl(
+  organizationId: string,
+  familyId: string,
+  paymentId: string,
+): string {
+  const query = new URLSearchParams({ organizationId, familyId }).toString();
+  return `${siteUrl}/api/parent-portal/billing/payments/${encodeURIComponent(paymentId)}/receipt-pdf?${query}`;
+}
+
 export async function fetchParentBillingData(
   organizationId: string,
   slug: string,

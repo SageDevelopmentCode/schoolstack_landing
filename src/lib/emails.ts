@@ -45,6 +45,7 @@ import type {
   OutboundEmailDiscordMeta,
 } from "@/lib/discord";
 import { deliverZohoEmail } from "@/lib/notification-delivery";
+import type { EmailAttachment } from "@/lib/zoho-smtp";
 import { isOutboundEmailDisabled } from "@/lib/outbound-email";
 import {
   isZohoConfigured,
@@ -2320,6 +2321,28 @@ export type TuitionPaymentReceiptInvoiceDetail = {
   appliedToTuition: boolean;
 };
 
+const RECEIPT_PDF_ATTACHED_NOTE = "A PDF copy of this receipt is attached for your records.";
+
+/**
+ * Sends with the attachments; if that send fails (for example Zoho refused the upload), sends once
+ * more without them, so a family never misses a receipt because of its PDF.
+ */
+async function sendZohoEmailWithOptionalAttachments(
+  opts: Parameters<typeof sendZohoEmail>[0] & { contentWithoutAttachments: string },
+): Promise<SendZohoEmailResult> {
+  const { contentWithoutAttachments, attachments, ...rest } = opts;
+  if (!attachments?.length) {
+    return sendZohoEmail({ ...rest, content: contentWithoutAttachments });
+  }
+  const withAttachments = await sendZohoEmail({ ...rest, attachments });
+  if (withAttachments.success) return withAttachments;
+  console.warn(
+    "Email with attachments failed; retrying without them:",
+    withAttachments.error,
+  );
+  return sendZohoEmail({ ...rest, content: contentWithoutAttachments });
+}
+
 export function buildTuitionPaymentReceiptHtml(payload: {
   name: string;
   schoolName: string;
@@ -2334,6 +2357,8 @@ export function buildTuitionPaymentReceiptHtml(payload: {
   lumpSumBreakdown?: TuitionPaymentReceiptLumpSumBreakdown;
   combinedLineItems?: TuitionPaymentReceiptLineItem[];
   invoice?: TuitionPaymentReceiptInvoiceDetail | null;
+  /** A PDF copy rides along as an attachment. */
+  pdfAttached?: boolean;
 }): string {
   const isCombined =
     payload.combinedLineItems != null && payload.combinedLineItems.length > 0;
@@ -2437,6 +2462,7 @@ export function buildTuitionPaymentReceiptHtml(payload: {
       ${invoiceHtml}
       ${combinedHtml}
       ${lumpSumHtml}
+      ${payload.pdfAttached ? emailMutedParagraph(RECEIPT_PDF_ATTACHED_NOTE) : ""}
       ${emailCta({ label: "View billing", href: payload.billingUrl })}
       ${emailSignOff()}
     `,
@@ -2679,6 +2705,8 @@ export async function sendTuitionPaymentReceiptEmail(payload: {
   lumpSumBreakdown?: TuitionPaymentReceiptLumpSumBreakdown;
   combinedLineItems?: TuitionPaymentReceiptLineItem[];
   invoice?: TuitionPaymentReceiptInvoiceDetail | null;
+  /** PDF copy of the receipt; the email still goes out without it if it can't be attached. */
+  pdfAttachment?: EmailAttachment | null;
   notificationContext?: OutboundEmailNotificationContext;
 }): Promise<{ ok: boolean }> {
   if (!(await isZohoConfigured())) return { ok: false };
@@ -2688,7 +2716,7 @@ export async function sendTuitionPaymentReceiptEmail(payload: {
     payload.organizationTimeZone,
   );
 
-  const content = buildTuitionPaymentReceiptHtml({
+  const htmlInput = {
     name: payload.name,
     schoolName: payload.schoolName,
     billingUrl: payload.billingUrl,
@@ -2702,12 +2730,14 @@ export async function sendTuitionPaymentReceiptEmail(payload: {
     lumpSumBreakdown: payload.lumpSumBreakdown,
     combinedLineItems: payload.combinedLineItems,
     invoice: payload.invoice,
-  });
+  };
 
-  const result = await sendZohoEmail({
+  const result = await sendZohoEmailWithOptionalAttachments({
     toAddress: payload.email,
     subject: `Payment receipt — ${payload.schoolName}`,
-    content,
+    content: buildTuitionPaymentReceiptHtml({ ...htmlInput, pdfAttached: Boolean(payload.pdfAttachment) }),
+    contentWithoutAttachments: buildTuitionPaymentReceiptHtml(htmlInput),
+    attachments: payload.pdfAttachment ? [payload.pdfAttachment] : undefined,
     discord: schoolOutboundDiscord(
       "tuition_payment_receipt",
       "parent",
@@ -2736,6 +2766,8 @@ export function buildTuitionAutopayConfirmationHtml(payload: {
   chargedAmountCents: number;
   processingFeeCents?: number | null;
   showDisregardNote?: boolean;
+  /** A PDF copy rides along as an attachment. */
+  pdfAttached?: boolean;
 }): string {
   const detailRows: Array<{ label: string; value: string }> = [
     { label: "School amount", value: formatFeeAmount(payload.amountCents) },
@@ -2776,6 +2808,7 @@ export function buildTuitionAutopayConfirmationHtml(payload: {
             )
           : ""
       }
+      ${payload.pdfAttached ? emailMutedParagraph(RECEIPT_PDF_ATTACHED_NOTE) : ""}
       ${emailCta({ label: "View billing", href: payload.billingUrl })}
       ${emailSignOff()}
     `,
@@ -2787,16 +2820,22 @@ export async function sendTuitionAutopayConfirmationEmail(payload: {
   schoolName: string;
   periodLabel: string;
   html: string;
+  /** Same email with the PDF; sent instead of `html` when `pdfAttachment` is set. */
+  htmlWithPdf?: string;
+  pdfAttachment?: EmailAttachment | null;
   notificationContext?: OutboundEmailNotificationContext;
 }): Promise<{ ok: boolean }> {
   if (!(await isZohoConfigured())) {
     return { ok: false };
   }
 
-  const result = await sendZohoEmail({
+  const withPdf = Boolean(payload.pdfAttachment && payload.htmlWithPdf);
+  const result = await sendZohoEmailWithOptionalAttachments({
     toAddress: payload.to,
     subject: `Autopay received — ${payload.periodLabel} tuition — ${payload.schoolName}`,
-    content: payload.html,
+    content: withPdf ? payload.htmlWithPdf! : payload.html,
+    contentWithoutAttachments: payload.html,
+    attachments: withPdf ? [payload.pdfAttachment!] : undefined,
     discord: schoolOutboundDiscord(
       "tuition_autopay_confirmation",
       "parent",

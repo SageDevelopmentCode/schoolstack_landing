@@ -217,7 +217,9 @@ async function uploadZohoAttachments(
   for (const a of attachments) {
     form.append(
       "attach",
-      new Blob([a.content], { type: a.contentType ?? "application/octet-stream" }),
+      new Blob([typeof a.content === "string" ? a.content : new Uint8Array(a.content)], {
+        type: a.contentType ?? "application/octet-stream",
+      }),
       a.filename,
     );
   }

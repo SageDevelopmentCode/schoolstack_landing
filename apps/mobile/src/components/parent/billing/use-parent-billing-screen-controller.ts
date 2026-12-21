@@ -56,6 +56,7 @@ import {
   resolveRelatedTuitionPayments,
   type TuitionPaymentReceiptDetail,
 } from '@/lib/tuition/payment-receipt';
+import { shareParentPaymentReceiptPdf } from '@/lib/tuition/share-payment-receipt-pdf';
 import {
   resolveLastPaymentDaySummary,
   type ParentLastPaymentDaySummary,
@@ -90,7 +91,16 @@ export type ParentBillingEvent =
       retry: () => void;
     }
   | { type: 'autopay_updated'; enabled: boolean; methodLabel: string | null }
-  | { type: 'autopay_failed'; enabled: boolean; message: string };
+  | { type: 'autopay_failed'; enabled: boolean; message: string }
+  | { type: 'receipt_pdf_finished'; outcome: 'shared' | 'saved' }
+  | { type: 'receipt_pdf_failed' };
+
+/** Save PDF in the receipt sheet. Shown inline: toasts render behind the sheet. */
+export type ReceiptPdfState =
+  | { status: 'idle' }
+  | { status: 'saving' }
+  | { status: 'saved' }
+  | { status: 'error'; message: string };
 
 export type ParentBillingPayFlow = {
   open: boolean;
@@ -167,6 +177,8 @@ export type ParentBillingView = {
   receiptOpen: boolean;
   openReceipt: (paymentId: string) => void;
   closeReceipt: () => void;
+  receiptPdf: ReceiptPdfState;
+  saveReceiptPdf: () => void;
 };
 
 export type ParentBillingScreenController =
@@ -237,6 +249,7 @@ export function useParentBillingScreenController(
   const [payingChargeId, setPayingChargeId] = useState<string | null>(null);
   const [selectedPaymentId, setSelectedPaymentId] = useState<string | null>(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
+  const [receiptPdf, setReceiptPdf] = useState<ReceiptPdfState>({ status: 'idle' });
 
   const pendingPaymentRef = useRef<PendingPayment | null>(null);
   const paymentSheetDismissRef = useRef<(() => void) | null>(null);
@@ -244,6 +257,8 @@ export function useParentBillingScreenController(
   const checkoutSettlementDoneRef = useRef(false);
   const checkoutMethodRef = useRef<CheckoutPaymentMethod | null>(null);
   const openedInitialFormRef = useRef(false);
+  const selectedPaymentIdRef = useRef<string | null>(null);
+  const receiptPdfRequestRef = useRef(0);
 
   const tuitionAgreements = useMemo(() => data?.tuitionAgreements ?? [], [data?.tuitionAgreements]);
   const hasAgreements = tuitionAgreements.length > 0;
@@ -649,6 +664,46 @@ export function useParentBillingScreenController(
     );
   };
 
+  const isCurrentReceiptPdfRequest = (requestId: number, paymentId: string) =>
+    requestId === receiptPdfRequestRef.current && selectedPaymentIdRef.current === paymentId;
+
+  const saveReceiptPdf = async () => {
+    const paymentId = selectedPaymentId;
+    if (!paymentId || !data?.organizationId || !data.familyId) return;
+    if (receiptPdf.status === 'saving') return;
+    if (isPreviewSessionActive()) {
+      setReceiptPdf({
+        status: 'error',
+        message: 'Families can save a PDF copy here. Previews can’t make one.',
+      });
+      return;
+    }
+    const requestId = ++receiptPdfRequestRef.current;
+    setReceiptPdf({ status: 'saving' });
+    try {
+      const result = await shareParentPaymentReceiptPdf({
+        organizationId: data.organizationId,
+        familyId: data.familyId,
+        paymentId,
+      });
+      if (!isCurrentReceiptPdfRequest(requestId, paymentId)) return;
+      if (result.outcome === 'dismissed') {
+        setReceiptPdf({ status: 'idle' });
+        return;
+      }
+      setReceiptPdf({ status: 'saved' });
+      emit({ type: 'receipt_pdf_finished', outcome: result.outcome });
+    } catch (err) {
+      reportError('parent_billing_receipt_pdf', err);
+      if (!isCurrentReceiptPdfRequest(requestId, paymentId)) return;
+      setReceiptPdf({
+        status: 'error',
+        message: errorMessage(err, "We couldn't make the PDF. Please try again."),
+      });
+      emit({ type: 'receipt_pdf_failed' });
+    }
+  };
+
   const receipt = useMemo(() => {
     if (!selectedPaymentId) return null;
     const related = resolveRelatedTuitionPayments(data?.payments ?? [], selectedPaymentId);
@@ -771,13 +826,20 @@ export function useParentBillingScreenController(
     receipt,
     receiptOpen,
     openReceipt: (paymentId) => {
+      receiptPdfRequestRef.current += 1;
+      selectedPaymentIdRef.current = paymentId;
       setSelectedPaymentId(paymentId);
+      setReceiptPdf({ status: 'idle' });
       setReceiptOpen(true);
     },
     closeReceipt: () => {
+      receiptPdfRequestRef.current += 1;
+      selectedPaymentIdRef.current = null;
       setReceiptOpen(false);
       setSelectedPaymentId(null);
     },
+    receiptPdf,
+    saveReceiptPdf: () => void saveReceiptPdf(),
   };
 
   return { status: 'ready', error, refresh: refreshNow, view };

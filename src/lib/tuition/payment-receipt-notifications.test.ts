@@ -37,21 +37,41 @@ function payment(overrides: Partial<PaymentRecord>): PaymentRecord {
   };
 }
 
-function buildDeps(payments: PaymentRecord[]) {
-  const sends: Array<{ to: string; periodLabel: string; html: string }> = [];
+function buildDeps(
+  payments: PaymentRecord[],
+  buildPdfAttachment: AutopayConfirmationDeps["buildPdfAttachment"] = async () => null,
+) {
+  const sends: Array<{
+    to: string;
+    periodLabel: string;
+    html: string;
+    htmlWithPdf?: string;
+    pdfFileName?: string;
+  }> = [];
   const deps: AutopayConfirmationDeps = {
     loadPayment: async (_admin, id) => payments.find((p) => p.id === id) ?? null,
     loadOrganization: async () => ({ name: "Rooted Meadows", slug: "rooted-meadows" }),
     loadOrganizationTimezone: async () => "America/Chicago",
     resolveContact: async (_admin, { familyId }) =>
       familyId === "family-a"
-        ? { emails: ["a1@example.com", "a2@example.com"], name: "Amelia Thompson" }
-        : { emails: ["b@example.com"], name: "Bob Olson" },
+        ? {
+            emails: ["a1@example.com", "a2@example.com"],
+            name: "Amelia Thompson",
+            payerEmail: "a1@example.com",
+          }
+        : { emails: ["b@example.com"], name: "Bob Olson", payerEmail: "b@example.com" },
     loadStudentNames: async (_admin, chargeIds) =>
       new Map(chargeIds.map((id) => [id, `Student ${id}`])),
     loadChargeDueDates: async () => ["2026-10-01"],
+    buildPdfAttachment,
     sendEmail: async (payload) => {
-      sends.push({ to: payload.to, periodLabel: payload.periodLabel, html: payload.html });
+      sends.push({
+        to: payload.to,
+        periodLabel: payload.periodLabel,
+        html: payload.html,
+        htmlWithPdf: payload.htmlWithPdf,
+        pdfFileName: payload.pdfAttachment?.filename,
+      });
       return { ok: payload.to !== "a2@example.com" };
     },
   };
@@ -123,4 +143,41 @@ test("skips payments that are not succeeded tuition payments in the organization
     sends.map((s) => s.to),
     ["b@example.com"],
   );
+});
+
+test("attaches one PDF receipt per family and says so in the email", async () => {
+  const payments = [
+    payment({ id: "p1", familyId: "family-a", tuitionChargeId: "c1" }),
+    payment({ id: "p3", familyId: "family-b", tuitionChargeId: "c3" }),
+  ];
+  const pdfCalls: Array<{
+    organizationId: string;
+    familyId: string | null;
+    paymentIds: string[];
+  }> = [];
+  const { deps, sends } = buildDeps(payments, async (_admin, input) => {
+    pdfCalls.push(input);
+    return input.familyId === "family-a"
+      ? { filename: "receipt-a.pdf", content: Buffer.from("%PDF-"), contentType: "application/pdf" }
+      : null;
+  });
+
+  await sendAutopayConfirmationNotifications(
+    admin,
+    { organizationId: ORG_ID, paymentIds: ["p1", "p3"] },
+    deps,
+  );
+
+  assert.deepEqual(pdfCalls, [
+    { organizationId: ORG_ID, familyId: "family-a", paymentIds: ["p1"] },
+    { organizationId: ORG_ID, familyId: "family-b", paymentIds: ["p3"] },
+  ]);
+  const familyA = sends.filter((s) => s.to.startsWith("a"));
+  assert.ok(familyA.every((s) => s.pdfFileName === "receipt-a.pdf"));
+  assert.match(familyA[0]?.htmlWithPdf ?? "", /PDF copy of this receipt is attached/);
+  assert.doesNotMatch(familyA[0]?.html ?? "", /PDF copy/);
+
+  const familyB = sends.find((s) => s.to === "b@example.com");
+  assert.equal(familyB?.pdfFileName, undefined);
+  assert.equal(familyB?.htmlWithPdf, undefined);
 });

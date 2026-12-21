@@ -4,16 +4,21 @@ import { Garden, GardenFonts } from '@/components/parent/garden/tokens';
 import { GDashedRule, GOutlineButton } from '@/components/parent/garden/ui';
 import { ParentBottomSheet } from '@/components/parent/parent-bottom-sheet';
 import { formatCents as formatWholeDollars, formatCentsExact } from '@/lib/tuition/format-cents';
+import type { ReceiptPdfState } from '@/components/parent/billing/use-parent-billing-screen-controller';
 import type { TuitionPaymentReceiptDetail } from '@/lib/tuition/payment-receipt';
 
 /** Payment receipt: same rows as before, laid out as a paper receipt. */
 export function BillingReceiptSheet({
   visible,
   receipt,
+  pdf,
+  onSavePdf,
   onClose,
 }: {
   visible: boolean;
   receipt: TuitionPaymentReceiptDetail | null;
+  pdf: ReceiptPdfState;
+  onSavePdf: () => void;
   onClose: () => void;
 }) {
   if (!receipt) return null;
@@ -60,7 +65,28 @@ export function BillingReceiptSheet({
         </View>
       </View>
 
-      <GOutlineButton label="Done" accessibilityLabel="Close" onPress={onClose} style={styles.done} />
+      <GOutlineButton
+        label={
+          pdf.status === 'saving'
+            ? 'Preparing PDF…'
+            : pdf.status === 'saved'
+              ? 'PDF saved'
+              : 'Save PDF'
+        }
+        icon={pdf.status === 'saved' ? 'checkmark-circle-outline' : 'document-text-outline'}
+        accessibilityLabel="Save receipt as PDF"
+        accessibilityHint="Opens the share sheet with a PDF copy of this receipt"
+        onPress={onSavePdf}
+        style={styles.done}
+        testID="parent-billing-receipt-save-pdf"
+      />
+      {pdf.status === 'error' ? (
+        <Text style={styles.pdfError} accessibilityLiveRegion="polite">
+          {pdf.message}
+        </Text>
+      ) : null}
+
+      <GOutlineButton label="Done" accessibilityLabel="Close" onPress={onClose} style={[styles.done, styles.doneSecondary]} />
     </ParentBottomSheet>
   );
 }
@@ -75,6 +101,16 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
+  pdfError: {
+    marginTop: 8,
+    fontFamily: GardenFonts.bodySemi,
+    fontSize: 13,
+    color: '#7E4533',
+    textAlign: 'center',
+  },
+  doneSecondary: {
+    marginTop: 10,
+  },
   paper: {
     gap: 10,
     padding: 16,

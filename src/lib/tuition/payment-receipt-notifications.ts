@@ -13,13 +13,14 @@ import {
   type TuitionPaymentReceiptInvoiceDetail,
   type TuitionPaymentReceiptLineItem,
 } from "@/lib/emails";
-import { loadFamilyNotificationEmails } from "@/lib/notifications/family-notification-emails";
 import {
   getPaymentById,
   type PaymentRecord,
 } from "@/lib/stripe/application-payments";
 import { getRuntimeSiteUrl } from "@/lib/site";
 import { getChargeById } from "./charges";
+import { getStudentNamesByChargeIds, resolvePayerContact } from "./receipt-people";
+import { buildTuitionReceiptPdfAttachment } from "./receipt-pdf/tuition-receipt-pdf";
 import {
   INVOICE_KIND_LABELS,
   isCustomInvoice,
@@ -27,166 +28,6 @@ import {
 } from "./invoice-kind";
 import type { SettleTuitionPaymentResult } from "./payment-settlement";
 import type { TuitionCharge } from "./types";
-
-async function resolvePayerContact(
-  admin: SupabaseClient,
-  input: {
-    familyId: string | null;
-    payerUserId: string | null;
-  },
-): Promise<{ emails: string[]; name: string } | null> {
-  if (!input.familyId) return null;
-
-  const emails = await loadFamilyNotificationEmails(admin, input.familyId);
-  if (emails.length === 0) return null;
-
-  const { data: family, error: familyError } = await admin
-    .from("families")
-    .select("name")
-    .eq("id", input.familyId)
-    .maybeSingle();
-
-  if (familyError) throw familyError;
-
-  let displayName = String(family?.name ?? "Family");
-
-  if (input.payerUserId) {
-    const { data: userData, error: userError } =
-      await admin.auth.admin.getUserById(input.payerUserId);
-
-    if (!userError && userData.user) {
-      const metadata = userData.user.user_metadata ?? {};
-      const firstName =
-        typeof metadata.first_name === "string" ? metadata.first_name.trim() : "";
-      const lastName =
-        typeof metadata.last_name === "string" ? metadata.last_name.trim() : "";
-      const fullName = [firstName, lastName].filter(Boolean).join(" ");
-      if (fullName) {
-        displayName = fullName;
-      }
-    }
-  }
-
-  return { emails, name: displayName };
-}
-
-async function getStudentNamesByChargeIds(
-  admin: SupabaseClient,
-  chargeIds: string[],
-): Promise<Map<string, string>> {
-  const uniqueChargeIds = [...new Set(chargeIds.filter(Boolean))];
-  if (uniqueChargeIds.length === 0) return new Map();
-
-  const { data: charges, error: chargesError } = await admin
-    .from("tuition_charges")
-    .select("id, assignment_id")
-    .in("id", uniqueChargeIds);
-
-  if (chargesError) throw chargesError;
-
-  const assignmentIds = [
-    ...new Set(
-      (charges ?? [])
-        .map((charge) =>
-          charge.assignment_id ? String(charge.assignment_id) : null,
-        )
-        .filter((id): id is string => Boolean(id)),
-    ),
-  ];
-
-  if (assignmentIds.length === 0) return new Map();
-
-  const { data: assignments, error: assignmentsError } = await admin
-    .from("tuition_enrollment_assignments")
-    .select("id, enrollment_id")
-    .in("id", assignmentIds);
-
-  if (assignmentsError) throw assignmentsError;
-
-  const enrollmentIds = [
-    ...new Set(
-      (assignments ?? [])
-        .map((assignment) =>
-          assignment.enrollment_id ? String(assignment.enrollment_id) : null,
-        )
-        .filter((id): id is string => Boolean(id)),
-    ),
-  ];
-
-  if (enrollmentIds.length === 0) return new Map();
-
-  const { data: enrollments, error: enrollmentsError } = await admin
-    .from("enrollments")
-    .select("id, student_id")
-    .in("id", enrollmentIds);
-
-  if (enrollmentsError) throw enrollmentsError;
-
-  const studentIds = [
-    ...new Set(
-      (enrollments ?? [])
-        .map((enrollment) =>
-          enrollment.student_id ? String(enrollment.student_id) : null,
-        )
-        .filter((id): id is string => Boolean(id)),
-    ),
-  ];
-
-  const studentNameById = new Map<string, string>();
-  if (studentIds.length > 0) {
-    const { data: students, error: studentsError } = await admin
-      .from("students")
-      .select("id, first_name, last_name")
-      .in("id", studentIds);
-
-    if (studentsError) throw studentsError;
-
-    for (const student of students ?? []) {
-      const firstName =
-        typeof student.first_name === "string" ? student.first_name.trim() : "";
-      const lastName =
-        typeof student.last_name === "string" ? student.last_name.trim() : "";
-      const fullName = [firstName, lastName].filter(Boolean).join(" ");
-      studentNameById.set(String(student.id), fullName || "Student");
-    }
-  }
-
-  const enrollmentIdByAssignmentId = new Map(
-    (assignments ?? []).map((assignment) => [
-      String(assignment.id),
-      assignment.enrollment_id ? String(assignment.enrollment_id) : null,
-    ]),
-  );
-  const studentIdByEnrollmentId = new Map(
-    (enrollments ?? []).map((enrollment) => [
-      String(enrollment.id),
-      enrollment.student_id ? String(enrollment.student_id) : null,
-    ]),
-  );
-  const assignmentIdByChargeId = new Map(
-    (charges ?? []).map((charge) => [
-      String(charge.id),
-      charge.assignment_id ? String(charge.assignment_id) : null,
-    ]),
-  );
-
-  const result = new Map<string, string>();
-  for (const chargeId of uniqueChargeIds) {
-    const assignmentId = assignmentIdByChargeId.get(chargeId);
-    const enrollmentId = assignmentId
-      ? enrollmentIdByAssignmentId.get(assignmentId)
-      : null;
-    const studentId = enrollmentId
-      ? studentIdByEnrollmentId.get(enrollmentId)
-      : null;
-    const studentName = studentId ? studentNameById.get(studentId) : null;
-    if (studentName) {
-      result.set(chargeId, studentName);
-    }
-  }
-
-  return result;
-}
 
 function buildBillingUrl(orgSlug: string): string {
   return `${getRuntimeSiteUrl()}/school/${orgSlug}/parent/billing`;
@@ -298,6 +139,11 @@ export async function sendTuitionPaymentReceiptNotifications(
       admin,
       payment.organizationId,
     );
+    const pdfAttachment = await buildTuitionReceiptPdfAttachment(admin, {
+      organizationId: payment.organizationId,
+      familyId: payment.familyId,
+      paymentIds: [paymentId],
+    });
 
     const receiptResults = await Promise.allSettled(
       contact.emails.map((email) =>
@@ -316,6 +162,7 @@ export async function sendTuitionPaymentReceiptNotifications(
           chargeLabel: payment.label ?? "Tuition",
           lumpSumBreakdown: lumpSumBreakdownFromSettleResult(options?.settleResult),
           invoice,
+          pdfAttachment,
           notificationContext: buildEmailNotificationContext({
             organizationId: payment.organizationId,
             organizationSlug: org.slug,
@@ -428,6 +275,11 @@ export async function sendCombinedTuitionPaymentReceiptNotifications(
       admin,
       firstPayment.organizationId,
     );
+    const pdfAttachment = await buildTuitionReceiptPdfAttachment(admin, {
+      organizationId: firstPayment.organizationId,
+      familyId: firstPayment.familyId,
+      paymentIds: payments.map((payment) => payment.id),
+    });
 
     await Promise.all(
       contact.emails.map((email) =>
@@ -445,6 +297,7 @@ export async function sendCombinedTuitionPaymentReceiptNotifications(
           chargedAmountCents,
           processingFeeCents: processingFeeCents > 0 ? processingFeeCents : null,
           combinedLineItems,
+          pdfAttachment,
           notificationContext: buildEmailNotificationContext({
             organizationId: firstPayment.organizationId,
             organizationSlug: org.slug,
@@ -485,6 +338,7 @@ export type AutopayConfirmationDeps = {
   loadStudentNames?: typeof getStudentNamesByChargeIds;
   loadChargeDueDates?: typeof getChargeDueDates;
   sendEmail?: typeof sendTuitionAutopayConfirmationEmail;
+  buildPdfAttachment?: typeof buildTuitionReceiptPdfAttachment;
 };
 
 async function getChargeDueDates(
@@ -533,6 +387,7 @@ export async function sendAutopayConfirmationNotifications(
   const loadStudentNames = deps.loadStudentNames ?? getStudentNamesByChargeIds;
   const loadDueDates = deps.loadChargeDueDates ?? getChargeDueDates;
   const sendEmail = deps.sendEmail ?? sendTuitionAutopayConfirmationEmail;
+  const buildPdf = deps.buildPdfAttachment ?? buildTuitionReceiptPdfAttachment;
 
   const org = await loadOrg(admin, input.organizationId);
   if (!org) throw new Error("Organization not found.");
@@ -607,7 +462,7 @@ export async function sendAutopayConfirmationNotifications(
         .sort()
         .at(-1) ?? new Date().toISOString();
 
-    const html = buildTuitionAutopayConfirmationHtml({
+    const htmlInput = {
       name: contact.name,
       schoolName: org.name,
       billingUrl: buildBillingUrl(org.slug),
@@ -619,7 +474,16 @@ export async function sendAutopayConfirmationNotifications(
       chargedAmountCents,
       processingFeeCents: processingFeeCents > 0 ? processingFeeCents : null,
       showDisregardNote: input.showDisregardNote ?? true,
+    };
+    const html = buildTuitionAutopayConfirmationHtml(htmlInput);
+    const pdfAttachment = await buildPdf(admin, {
+      organizationId: input.organizationId,
+      familyId,
+      paymentIds,
     });
+    const htmlWithPdf = pdfAttachment
+      ? buildTuitionAutopayConfirmationHtml({ ...htmlInput, pdfAttached: true })
+      : undefined;
 
     const sent: string[] = [];
     const failed: string[] = [];
@@ -629,6 +493,8 @@ export async function sendAutopayConfirmationNotifications(
         schoolName: org.name,
         periodLabel,
         html,
+        htmlWithPdf,
+        pdfAttachment,
         notificationContext: buildEmailNotificationContext({
           organizationId: input.organizationId,
           organizationSlug: org.slug,
