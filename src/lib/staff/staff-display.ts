@@ -45,6 +45,23 @@ export function portalRoleLabel(role: StaffPortalRole | null): string {
   return "—";
 }
 
+export type StaffProgramOption = { id: string; name: string };
+
+/** "Kindergarten Co-op only". Null when the person covers the whole school. */
+export function staffProgramAccessLabel(
+  member: Pick<StaffMemberRecord, "programAccess" | "programIds">,
+  programs: StaffProgramOption[],
+): string | null {
+  if (member.programAccess !== "selected") return null;
+  const ids = member.programIds ?? [];
+  if (ids.length === 0) return "No programs";
+  if (ids.length === 1) {
+    const name = programs.find((program) => program.id === ids[0])?.name;
+    return name ? `${name} only` : "1 program only";
+  }
+  return `${ids.length} programs only`;
+}
+
 export function staffPortalLoginBadgeStatus(
   member: Pick<
     StaffMemberRecord,

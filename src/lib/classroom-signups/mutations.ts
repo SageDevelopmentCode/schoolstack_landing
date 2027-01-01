@@ -1,9 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import {
-  countAssignedFamiliesForTeacher,
-  countFamiliesForClassroomIds,
-  resolveAudienceFamilyIds,
-} from "./audience";
+import { resolveAudienceFamilyIds } from "./audience";
 import {
   CLASSROOM_SIGNUP_RESPONSE_SELECT,
   CLASSROOM_SIGNUP_SELECT,
@@ -18,6 +14,8 @@ import type {
   ClassroomSignupResponse,
   ClassroomSignupStatus,
 } from "./types";
+import { loadStaffProgramScope } from "@/lib/staff/staff-program-scope";
+import { loadTeacherClassroomOptions } from "./load-teacher-classrooms";
 
 export type PublishClassroomSignupInput = Omit<
   ClassroomSignupDraft,
@@ -25,6 +23,32 @@ export type PublishClassroomSignupInput = Omit<
 > & {
   status?: "open" | "draft";
 };
+
+/** A limited teacher can only send a signup to classrooms their programs cover. */
+async function assertSignupClassroomsInScope(
+  admin: SupabaseClient,
+  organizationId: string,
+  staffMemberId: string,
+  classroomIds: (string | null | undefined)[],
+): Promise<void> {
+  const ids = classroomIds.filter((id): id is string => Boolean(id));
+  if (ids.length === 0) return;
+  const scope = await loadStaffProgramScope(admin, organizationId, staffMemberId);
+  if (scope.mode === "all") return;
+
+  const options = await loadTeacherClassroomOptions(admin, organizationId, staffMemberId);
+  const allowed = new Set(options.map((option) => option.id));
+  if (ids.some((id) => !allowed.has(id))) {
+    throw new ClassroomSignupScopeError();
+  }
+}
+
+export class ClassroomSignupScopeError extends Error {
+  constructor() {
+    super("You can only send signups to your own classrooms.");
+    this.name = "ClassroomSignupScopeError";
+  }
+}
 
 export async function publishClassroomSignup(
   admin: SupabaseClient,
@@ -35,38 +59,16 @@ export async function publishClassroomSignup(
   const now = new Date().toISOString();
   const status = input.status ?? "open";
   const classroomIds = input.classroomIds ?? [];
-  const draftSignup = {
-    organizationId,
-    createdByStaffMemberId: staffMemberId,
+  await assertSignupClassroomsInScope(admin, organizationId, staffMemberId, [
+    input.classroomId,
+    ...classroomIds,
+  ]);
+  const familyCount = await resolveSignupFamilyCount(admin, organizationId, staffMemberId, {
     audience: input.audience,
     classroomId: input.classroomId,
     classroomIds,
-  };
-
-  let familyCount = 0;
-  if (status === "open") {
-    if (input.audience === "assigned") {
-      familyCount = await countAssignedFamiliesForTeacher(
-        admin,
-        organizationId,
-        staffMemberId,
-      );
-    } else if (input.audience === "classrooms" && classroomIds.length > 0) {
-      const result = await countFamiliesForClassroomIds(
-        admin,
-        organizationId,
-        classroomIds,
-      );
-      familyCount = result.count;
-    } else if (input.classroomId) {
-      const familyIds = await resolveAudienceFamilyIds(admin, {
-        ...draftSignup,
-        organizationId,
-        createdByStaffMemberId: staffMemberId,
-      });
-      familyCount = familyIds.length;
-    }
-  }
+    status,
+  });
 
   let config = input.config ?? {};
   if (input.audience === "classrooms" && classroomIds.length > 0) {
@@ -155,31 +157,14 @@ async function resolveSignupFamilyCount(
 ): Promise<number> {
   if (input.status !== "open") return 0;
 
-  if (input.audience === "assigned") {
-    return countAssignedFamiliesForTeacher(admin, organizationId, staffMemberId);
-  }
-
-  if (input.audience === "classrooms" && input.classroomIds.length > 0) {
-    const result = await countFamiliesForClassroomIds(
-      admin,
-      organizationId,
-      input.classroomIds,
-    );
-    return result.count;
-  }
-
-  if (input.classroomId) {
-    const familyIds = await resolveAudienceFamilyIds(admin, {
-      organizationId,
-      createdByStaffMemberId: staffMemberId,
-      audience: input.audience,
-      classroomId: input.classroomId,
-      classroomIds: input.classroomIds,
-    });
-    return familyIds.length;
-  }
-
-  return 0;
+  const familyIds = await resolveAudienceFamilyIds(admin, {
+    organizationId,
+    createdByStaffMemberId: staffMemberId,
+    audience: input.audience,
+    classroomId: input.classroomId,
+    classroomIds: input.classroomIds,
+  });
+  return familyIds.length;
 }
 
 export async function updateClassroomSignup(
@@ -237,6 +222,10 @@ export async function updateClassroomSignup(
         ? existing.classroomId
         : null;
   const nextStatus = input.status ?? existing.status;
+  await assertSignupClassroomsInScope(admin, organizationId, staffMemberId, [
+    classroomId,
+    ...classroomIds,
+  ]);
 
   let config = input.config ?? existing.config;
   if (audience === "classrooms" && classroomIds.length > 0) {

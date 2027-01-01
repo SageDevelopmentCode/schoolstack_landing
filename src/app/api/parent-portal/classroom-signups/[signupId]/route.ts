@@ -206,7 +206,8 @@ export const POST = withParentPortalRoute<ResponseBody, SignupParams>(
         familyId,
         signupId,
       );
-      if (!signup || signup.status !== "open") {
+      // Outside the audience a family can only withdraw what it already saved.
+      if (!signup || signup.status !== "open" || signup.outsideAudience) {
         return apiError(ROUTE, {
           request,
           status: 404,

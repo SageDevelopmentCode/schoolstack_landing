@@ -1,4 +1,4 @@
-import type { ClassroomSignup } from '@/lib/parent/parent-classroom-signups-types';
+import type { ClassroomSignup, ClassroomSignupResponse } from '@/lib/parent/parent-classroom-signups-types';
 import {
   classifyParentClassroomSignupListItem,
   formatSignupDeadline,
@@ -77,23 +77,34 @@ describe('parent-classroom-signups-utils', () => {
     expect(item?.listStatus).toBe('needs_response');
   });
 
+  const confirmedResponse: ClassroomSignupResponse = {
+    id: 'r1',
+    signupId: 'signup-1',
+    familyId: 'f1',
+    familyName: 'Family 1',
+    guardianName: 'Parent 1',
+    guardianEmail: 'p1@example.com',
+    studentId: 's1',
+    studentName: 'Child 1',
+    selectedSlotIds: ['slot-1'],
+    selectedRoleIds: [],
+    note: null,
+    status: 'confirmed',
+    createdAt: '2026-09-01T00:00:00.000Z',
+    updatedAt: '2026-09-01T00:00:00.000Z',
+  };
+
   it('classifies signed-up open signups', () => {
-    const item = classifyParentClassroomSignupListItem(baseSignup, {
-      id: 'r1',
-      signupId: 'signup-1',
-      familyId: 'f1',
-      familyName: 'Family 1',
-      guardianName: 'Parent 1',
-      guardianEmail: 'p1@example.com',
-      studentId: 's1',
-      studentName: 'Child 1',
-      selectedSlotIds: ['slot-1'],
-      selectedRoleIds: [],
-      note: null,
-      status: 'confirmed',
-      createdAt: '2026-09-01T00:00:00.000Z',
-      updatedAt: '2026-09-01T00:00:00.000Z',
-    });
+    const item = classifyParentClassroomSignupListItem(baseSignup, confirmedResponse);
     expect(item?.listStatus).toBe('signed_up');
+  });
+
+  it('shows a signup outside the audience only while the family is signed up', () => {
+    const signup: ClassroomSignup = { ...baseSignup, outsideAudience: true };
+    expect(classifyParentClassroomSignupListItem(signup, confirmedResponse)?.listStatus).toBe('signed_up');
+    expect(classifyParentClassroomSignupListItem(signup, null)).toBeNull();
+    expect(
+      classifyParentClassroomSignupListItem(signup, { ...confirmedResponse, status: 'withdrawn' }),
+    ).toBeNull();
   });
 });

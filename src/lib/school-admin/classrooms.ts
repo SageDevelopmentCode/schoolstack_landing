@@ -117,16 +117,20 @@ async function fetchStudentCountsByClassroomIds(
   supabase: SupabaseClient,
   organizationId: string,
   classroomIds: string[],
+  programIds?: string[],
 ): Promise<Map<string, number>> {
   const counts = new Map<string, number>();
   if (classroomIds.length === 0) return counts;
 
-  const { data, error } = await supabase
+  let query = supabase
     .from("enrollment_classrooms")
     .select("classroom_id, enrollments!inner ( student_id, status )")
     .eq("organization_id", organizationId)
     .eq("enrollments.status", "enrolled")
     .in("classroom_id", classroomIds);
+  if (programIds) query = query.in("enrollments.program_id", programIds);
+
+  const { data, error } = await query;
 
   if (error) throw error;
 
@@ -1254,6 +1258,13 @@ export async function listStaffClassroomsForTeacher(
   supabase: SupabaseClient,
   organizationId: string,
   staffMemberId: string,
+  options: {
+    /**
+     * Leave out classrooms of other programs (limited staff). Shared classrooms stay, but
+     * only count the learners of these programs.
+     */
+    programIds?: string[];
+  } = {},
 ): Promise<StaffClassroomOption[]> {
   const { data, error } = await supabase
     .from("classroom_staff_assignments")
@@ -1263,7 +1274,8 @@ export async function listStaffClassroomsForTeacher(
       role,
       classrooms!inner (
         id,
-        name
+        name,
+        program_id
       )
     `,
     )
@@ -1275,9 +1287,19 @@ export async function listStaffClassroomsForTeacher(
   const classrooms = (data ?? [])
     .map((row) => {
       const classroom = unwrapRelation(
-        row.classrooms as { id?: string; name?: string } | { id?: string; name?: string }[] | null,
+        row.classrooms as
+          | { id?: string; name?: string; program_id?: string | null }
+          | { id?: string; name?: string; program_id?: string | null }[]
+          | null,
       );
       if (!classroom?.id) return null;
+      if (
+        options.programIds &&
+        classroom.program_id &&
+        !options.programIds.includes(String(classroom.program_id))
+      ) {
+        return null;
+      }
       const role = row.role === "assistant" ? "assistant" : "lead";
       return {
         id: String(classroom.id),
@@ -1303,6 +1325,7 @@ export async function listStaffClassroomsForTeacher(
     supabase,
     organizationId,
     classroomIds,
+    options.programIds,
   );
 
   return [...uniqueById.values()]

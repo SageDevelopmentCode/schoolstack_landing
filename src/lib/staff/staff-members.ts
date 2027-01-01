@@ -1,5 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createOrGetConfirmedAuthUser } from "@/lib/admin/auth-users";
+import {
+  STAFF_PROGRAM_ACCESS_SELECT,
+  staffProgramScopeFromRow,
+  type StaffProgramAccessMode,
+} from "@/lib/staff/staff-program-scope";
 
 export type StaffPortalRole = "teacher" | "staff";
 
@@ -20,6 +25,9 @@ export type StaffMemberRecord = {
   hasEverSignedIn?: boolean;
   lastSignInAt?: string | null;
   assignedStudentCount?: number;
+  /** "selected" limits the staff portal to `programIds`. Missing means the whole school. */
+  programAccess?: StaffProgramAccessMode;
+  programIds?: string[];
   profilePhotoUrl: string | null;
   createdAt: string;
   updatedAt: string;
@@ -37,6 +45,8 @@ export class StaffMemberError extends Error {
   }
 }
 
+const STAFF_MEMBER_SELECT = `id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at, ${STAFF_PROGRAM_ACCESS_SELECT}`;
+
 const CONFLICTING_MEMBERSHIP_ROLES = new Set(["owner", "admin", "parent"]);
 const STAFF_PORTAL_ROLES = new Set<StaffPortalRole>(["teacher", "staff"]);
 
@@ -53,6 +63,7 @@ function mapStaffRow(
     membership?.role === "teacher" || membership?.role === "staff"
       ? (membership.role as StaffPortalRole)
       : null;
+  const programScope = staffProgramScopeFromRow(row);
 
   return {
     id: String(row.id),
@@ -68,6 +79,8 @@ function mapStaffRow(
       ? (membership.status as StaffMemberRecord["membershipStatus"])
       : null,
     isLinked: userId != null,
+    programAccess: programScope.mode,
+    programIds: programScope.mode === "selected" ? programScope.programIds : [],
     profilePhotoUrl:
       typeof row.profile_photo_url === "string" && row.profile_photo_url.trim() !== ""
         ? row.profile_photo_url.trim()
@@ -121,7 +134,7 @@ export async function listStaffMembers(
   const { data, error } = await admin
     .from("staff_members")
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .eq("organization_id", organizationId)
     .order("last_name", { ascending: true })
@@ -166,6 +179,69 @@ export async function listStaffMembers(
   );
 }
 
+export type StaffProgramAccessInput = {
+  programAccess: StaffProgramAccessMode;
+  programIds: string[];
+};
+
+/** Reads the optional program fields of a request. Undefined when they weren't sent. */
+export function parseStaffProgramAccess(body: {
+  programAccess?: unknown;
+  programIds?: unknown;
+}): StaffProgramAccessInput | undefined {
+  if (body.programAccess === undefined) return undefined;
+  if (body.programAccess === "all") return { programAccess: "all", programIds: [] };
+  if (body.programAccess !== "selected") {
+    throw new StaffMemberError(
+      "Program access must be all or selected.",
+      "invalid_program_access",
+      400,
+    );
+  }
+
+  const programIds = Array.isArray(body.programIds)
+    ? [...new Set(body.programIds.filter((id): id is string => typeof id === "string" && id.trim() !== ""))]
+    : [];
+  if (programIds.length === 0) {
+    throw new StaffMemberError("Choose at least one program.", "missing_programs", 400);
+  }
+  return { programAccess: "selected", programIds };
+}
+
+/** Saves the mode and the programs in one transaction. */
+export async function setStaffProgramAccess(
+  admin: SupabaseClient,
+  organizationId: string,
+  staffMemberId: string,
+  access: StaffProgramAccessInput,
+): Promise<void> {
+  const { error } = await admin.rpc("set_staff_program_access", {
+    p_organization_id: organizationId,
+    p_staff_member_id: staffMemberId,
+    p_program_access: access.programAccess,
+    p_program_ids: access.programIds,
+  });
+  if (!error) return;
+
+  if (error.message.includes("staff_program_access:staff_not_found")) {
+    throw new StaffMemberError("Staff member not found.", "staff_not_found", 404);
+  }
+  if (error.message.includes("staff_program_access:no_programs")) {
+    throw new StaffMemberError("Choose at least one program.", "missing_programs", 400);
+  }
+  if (
+    error.message.includes("staff_program_access:invalid_program") ||
+    error.code === "22P02"
+  ) {
+    throw new StaffMemberError(
+      "One of those programs isn't at this school.",
+      "invalid_program",
+      400,
+    );
+  }
+  throw new StaffMemberError(error.message, "program_access_failed", 500);
+}
+
 export type AddStaffPortalAccessInput = {
   organizationId: string;
   email: string;
@@ -173,6 +249,8 @@ export type AddStaffPortalAccessInput = {
   lastName: string;
   roleTitle: string;
   portalRole: StaffPortalRole;
+  /** Omit for the whole school (or to keep the limit of someone being re-added). */
+  programAccess?: StaffProgramAccessInput;
 };
 
 export type UpdateStaffMemberInput = {
@@ -183,6 +261,8 @@ export type UpdateStaffMemberInput = {
   roleTitle?: string;
   employmentStatus?: StaffEmploymentStatus;
   portalRole?: StaffPortalRole;
+  /** Omit to leave program access as it is. */
+  programAccess?: StaffProgramAccessInput;
 };
 
 async function upsertStaffMembership(
@@ -239,6 +319,17 @@ async function upsertStaffMembership(
   );
 }
 
+function withProgramAccess(
+  row: Record<string, unknown>,
+  access: StaffProgramAccessInput,
+): Record<string, unknown> {
+  return {
+    ...row,
+    program_access: access.programAccess,
+    staff_program_access: access.programIds.map((program_id) => ({ program_id })),
+  };
+}
+
 export async function addStaffPortalAccess(
   admin: SupabaseClient,
   input: AddStaffPortalAccessInput,
@@ -275,7 +366,7 @@ export async function addStaffPortalAccess(
   const { data: existingStaffRows, error: existingStaffError } = await admin
     .from("staff_members")
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .eq("organization_id", input.organizationId)
     .ilike("email", normalizedEmail);
@@ -347,7 +438,7 @@ export async function addStaffPortalAccess(
       })
       .eq("id", existingStaff.id)
       .select(
-        "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+        STAFF_MEMBER_SELECT,
       )
       .single();
 
@@ -373,7 +464,7 @@ export async function addStaffPortalAccess(
         status: "active",
       })
       .select(
-        "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+        STAFF_MEMBER_SELECT,
       )
       .single();
 
@@ -386,6 +477,17 @@ export async function addStaffPortalAccess(
     }
 
     staffRow = inserted as Record<string, unknown>;
+  }
+
+  // Before the membership goes live, so a limited person never has a whole-school moment.
+  if (input.programAccess) {
+    await setStaffProgramAccess(
+      admin,
+      input.organizationId,
+      String(staffRow.id),
+      input.programAccess,
+    );
+    staffRow = withProgramAccess(staffRow, input.programAccess);
   }
 
   await upsertStaffMembership(
@@ -412,7 +514,7 @@ export async function updateStaffMember(
   const { data: existing, error: existingError } = await admin
     .from("staff_members")
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .eq("id", input.staffMemberId)
     .eq("organization_id", input.organizationId)
@@ -461,6 +563,17 @@ export async function updateStaffMember(
   }
 
   const userId = existing.user_id ? String(existing.user_id) : null;
+  let current = existing as Record<string, unknown>;
+
+  if (input.programAccess) {
+    await setStaffProgramAccess(
+      admin,
+      input.organizationId,
+      input.staffMemberId,
+      input.programAccess,
+    );
+    current = withProgramAccess(current, input.programAccess);
+  }
 
   if (input.portalRole && userId) {
     const membership = await getMembershipForUser(
@@ -492,7 +605,7 @@ export async function updateStaffMember(
     const membership = userId
       ? await getMembershipForUser(admin, input.organizationId, userId)
       : null;
-    return mapStaffRow(existing as Record<string, unknown>, membership);
+    return mapStaffRow(current, membership);
   }
 
   const { data, error } = await admin
@@ -501,7 +614,7 @@ export async function updateStaffMember(
     .eq("id", input.staffMemberId)
     .eq("organization_id", input.organizationId)
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .single();
 
@@ -528,7 +641,7 @@ export async function deactivateStaffPortalAccess(
   const { data: existing, error: existingError } = await admin
     .from("staff_members")
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .eq("id", staffMemberId)
     .eq("organization_id", organizationId)
@@ -576,7 +689,7 @@ export async function deactivateStaffPortalAccess(
     .eq("id", staffMemberId)
     .eq("organization_id", organizationId)
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .single();
 
@@ -603,7 +716,7 @@ export async function reactivateStaffPortalAccess(
   const { data: existing, error: existingError } = await admin
     .from("staff_members")
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .eq("id", staffMemberId)
     .eq("organization_id", organizationId)
@@ -663,7 +776,7 @@ export async function reactivateStaffPortalAccess(
     .eq("id", staffMemberId)
     .eq("organization_id", organizationId)
     .select(
-      "id, organization_id, user_id, first_name, last_name, email, role_title, profile_photo_url, status, created_at, updated_at",
+      STAFF_MEMBER_SELECT,
     )
     .single();
 

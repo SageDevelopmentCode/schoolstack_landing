@@ -5,6 +5,12 @@ import {
   userHasOrganizationEventManageAccess,
 } from "./event-manage-access";
 import type { TeacherCalendarInitialData } from "./types";
+import {
+  eventAudienceForStaffScope,
+  loadStaffProgramScope,
+  loadStaffProgramScopeForUser,
+  scopedProgramIds,
+} from "@/lib/staff/staff-program-scope";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 
@@ -15,15 +21,16 @@ export async function loadTeacherCalendarInitialData(input: {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 
-  const [events, canManageEvents] = await Promise.all([
+  const [events, canManageEvents, scope] = await Promise.all([
     listEventsForOrg(supabase, input.organizationId),
     userHasOrganizationEventManageAccess({
       organizationId: input.organizationId,
       userId: input.userId,
     }),
+    loadStaffProgramScopeForUser(createAdminClient(), input.organizationId, input.userId),
   ]);
 
-  return { events, canManageEvents };
+  return { events, canManageEvents, programIds: scopedProgramIds(scope) };
 }
 
 export async function loadTeacherCalendarPreviewData(input: {
@@ -33,7 +40,11 @@ export async function loadTeacherCalendarPreviewData(input: {
   membershipStatus: "invited" | "active" | "disabled" | null;
 }): Promise<TeacherCalendarInitialData> {
   const admin = createAdminClient();
-  const events = await listEventsForOrg(admin, input.organizationId);
+  // The live page reads with the teacher's session; this one skips those rules, so scope it.
+  const scope = await loadStaffProgramScope(admin, input.organizationId, input.staffMemberId);
+  const events = await listEventsForOrg(admin, input.organizationId, {
+    audienceScope: eventAudienceForStaffScope(scope),
+  });
 
   const canManageEvents = await resolveCanManageOrganizationEvents({
     organizationId: input.organizationId,
@@ -42,5 +53,5 @@ export async function loadTeacherCalendarPreviewData(input: {
     membershipStatus: input.membershipStatus,
   });
 
-  return { events, canManageEvents };
+  return { events, canManageEvents, programIds: scopedProgramIds(scope) };
 }

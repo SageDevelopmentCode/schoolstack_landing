@@ -3,11 +3,13 @@ import { ACTIVITY_ACTIONS, type ActivityAction } from "@/lib/activity-log";
 import { apiError } from "@/lib/api/route-errors";
 import {
   deactivateStaffPortalAccess,
+  parseStaffProgramAccess,
   reactivateStaffPortalAccess,
   StaffMemberError,
   updateStaffMember,
   type StaffEmploymentStatus,
   type StaffPortalRole,
+  type StaffProgramAccessInput,
 } from "@/lib/staff/staff-members";
 import {
   getSchoolAdminUserProfile,
@@ -30,6 +32,8 @@ type PatchStaffBody = {
   roleTitle?: string;
   employmentStatus?: StaffEmploymentStatus;
   portalRole?: StaffPortalRole;
+  programAccess?: unknown;
+  programIds?: unknown;
   action?: "deactivatePortalAccess" | "reactivatePortalAccess";
 };
 
@@ -82,6 +86,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     let staffMember;
     let action: ActivityAction = ACTIVITY_ACTIONS.STAFF_UPDATED;
     let summary = "Updated staff member";
+    let programAccess: StaffProgramAccessInput | undefined;
 
     if (body.action === "deactivatePortalAccess") {
       staffMember = await deactivateStaffPortalAccess(
@@ -100,6 +105,8 @@ export async function PATCH(request: Request, context: RouteContext) {
       action = ACTIVITY_ACTIONS.STAFF_PORTAL_ACCESS_REACTIVATED;
       summary = "Reactivated staff portal access";
     } else {
+      programAccess = parseStaffProgramAccess(body);
+      if (programAccess) summary = "Changed staff program access";
       staffMember = await updateStaffMember(admin, {
         organizationId,
         staffMemberId,
@@ -108,6 +115,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         roleTitle: body.roleTitle,
         employmentStatus: body.employmentStatus,
         portalRole: body.portalRole,
+        programAccess,
       });
     }
 
@@ -123,6 +131,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       metadata: {
         staffAction: body.action ?? "update",
         portalRole: body.portalRole ?? staffMember.portalRole,
+        ...programAccess,
       },
       request,
     });

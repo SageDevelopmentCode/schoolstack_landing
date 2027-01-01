@@ -97,6 +97,8 @@ export const ORG_ENROLLED_STUDENTS_DEFAULT_LIMIT = 500;
 
 export type ListOrgEnrolledStudentsOptions = {
   limit?: number;
+  /** Only enrollments in these programs (limited staff). Omit for the whole school. */
+  programIds?: string[];
 };
 
 function unwrapRelation<T>(value: T | T[] | null | undefined): T | null {
@@ -722,13 +724,16 @@ export async function listOrgEnrolledStudents(
     500,
   );
 
-  const { data, error } = await supabase
+  let query = supabase
     .from("enrollments")
     .select(ENROLLED_ENROLLMENT_SELECT)
     .eq("organization_id", organizationId)
     .eq("status", "enrolled")
     .order("created_at", { ascending: true })
     .limit(limit);
+  if (options.programIds) query = query.in("program_id", options.programIds);
+
+  const { data, error } = await query;
 
   if (error) throw error;
 
@@ -744,16 +749,20 @@ export async function listFamilyEnrolledStudents(
   supabase: SupabaseClient,
   organizationId: string,
   familyIds: string[],
+  options: Pick<ListOrgEnrolledStudentsOptions, "programIds"> = {},
 ): Promise<Map<string, AdminEnrolledStudentSummary[]>> {
   const byFamily = new Map<string, AdminEnrolledStudentSummary[]>();
   if (familyIds.length === 0) return byFamily;
 
-  const { data, error } = await supabase
+  let query = supabase
     .from("enrollments")
     .select(ENROLLED_ENROLLMENT_SELECT)
     .eq("organization_id", organizationId)
     .eq("status", "enrolled")
     .in("students.family_id", familyIds);
+  if (options.programIds) query = query.in("program_id", options.programIds);
+
+  const { data, error } = await query;
 
   if (error) throw error;
 
@@ -804,7 +813,7 @@ export async function listAssignedEnrolledStudents(
   const studentIds = (assignmentRows ?? []).map((row) => String(row.student_id));
   if (studentIds.length === 0) return [];
 
-  const { data, error } = await supabase
+  let query = supabase
     .from("enrollments")
     .select(ENROLLED_ENROLLMENT_SELECT)
     .eq("organization_id", organizationId)
@@ -812,6 +821,9 @@ export async function listAssignedEnrolledStudents(
     .in("student_id", studentIds)
     .order("created_at", { ascending: true })
     .limit(limit);
+  if (options.programIds) query = query.in("program_id", options.programIds);
+
+  const { data, error } = await query;
 
   if (error) throw error;
 

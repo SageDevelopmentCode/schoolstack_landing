@@ -42,4 +42,6 @@ export type ParentCalendarInitialData = {
 
 export type TeacherCalendarInitialData = ParentCalendarInitialData & {
   canManageEvents: boolean;
+  /** Set for staff limited to certain programs: the only programs they can add events to. */
+  programIds?: string[];
 };

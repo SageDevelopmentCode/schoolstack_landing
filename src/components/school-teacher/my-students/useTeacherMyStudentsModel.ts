@@ -35,6 +35,8 @@ export type TeacherMyStudentsPageProps = {
   initialClassrooms?: StaffClassroomOption[];
   initialSelectedStudentId?: string;
   previewMode?: boolean;
+  /** Set when this staff member is limited to certain programs. */
+  programIds?: string[];
 };
 
 export type TeacherRosterScope = "assigned" | "school";
@@ -55,6 +57,10 @@ function plural(count: number, word: string): string {
   return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
+function programIdsFromKey(key: string | undefined): string[] | undefined {
+  return key === undefined ? undefined : key.split(",").filter(Boolean);
+}
+
 /**
  * My Students view-model: roster scope (mine / whole school, lazy), classroom
  * group, roster + health filters, search, paging, `?classroom=` and the
@@ -67,6 +73,7 @@ export function useTeacherMyStudentsModel({
   initialClassrooms,
   initialSelectedStudentId,
   previewMode = false,
+  programIds,
 }: TeacherMyStudentsPageProps) {
   const { theme } = useParentTheme();
   const searchParams = useSearchParams();
@@ -101,6 +108,9 @@ export function useTeacherMyStudentsModel({
   const [visibleCount, setVisibleCount] = useState(STUDENTS_PAGE_SIZE);
 
   const isSchoolScope = rosterScope === "school";
+  const isProgramLimited = programIds !== undefined;
+  // A new array arrives with every server render; the ids are what matter.
+  const programIdsKey = programIds?.join(",");
   const students = useMemo(
     () => (isSchoolScope ? (schoolStudents ?? []) : assignedStudents),
     [assignedStudents, isSchoolScope, schoolStudents],
@@ -166,7 +176,10 @@ export function useTeacherMyStudentsModel({
     setLoadingAssigned(true);
     setAssignedError(null);
     try {
-      const rows = await listAssignedEnrolledStudents(supabase, organizationId, staffMemberId, { limit: 500 });
+      const rows = await listAssignedEnrolledStudents(supabase, organizationId, staffMemberId, {
+        limit: 500,
+        programIds: programIdsFromKey(programIdsKey),
+      });
       setAssignedStudents(await mergeStudentStandingHealthFlags(supabase, organizationId, rows));
     } catch (err) {
       void reportPortalOperationalError(
@@ -178,13 +191,16 @@ export function useTeacherMyStudentsModel({
     } finally {
       setLoadingAssigned(false);
     }
-  }, [organizationId, staffMemberId, supabase]);
+  }, [organizationId, programIdsKey, staffMemberId, supabase]);
 
   const loadSchoolStudents = useCallback(async () => {
     setLoadingSchool(true);
     setSchoolError(null);
     try {
-      const rows = await listOrgEnrolledStudents(supabase, organizationId, { limit: 500 });
+      const rows = await listOrgEnrolledStudents(supabase, organizationId, {
+        limit: 500,
+        programIds: programIdsFromKey(programIdsKey),
+      });
       setSchoolStudents(await mergeStudentStandingHealthFlags(supabase, organizationId, rows));
     } catch (err) {
       void reportPortalOperationalError(
@@ -196,7 +212,7 @@ export function useTeacherMyStudentsModel({
     } finally {
       setLoadingSchool(false);
     }
-  }, [organizationId, supabase]);
+  }, [organizationId, programIdsKey, supabase]);
 
   useEffect(() => {
     if (hasInitialData) return;
@@ -271,9 +287,9 @@ export function useTeacherMyStudentsModel({
   /** "3 assigned students · 2 classrooms · 1 without a classroom" — data only. */
   const statusLine = isSchoolScope
     ? schoolStudents === null
-      ? "All enrolled students at your school"
+      ? `All enrolled students ${isProgramLimited ? "in your programs" : "at your school"}`
       : [
-          `${plural(schoolStudents.length, "enrolled student")} at your school`,
+          `${plural(schoolStudents.length, "enrolled student")} ${isProgramLimited ? "in your programs" : "at your school"}`,
           metrics.unassignedCount > 0 ? `${metrics.unassignedCount} without a teacher` : null,
         ]
           .filter(Boolean)
@@ -293,6 +309,7 @@ export function useTeacherMyStudentsModel({
     staffClassrooms,
     rosterScope,
     isSchoolScope,
+    isProgramLimited,
     changeRosterScope,
     classroomFilter,
     changeClassroomFilter,

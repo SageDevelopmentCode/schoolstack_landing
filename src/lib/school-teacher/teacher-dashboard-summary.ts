@@ -32,6 +32,12 @@ import type {
   AttendanceRosterSummary,
 } from "@/lib/school-admin/attendance/attendance-types";
 import { reportOperationalError } from "@/lib/operational-errors";
+import {
+  eventAudienceForStaffScope,
+  scopedProgramIds,
+  WHOLE_SCHOOL_SCOPE,
+  type StaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
 
 export type TeacherDashboardFocusIcon =
   | "message"
@@ -91,8 +97,13 @@ export async function fetchTeacherDashboardSummary(
     userId?: string;
     staffMemberId?: string | null;
     teacherBasePath?: string;
+    /** Programs this staff member is limited to. Defaults to the whole school. */
+    programScope?: StaffProgramScope;
   },
 ): Promise<TeacherDashboardSummary> {
+  // In a staff preview `supabase` is the service role, which skips the database limit.
+  const programScope = options.programScope ?? WHOLE_SCHOOL_SCOPE;
+  const programIds = scopedProgramIds(programScope);
   const messagesEnabled = teacherFeatureEnabled(features, "messages");
   const calendarEnabled = teacherFeatureEnabled(features, "calendar");
   const myStudentsEnabled = teacherFeatureEnabled(features, "my_students");
@@ -118,10 +129,15 @@ export async function fetchTeacherDashboardSummary(
     staffClassrooms,
   ] = await Promise.all([
     myStudentsEnabled && staffMemberId
-      ? listAssignedEnrolledStudents(supabase, organizationId, staffMemberId)
+      ? listAssignedEnrolledStudents(supabase, organizationId, staffMemberId, { programIds })
       : Promise.resolve([] as AdminEnrolledStudentSummary[]),
     calendarEnabled
-      ? listUpcomingEventsForOrg(supabase, organizationId, 3)
+      ? listUpcomingEventsForOrg(
+          supabase,
+          organizationId,
+          3,
+          eventAudienceForStaffScope(programScope),
+        )
       : Promise.resolve([] as OrganizationEvent[]),
     messagesEnabled && options.userId
       ? getTeacherMessagesUnreadCount(
@@ -157,7 +173,7 @@ export async function fetchTeacherDashboardSummary(
       limit: 25,
     }),
     myStudentsEnabled && staffMemberId
-      ? listStaffClassroomsForTeacher(supabase, organizationId, staffMemberId)
+      ? listStaffClassroomsForTeacher(supabase, organizationId, staffMemberId, { programIds })
       : Promise.resolve([] as StaffClassroomOption[]),
   ]);
 
@@ -178,7 +194,7 @@ export async function fetchTeacherDashboardSummary(
     : schoolTeacherPath(slug, "attendance");
 
   const attendanceTodayPromise = attendanceEnabled
-    ? loadAttendanceRoster(admin, organizationId, todayKey)
+    ? loadAttendanceRoster(admin, organizationId, todayKey, { programIds })
         .then((roster) => ({
           date: roster.date,
           summary: roster.summary,

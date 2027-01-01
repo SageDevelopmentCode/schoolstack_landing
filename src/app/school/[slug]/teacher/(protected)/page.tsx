@@ -2,6 +2,8 @@ import { notFound, redirect } from "next/navigation";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
 import { getFirstTeacherNavPath } from "@/lib/organization-settings/teacher-nav";
 import { schoolTeacherPath } from "@/lib/organization-settings/teacher-routes";
+import { getRequestUser } from "@/lib/auth/session";
+import { getCachedTeacherFeatures } from "@/lib/staff/teacher-portal-access-request";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +19,16 @@ export default async function SchoolTeacherIndexPage({ params }: PageProps) {
     notFound();
   }
 
+  // The layout handles signed-out visitors; this only picks the first page they can open.
+  const user = await getRequestUser();
+  const features = user
+    ? await getCachedTeacherFeatures(user.id, org.id, org.features)
+    : org.features;
+
   const firstPath = getFirstTeacherNavPath(
     slug,
-    org.features.teacher,
-    org.features.feature_nav?.teacher,
+    features.teacher,
+    features.feature_nav?.teacher,
   );
 
   if (firstPath) {

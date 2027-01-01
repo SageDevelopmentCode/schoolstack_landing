@@ -4,6 +4,7 @@ import { apiError } from "@/lib/api/route-errors";
 import {
   addStaffPortalAccess,
   listStaffMembers,
+  parseStaffProgramAccess,
   StaffMemberError,
   type StaffPortalRole,
 } from "@/lib/staff/staff-members";
@@ -30,6 +31,8 @@ type CreateStaffBody = {
   lastName?: string;
   roleTitle?: string;
   portalRole?: StaffPortalRole;
+  programAccess?: unknown;
+  programIds?: unknown;
 };
 
 async function resolveOrganizationId(
@@ -64,11 +67,15 @@ export async function GET(request: Request, context: RouteContext) {
 
     await requireSchoolAdminUser(supabase, organizationId, request);
 
-    const staffMembers = await listStaffMembersWithLoginStatus(
-      admin,
-      organizationId,
-      listStaffMembers,
-    );
+    const [staffMembers, programs] = await Promise.all([
+      listStaffMembersWithLoginStatus(admin, organizationId, listStaffMembers),
+      admin
+        .from("programs")
+        .select("id, name")
+        .eq("organization_id", organizationId)
+        .order("created_at", { ascending: true }),
+    ]);
+    if (programs.error) throw programs.error;
 
     const countsByStaffId = await fetchAssignedStudentCountsByStaffIds(
       admin,
@@ -81,7 +88,13 @@ export async function GET(request: Request, context: RouteContext) {
       assignedStudentCount: countsByStaffId.get(member.id) ?? 0,
     }));
 
-    return NextResponse.json({ staffMembers: staffMembersWithCounts });
+    return NextResponse.json({
+      staffMembers: staffMembersWithCounts,
+      programs: (programs.data ?? []).map((program) => ({
+        id: String(program.id),
+        name: String(program.name),
+      })),
+    });
   } catch (error) {
     if (error instanceof SchoolAdminAuthError) {
       return apiError(ROUTE, {
@@ -147,6 +160,7 @@ export async function POST(request: Request, context: RouteContext) {
       });
     }
 
+    const programAccess = parseStaffProgramAccess(body);
     const staffMember = await addStaffPortalAccess(admin, {
       organizationId,
       email,
@@ -154,6 +168,7 @@ export async function POST(request: Request, context: RouteContext) {
       lastName,
       roleTitle,
       portalRole,
+      programAccess,
     });
 
     void logSchoolAdminActivity(admin, {
@@ -165,7 +180,7 @@ export async function POST(request: Request, context: RouteContext) {
       summary: `Added staff member ${firstName} ${lastName}`,
       entityType: "staff_member",
       entityId: staffMember.id,
-      metadata: { email, portalRole, roleTitle },
+      metadata: { email, portalRole, roleTitle, ...programAccess },
       request,
     });
 

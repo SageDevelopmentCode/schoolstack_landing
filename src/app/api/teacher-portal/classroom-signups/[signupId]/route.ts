@@ -9,15 +9,18 @@ import {
   listClassroomSignupResponses,
 } from "@/lib/classroom-signups/load-teacher-signups";
 import {
+  ClassroomSignupScopeError,
   closeClassroomSignup,
   updateClassroomSignup,
   type UpdateClassroomSignupInput,
 } from "@/lib/classroom-signups/mutations";
+import { toTeacherVisibleSignupResponses } from "@/lib/classroom-signups/teacher-response-visibility";
 import { classroomAudienceRequiresSelection } from "@/lib/classroom-signups/validate-signup-audience";
 import {
   getTeacherPortalStaffMemberIdForUser,
   getStaffUserProfile,
 } from "@/lib/staff/teacher-portal-access";
+import { loadStaffProgramScope } from "@/lib/staff/staff-program-scope";
 import { createAdminClient } from "@/utils/supabase/admin";
 import {
   createClientFromRequest,
@@ -95,7 +98,15 @@ export async function GET(request: Request, context: RouteContext) {
       signupId,
     );
 
-    return NextResponse.json({ signup, responses });
+    return NextResponse.json({
+      signup,
+      responses: await toTeacherVisibleSignupResponses(
+        admin,
+        organizationId,
+        await loadStaffProgramScope(admin, organizationId, staffMemberId),
+        responses,
+      ),
+    });
   } catch (error) {
     return apiError(ROUTE, {
       request,
@@ -273,6 +284,15 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     return NextResponse.json({ signup });
   } catch (error) {
+    if (error instanceof ClassroomSignupScopeError) {
+      return apiError(ROUTE, {
+        request,
+        status: 403,
+        error: error.message,
+        code: "forbidden",
+      });
+    }
+
     return apiError(ROUTE, {
       request,
       status: 500,

@@ -8,6 +8,10 @@ import {
   loadOrganizationScheduleSettings,
   userCanManageOrganizationEvents,
 } from "@/lib/school-events/schedule-settings";
+import {
+  isProgramInStaffScope,
+  loadStaffProgramScopeForUser,
+} from "@/lib/staff/staff-program-scope";
 import { createAdminClient } from "@/utils/supabase/admin";
 
 export class OrganizationEventManageAuthError extends Error {
@@ -107,6 +111,29 @@ export async function programBelongsToOrganization(
 
   if (error) throw error;
   return Boolean(data);
+}
+
+/** Limited staff can only touch school-wide events and those of their own programs. */
+export async function assertCanManageEventPrograms(
+  admin: SupabaseClient,
+  input: {
+    organizationId: string;
+    userId: string;
+    programIds: (string | null | undefined)[];
+  },
+): Promise<void> {
+  if (!input.programIds.some(Boolean)) return;
+  const scope = await loadStaffProgramScopeForUser(
+    admin,
+    input.organizationId,
+    input.userId,
+  );
+  if (input.programIds.every((id) => isProgramInStaffScope(scope, id))) return;
+  throw new OrganizationEventManageAuthError(
+    "You can only manage events for your own programs.",
+    "forbidden",
+    403,
+  );
 }
 
 export async function requireCanManageOrganizationEvents(

@@ -4,6 +4,7 @@ import { apiError } from "@/lib/api/route-errors";
 import { getSchoolAdminUserProfile } from "@/lib/school-admin/access";
 import {
   OrganizationEventManageAuthError,
+  assertCanManageEventPrograms,
   programBelongsToOrganization,
   requireCanManageOrganizationEvents,
 } from "@/lib/school-events/event-manage-access";
@@ -61,6 +62,12 @@ export async function POST(request: Request) {
         });
       }
     }
+
+    await assertCanManageEventPrograms(admin, {
+      organizationId: parsed.organizationId,
+      userId: user.id,
+      programIds: [parsed.input.programId],
+    });
 
     const actor = getSchoolAdminUserProfile(user);
     const event = await createOrganizationEvent(

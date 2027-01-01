@@ -595,6 +595,20 @@ describe("filterParentActivityEventsForFamily classroom signups", () => {
     );
     assert.equal(signedUp.length, 1);
   });
+
+  it("keeps a signup visible to a family that signed up and then left its audience", async () => {
+    const filtered = await filterParentActivityEventsForFamily(
+      createSignupAudienceSupabase({
+        signups: [signupRow("closed")],
+        classroomEnrollments: [{ family_id: "family-meraki", student_id: "s-1" }],
+        responses: [{ signup_id: "signup-1", status: "confirmed" }],
+      }),
+      "org-1",
+      "family-other",
+      [signupEvent(ACTIVITY_ACTIONS.CLASSROOM_SIGNUP_CLOSED)],
+    );
+    assert.equal(filtered.length, 1);
+  });
 });
 
 describe("filterParentActivityEventsForFamily committee broadcasts", () => {

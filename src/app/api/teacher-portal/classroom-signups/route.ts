@@ -7,7 +7,10 @@ import {
 import { countAssignedFamiliesForTeacher } from "@/lib/classroom-signups/audience";
 import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teacher-classrooms";
 import { listTeacherClassroomSignups } from "@/lib/classroom-signups/load-teacher-signups";
-import { publishClassroomSignup } from "@/lib/classroom-signups/mutations";
+import {
+  ClassroomSignupScopeError,
+  publishClassroomSignup,
+} from "@/lib/classroom-signups/mutations";
 import type { ClassroomSignupDraft } from "@/lib/classroom-signups/types";
 import { classroomAudienceRequiresSelection } from "@/lib/classroom-signups/validate-signup-audience";
 import {
@@ -211,6 +214,15 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ signup });
   } catch (error) {
+    if (error instanceof ClassroomSignupScopeError) {
+      return apiError(ROUTE, {
+        request,
+        status: 403,
+        error: error.message,
+        code: "forbidden",
+      });
+    }
+
     return apiError(ROUTE, {
       request,
       status: 500,

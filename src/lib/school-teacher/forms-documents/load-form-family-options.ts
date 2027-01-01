@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teacher-classrooms";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 export type FormFamilyOption = {
   id: string;
@@ -23,6 +24,8 @@ async function loadEnrolledFamilyOptions(
     limit?: number;
     familyIds?: string[];
     classroomIds?: string[];
+    /** Only learners of these programs (limited staff). */
+    programIds?: string[];
   },
 ): Promise<FormFamilyOption[]> {
   const limit = Math.min(Math.max(options?.limit ?? 25, 1), 100);
@@ -54,6 +57,9 @@ async function loadEnrolledFamilyOptions(
 
   if (options?.familyIds?.length) {
     enrollmentQuery = enrollmentQuery.in("students.family_id", options.familyIds);
+  }
+  if (options?.programIds) {
+    enrollmentQuery = enrollmentQuery.in("program_id", options.programIds);
   }
 
   const { data: enrollmentRows, error } = await enrollmentQuery;
@@ -174,14 +180,14 @@ export async function loadTeacherFormFamilyOptions(
   staffMemberId: string,
   options?: { query?: string; limit?: number; familyIds?: string[] },
 ): Promise<FormFamilyOption[]> {
-  const classroomOptions = await loadTeacherClassroomOptions(
-    admin,
-    organizationId,
-    staffMemberId,
-  );
+  const [classroomOptions, scope] = await Promise.all([
+    loadTeacherClassroomOptions(admin, organizationId, staffMemberId),
+    loadStaffProgramScope(admin, organizationId, staffMemberId),
+  ]);
   return loadEnrolledFamilyOptions(admin, organizationId, {
     ...options,
     classroomIds: classroomOptions.map((option) => option.id),
+    programIds: scopedProgramIds(scope),
   });
 }
 

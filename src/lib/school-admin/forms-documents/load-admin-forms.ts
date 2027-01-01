@@ -9,6 +9,7 @@ import {
   listFormResponsesByFormIds,
   listFormResponsesForForm,
 } from "@/lib/school-teacher/forms-documents/load-teacher-forms";
+import { fetchAllPostgrestRows } from "@/lib/supabase/fetch-all-rows";
 import type {
   TeacherFormSignatureRow,
   TeacherParentFormCategory,
@@ -67,20 +68,21 @@ export async function listOrgParentForms(
   organizationId: string,
   options: ListOrgParentFormsOptions = {},
 ): Promise<AdminParentForm[]> {
-  let query = admin
-    .from("teacher_parent_forms")
-    .select(TEACHER_PARENT_FORM_SELECT)
-    .eq("organization_id", organizationId);
+  const rows = (await fetchAllPostgrestRows(async (from, to) => {
+    let query = admin
+      .from("teacher_parent_forms")
+      .select(TEACHER_PARENT_FORM_SELECT)
+      .eq("organization_id", organizationId);
 
-  if (options.category) {
-    query = query.eq("form_category", options.category);
-  }
+    if (options.category) {
+      query = query.eq("form_category", options.category);
+    }
 
-  const { data, error } = await query.order("created_at", { ascending: false });
-
-  if (error) throw error;
-
-  const rows = (data ?? []) as TeacherParentFormRow[];
+    return query
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(from, to);
+  })) as TeacherParentFormRow[];
   const staffMemberIds = [...new Set(rows.map((row) => String(row.created_by_staff_member_id)))];
   const staffNameById = await loadStaffNamesById(admin, organizationId, staffMemberIds);
 

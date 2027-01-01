@@ -30,7 +30,11 @@ export function computeFormMetrics(forms: TeacherParentForm[]): TeacherFormMetri
     if (form.status === "active") {
       pendingSignatures += form.totalFamilies - form.signedFamilies;
     }
-    if (form.status === "archived" && form.signedFamilies === form.totalFamilies) {
+    if (
+      form.status === "archived" &&
+      form.totalFamilies > 0 &&
+      form.signedFamilies === form.totalFamilies
+    ) {
       const updated = new Date(form.updatedAt);
       if (updated >= monthStart) completedThisMonth += 1;
     }

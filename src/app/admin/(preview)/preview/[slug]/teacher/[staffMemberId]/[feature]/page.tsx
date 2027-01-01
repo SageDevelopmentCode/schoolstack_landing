@@ -32,6 +32,10 @@ import {
 import { staffPreviewFeaturePath } from "@/lib/staff/staff-preview-paths";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
+import {
+  loadStaffProgramScope,
+  resolveScopedTeacherFeatures,
+} from "@/lib/staff/staff-program-scope";
 
 const TeacherNewslettersPage = nextDynamic(
   () => import("@/components/school-teacher/newsletters/TeacherNewslettersPage"),
@@ -123,12 +127,21 @@ export default async function StaffTeacherPreviewFeaturePage({
 
   const previewBasePath = staffPreviewBasePath(slug, staffMemberId);
   const admin = createAdminClient();
+  const features = await resolveScopedTeacherFeatures(
+    admin,
+    org.id,
+    org.features,
+    await loadStaffProgramScope(admin, org.id, staffMemberId),
+  );
+  if (!isTeacherFeatureEnabled(features, feature)) {
+    notFound();
+  }
 
   if (feature === "dashboard") {
     const initialSummary = await loadTeacherDashboardPreviewData({
       organizationId: org.id,
       slug,
-      features: org.features,
+      features,
       staffMemberId,
       schoolName: org.name,
     });
@@ -139,7 +152,7 @@ export default async function StaffTeacherPreviewFeaturePage({
         slug={slug}
         schoolName={org.name}
         branding={org.branding}
-        features={org.features}
+        features={features}
         userProfile={previewContext.userProfile}
         roleTitle={previewContext.roleTitle}
         portalRole={previewContext.portalRole}
@@ -165,6 +178,7 @@ export default async function StaffTeacherPreviewFeaturePage({
         staffMemberId={initialData.staffMemberId}
         initialStudents={initialData.students}
         initialClassrooms={initialData.staffClassrooms}
+        programIds={initialData.programIds}
         previewMode
       />
     );

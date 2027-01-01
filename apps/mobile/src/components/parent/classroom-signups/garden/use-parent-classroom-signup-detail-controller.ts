@@ -79,21 +79,25 @@ export function useParentClassroomSignupDetailController({
     [applySubmittedResponse, signupId],
   );
 
-  const onWithdrawn = useCallback(
-    (_familyId: string, allResponses: ClassroomSignupResponse[]) => {
-      setFamilyResponse(null);
-      setResponses(allResponses);
-      applyWithdrawnResponse(signupId);
-    },
-    [applyWithdrawnResponse, signupId],
-  );
-
-  const retry = useCallback(() => void loadDetail(), [loadDetail]);
   // Opened from a deep link there is nothing to pop; fall back to the signups list.
   const onBack = useCallback(
     () => goBackOrReplace(router, parentClassroomSignupsRoute(slug)),
     [router, slug],
   );
+
+  const outsideAudience = signup?.outsideAudience === true;
+  const onWithdrawn = useCallback(
+    (_familyId: string, allResponses: ClassroomSignupResponse[]) => {
+      setFamilyResponse(null);
+      setResponses(allResponses);
+      applyWithdrawnResponse(signupId);
+      // The family can't sign up again, so there is nothing left to show here.
+      if (outsideAudience) onBack();
+    },
+    [applyWithdrawnResponse, onBack, outsideAudience, signupId],
+  );
+
+  const retry = useCallback(() => void loadDetail(), [loadDetail]);
 
   return {
     organizationId,

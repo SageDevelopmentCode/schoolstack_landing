@@ -6,7 +6,9 @@ import type { OrganizationEvent, SchoolEventColorKey, SchoolEventType } from "./
 export type OrganizationEventAudienceScope =
   | { mode: "all" }
   | { mode: "main_portal" }
-  | { mode: "program_portal"; programId: string };
+  | { mode: "program_portal"; programId: string }
+  /** School-wide events plus those of the given programs (limited staff). */
+  | { mode: "programs"; programIds: string[] };
 
 export type CreateOrganizationEventInput = {
   title: string;
@@ -58,6 +60,7 @@ function applyOrganizationEventAudienceScope<
   T extends {
     is(column: string, value: null): T;
     eq(column: string, value: string): T;
+    or(filters: string): T;
   },
 >(query: T, scope?: OrganizationEventAudienceScope): T {
   if (!scope || scope.mode === "all") {
@@ -65,6 +68,11 @@ function applyOrganizationEventAudienceScope<
   }
   if (scope.mode === "main_portal") {
     return query.is("program_id", null);
+  }
+  if (scope.mode === "programs") {
+    return scope.programIds.length === 0
+      ? query.is("program_id", null)
+      : query.or(`program_id.is.null,program_id.in.(${scope.programIds.join(",")})`);
   }
   return query.eq("program_id", scope.programId);
 }

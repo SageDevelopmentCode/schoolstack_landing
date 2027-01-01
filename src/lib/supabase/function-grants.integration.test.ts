@@ -44,6 +44,10 @@ const SERVICE_ONLY_FUNCTIONS: Array<{ name: string; args: Record<string, unknown
   },
   { name: "save_friday_branch_schedule", args: { p_organization_id: ZERO, p_blocks: [] } },
   {
+    name: "set_staff_program_access",
+    args: { p_organization_id: ZERO, p_staff_member_id: ZERO, p_program_access: "all", p_program_ids: [] },
+  },
+  {
     name: "append_program_coop_supply_assigned_family",
     args: { p_item_id: ZERO, p_program_id: ZERO, p_organization_id: ZERO, p_family_id: ZERO },
   },

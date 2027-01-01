@@ -173,6 +173,30 @@ export const mySchoolGuides: WebHelpGuideTemplate[] = [
     ],
   },
   {
+    id: "limit-staff-to-programs",
+    platform: "web",
+    topic: "My School",
+    title: "Limit a staff member to certain programs",
+    summary: "Give a teacher access to one program, like a co-op, without showing them the rest of the school.",
+    keywords: ["program access", "limit teacher", "restrict", "only one program", "co-op teacher", "permissions", "staff"],
+    requiredFeatures: needs("staff"),
+    steps: [
+      {
+        title: "Open Portal access",
+        description: "Select the person in Staff, then click the Portal access tab. When adding someone new, Program access is at the bottom of the Add staff form. It shows when your school has more than one program.",
+        action: { label: "Open Staff", path: myschool("staff") },
+      },
+      {
+        title: "Choose their programs",
+        description: "Under Program access, pick Only certain programs, check the programs they work with, then click Save program access.",
+      },
+      {
+        title: "Know what they'll see",
+        description: "They see learners, families, attendance and events for those programs, plus school-wide events. Attendance is hidden if none of their programs take it. If a family has a child in another program, they can message the parents but can't open that child.",
+      },
+    ],
+  },
+  {
     id: "assign-learners-to-staff",
     platform: "web",
     topic: "My School",

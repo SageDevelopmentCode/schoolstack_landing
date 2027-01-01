@@ -125,7 +125,9 @@ function SignupDetailReady({
                   {savedSummary ? <Text style={styles.savedBody}>{savedSummary}</Text> : null}
                   {!closed ? (
                     <Text style={styles.savedMeta}>
-                      You can change or withdraw while it&apos;s open.
+                      {form.withdrawOnly
+                        ? 'This signup is no longer open to your family. You can still withdraw.'
+                        : "You can change or withdraw while it's open."}
                     </Text>
                   ) : null}
                 </View>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { apiError } from "@/lib/api/route-errors";
 import { loadAttendancePickupContacts } from "@/lib/school-admin/attendance/attendance-pickup-contacts";
 import {
+  assertTeacherCanOpenStudentAttendance,
   requireTeacherAttendanceAccess,
   TeacherPortalAuthError,
 } from "@/lib/school-teacher/attendance/require-teacher-attendance-access";
@@ -27,9 +28,15 @@ export async function GET(request: Request) {
   }
 
   try {
-    await requireTeacherAttendanceAccess(supabase, organizationId);
+    const { programScope } = await requireTeacherAttendanceAccess(supabase, organizationId);
 
     const admin = createAdminClient();
+    await assertTeacherCanOpenStudentAttendance(
+      admin,
+      organizationId,
+      programScope,
+      studentId,
+    );
     const contacts = await loadAttendancePickupContacts(
       admin,
       organizationId,

@@ -19,6 +19,7 @@ import {
   getTeacherPortalStaffMemberIdForUser,
   getStaffUserProfile,
 } from "@/lib/staff/teacher-portal-access";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 import { createAdminClient } from "@/utils/supabase/admin";
 import {
   createClientFromRequest,
@@ -95,6 +96,7 @@ export async function GET(request: Request, context: RouteContext) {
       organizationId,
       formId,
       form.dueDate,
+      await loadStaffProgramScope(admin, organizationId, staffMemberId),
     );
 
     return NextResponse.json({ form, signatureRows });
@@ -200,6 +202,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       return NextResponse.json({ form });
     }
 
+    const scope = await loadStaffProgramScope(admin, organizationId, staffMemberId);
     const existingForm = await getTeacherParentFormById(
       admin,
       organizationId,
@@ -233,6 +236,7 @@ export async function PATCH(request: Request, context: RouteContext) {
           actorUserId: user.id,
           actorName: profile.displayName,
           actorEmail: profile.email,
+          programIds: scopedProgramIds(scope),
         }),
         {
           organizationId,
@@ -248,7 +252,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     const signatureRows =
       form.status === "active"
-        ? await listFormResponsesForForm(admin, organizationId, form.id, form.dueDate)
+        ? await listFormResponsesForForm(admin, organizationId, form.id, form.dueDate, scope)
         : [];
 
     return NextResponse.json({ form, signatureRows });

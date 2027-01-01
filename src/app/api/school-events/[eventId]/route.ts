@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { apiError } from "@/lib/api/route-errors";
 import {
   OrganizationEventManageAuthError,
+  assertCanManageEventPrograms,
   programBelongsToOrganization,
   requireCanManageOrganizationEvents,
 } from "@/lib/school-events/event-manage-access";
@@ -20,18 +21,22 @@ const ROUTE = "/api/school-events/[eventId]";
 
 type RouteContext = { params: Promise<{ eventId: string }> };
 
-async function loadEventOrganizationId(
+async function loadEventOwner(
   eventId: string,
-): Promise<string | null> {
+): Promise<{ organizationId: string; programId: string | null } | null> {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("organization_events")
-    .select("organization_id")
+    .select("organization_id, program_id")
     .eq("id", eventId)
     .maybeSingle();
 
   if (error) throw error;
-  return data?.organization_id ? String(data.organization_id) : null;
+  if (!data?.organization_id) return null;
+  return {
+    organizationId: String(data.organization_id),
+    programId: data.program_id ? String(data.program_id) : null,
+  };
 }
 
 export async function PATCH(
@@ -72,17 +77,14 @@ export async function PATCH(
 
   try {
     const supabase = await createClientFromRequest(request);
-    await requireCanManageOrganizationEvents(
+    const user = await requireCanManageOrganizationEvents(
       supabase,
       parsed.organizationId,
       request,
     );
 
-    const existingOrganizationId = await loadEventOrganizationId(eventId);
-    if (
-      !existingOrganizationId ||
-      existingOrganizationId !== parsed.organizationId
-    ) {
+    const existing = await loadEventOwner(eventId);
+    if (!existing || existing.organizationId !== parsed.organizationId) {
       return apiError(ROUTE, {
         request,
         status: 404,
@@ -107,6 +109,12 @@ export async function PATCH(
         });
       }
     }
+
+    await assertCanManageEventPrograms(admin, {
+      organizationId: parsed.organizationId,
+      userId: user.id,
+      programIds: [existing.programId, parsed.input.programId],
+    });
 
     await updateOrganizationEvent(admin, eventId, parsed.input);
     return NextResponse.json({ ok: true });
@@ -158,14 +166,14 @@ export async function DELETE(
 
   try {
     const supabase = await createClientFromRequest(request);
-    await requireCanManageOrganizationEvents(
+    const user = await requireCanManageOrganizationEvents(
       supabase,
       organizationId,
       request,
     );
 
-    const existingOrganizationId = await loadEventOrganizationId(eventId);
-    if (!existingOrganizationId || existingOrganizationId !== organizationId) {
+    const existing = await loadEventOwner(eventId);
+    if (!existing || existing.organizationId !== organizationId) {
       return apiError(ROUTE, {
         request,
         status: 404,
@@ -175,6 +183,11 @@ export async function DELETE(
     }
 
     const admin = createAdminClient();
+    await assertCanManageEventPrograms(admin, {
+      organizationId,
+      userId: user.id,
+      programIds: [existing.programId],
+    });
     await deleteOrganizationEvent(admin, eventId);
     return NextResponse.json({ ok: true });
   } catch (err) {
