@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { listOrgParentForms } from "@/lib/school-admin/forms-documents/load-admin-forms";
 import { POSTGREST_DEFAULT_MAX_ROWS } from "@/lib/supabase/fetch-all-rows";
 import {
+  limitFormsToScope,
   listFormResponsesByFormIds,
   listFormResponsesForForm,
   listTeacherParentForms,
@@ -121,6 +122,17 @@ const studentRow = (index: number): Row => ({
   last_name: String(index),
 });
 
+/** The dotted key is how the query filters on the joined student. */
+const enrollmentRow = (index: number, programId: string): Row => ({
+  id: `enrollment-${pad(index)}`,
+  organization_id: "org",
+  status: "enrolled",
+  program_id: programId,
+  student_id: `student-${pad(index)}`,
+  "students.family_id": `family-${pad(index)}`,
+  students: { family_id: `family-${pad(index)}`, families: { name: `Family ${index}` } },
+});
+
 const expectedNames = times(TOTAL, (index) => `Kid ${index}`).sort();
 
 describe("form lists past the row cap", () => {
@@ -171,6 +183,38 @@ describe("form lists past the row cap", () => {
       expectedNames,
     );
     assert.ok(formIds.slice(1).every((formId) => byForm[formId].length === 1));
+    assert.ok(requests.every((request) => request.ids <= 200));
+  });
+
+  it("counts a limited teacher's signatures, asking for forms in groups", async () => {
+    const formIds = times(450, (index) => String(formRow(index).id));
+    const outsider = TOTAL;
+    const { client, requests } = cappedClient({
+      teacher_parent_form_responses: [
+        ...times(TOTAL, (index) => responseRow(formIds[0], index)),
+        ...formIds.slice(1).map((formId) => ({ ...responseRow(formId, 0), status: "signed" })),
+        ...formIds.map((formId) => ({ ...responseRow(formId, outsider), status: "signed" })),
+      ],
+      enrollments: [
+        ...times(TOTAL, (index) => enrollmentRow(index, "program-a")),
+        enrollmentRow(outsider, "program-b"),
+      ],
+    });
+    const familyIds = [`family-${pad(0)}`, `family-${pad(outsider)}`];
+    const forms = formIds.map((id) => ({ id, familyIds }) as TeacherParentForm);
+
+    const limited = await limitFormsToScope(
+      client,
+      "org",
+      { mode: "selected", programIds: ["program-a"] },
+      forms,
+    );
+
+    assert.deepEqual(
+      limited.map((form) => [form.id, form.totalFamilies, form.signedFamilies]),
+      formIds.map((id, index) => (index === 0 ? [id, TOTAL, 0] : [id, 1, 1])),
+    );
+    assert.ok(limited.every((form) => form.familyNames.join() === "Family 0"));
     assert.ok(requests.every((request) => request.ids <= 200));
   });
 });

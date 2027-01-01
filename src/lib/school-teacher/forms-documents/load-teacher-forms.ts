@@ -92,15 +92,19 @@ export async function limitFormsToScope(
   if (scope.mode === "all" || forms.length === 0) return forms;
 
   const formIds = forms.map((form) => form.id);
-  const responses = await fetchAllPostgrestRows<ResponseCountRow>((from, to) =>
-    admin
-      .from("teacher_parent_form_responses")
-      .select("form_id, family_id, student_ids, status")
-      .eq("organization_id", organizationId)
-      .in("form_id", formIds)
-      .order("id", { ascending: true })
-      .range(from, to),
-  );
+  const responses: ResponseCountRow[] = [];
+  for (const formIdChunk of chunkArray(formIds, ID_LOOKUP_CHUNK_SIZE)) {
+    const chunkRows = await fetchAllPostgrestRows<ResponseCountRow>((from, to) =>
+      admin
+        .from("teacher_parent_form_responses")
+        .select("form_id, family_id, student_ids, status")
+        .eq("organization_id", organizationId)
+        .in("form_id", formIdChunk)
+        .order("id", { ascending: true })
+        .range(from, to),
+    );
+    for (const row of chunkRows) responses.push(row);
+  }
   const learners = await loadStaffScopedLearners(admin, organizationId, scope, [
     ...forms.flatMap((form) => form.familyIds),
     ...responses.map((row) => String(row.family_id)),
