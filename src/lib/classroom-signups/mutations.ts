@@ -1,9 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import {
-  countAssignedFamiliesForTeacher,
-  countFamiliesForClassroomIds,
-  resolveAudienceFamilyIds,
-} from "./audience";
+import { resolveAudienceFamilyIds } from "./audience";
 import {
   CLASSROOM_SIGNUP_RESPONSE_SELECT,
   CLASSROOM_SIGNUP_SELECT,
@@ -67,38 +63,12 @@ export async function publishClassroomSignup(
     input.classroomId,
     ...classroomIds,
   ]);
-  const draftSignup = {
-    organizationId,
-    createdByStaffMemberId: staffMemberId,
+  const familyCount = await resolveSignupFamilyCount(admin, organizationId, staffMemberId, {
     audience: input.audience,
     classroomId: input.classroomId,
     classroomIds,
-  };
-
-  let familyCount = 0;
-  if (status === "open") {
-    if (input.audience === "assigned") {
-      familyCount = await countAssignedFamiliesForTeacher(
-        admin,
-        organizationId,
-        staffMemberId,
-      );
-    } else if (input.audience === "classrooms" && classroomIds.length > 0) {
-      const result = await countFamiliesForClassroomIds(
-        admin,
-        organizationId,
-        classroomIds,
-      );
-      familyCount = result.count;
-    } else if (input.classroomId) {
-      const familyIds = await resolveAudienceFamilyIds(admin, {
-        ...draftSignup,
-        organizationId,
-        createdByStaffMemberId: staffMemberId,
-      });
-      familyCount = familyIds.length;
-    }
-  }
+    status,
+  });
 
   let config = input.config ?? {};
   if (input.audience === "classrooms" && classroomIds.length > 0) {
@@ -187,31 +157,14 @@ async function resolveSignupFamilyCount(
 ): Promise<number> {
   if (input.status !== "open") return 0;
 
-  if (input.audience === "assigned") {
-    return countAssignedFamiliesForTeacher(admin, organizationId, staffMemberId);
-  }
-
-  if (input.audience === "classrooms" && input.classroomIds.length > 0) {
-    const result = await countFamiliesForClassroomIds(
-      admin,
-      organizationId,
-      input.classroomIds,
-    );
-    return result.count;
-  }
-
-  if (input.classroomId) {
-    const familyIds = await resolveAudienceFamilyIds(admin, {
-      organizationId,
-      createdByStaffMemberId: staffMemberId,
-      audience: input.audience,
-      classroomId: input.classroomId,
-      classroomIds: input.classroomIds,
-    });
-    return familyIds.length;
-  }
-
-  return 0;
+  const familyIds = await resolveAudienceFamilyIds(admin, {
+    organizationId,
+    createdByStaffMemberId: staffMemberId,
+    audience: input.audience,
+    classroomId: input.classroomId,
+    classroomIds: input.classroomIds,
+  });
+  return familyIds.length;
 }
 
 export async function updateClassroomSignup(

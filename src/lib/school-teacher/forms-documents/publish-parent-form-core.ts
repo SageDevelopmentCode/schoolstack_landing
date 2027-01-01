@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   countFormAudienceForType,
   resolveFormAudienceForType,
+  type FormAudienceOptions,
 } from "./audience";
 import {
   mapTeacherParentFormRow,
@@ -104,7 +105,7 @@ export type MaterializeFormResponsesResult = {
   insertedCount: number;
 };
 
-export type MaterializeFormResponsesOptions = {
+export type MaterializeFormResponsesOptions = FormAudienceOptions & {
   minExpectedCount?: number;
 };
 
@@ -166,6 +167,7 @@ export async function materializeFormResponses(
     audienceType,
     classroomIds,
     familyIds,
+    { programIds: options.programIds },
   );
   const expectedCount = families.length;
 
@@ -209,6 +211,7 @@ export async function publishParentFormCore(
   staffMemberId: string,
   input: PublishTeacherParentFormInput,
   uploadFile?: File | null,
+  options: FormAudienceOptions = {},
 ): Promise<TeacherParentForm> {
   validatePublishInput(input);
 
@@ -261,6 +264,7 @@ export async function publishParentFormCore(
         input.audienceType,
         classroomIds,
         familyIds,
+        options,
       )
     : 0;
 
@@ -300,7 +304,7 @@ export async function publishParentFormCore(
         input.audienceType,
         classroomIds,
         familyIds,
-        { minExpectedCount: totalFamilies },
+        { ...options, minExpectedCount: totalFamilies },
       );
     } catch (err) {
       await revertFormToDraft(admin, organizationId, formId);

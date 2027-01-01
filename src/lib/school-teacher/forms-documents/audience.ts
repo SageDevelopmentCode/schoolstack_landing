@@ -2,6 +2,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { countFamiliesForClassroomIds } from "@/lib/classroom-signups/audience";
 import type { TeacherFormAudienceType } from "./types";
 
+export type FormAudienceOptions = {
+  /** Only learners of these programs (limited staff). Admin forms leave it out. */
+  programIds?: string[];
+};
+
 export type FormAudienceFamily = {
   familyId: string;
   studentIds: string[];
@@ -12,13 +17,19 @@ async function classroomFamilyStudents(
   admin: SupabaseClient,
   organizationId: string,
   classroomId: string,
+  programIds?: string[],
 ): Promise<{ family_id: string; student_id: string }[]> {
-  const { data: junctionRows, error } = await admin
+  let junctionQuery = admin
     .from("enrollment_classrooms")
     .select("enrollments!inner ( student_id, status, students ( family_id ) )")
     .eq("organization_id", organizationId)
     .eq("classroom_id", classroomId)
     .eq("enrollments.status", "enrolled");
+  if (programIds) {
+    junctionQuery = junctionQuery.in("enrollments.program_id", programIds);
+  }
+
+  const { data: junctionRows, error } = await junctionQuery;
 
   if (error) throw error;
 
@@ -53,12 +64,18 @@ export async function resolveFormAudienceFamilies(
   admin: SupabaseClient,
   organizationId: string,
   classroomIds: string[],
+  options: FormAudienceOptions = {},
 ): Promise<FormAudienceFamily[]> {
   if (classroomIds.length === 0) return [];
 
   const byFamily = new Map<string, Set<string>>();
   for (const classroomId of classroomIds) {
-    const rows = await classroomFamilyStudents(admin, organizationId, classroomId);
+    const rows = await classroomFamilyStudents(
+      admin,
+      organizationId,
+      classroomId,
+      options.programIds,
+    );
     for (const row of rows) {
       const existing = byFamily.get(row.family_id) ?? new Set<string>();
       existing.add(row.student_id);
@@ -97,11 +114,13 @@ export async function countFormAudienceFamilies(
   admin: SupabaseClient,
   organizationId: string,
   classroomIds: string[],
+  options: FormAudienceOptions = {},
 ): Promise<number> {
   const result = await countFamiliesForClassroomIds(
     admin,
     organizationId,
     classroomIds,
+    options,
   );
   return result.count;
 }
@@ -110,10 +129,11 @@ export async function resolveFormAudienceFamiliesByIds(
   admin: SupabaseClient,
   organizationId: string,
   familyIds: string[],
+  options: FormAudienceOptions = {},
 ): Promise<FormAudienceFamily[]> {
   if (familyIds.length === 0) return [];
 
-  const { data: enrollmentRows, error } = await admin
+  let enrollmentQuery = admin
     .from("enrollments")
     .select(
       `
@@ -129,6 +149,11 @@ export async function resolveFormAudienceFamiliesByIds(
     .eq("organization_id", organizationId)
     .eq("status", "enrolled")
     .in("students.family_id", familyIds);
+  if (options.programIds) {
+    enrollmentQuery = enrollmentQuery.in("program_id", options.programIds);
+  }
+
+  const { data: enrollmentRows, error } = await enrollmentQuery;
 
   if (error) throw error;
 
@@ -182,11 +207,13 @@ export async function countFormAudienceFamiliesByIds(
   admin: SupabaseClient,
   organizationId: string,
   familyIds: string[],
+  options: FormAudienceOptions = {},
 ): Promise<number> {
   const families = await resolveFormAudienceFamiliesByIds(
     admin,
     organizationId,
     familyIds,
+    options,
   );
   return families.length;
 }
@@ -197,12 +224,13 @@ export async function resolveFormAudienceForType(
   audienceType: TeacherFormAudienceType,
   classroomIds: string[],
   familyIds: string[],
+  options: FormAudienceOptions = {},
 ): Promise<FormAudienceFamily[]> {
   if (audienceType === "families") {
-    return resolveFormAudienceFamiliesByIds(admin, organizationId, familyIds);
+    return resolveFormAudienceFamiliesByIds(admin, organizationId, familyIds, options);
   }
   if (audienceType === "classrooms") {
-    return resolveFormAudienceFamilies(admin, organizationId, classroomIds);
+    return resolveFormAudienceFamilies(admin, organizationId, classroomIds, options);
   }
   return [];
 }
@@ -213,12 +241,13 @@ export async function countFormAudienceForType(
   audienceType: TeacherFormAudienceType,
   classroomIds: string[],
   familyIds: string[],
+  options: FormAudienceOptions = {},
 ): Promise<number> {
   if (audienceType === "families") {
-    return countFormAudienceFamiliesByIds(admin, organizationId, familyIds);
+    return countFormAudienceFamiliesByIds(admin, organizationId, familyIds, options);
   }
   if (audienceType === "classrooms") {
-    return countFormAudienceFamilies(admin, organizationId, classroomIds);
+    return countFormAudienceFamilies(admin, organizationId, classroomIds, options);
   }
   return 0;
 }

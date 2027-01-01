@@ -18,6 +18,7 @@ import {
   getStaffUserProfile,
   TeacherPortalAuthError,
 } from "@/lib/staff/teacher-portal-access";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 import { createAdminClient } from "@/utils/supabase/admin";
 import {
   createClientFromRequest,
@@ -173,6 +174,7 @@ export async function POST(request: Request) {
       organizationId,
       user,
     );
+    const scope = await loadStaffProgramScope(admin, organizationId, staffMemberId);
     const form = await publishTeacherParentForm(
       admin,
       organizationId,
@@ -192,6 +194,7 @@ export async function POST(request: Request) {
           actorUserId: user.id,
           actorName: profile.displayName,
           actorEmail: profile.email,
+          programIds: scopedProgramIds(scope),
         }),
         {
           organizationId,
@@ -207,7 +210,7 @@ export async function POST(request: Request) {
 
     const signatureRows =
       form.status === "active"
-        ? await listFormResponsesForForm(admin, organizationId, form.id, form.dueDate)
+        ? await listFormResponsesForForm(admin, organizationId, form.id, form.dueDate, scope)
         : [];
 
     return NextResponse.json({ form, signatureRows });

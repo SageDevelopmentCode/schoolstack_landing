@@ -63,13 +63,19 @@ async function classroomFamilyStudents(
   admin: SupabaseClient,
   organizationId: string,
   classroomId: string,
+  programIds?: string[],
 ): Promise<FamilyStudentRow[]> {
-  const { data: junctionRows, error } = await admin
+  let junctionQuery = admin
     .from("enrollment_classrooms")
     .select("enrollments!inner ( student_id, status, students ( family_id ) )")
     .eq("organization_id", organizationId)
     .eq("classroom_id", classroomId)
     .eq("enrollments.status", "enrolled");
+  if (programIds) {
+    junctionQuery = junctionQuery.in("enrollments.program_id", programIds);
+  }
+
+  const { data: junctionRows, error } = await junctionQuery;
 
   if (error) throw error;
 
@@ -109,6 +115,10 @@ export async function countAssignedFamiliesForTeacher(
   return new Set(rows.map((row) => row.family_id)).size;
 }
 
+/**
+ * The families a signup is for. When its teacher is limited to certain programs, a shared
+ * classroom only counts for the families of those programs.
+ */
 export async function resolveAudienceFamilyIds(
   admin: SupabaseClient,
   signup: Pick<
@@ -120,22 +130,27 @@ export async function resolveAudienceFamilyIds(
     | "createdByStaffMemberId"
   >,
 ): Promise<string[]> {
-  if (signup.audience === "classrooms") {
-    return countFamiliesForClassroomIds(
-      admin,
-      signup.organizationId,
-      signup.classroomIds,
-    ).then((result) => result.familyIds);
-  }
+  if (signup.audience === "classrooms" || signup.audience === "classroom") {
+    const classroomIds =
+      signup.audience === "classrooms"
+        ? signup.classroomIds
+        : signup.classroomId
+          ? [signup.classroomId]
+          : [];
+    if (classroomIds.length === 0) return [];
 
-  if (signup.audience === "classroom") {
-    if (!signup.classroomId) return [];
-    const rows = await classroomFamilyStudents(
+    const scope = await loadStaffProgramScope(
       admin,
       signup.organizationId,
-      signup.classroomId,
+      signup.createdByStaffMemberId,
     );
-    return [...new Set(rows.map((row) => row.family_id))];
+    const { familyIds } = await countFamiliesForClassroomIds(
+      admin,
+      signup.organizationId,
+      classroomIds,
+      { programIds: scopedProgramIds(scope) },
+    );
+    return familyIds;
   }
 
   const rows = await assignedFamilyStudents(
@@ -150,11 +165,20 @@ export async function countFamiliesForClassroomIds(
   admin: SupabaseClient,
   organizationId: string,
   classroomIds: string[],
+  options: {
+    /** Only learners of these programs (limited staff). */
+    programIds?: string[];
+  } = {},
 ): Promise<{ familyIds: string[]; count: number }> {
   const uniqueFamilyIds = new Set<string>();
 
   for (const classroomId of classroomIds) {
-    const rows = await classroomFamilyStudents(admin, organizationId, classroomId);
+    const rows = await classroomFamilyStudents(
+      admin,
+      organizationId,
+      classroomId,
+      options.programIds,
+    );
     for (const row of rows) {
       uniqueFamilyIds.add(row.family_id);
     }

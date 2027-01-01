@@ -182,6 +182,48 @@ export async function filterStudentIdsInStaffScope(
   return studentIds.filter((id) => allowed.has(id));
 }
 
+export type StaffScopedLearners = {
+  studentIds: Set<string>;
+  /** Names of the families with at least one learner in scope, by family id. */
+  familyNameById: Map<string, string>;
+};
+
+/** Of these families, the ones in scope and their learners in scope. Null when not limited. */
+export async function loadStaffScopedLearners(
+  client: SupabaseClient,
+  organizationId: string,
+  scope: StaffProgramScope,
+  familyIds: string[],
+): Promise<StaffScopedLearners | null> {
+  if (scope.mode === "all") return null;
+
+  const learners: StaffScopedLearners = { studentIds: new Set(), familyNameById: new Map() };
+  const uniqueFamilyIds = [...new Set(familyIds)];
+  if (scope.programIds.length === 0 || uniqueFamilyIds.length === 0) return learners;
+
+  const { data, error } = await client
+    .from("enrollments")
+    .select("student_id, students!inner ( family_id, families ( name ) )")
+    .eq("organization_id", organizationId)
+    .eq("status", "enrolled")
+    .in("program_id", scope.programIds)
+    .in("students.family_id", uniqueFamilyIds);
+  if (error) throw error;
+
+  for (const row of data ?? []) {
+    const student = firstRelation<{ family_id?: unknown; families?: unknown }>(row.students);
+    if (!student?.family_id) continue;
+    const family = firstRelation<{ name?: unknown }>(student.families);
+    learners.studentIds.add(String(row.student_id));
+    learners.familyNameById.set(String(student.family_id), String(family?.name ?? "Family"));
+  }
+  return learners;
+}
+
+function firstRelation<T>(value: unknown): T | null {
+  return ((Array.isArray(value) ? value[0] : value) as T | null | undefined) ?? null;
+}
+
 export async function isStudentInStaffScope(
   client: SupabaseClient,
   organizationId: string,

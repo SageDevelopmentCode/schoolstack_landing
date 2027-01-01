@@ -378,7 +378,7 @@ export default function TeacherClassroomSignupSidebar({
                         <div className="min-w-0 flex-1">
                           <p className="m-0 text-[14px] font-extrabold text-[var(--sf-ink)]">{response.familyName}</p>
                           <p className="m-0 mt-0.5 text-[12.5px] font-semibold text-[var(--sf-soft)]">
-                            {response.studentName} · {describeSignupSelection(signup, response)}
+                            {[response.studentName, describeSignupSelection(signup, response)].filter(Boolean).join(" · ")}
                           </p>
                           {response.note ? (
                             <p className="m-0 mt-1 rounded-[10px] bg-[var(--sf-paper)] px-2.5 py-1.5 text-[12.5px] font-semibold text-[var(--sf-ink)]/80">

@@ -2,9 +2,18 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, describe, it } from "node:test";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { countAssignedFamiliesForTeacher } from "@/lib/classroom-signups/audience";
+import {
+  countAssignedFamiliesForTeacher,
+  isFamilyInSignupAudience,
+  resolveAudienceFamilyIds,
+} from "@/lib/classroom-signups/audience";
+import { loadTeacherClassroomSignupsPageData } from "@/lib/classroom-signups/load-classroom-signups-page-data";
 import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teacher-classrooms";
-import { ClassroomSignupScopeError, publishClassroomSignup } from "@/lib/classroom-signups/mutations";
+import {
+  ClassroomSignupScopeError,
+  publishClassroomSignup,
+  upsertClassroomSignupResponse,
+} from "@/lib/classroom-signups/mutations";
 import { resolveParticipantsForContact } from "@/lib/messages/api-helpers";
 import { listTeacherMessageContacts } from "@/lib/messages/contacts";
 import { mergeFeatures } from "@/lib/organization-settings/merge";
@@ -16,6 +25,9 @@ import { assertCanManageEventPrograms, OrganizationEventManageAuthError } from "
 import { listEventsForOrg } from "@/lib/school-events/events";
 import { assertTeacherCanOpenStudentAttendance } from "@/lib/school-teacher/attendance/require-teacher-attendance-access";
 import { loadTeacherFormFamilyOptions } from "@/lib/school-teacher/forms-documents/load-form-family-options";
+import { loadTeacherFormsDocumentsPageData } from "@/lib/school-teacher/forms-documents/load-forms-documents-page-data";
+import { publishTeacherParentForm } from "@/lib/school-teacher/forms-documents/mutations";
+import { sendTeacherParentFormPublishedNotifications } from "@/lib/school-teacher/forms-documents/teacher-parent-form-notifications";
 import { createTestAdminClient, integrationTestsEnabled } from "@/test/integration/helpers";
 import { addStaffPortalAccess, listStaffMembers, updateStaffMember } from "./staff-members";
 import {
@@ -50,6 +62,10 @@ describeIntegration("staff program access in service-role code", () => {
   let gradesGuardianId: string;
   let coopClassroomId: string;
   let gradesClassroomId: string;
+  let sharedFamilyId: string;
+  let gradesFamilyId: string;
+  let sharedClassroomId: string;
+  const enrollmentIds: string[] = [];
   const students: Record<string, string> = {};
   const userIds: string[] = [];
 
@@ -92,6 +108,8 @@ describeIntegration("staff program access in service-role code", () => {
 
     const sharedFamily = await insert("families", { organization_id: orgId, name: "Shared" });
     const gradesFamily = await insert("families", { organization_id: orgId, name: "GradesOnly" });
+    sharedFamilyId = sharedFamily;
+    gradesFamilyId = gradesFamily;
     const guardian = { organization_id: orgId, last_name: "Spa" };
     sharedGuardianId = await insert("guardians", { ...guardian, family_id: sharedFamily, first_name: "Shay" });
     gradesGuardianId = await insert("guardians", { ...guardian, family_id: gradesFamily, first_name: "Greer" });
@@ -115,6 +133,7 @@ describeIntegration("staff program access in service-role code", () => {
         program_id: programId,
         status: "enrolled",
       });
+      enrollmentIds.push(enrollmentId);
       const { error } = await admin
         .from("enrollment_classrooms")
         .insert({ organization_id: orgId, enrollment_id: enrollmentId, classroom_id: classroomId });
@@ -298,11 +317,215 @@ describeIntegration("staff program access in service-role code", () => {
     await assert.rejects(() => publish(limitedId, gradesClassroomId), ClassroomSignupScopeError);
   });
 
+  describe("in a shared classroom", () => {
+    before(async () => {
+      sharedClassroomId = await insert("classrooms", { organization_id: orgId, name: "Shared room" });
+      for (const enrollment_id of enrollmentIds) {
+        const { error } = await admin
+          .from("enrollment_classrooms")
+          .insert({ organization_id: orgId, enrollment_id, classroom_id: sharedClassroomId });
+        if (error) throw error;
+      }
+      for (const staff_member_id of [limitedId, wholeId]) {
+        await insert("classroom_staff_assignments", {
+          organization_id: orgId,
+          classroom_id: sharedClassroomId,
+          staff_member_id,
+        });
+      }
+    });
+
+    const publishSignup = (
+      staffMemberId: string,
+      audience: "classroom" | "classrooms" = "classrooms",
+    ) =>
+      publishClassroomSignup(admin, orgId, staffMemberId, {
+        title: "Shared snacks",
+        description: "",
+        signupType: "time_slots",
+        audience,
+        classroomId: audience === "classroom" ? sharedClassroomId : null,
+        classroomIds: audience === "classrooms" ? [sharedClassroomId] : [],
+        classroomName: null,
+        responseDeadline: null,
+        config: {
+          slots: [{ id: "slot-1", label: "Morning", date: TODAY, startTime: "09:00", endTime: "10:00", capacity: 2 }],
+        },
+        status: "open",
+      });
+
+    const publishForm = (staffMemberId: string, audienceType: "classrooms" | "families", familyIds: string[] = []) =>
+      publishTeacherParentForm(admin, orgId, staffMemberId, {
+        title: "Shared form",
+        description: "",
+        formType: "builder",
+        audienceType,
+        classroomIds: audienceType === "classrooms" ? [sharedClassroomId] : [],
+        familyIds,
+        dueDate: null,
+        requireSignature: true,
+        fields: [{ id: "sig", type: "signature", label: "Sign", required: true }],
+        status: "active",
+      } as never);
+
+    /** Limits the whole-school teacher for one check, as an admin would later on. */
+    async function whileLimited<T>(staffMemberId: string, run: () => Promise<T>): Promise<T> {
+      const change = (programIds: string[]) =>
+        updateStaffMember(admin, {
+          organizationId: orgId,
+          staffMemberId,
+          programAccess: programIds.length
+            ? { programAccess: "selected", programIds }
+            : { programAccess: "all", programIds: [] },
+        });
+      await change([coopId]);
+      try {
+        return await run();
+      } finally {
+        await change([]);
+      }
+    }
+
+    it("counts only learners of their programs in the picker", async () => {
+      const count = async (staffMemberId: string) =>
+        (await loadTeacherClassroomOptions(admin, orgId, staffMemberId)).map((room) => [room.name, room.familyCount]);
+      assert.deepEqual(await count(limitedId), [["Shared room", 1]]);
+      assert.deepEqual(await count(wholeId), [["Shared room", 3]]);
+    });
+
+    it("sends a signup only to families of their programs", async () => {
+      for (const audience of ["classroom", "classrooms"] as const) {
+        const limited = await publishSignup(limitedId, audience);
+        assert.equal(limited.familyCount, 1);
+        assert.deepEqual(await resolveAudienceFamilyIds(admin, limited), [sharedFamilyId]);
+        assert.equal(await isFamilyInSignupAudience(admin, limited, sharedFamilyId), true);
+        assert.equal(await isFamilyInSignupAudience(admin, limited, gradesFamilyId), false);
+
+        const whole = await publishSignup(wholeId, audience);
+        assert.equal(whole.familyCount, 2);
+        assert.equal(await isFamilyInSignupAudience(admin, whole, gradesFamilyId), true);
+      }
+    });
+
+    it("sends a form only to learners of their programs", async () => {
+      const savedStudents = async (formId: string) => {
+        const { data, error } = await admin
+          .from("teacher_parent_form_responses")
+          .select("student_ids")
+          .eq("form_id", formId);
+        if (error) throw error;
+        return (data ?? []).flatMap((row) => row.student_ids as string[]).sort();
+      };
+      const emailedStudents = async (staffMemberId: string, form: Awaited<ReturnType<typeof publishForm>>) => {
+        const names: string[] = [];
+        await sendTeacherParentFormPublishedNotifications(
+          admin,
+          {
+            organizationId: orgId,
+            form,
+            publisherName: "Spa",
+            staffMemberId,
+            actorUserId: limitedUserId,
+            actorName: "Spa",
+            actorEmail: "spa@example.test",
+            programIds: scopedProgramIds(await scopeOf(staffMemberId)),
+          },
+          {
+            loadFamilyNotificationEmails: async () => ["parent@example.test"],
+            sendPublishedEmail: (async (input: { studentNames: string[] }) => {
+              names.push(...input.studentNames);
+              return { ok: true };
+            }) as never,
+          },
+        );
+        return names.sort();
+      };
+
+      for (const [audienceType, familyIds] of [
+        ["classrooms", []],
+        ["families", [sharedFamilyId]],
+      ] as const) {
+        const form = await publishForm(limitedId, audienceType, [...familyIds]);
+        assert.equal(form.totalFamilies, 1);
+        assert.deepEqual(await savedStudents(form.id), [students.Cora]);
+        assert.deepEqual(await emailedStudents(limitedId, form), ["Cora Spa"]);
+      }
+
+      const whole = await publishForm(wholeId, "classrooms");
+      assert.deepEqual(await savedStudents(whole.id), [students.Cora, students.Gia, students.Gus].sort());
+      assert.deepEqual(await emailedStudents(wholeId, whole), ["Cora Spa", "Gia Spa", "Gus Spa"]);
+    });
+
+    it("hides other programs in forms sent before the limit", async () => {
+      await publishForm(wholeId, "classrooms");
+      const picked = await publishForm(wholeId, "families", [gradesFamilyId, sharedFamilyId]);
+
+      const before = JSON.stringify(await loadTeacherFormsDocumentsPageData(admin, orgId, wholeId));
+      assert.ok(before.includes("Gus") && before.includes("Gia"));
+
+      await whileLimited(wholeId, async () => {
+        const page = await loadTeacherFormsDocumentsPageData(admin, orgId, wholeId);
+        assert.deepEqual(
+          page.responsesByFormId[picked.id]?.map((row) => [row.familyName, row.studentNames]),
+          [["Shared", ["Cora Spa"]]],
+        );
+        const form = page.forms.find((entry) => entry.id === picked.id);
+        assert.deepEqual(form?.familyIds, [sharedFamilyId]);
+        assert.deepEqual(form?.familyNames, ["Shared"]);
+        assert.doesNotMatch(JSON.stringify(page), /Gus|Gia|GradesOnly/);
+      });
+    });
+
+    it("masks other programs in signup responses but keeps their spots", async () => {
+      const signup = await publishSignup(wholeId);
+      for (const [familyId, studentId] of [
+        [sharedFamilyId, students.Gus],
+        [gradesFamilyId, students.Gia],
+      ]) {
+        await upsertClassroomSignupResponse(admin, {
+          organizationId: orgId,
+          signupId: signup.id,
+          familyId,
+          studentId,
+          selectedSlotIds: ["slot-1"],
+          selectedRoleIds: [],
+          note: "See you there",
+        });
+      }
+
+      const responses = async () =>
+        (await loadTeacherClassroomSignupsPageData(admin, orgId, wholeId)).responsesBySignupId[signup.id] ?? [];
+      assert.match(JSON.stringify(await responses()), /Gus.*Gia|Gia.*Gus/);
+
+      await whileLimited(wholeId, async () => {
+        const masked = await responses();
+        assert.deepEqual(masked.map((row) => row.familyName).sort(), ["Another program", "Shared"]);
+        assert.ok(masked.every((row) => row.selectedSlotIds.includes("slot-1")));
+        const json = JSON.stringify(masked);
+        assert.doesNotMatch(json, /Gus|Gia|GradesOnly/);
+        for (const id of [students.Gus, students.Gia]) assert.ok(!json.includes(id));
+      });
+    });
+  });
+
   it("sees nothing, not everything, once the last program is deleted", async () => {
+    const signup = await publishClassroomSignup(admin, orgId, limitedId, {
+      title: "Left over",
+      description: "",
+      signupType: "time_slots",
+      audience: "classrooms",
+      classroomId: null,
+      classroomIds: [sharedClassroomId],
+      classroomName: null,
+      responseDeadline: null,
+      config: {},
+      status: "open",
+    });
     const { error } = await admin.from("programs").delete().eq("id", coopId);
     assert.equal(error, null, error?.message);
     assert.deepEqual(await scopeOf(limitedId), { mode: "selected", programIds: [] });
     assert.deepEqual(await listTeacherMessageContacts(admin, orgId, limitedId), []);
+    assert.deepEqual(await resolveAudienceFamilyIds(admin, signup), []);
     const { students: rows } = await loadAttendanceRoster(admin, orgId, TODAY, { programIds: [] });
     assert.deepEqual(rows, []);
   });

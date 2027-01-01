@@ -1,7 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teacher-classrooms";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 import { countFormAudienceForType } from "./audience";
 import { assertTeacherFamilyAccess } from "./load-form-family-options";
+import { limitFormFamiliesToScope } from "./load-teacher-forms";
 import {
   fetchClassroomNames,
   fetchFamilyNames,
@@ -88,12 +90,14 @@ export async function publishTeacherParentForm(
     );
   }
 
+  const scope = await loadStaffProgramScope(admin, organizationId, staffMemberId);
   return publishParentFormCore(
     admin,
     organizationId,
     staffMemberId,
     { ...input, formCategory: "general" },
     uploadFile,
+    { programIds: scopedProgramIds(scope) },
   );
 }
 
@@ -145,6 +149,9 @@ export async function updateTeacherParentForm(
     );
   }
 
+  const programIds = scopedProgramIds(
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+  );
   const resolvedIds = resolveAudienceIds(
     nextAudienceType,
     nextClassroomIds,
@@ -186,6 +193,7 @@ export async function updateTeacherParentForm(
       nextAudienceType,
       resolvedIds.classroomIds,
       resolvedIds.familyIds,
+      { programIds },
     );
   }
 
@@ -225,7 +233,7 @@ export async function updateTeacherParentForm(
         nextAudienceType,
         resolvedIds.classroomIds,
         resolvedIds.familyIds,
-        { minExpectedCount: totalFamilies },
+        { programIds, minExpectedCount: totalFamilies },
       );
     } catch (err) {
       await revertFormPublishState(admin, organizationId, formId, {
@@ -243,6 +251,7 @@ export async function updateTeacherParentForm(
       nextAudienceType,
       resolvedIds.classroomIds,
       resolvedIds.familyIds,
+      { programIds },
     );
   }
 
@@ -270,7 +279,13 @@ export async function archiveTeacherParentForm(
     .single();
 
   if (error) throw error;
-  return mapTeacherParentFormRow(data as TeacherParentFormRow);
+  const [form] = await limitFormFamiliesToScope(
+    admin,
+    organizationId,
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+    [mapTeacherParentFormRow(data as TeacherParentFormRow)],
+  );
+  return form;
 }
 
 export async function duplicateTeacherParentForm(
@@ -333,5 +348,11 @@ export async function duplicateTeacherParentForm(
     .single();
 
   if (error) throw error;
-  return mapTeacherParentFormRow(data as TeacherParentFormRow);
+  const [form] = await limitFormFamiliesToScope(
+    admin,
+    organizationId,
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+    [mapTeacherParentFormRow(data as TeacherParentFormRow)],
+  );
+  return form;
 }

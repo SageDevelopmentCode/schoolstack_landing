@@ -1,5 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  loadStaffProgramScope,
+  loadStaffScopedLearners,
+  WHOLE_SCHOOL_SCOPE,
+  type StaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
+import {
   mapTeacherParentFormResponseRow,
   mapTeacherParentFormRow,
   TEACHER_PARENT_FORM_RESPONSE_SELECT,
@@ -47,6 +53,58 @@ function mapResponseRowWithStudents(
   };
 }
 
+/** For a limited teacher, leaves the families of other programs out of a form's audience. */
+export async function limitFormFamiliesToScope(
+  admin: SupabaseClient,
+  organizationId: string,
+  scope: StaffProgramScope,
+  forms: TeacherParentForm[],
+): Promise<TeacherParentForm[]> {
+  const learners = await loadStaffScopedLearners(
+    admin,
+    organizationId,
+    scope,
+    forms.flatMap((form) => form.familyIds),
+  );
+  if (!learners) return forms;
+
+  return forms.map((form) => {
+    const familyIds = form.familyIds.filter((id) => learners.familyNameById.has(id));
+    return {
+      ...form,
+      familyIds,
+      familyNames: familyIds.map((id) => learners.familyNameById.get(id) ?? "Family"),
+    };
+  });
+}
+
+/**
+ * Responses as the viewer may see them: a limited teacher gets only the learners of their
+ * programs, and no row for a family without one. Forms sent before the limit hold others.
+ */
+async function limitResponseRowsToScope(
+  admin: SupabaseClient,
+  organizationId: string,
+  scope: StaffProgramScope,
+  rows: TeacherParentFormResponseRow[],
+): Promise<TeacherParentFormResponseRow[]> {
+  const learners = await loadStaffScopedLearners(
+    admin,
+    organizationId,
+    scope,
+    rows.map((row) => String(row.family_id)),
+  );
+  if (!learners) return rows;
+
+  return rows.flatMap((row) => {
+    if (!learners.familyNameById.has(String(row.family_id))) return [];
+    const saved = (row.student_ids ?? []).map(String);
+    const visible = saved.filter((id) => learners.studentIds.has(id));
+    if (saved.length > 0 && visible.length === 0) return [];
+    return [{ ...row, student_ids: visible }];
+  });
+}
+
 export async function listTeacherParentForms(
   admin: SupabaseClient,
   organizationId: string,
@@ -60,7 +118,12 @@ export async function listTeacherParentForms(
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  return ((data ?? []) as TeacherParentFormRow[]).map(mapTeacherParentFormRow);
+  return limitFormFamiliesToScope(
+    admin,
+    organizationId,
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+    ((data ?? []) as TeacherParentFormRow[]).map(mapTeacherParentFormRow),
+  );
 }
 
 export async function getTeacherParentFormById(
@@ -79,14 +142,22 @@ export async function getTeacherParentFormById(
 
   if (error) throw error;
   if (!data) return null;
-  return mapTeacherParentFormRow(data as TeacherParentFormRow);
+  const [form] = await limitFormFamiliesToScope(
+    admin,
+    organizationId,
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+    [mapTeacherParentFormRow(data as TeacherParentFormRow)],
+  );
+  return form ?? null;
 }
 
+/** Pass the teacher's scope when a teacher will see the result. Admins see every family. */
 export async function listFormResponsesForForm(
   admin: SupabaseClient,
   organizationId: string,
   formId: string,
   dueDate: string | null,
+  scope: StaffProgramScope = WHOLE_SCHOOL_SCOPE,
 ): Promise<TeacherFormSignatureRow[]> {
   const { data, error } = await admin
     .from("teacher_parent_form_responses")
@@ -97,7 +168,12 @@ export async function listFormResponsesForForm(
 
   if (error) throw error;
 
-  const rows = (data ?? []) as TeacherParentFormResponseRow[];
+  const rows = await limitResponseRowsToScope(
+    admin,
+    organizationId,
+    scope,
+    (data ?? []) as TeacherParentFormResponseRow[],
+  );
   const allStudentIds = [
     ...new Set(rows.flatMap((row) => (row.student_ids ?? []).map(String))),
   ];
@@ -112,10 +188,12 @@ export async function listFormResponsesForForm(
   );
 }
 
+/** Pass the teacher's scope when a teacher will see the result. Admins see every family. */
 export async function listFormResponsesByFormIds(
   admin: SupabaseClient,
   organizationId: string,
   forms: TeacherParentForm[],
+  scope: StaffProgramScope = WHOLE_SCHOOL_SCOPE,
 ): Promise<Record<string, TeacherFormSignatureRow[]>> {
   const formIds = forms.map((form) => form.id);
   if (formIds.length === 0) return {};
@@ -129,7 +207,12 @@ export async function listFormResponsesByFormIds(
 
   if (error) throw error;
 
-  const rows = (data ?? []) as TeacherParentFormResponseRow[];
+  const rows = await limitResponseRowsToScope(
+    admin,
+    organizationId,
+    scope,
+    (data ?? []) as TeacherParentFormResponseRow[],
+  );
   const allStudentIds = [
     ...new Set(rows.flatMap((row) => (row.student_ids ?? []).map(String))),
   ];

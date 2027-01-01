@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { after, before, describe, it } from "node:test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import ws from "ws";
+import { listFamilyChildrenForHome } from "@/lib/admissions/parent-portal-access";
 import { createTestAdminClient, integrationTestsEnabled } from "@/test/integration/helpers";
 
 /**
@@ -84,6 +85,20 @@ describeIntegration("staff program access RLS", () => {
   async function limit(label: string, programIds: string[]) {
     const { error } = await setAccess(label, "selected", programIds);
     if (error) throw new Error(error.message);
+  }
+
+  async function link(org: string, primary: TestUser, ...others: TestUser[]) {
+    const groupId = await insert("organization_portal_account_link_groups", {
+      organization_id: org,
+      primary_user_id: primary.id,
+    });
+    for (const user of [primary, ...others]) {
+      await insert("organization_portal_account_link_members", {
+        organization_id: org,
+        group_id: groupId,
+        user_id: user.id,
+      });
+    }
   }
 
   async function names(user: TestUser): Promise<string[]> {
@@ -185,10 +200,12 @@ describeIntegration("staff program access RLS", () => {
       addStaff("orphan", "staff"),
       addStaff("linkedLimited", "teacher"),
       addStaff("linkedAdmin", "admin"),
+      addStaff("linkedTeacher", "teacher"),
     ]);
     await limit("limited", [coopId]);
     await limit("parentTeacher", [coopId]);
     await limit("linkedLimited", [coopId]);
+    await limit("linkedTeacher", [coopId]);
 
     // parentTeacher is Gia's parent.
     await insert("guardians", {
@@ -246,17 +263,7 @@ describeIntegration("staff program access RLS", () => {
 
   it("a limited login linked to an admin login isn't limited", async () => {
     assert.deepEqual(await names(users.linkedLimited), ["Cora"]);
-    const groupId = await insert("organization_portal_account_link_groups", {
-      organization_id: orgId,
-      primary_user_id: users.linkedAdmin.id,
-    });
-    for (const user of [users.linkedAdmin, users.linkedLimited]) {
-      await insert("organization_portal_account_link_members", {
-        organization_id: orgId,
-        group_id: groupId,
-        user_id: user.id,
-      });
-    }
+    await link(orgId, users.linkedAdmin, users.linkedLimited);
     assert.deepEqual(await names(users.linkedLimited), ["Cora", "Gia", "Gus"]);
   });
 
@@ -349,6 +356,98 @@ describeIntegration("staff program access RLS", () => {
     assert.equal(await open(users.limited, gradesApplicationFile), false);
     assert.equal(await open(users.whole, gradesApplicationFile), true);
     assert.deepEqual(await column(users.limited, "applications", "program_id"), [coopId]);
+  });
+
+  it("a limited teacher with a separate linked parent login still sees that login's children", async () => {
+    const teacher = users.linkedTeacher;
+    // Gia's parent, on a login of their own.
+    const parent = (users.linkedParent = await createUser(admin, "spa-linkedParent"));
+    await insert("organization_memberships", {
+      organization_id: orgId,
+      user_id: parent.id,
+      role: "parent",
+      status: "active",
+    });
+    await insert("guardians", {
+      organization_id: orgId,
+      family_id: gradesFamilyId,
+      user_id: parent.id,
+      first_name: "LinkedParent",
+      last_name: "Spa",
+    });
+    const formId = await insert("application_form_versions", {
+      organization_id: orgId,
+      program_id: gradesId,
+      title: "Linked",
+      version: 3,
+      status: "published",
+    });
+    const application = (values: Record<string, unknown>) =>
+      insert("applications", {
+        organization_id: orgId,
+        program_id: gradesId,
+        form_version_id: formId,
+        ...values,
+      });
+    const giaApplication = await application({
+      family_id: gradesFamilyId,
+      student_id: students.Gia,
+      status: "submitted",
+      responses: { student_first_name: "Gia", student_last_name: "Spa" },
+    });
+    const parentDraft = await application({ created_by_user_id: parent.id, status: "draft" });
+    const gusApplication = await application({
+      family_id: sharedFamilyId,
+      student_id: students.Gus,
+      status: "submitted",
+      responses: { student_first_name: "Gus", student_last_name: "Spa" },
+    });
+    // Cora is in the teacher's program; her place in another program stays hidden.
+    const coraGrades = await insert("enrollments", {
+      organization_id: orgId,
+      student_id: students.Cora,
+      program_id: gradesId,
+      status: "enrolled",
+    });
+    const visible = async (ids: string[]) => {
+      const { data, error } = await teacher.client.from("applications").select("id").in("id", ids);
+      assert.equal(error, null, error?.message);
+      return (data ?? []).map((row) => String(row.id)).sort();
+    };
+    const applicationIds = [giaApplication, parentDraft, gusApplication];
+
+    assert.deepEqual(await names(teacher), ["Cora"]);
+    assert.deepEqual(await visible(applicationIds), []);
+
+    // Linked at another school only: nothing changes here.
+    await link(otherOrgId, parent, teacher);
+    assert.deepEqual(await names(teacher), ["Cora"]);
+    assert.deepEqual(await visible(applicationIds), []);
+
+    await link(orgId, parent, teacher);
+    assert.deepEqual(await names(teacher), ["Cora", "Gia"]);
+    assert.deepEqual(await column(teacher, "families", "name"), ["GradesOnly", "Shared"]);
+    assert.ok((await column(teacher, "guardians", "first_name")).includes("LinkedParent"));
+    assert.deepEqual(
+      await column(teacher, "student_health_items", "student_id"),
+      [students.Cora, students.Gia].sort(),
+    );
+    assert.deepEqual(
+      await column(teacher, "enrollments", "student_id"),
+      [students.Cora, students.Gia].sort(),
+    );
+    assert.ok(!(await column(teacher, "enrollments", "id")).includes(coraGrades));
+    assert.deepEqual(await visible(applicationIds), [giaApplication, parentDraft].sort());
+    assert.deepEqual(await column(teacher, "organization_events", "title"), ["Break", "Co-op day", "Grades day"]);
+
+    // What the parent Children page loads with this login.
+    const children = await listFamilyChildrenForHome(teacher.client, orgId, teacher.id);
+    assert.deepEqual(
+      children.map((child) => [child.studentId, child.enrolledPrograms?.map((program) => program.programId)]),
+      [[students.Gia, [gradesId]]],
+    );
+
+    await admin.from("enrollments").delete().eq("id", coraGrades);
   });
 
   it("set_staff_program_access rejects bad input and can't be called by staff", async () => {

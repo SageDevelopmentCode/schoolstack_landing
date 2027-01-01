@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teacher-classrooms";
 import type { TeacherClassroomOption } from "@/lib/classroom-signups/types";
+import { loadStaffProgramScope } from "@/lib/staff/staff-program-scope";
 import {
   listFormResponsesByFormIds,
   listTeacherParentForms,
@@ -18,10 +19,13 @@ export async function loadTeacherFormsDocumentsPageData(
   organizationId: string,
   staffMemberId: string,
 ): Promise<TeacherFormsDocumentsPageData> {
-  const forms = await listTeacherParentForms(admin, organizationId, staffMemberId);
+  const [forms, scope] = await Promise.all([
+    listTeacherParentForms(admin, organizationId, staffMemberId),
+    loadStaffProgramScope(admin, organizationId, staffMemberId),
+  ]);
 
   const [responsesByFormId, classroomOptions] = await Promise.all([
-    listFormResponsesByFormIds(admin, organizationId, forms),
+    listFormResponsesByFormIds(admin, organizationId, forms, scope),
     loadTeacherClassroomOptions(admin, organizationId, staffMemberId),
   ]);
 

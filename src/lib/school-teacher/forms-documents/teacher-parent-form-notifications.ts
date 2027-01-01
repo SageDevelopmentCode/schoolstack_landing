@@ -31,6 +31,8 @@ type TeacherParentFormPublishedNotificationInput = {
   actorEmail: string;
   actorType?: ActorType;
   surface?: ActivitySurface;
+  /** Only learners of these programs (limited staff), as when the form was sent. */
+  programIds?: string[];
 };
 
 type TeacherParentFormResponseSignedNotificationInput = {
@@ -132,6 +134,7 @@ export async function sendTeacherParentFormPublishedNotifications(
     input.form.audienceType,
     input.form.classroomIds,
     input.form.familyIds,
+    { programIds: input.programIds },
   );
 
   if (families.length === 0) return;
