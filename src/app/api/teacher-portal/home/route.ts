@@ -9,6 +9,7 @@ import {
 } from "@/lib/staff/teacher-portal-access";
 import { createClientFromRequest, getUserFromRequest, signedInErrorForRequest } from "@/lib/supabase/request-client";
 import { createAdminClient } from "@/utils/supabase/admin";
+import { resolveScopedTeacherFeatures } from "@/lib/staff/staff-program-scope";
 
 const ROUTE = "/api/teacher-portal/home";
 
@@ -69,6 +70,12 @@ export async function GET(request: Request) {
     }
 
     const admin = createAdminClient();
+    const features = await resolveScopedTeacherFeatures(
+      admin,
+      organizationId,
+      org.features,
+      teacherContext.programScope,
+    );
 
     const [userProfile, summary] = await Promise.all([
       getStaffUserProfile(supabase, user.id, organizationId, user),
@@ -77,11 +84,12 @@ export async function GET(request: Request) {
         admin,
         organizationId,
         slug,
-        org.features,
+        features,
         {
           schoolName: org.name,
           userId: user.id,
           staffMemberId: teacherContext.staffMember?.id ?? null,
+          programScope: teacherContext.programScope,
         },
       ),
     ]);
@@ -94,7 +102,7 @@ export async function GET(request: Request) {
 
     const documentationGuides = buildTeacherDocumentationGuides({
       slug,
-      features: org.features,
+      features,
       bulletinEnabled: summary.bulletinEnabled,
     });
 
@@ -103,7 +111,7 @@ export async function GET(request: Request) {
       schoolSlug: slug,
       schoolName: org.name,
       organizationId: org.id,
-      features: org.features,
+      features,
       userProfile,
       roleTitle,
       portalRole,

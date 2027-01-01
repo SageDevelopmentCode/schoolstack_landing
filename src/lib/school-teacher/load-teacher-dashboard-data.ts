@@ -10,6 +10,10 @@ import {
 } from "./teacher-dashboard-summary";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
+import {
+  loadStaffProgramScope,
+  type StaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
 
 export async function loadTeacherDashboardInitialData(input: {
   organizationId: string;
@@ -18,6 +22,7 @@ export async function loadTeacherDashboardInitialData(input: {
   userId: string;
   schoolName: string;
   staffMemberId?: string | null;
+  programScope: StaffProgramScope;
 }): Promise<TeacherDashboardSummary> {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
@@ -33,6 +38,7 @@ export async function loadTeacherDashboardInitialData(input: {
       schoolName: input.schoolName,
       userId: input.userId,
       staffMemberId: input.staffMemberId,
+      programScope: input.programScope,
     },
   );
 }
@@ -47,11 +53,10 @@ export async function loadTeacherDashboardPreviewData(input: {
   const admin = createAdminClient();
   const previewBasePath = staffPreviewBasePath(input.slug, input.staffMemberId);
 
-  const previewContext = await getStaffPreviewContext(
-    admin,
-    input.organizationId,
-    input.staffMemberId,
-  );
+  const [previewContext, programScope] = await Promise.all([
+    getStaffPreviewContext(admin, input.organizationId, input.staffMemberId),
+    loadStaffProgramScope(admin, input.organizationId, input.staffMemberId),
+  ]);
 
   return fetchTeacherDashboardSummary(
     admin,
@@ -64,6 +69,7 @@ export async function loadTeacherDashboardPreviewData(input: {
       userId: previewContext.userId ?? undefined,
       staffMemberId: input.staffMemberId,
       teacherBasePath: previewBasePath,
+      programScope,
     },
   );
 }

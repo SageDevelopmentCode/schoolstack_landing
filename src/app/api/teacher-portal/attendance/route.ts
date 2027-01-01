@@ -9,6 +9,7 @@ import {
   requireTeacherAttendanceAccess,
   TeacherPortalAuthError,
 } from "@/lib/school-teacher/attendance/require-teacher-attendance-access";
+import { scopedProgramIds } from "@/lib/staff/staff-program-scope";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
 import { createAdminClient } from "@/utils/supabase/admin";
 
@@ -32,10 +33,12 @@ export async function GET(request: Request) {
 
   try {
     parseAttendanceDate(date);
-    await requireTeacherAttendanceAccess(supabase, organizationId);
+    const { programScope } = await requireTeacherAttendanceAccess(supabase, organizationId);
 
     const admin = createAdminClient();
-    const roster = await loadAttendanceRoster(admin, organizationId, date);
+    const roster = await loadAttendanceRoster(admin, organizationId, date, {
+      programIds: scopedProgramIds(programScope),
+    });
 
     return NextResponse.json(roster);
   } catch (err) {

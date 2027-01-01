@@ -11,6 +11,10 @@ import { getStaffPreviewContext } from "@/lib/staff/staff-preview-server-cache";
 import { staffPreviewBasePath } from "@/lib/staff/staff-preview-access";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
+import {
+  loadStaffProgramScope,
+  resolveScopedTeacherFeatures,
+} from "@/lib/staff/staff-program-scope";
 
 export const dynamic = "force-dynamic";
 
@@ -52,12 +56,17 @@ export default async function StaffTeacherPreviewLayout({
 
   const previewBasePath = staffPreviewBasePath(slug, staffMemberId);
   const admin = createAdminClient();
-  const portalOptions = await listTeacherPreviewPortalOptionsForStaff(admin, {
-    slug,
-    staffMemberId,
-    userId: previewContext.userId,
-    org,
-  });
+  const [portalOptions, features] = await Promise.all([
+    listTeacherPreviewPortalOptionsForStaff(admin, {
+      slug,
+      staffMemberId,
+      userId: previewContext.userId,
+      org,
+    }),
+    loadStaffProgramScope(admin, org.id, staffMemberId).then((scope) =>
+      resolveScopedTeacherFeatures(admin, org.id, org.features, scope),
+    ),
+  ]);
 
   return (
     <Suspense fallback={null}>
@@ -71,7 +80,7 @@ export default async function StaffTeacherPreviewLayout({
             organizationId={org.id}
             schoolName={org.name}
             branding={org.branding}
-            features={org.features}
+            features={features}
             userProfile={previewContext.userProfile}
             previewMode
             previewBasePath={previewBasePath}

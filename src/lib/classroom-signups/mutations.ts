@@ -18,6 +18,8 @@ import type {
   ClassroomSignupResponse,
   ClassroomSignupStatus,
 } from "./types";
+import { loadStaffProgramScope } from "@/lib/staff/staff-program-scope";
+import { loadTeacherClassroomOptions } from "./load-teacher-classrooms";
 
 export type PublishClassroomSignupInput = Omit<
   ClassroomSignupDraft,
@@ -25,6 +27,32 @@ export type PublishClassroomSignupInput = Omit<
 > & {
   status?: "open" | "draft";
 };
+
+/** A limited teacher can only send a signup to classrooms their programs cover. */
+async function assertSignupClassroomsInScope(
+  admin: SupabaseClient,
+  organizationId: string,
+  staffMemberId: string,
+  classroomIds: (string | null | undefined)[],
+): Promise<void> {
+  const ids = classroomIds.filter((id): id is string => Boolean(id));
+  if (ids.length === 0) return;
+  const scope = await loadStaffProgramScope(admin, organizationId, staffMemberId);
+  if (scope.mode === "all") return;
+
+  const options = await loadTeacherClassroomOptions(admin, organizationId, staffMemberId);
+  const allowed = new Set(options.map((option) => option.id));
+  if (ids.some((id) => !allowed.has(id))) {
+    throw new ClassroomSignupScopeError();
+  }
+}
+
+export class ClassroomSignupScopeError extends Error {
+  constructor() {
+    super("You can only send signups to your own classrooms.");
+    this.name = "ClassroomSignupScopeError";
+  }
+}
 
 export async function publishClassroomSignup(
   admin: SupabaseClient,
@@ -35,6 +63,10 @@ export async function publishClassroomSignup(
   const now = new Date().toISOString();
   const status = input.status ?? "open";
   const classroomIds = input.classroomIds ?? [];
+  await assertSignupClassroomsInScope(admin, organizationId, staffMemberId, [
+    input.classroomId,
+    ...classroomIds,
+  ]);
   const draftSignup = {
     organizationId,
     createdByStaffMemberId: staffMemberId,
@@ -237,6 +269,10 @@ export async function updateClassroomSignup(
         ? existing.classroomId
         : null;
   const nextStatus = input.status ?? existing.status;
+  await assertSignupClassroomsInScope(admin, organizationId, staffMemberId, [
+    classroomId,
+    ...classroomIds,
+  ]);
 
   let config = input.config ?? existing.config;
   if (audience === "classrooms" && classroomIds.length > 0) {

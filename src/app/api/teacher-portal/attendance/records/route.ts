@@ -14,6 +14,7 @@ import {
   requireTeacherAttendanceAccess,
   TeacherPortalAuthError,
 } from "@/lib/school-teacher/attendance/require-teacher-attendance-access";
+import { scopedProgramIds } from "@/lib/staff/staff-program-scope";
 import { createClientFromRequest } from "@/lib/supabase/request-client";
 import { createAdminClient } from "@/utils/supabase/admin";
 import {
@@ -78,7 +79,10 @@ export async function POST(request: Request) {
 
   try {
     parseAttendanceDate(date);
-    const user = await requireTeacherAttendanceAccess(supabase, organizationId);
+    const { user, programScope } = await requireTeacherAttendanceAccess(
+      supabase,
+      organizationId,
+    );
     const admin = createAdminClient();
 
     const { familyId, currentStatus } = await assertStudentEligibleForAttendance(
@@ -86,6 +90,7 @@ export async function POST(request: Request) {
       organizationId,
       studentId,
       date,
+      { programIds: scopedProgramIds(programScope) },
     );
 
     const result = await upsertAttendanceRecord(

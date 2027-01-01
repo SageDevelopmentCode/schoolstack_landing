@@ -61,6 +61,13 @@ import {
 } from "@/lib/staff/staff-preview-access";
 import type { StaffPortalRole } from "@/lib/staff/staff-members";
 import { createAdminClient } from "@/utils/supabase/admin";
+import {
+  isStudentInStaffScope,
+  loadStaffProgramScope,
+  resolveScopedTeacherFeatures,
+  scopedProgramIds,
+  type StaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
 
 const DEFAULT_ACTIVITY_LIMIT = 15;
 const MAX_ACTIVITY_LIMIT = 30;
@@ -74,6 +81,8 @@ type TeacherPreviewContext = {
   staffMemberId: string;
   org: NonNullable<Awaited<ReturnType<typeof fetchOrganizationWithSettingsUncached>>>;
   previewContext: Awaited<ReturnType<typeof getStaffPreviewContext>>;
+  /** Previews read with the service role, so the person's limit is applied here. */
+  programScope: StaffProgramScope;
 };
 
 function parseActivityLimit(value: string | null): number {
@@ -102,8 +111,8 @@ async function resolveTeacherPreviewContext(
   }
 
   const admin = createAdminClient();
-  const org = await fetchOrganizationWithSettingsUncached(admin, query.slug);
-  if (!org || org.id !== query.organizationId) {
+  const schoolOrg = await fetchOrganizationWithSettingsUncached(admin, query.slug);
+  if (!schoolOrg || schoolOrg.id !== query.organizationId) {
     return apiError(route, {
       request,
       status: 404,
@@ -114,11 +123,19 @@ async function resolveTeacherPreviewContext(
 
   await validateStaffInOrganization(admin, query.organizationId, query.staffMemberId);
 
-  const previewContext = await getStaffPreviewContext(
-    admin,
-    query.organizationId,
-    query.staffMemberId,
-  );
+  const [previewContext, programScope] = await Promise.all([
+    getStaffPreviewContext(admin, query.organizationId, query.staffMemberId),
+    loadStaffProgramScope(admin, query.organizationId, query.staffMemberId),
+  ]);
+  const org = {
+    ...schoolOrg,
+    features: await resolveScopedTeacherFeatures(
+      admin,
+      query.organizationId,
+      schoolOrg.features,
+      programScope,
+    ),
+  };
 
   return {
     admin,
@@ -129,7 +146,17 @@ async function resolveTeacherPreviewContext(
     staffMemberId: query.staffMemberId,
     org,
     previewContext,
+    programScope,
   };
+}
+
+function studentOutOfScope(route: string, request: Request): Response {
+  return apiError(route, {
+    request,
+    status: 403,
+    error: "You do not have access to this student.",
+    code: "forbidden",
+  });
 }
 
 async function authorizeTeacherPreviewStudentHealthAccess(
@@ -137,7 +164,12 @@ async function authorizeTeacherPreviewStudentHealthAccess(
   organizationId: string,
   staffMemberId: string,
   studentId: string,
+  programScope: StaffProgramScope,
 ): Promise<boolean> {
+  if (!(await isStudentInStaffScope(admin, organizationId, programScope, studentId))) {
+    return false;
+  }
+
   const [assignedDetail, messageableDetail, schoolDetail] = await Promise.all([
     loadTeacherAssignedStudentDetail(
       admin,
@@ -175,6 +207,7 @@ export async function handleTeacherMobilePreviewGet(
       staffMemberId,
       org,
       previewContext,
+      programScope,
     } = context;
     const url = new URL(req.url);
     const segment = pathSegments[0] ?? "";
@@ -306,6 +339,7 @@ export async function handleTeacherMobilePreviewGet(
         organizationId,
         staffMemberId,
         studentId,
+        programScope,
       );
 
       if (!hasAccess) {
@@ -436,7 +470,9 @@ export async function handleTeacherMobilePreviewGet(
           throw err;
         }
 
-        const roster = await loadAttendanceRoster(admin, organizationId, date);
+        const roster = await loadAttendanceRoster(admin, organizationId, date, {
+          programIds: scopedProgramIds(programScope),
+        });
         return NextResponse.json(roster);
       }
 
@@ -454,6 +490,10 @@ export async function handleTeacherMobilePreviewGet(
             error: "studentId is required.",
             code: "missing_fields",
           });
+        }
+
+        if (!(await isStudentInStaffScope(admin, organizationId, programScope, studentId))) {
+          return studentOutOfScope(route, req);
         }
 
         const history = await loadStudentAttendanceHistory(
@@ -480,6 +520,10 @@ export async function handleTeacherMobilePreviewGet(
             error: "familyId and studentId are required.",
             code: "missing_fields",
           });
+        }
+
+        if (!(await isStudentInStaffScope(admin, organizationId, programScope, studentId))) {
+          return studentOutOfScope(route, req);
         }
 
         const contacts = await loadAttendancePickupContacts(

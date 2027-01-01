@@ -17,9 +17,20 @@ import StaffAssignedStudentsSection from "@/components/school-admin/staff/StaffA
 import { GChip, GTabBar, gBtnOutlineSm, gBtnPopSm, gLinkSm, type GChipTone } from "@/components/school-parent/garden/ui";
 import { staffProfileNeedsReview } from "@/lib/school-admin/admin-staff-roster-metrics";
 import type { AdminThemeTokens } from "@/lib/organization-settings/theme";
-import { employmentStatusLabel, portalRoleLabel, staffDisplayName } from "@/lib/staff/staff-display";
-import type { StaffEmploymentStatus, StaffMemberRecord, StaffPortalRole } from "@/lib/staff/staff-members";
+import {
+  employmentStatusLabel,
+  portalRoleLabel,
+  staffDisplayName,
+  staffProgramAccessLabel,
+} from "@/lib/staff/staff-display";
+import type {
+  StaffEmploymentStatus,
+  StaffMemberRecord,
+  StaffPortalRole,
+  StaffProgramAccessInput,
+} from "@/lib/staff/staff-members";
 import { staffPortalChip } from "./staff-portal-chip";
+import StaffProgramAccessField, { programAccessError } from "./StaffProgramAccessField";
 import type { StaffModel } from "./useStaffModel";
 
 type StaffDetailTab = "profile" | "portal" | "students" | "contact";
@@ -55,6 +66,10 @@ export default function StaffDetailPane({
   const portalChip = staffPortalChip(member);
   const accessOff = member.membershipStatus === "disabled" || member.employmentStatus === "inactive";
   const flashed = model.flashId === member.id;
+  const programLabel = staffProgramAccessLabel(member, model.programs);
+  // Admins always have the whole school, so the limit is only offered for teacher and staff logins.
+  const canLimitPrograms =
+    member.portalRole != null && (model.programs.length > 1 || member.programAccess === "selected");
 
   return (
     <section
@@ -79,6 +94,9 @@ export default function StaffDetailPane({
               <span className="text-[13px] font-semibold text-[var(--sf-soft)]">{member.roleTitle || "No job title"}</span>
               <GChip tone={EMPLOYMENT_TONES[member.employmentStatus]}>{employmentStatusLabel(member.employmentStatus)}</GChip>
               <GChip tone={portalChip.tone}>{portalChip.label}</GChip>
+              {programLabel ? (
+                <GChip tone={(member.programIds ?? []).length === 0 ? "warning" : "neutral"}>{programLabel}</GChip>
+              ) : null}
             </div>
           </div>
         </div>
@@ -196,6 +214,14 @@ export default function StaffDetailPane({
                 },
               ]}
             />
+            {canLimitPrograms ? (
+              <ProgramAccessEditor
+                // Start over when the saved value changes, e.g. after a save or refresh.
+                key={`${member.programAccess}:${(member.programIds ?? []).join(",")}`}
+                model={model}
+                member={member}
+              />
+            ) : null}
             <div>
               <p className="m-0 mb-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--sf-soft)]">Sign-in URL</p>
               <GardenCopyRow value={model.loginUrl} label="Sign-in link" toastTitle="Sign-in link copied." data-testid="staff-login-url" />
@@ -225,7 +251,8 @@ export default function StaffDetailPane({
               ) : (
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="m-0 text-[13.5px] font-semibold text-[var(--sf-ink)]/80">
-                    Turn off sign-in if {member.firstName || displayName} leaves or shouldn&apos;t have access.
+                    Turn off sign-in if {member.firstName || displayName}{" "}
+                    leaves or shouldn&apos;t have access.
                   </p>
                   <button
                     type="button"
@@ -245,13 +272,14 @@ export default function StaffDetailPane({
 
         {tab === "students" ? (
           <StaffAssignedStudentsSection
-            key={member.id}
+            key={`${member.id}:${member.programAccess}:${(member.programIds ?? []).join(",")}`}
             slug={slug}
             organizationId={organizationId}
             staffMemberId={member.id}
             staffMemberName={displayName}
             staffIsActive={member.employmentStatus === "active"}
             previewMode={model.previewMode}
+            programIds={member.programAccess === "selected" ? (member.programIds ?? []) : undefined}
             embedded
             onAssignmentsChanged={() => void model.loadStaff({ silent: true })}
           />
@@ -291,6 +319,50 @@ export default function StaffDetailPane({
         C={C}
       />
     </section>
+  );
+}
+
+function ProgramAccessEditor({ model, member }: { model: StaffModel; member: StaffMemberRecord }) {
+  const saved: StaffProgramAccessInput = {
+    programAccess: member.programAccess ?? "all",
+    programIds: member.programIds ?? [],
+  };
+  const [draft, setDraft] = useState(saved);
+  const error = programAccessError(draft);
+  const dirty =
+    draft.programAccess !== saved.programAccess ||
+    (draft.programAccess === "selected" &&
+      [...draft.programIds].sort().join(",") !== [...saved.programIds].sort().join(","));
+
+  return (
+    <div className="flex flex-col gap-3">
+      <StaffProgramAccessField
+        programs={model.programs}
+        value={draft}
+        onChange={setDraft}
+        error={dirty || saved.programAccess === "selected" ? error : null}
+        disabled={model.previewMode || model.savingPrograms}
+      />
+      {dirty ? (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className={gBtnSolidSm}
+            disabled={model.savingPrograms || Boolean(error)}
+            aria-busy={model.savingPrograms || undefined}
+            onClick={() => void model.saveProgramAccess(draft)}
+            data-testid="staff-programs-save"
+          >
+            <BusyLabel busy={model.savingPrograms} busyLabel="Saving…" icon={<Check className="h-4 w-4" aria-hidden />}>
+              Save program access
+            </BusyLabel>
+          </button>
+          <button type="button" className={gBtnOutlineSm} disabled={model.savingPrograms} onClick={() => setDraft(saved)}>
+            Cancel
+          </button>
+        </div>
+      ) : null}
+    </div>
   );
 }
 

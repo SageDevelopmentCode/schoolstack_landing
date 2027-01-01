@@ -20,6 +20,7 @@ import {
 import { getGuardianIdForUser } from "./messages";
 import { loadFamilyGuardianDisplayMaps } from "./threads";
 import type { MessageContact } from "./types";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 export async function listParentMessageContacts(
   admin: SupabaseClient,
@@ -148,10 +149,14 @@ export async function listTeacherMessageContacts(
   organizationId: string,
   staffMemberId: string,
 ): Promise<MessageContact[]> {
+  const programIds = scopedProgramIds(
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+  );
   const students = await listAssignedEnrolledStudents(
     admin,
     organizationId,
     staffMemberId,
+    { programIds },
   );
 
   const studentsByFamily = new Map<string, typeof students>();
@@ -165,7 +170,7 @@ export async function listTeacherMessageContacts(
   const familyIds = [...studentsByFamily.keys()];
   const [guardianMaps, enrolledStudentsByFamily] = await Promise.all([
     loadFamilyGuardianDisplayMaps(admin, organizationId, familyIds),
-    listFamilyEnrolledStudents(admin, organizationId, familyIds),
+    listFamilyEnrolledStudents(admin, organizationId, familyIds, { programIds }),
   ]);
 
   const displayContext: ParticipantDisplayContext = {

@@ -20,6 +20,10 @@ import {
 import { requireTeacherPortalUser } from "@/lib/staff/teacher-portal-access-server";
 import { requireSchoolAdminUser } from "@/lib/school-admin/access";
 import { recordBelongsToOrganization } from "@/lib/school-admin/org-owned-records";
+import {
+  filterStudentIdsInStaffScope,
+  loadStaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
 
 /**
  * Thread access for a parent, using the access snapshot already loaded by `withParentPortalRoute`
@@ -192,17 +196,24 @@ export async function resolveParticipantsForContact(
         throw new Error("You can only message guardians of your assigned students.");
       }
 
-      const { data: assignment, error } = await admin
-        .from("student_teacher_assignments")
-        .select("id, students!inner(family_id)")
-        .eq("organization_id", organizationId)
-        .eq("staff_member_id", context.staffMemberId)
-        .eq("students.family_id", guardian.family_id)
-        .limit(1)
-        .maybeSingle();
+      const [{ data: assignments, error }, scope] = await Promise.all([
+        admin
+          .from("student_teacher_assignments")
+          .select("student_id, students!inner(family_id)")
+          .eq("organization_id", organizationId)
+          .eq("staff_member_id", context.staffMemberId)
+          .eq("students.family_id", guardian.family_id),
+        loadStaffProgramScope(admin, organizationId, context.staffMemberId),
+      ]);
 
       if (error) throw new Error(error.message);
-      if (!assignment) {
+      const studentIds = await filterStudentIdsInStaffScope(
+        admin,
+        organizationId,
+        scope,
+        (assignments ?? []).map((row) => String(row.student_id)),
+      );
+      if (studentIds.length === 0) {
         throw new Error("You can only message guardians of your assigned students.");
       }
     }

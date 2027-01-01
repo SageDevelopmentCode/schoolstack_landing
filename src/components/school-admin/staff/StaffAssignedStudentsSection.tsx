@@ -60,6 +60,8 @@ type StaffAssignedStudentsSectionProps = {
   C?: AdminThemeTokens;
   embedded?: boolean;
   previewMode?: boolean;
+  /** Set when this person is limited to certain programs: only those learners are offered. */
+  programIds?: string[];
   onAssignmentsChanged?: () => void;
 };
 
@@ -75,9 +77,11 @@ export default function StaffAssignedStudentsSection({
   staffMemberName,
   staffIsActive,
   previewMode = false,
+  programIds,
   onAssignmentsChanged,
 }: StaffAssignedStudentsSectionProps) {
   const supabase = useMemo(() => createClient(), []);
+  const programIdsKey = programIds?.join(",");
   const studentsPath = schoolAdminPath(slug, "my_school", "students");
   const action = useAdminAction();
   const onChangedRef = useRef(onAssignmentsChanged);
@@ -123,7 +127,10 @@ export default function StaffAssignedStudentsSection({
     setEnrolledLoading(true);
     setEnrolledError(null);
     try {
-      const rows = await listOrgEnrolledStudents(supabase, organizationId, { limit: 500 });
+      const rows = await listOrgEnrolledStudents(supabase, organizationId, {
+        limit: 500,
+        programIds: programIdsKey === undefined ? undefined : programIdsKey.split(",").filter(Boolean),
+      });
       setEnrolled(rows);
     } catch (loadError) {
       void reportPortalOperationalError(
@@ -135,7 +142,7 @@ export default function StaffAssignedStudentsSection({
     } finally {
       setEnrolledLoading(false);
     }
-  }, [organizationId, supabase]);
+  }, [organizationId, programIdsKey, supabase]);
 
   const openSheet = () => {
     setSheetOpen(true);

@@ -3,6 +3,13 @@ import {
   getOrderedPortalAccountUserIds,
 } from "@/lib/auth/portal-account-link-context";
 import type { StaffPortalRole } from "@/lib/staff/staff-members";
+import {
+  combineStaffProgramScopes,
+  STAFF_PROGRAM_ACCESS_SELECT,
+  staffProgramScopeFromRow,
+  WHOLE_SCHOOL_SCOPE,
+  type StaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
 
 export type StaffUserProfile = {
   email: string;
@@ -57,6 +64,8 @@ export type TeacherPortalContext = {
   portalRole: StaffPortalRole | null;
   /** Staff record the teacher portal acts as (first in `teacherOrderedUserIds` that has one). */
   staffMember: StaffMemberContextRow | null;
+  /** Programs this person's portal covers, across every linked login. */
+  programScope: StaffProgramScope;
 };
 
 /**
@@ -87,12 +96,11 @@ async function fetchTeacherPortalContext(
       .select("user_id, role")
       .eq("organization_id", organizationId)
       .eq("status", "active")
-      .in("role", ["teacher", "staff"])
       .in("user_id", orderedUserIds),
     supabase
       .from("staff_members")
       .select(
-        "id, user_id, first_name, last_name, email, profile_photo_url, role_title",
+        `id, user_id, first_name, last_name, email, profile_photo_url, role_title, ${STAFF_PROGRAM_ACCESS_SELECT}`,
       )
       .eq("organization_id", organizationId)
       .in("user_id", orderedUserIds),
@@ -101,10 +109,11 @@ async function fetchTeacherPortalContext(
   if (membershipResult.error) throw membershipResult.error;
   if (staffResult.error) throw staffResult.error;
 
-  const roleByUserId = new Map<string, StaffPortalRole>();
-  for (const row of Array.isArray(membershipResult.data)
+  const memberships = Array.isArray(membershipResult.data)
     ? membershipResult.data
-    : []) {
+    : [];
+  const roleByUserId = new Map<string, StaffPortalRole>();
+  for (const row of memberships) {
     const role = row.role === "teacher" || row.role === "staff" ? row.role : null;
     const memberUserId = String(row.user_id);
     if (role && !roleByUserId.has(memberUserId)) {
@@ -113,6 +122,7 @@ async function fetchTeacherPortalContext(
   }
 
   const staffByUserId = new Map<string, StaffMemberContextRow>();
+  const scopeByUserId = new Map<string, StaffProgramScope>();
   for (const row of Array.isArray(staffResult.data) ? staffResult.data : []) {
     const memberUserId = String(row.user_id);
     if (!staffByUserId.has(memberUserId)) {
@@ -121,6 +131,7 @@ async function fetchTeacherPortalContext(
         id: String(row.id),
         user_id: memberUserId,
       });
+      scopeByUserId.set(memberUserId, staffProgramScopeFromRow(row));
     }
   }
 
@@ -141,6 +152,12 @@ async function fetchTeacherPortalContext(
     hasAccess: portalUserId !== undefined,
     portalRole: portalUserId ? (roleByUserId.get(portalUserId) ?? null) : null,
     staffMember: staffUserId ? (staffByUserId.get(staffUserId) ?? null) : null,
+    programScope: combineStaffProgramScopes(
+      memberships.map((row) => ({
+        role: String(row.role),
+        scope: scopeByUserId.get(String(row.user_id)) ?? WHOLE_SCHOOL_SCOPE,
+      })),
+    ),
   };
 }
 
@@ -240,6 +257,16 @@ export async function getTeacherPortalStaffMemberIdForUser(
 ): Promise<string | null> {
   const context = await loadTeacherPortalContext(supabase, userId, organizationId);
   return context.staffMember?.id ?? null;
+}
+
+/** Programs the signed-in person's teacher portal covers. */
+export async function getTeacherPortalProgramScopeForUser(
+  supabase: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<StaffProgramScope> {
+  const context = await loadTeacherPortalContext(supabase, userId, organizationId);
+  return context.programScope;
 }
 
 export async function getStaffMemberIdForUser(

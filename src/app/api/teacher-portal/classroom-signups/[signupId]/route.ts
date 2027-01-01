@@ -9,6 +9,7 @@ import {
   listClassroomSignupResponses,
 } from "@/lib/classroom-signups/load-teacher-signups";
 import {
+  ClassroomSignupScopeError,
   closeClassroomSignup,
   updateClassroomSignup,
   type UpdateClassroomSignupInput,
@@ -273,6 +274,15 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     return NextResponse.json({ signup });
   } catch (error) {
+    if (error instanceof ClassroomSignupScopeError) {
+      return apiError(ROUTE, {
+        request,
+        status: 403,
+        error: error.message,
+        code: "forbidden",
+      });
+    }
+
     return apiError(ROUTE, {
       request,
       status: 500,

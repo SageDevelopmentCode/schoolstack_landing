@@ -192,7 +192,7 @@ function ScopeTabs({ model }: { model: TeacherMyStudentsModel }) {
         },
         {
           key: "school",
-          label: "All students",
+          label: model.isProgramLimited ? "All in your programs" : "All students",
           ariaBusy: model.loadingSchool,
           suffix: model.loadingSchool ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-label="Loading" />
@@ -358,7 +358,11 @@ function FigureTiles({ model, onFilter }: { model: TeacherMyStudentsModel; onFil
 function RosterCard({ model }: { model: TeacherMyStudentsModel }) {
   const reduce = useReducedMotion() === true;
   const { metrics } = model;
-  const title = model.isSchoolScope ? "Everyone at your school" : "Your students";
+  const title = model.isSchoolScope
+    ? model.isProgramLimited
+      ? "Everyone in your programs"
+      : "Everyone at your school"
+    : "Your students";
 
   if (model.loading) {
     return (
@@ -393,13 +397,13 @@ function RosterCard({ model }: { model: TeacherMyStudentsModel }) {
           title={model.isSchoolScope ? "No enrolled students yet" : "No students assigned to you yet"}
           description={
             model.isSchoolScope
-              ? "No enrolled students found at your school yet."
+              ? `No enrolled students found ${model.isProgramLimited ? "in your programs" : "at your school"} yet.`
               : "Your school admin can assign students from My School → My Students."
           }
           action={
             !model.isSchoolScope ? (
               <button type="button" className={gBtnOutlineSm} onClick={() => model.changeRosterScope("school")}>
-                See all students at your school
+                {model.isProgramLimited ? "See all students in your programs" : "See all students at your school"}
               </button>
             ) : undefined
           }

@@ -89,8 +89,9 @@ function createMockSupabase(options: {
 describe("requireTeacherAttendanceAccess", () => {
   it("allows active teachers when attendance feature is enabled", async () => {
     const supabase = createMockSupabase({ attendanceEnabled: true });
-    const user = await requireTeacherAttendanceAccess(supabase, ORG_ID);
+    const { user, programScope } = await requireTeacherAttendanceAccess(supabase, ORG_ID);
     assert.equal(user.id, USER.id);
+    assert.deepEqual(programScope, { mode: "all" });
   });
 
   it("rejects teachers when attendance feature is disabled", async () => {

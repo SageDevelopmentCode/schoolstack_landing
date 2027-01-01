@@ -12,8 +12,19 @@ import {
 import { formatActionError } from "@/lib/school-admin/admin-toast";
 import { reportPortalOperationalError } from "@/lib/portal-operational-errors";
 import { schoolTeacherLoginPath } from "@/lib/organization-settings/teacher-routes";
-import { employmentStatusLabel, portalRoleLabel, staffDisplayName } from "@/lib/staff/staff-display";
-import type { StaffEmploymentStatus, StaffMemberRecord, StaffPortalRole } from "@/lib/staff/staff-members";
+import {
+  employmentStatusLabel,
+  portalRoleLabel,
+  staffDisplayName,
+  staffProgramAccessLabel,
+  type StaffProgramOption,
+} from "@/lib/staff/staff-display";
+import type {
+  StaffEmploymentStatus,
+  StaffMemberRecord,
+  StaffPortalRole,
+  StaffProgramAccessInput,
+} from "@/lib/staff/staff-members";
 import { SITE_URL } from "@/lib/site";
 
 /*
@@ -35,6 +46,8 @@ export type StaffAddDraft = {
   email: string;
   roleTitle: string;
   portalRole: StaffPortalRole;
+  programAccess: StaffProgramAccessInput["programAccess"];
+  programIds: string[];
 };
 
 export function draftFromMember(member: StaffMemberRecord): StaffEditDraft {
@@ -71,6 +84,7 @@ export function useStaffModel({
   const hasInitialStaff = initialStaff !== undefined;
 
   const [staffMembers, setStaffMembers] = useState<StaffMemberRecord[]>(initialStaff ?? []);
+  const [programs, setPrograms] = useState<StaffProgramOption[]>([]);
   const [loading, setLoading] = useState(!hasInitialStaff);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,6 +131,7 @@ export function useStaffModel({
         if (requestId !== requestIdRef.current) return null;
         const members = ((body.staffMembers as StaffMemberRecord[]) ?? []) as StaffMemberRecord[];
         setStaffMembers(members);
+        setPrograms((body.programs as StaffProgramOption[]) ?? []);
         setError(null);
         setLastUpdatedAt(Date.now());
         setSelectedIdState((current) => {
@@ -307,6 +322,54 @@ export function useStaffModel({
     }
   }, [action, draft, loadStaff, organizationId, selectedMember, slug]);
 
+  /* ---- program access ---- */
+  const saveProgramAccess = useCallback(
+    async (next: StaffProgramAccessInput): Promise<boolean> => {
+      if (!selectedMember) return false;
+      const member = selectedMember;
+      const name = staffDisplayName(member);
+      const label = staffProgramAccessLabel(next, programs);
+      const result = await action.run(
+        async () => {
+          try {
+            const response = await fetch(`/api/school/${slug}/staff/${member.id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(next),
+            });
+            const body = await readJson(response);
+            if (!response.ok) throw new Error((body.error as string) ?? "Failed to save program access.");
+            setStaffMembers((current) => current.map((m) => (m.id === member.id ? { ...m, ...next } : m)));
+          } catch (err) {
+            void reportPortalOperationalError(
+              "school_admin",
+              { organizationId, operation: "staff.update_program_access", error: "" },
+              err,
+            );
+            throw err;
+          }
+        },
+        {
+          key: "staff-programs-save",
+          id: `staff-programs-${member.id}`,
+          flashKey: member.id,
+          success: {
+            title: `${name}'s program access saved.`,
+            description: label ? `Their portal now covers: ${label}.` : "Their portal now covers the whole school.",
+          },
+          error: {
+            title: "Couldn't save program access.",
+            description: NOT_SAVED,
+            fallback: "Failed to save program access.",
+          },
+        },
+      );
+      if (result.ok) void loadStaff({ silent: true });
+      return result.ok;
+    },
+    [action, loadStaff, organizationId, programs, selectedMember, slug],
+  );
+
   /* ---- portal access ---- */
   const portalAction = useCallback(
     async (kind: "deactivatePortalAccess" | "reactivatePortalAccess") => {
@@ -362,6 +425,9 @@ export function useStaffModel({
     loadStaff,
     lastUpdatedAt,
     staffMembers,
+    programs,
+    saveProgramAccess,
+    savingPrograms: action.pendingKey === "staff-programs-save",
     filteredMembers,
     metrics,
     filter,

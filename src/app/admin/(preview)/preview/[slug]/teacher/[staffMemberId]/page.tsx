@@ -2,6 +2,11 @@ import { notFound, redirect } from "next/navigation";
 import { fetchOrganizationWithSettings } from "@/lib/organization-settings/fetch";
 import { getTeacherPortalHomeHref } from "@/lib/organization-settings/teacher-nav";
 import { staffPreviewBasePath } from "@/lib/staff/staff-preview-access";
+import {
+  loadStaffProgramScope,
+  resolveScopedTeacherFeatures,
+} from "@/lib/staff/staff-program-scope";
+import { createAdminClient } from "@/utils/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -19,11 +24,19 @@ export default async function StaffTeacherPreviewIndexPage({
     notFound();
   }
 
+  const admin = createAdminClient();
+  const features = await resolveScopedTeacherFeatures(
+    admin,
+    org.id,
+    org.features,
+    await loadStaffProgramScope(admin, org.id, staffMemberId),
+  );
+
   const previewBasePath = staffPreviewBasePath(slug, staffMemberId);
   const homeHref = getTeacherPortalHomeHref(
     slug,
-    org.features.teacher,
-    org.features.feature_nav?.teacher,
+    features.teacher,
+    features.feature_nav?.teacher,
     previewBasePath,
   );
 

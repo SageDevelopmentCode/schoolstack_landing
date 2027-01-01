@@ -12,6 +12,7 @@ import { getTeacherPortalActivityUnreadCount } from "@/lib/school-teacher/activi
 import {
   getCachedStaffMemberIdForUser,
   getCachedStaffUserProfile,
+  getCachedTeacherFeatures,
   getCachedUserHasTeacherPortalAccess,
   getTeacherPortalPageUser,
 } from "@/lib/staff/teacher-portal-access-request";
@@ -67,9 +68,10 @@ export default async function SchoolTeacherProtectedLayout({
     );
   }
 
-  const [userProfile, staffMemberId] = await Promise.all([
+  const [userProfile, staffMemberId, features] = await Promise.all([
     getCachedStaffUserProfile(user.id, org.id),
     getCachedStaffMemberIdForUser(user.id, org.id),
+    getCachedTeacherFeatures(user.id, org.id, org.features),
   ]);
 
   const initialActivityUnreadCount = staffMemberId
@@ -99,7 +101,7 @@ export default async function SchoolTeacherProtectedLayout({
       organizationId={org.id}
       schoolName={org.name}
       branding={org.branding}
-      features={org.features}
+      features={features}
       userProfile={userProfile}
       staffMemberId={staffMemberId ?? undefined}
       initialActivityUnreadCount={initialActivityUnreadCount}

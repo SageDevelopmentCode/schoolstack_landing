@@ -16,6 +16,7 @@ import {
   staffPreviewBasePath,
   staffPreviewFeaturePath,
 } from "./staff-preview-paths";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 export { staffPreviewBasePath, staffPreviewFeaturePath };
 
@@ -185,6 +186,8 @@ export type TeacherMyStudentsPreviewData = {
   students: AdminEnrolledStudentSummary[];
   staffMemberId: string;
   staffClassrooms: StaffClassroomOption[];
+  /** Set when this staff member is limited to certain programs. */
+  programIds?: string[];
 };
 
 export async function loadTeacherMyStudentsPreviewData(
@@ -193,10 +196,13 @@ export async function loadTeacherMyStudentsPreviewData(
   staffMemberId: string,
 ): Promise<TeacherMyStudentsPreviewData> {
   await assertStaffMemberBelongsToOrg(admin, organizationId, staffMemberId);
+  const programIds = scopedProgramIds(
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+  );
 
   const [students, staffClassrooms] = await Promise.all([
-    listAssignedEnrolledStudents(admin, organizationId, staffMemberId),
-    listStaffClassroomsForTeacher(admin, organizationId, staffMemberId),
+    listAssignedEnrolledStudents(admin, organizationId, staffMemberId, { programIds }),
+    listStaffClassroomsForTeacher(admin, organizationId, staffMemberId, { programIds }),
   ]);
 
   const withFlags = await mergeStudentStandingHealthFlags(
@@ -205,7 +211,7 @@ export async function loadTeacherMyStudentsPreviewData(
     students,
   );
 
-  return { students: withFlags, staffMemberId, staffClassrooms };
+  return { students: withFlags, staffMemberId, staffClassrooms, programIds };
 }
 
 export async function loadTeacherMessagesPreviewInbox(

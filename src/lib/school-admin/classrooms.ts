@@ -1254,6 +1254,10 @@ export async function listStaffClassroomsForTeacher(
   supabase: SupabaseClient,
   organizationId: string,
   staffMemberId: string,
+  options: {
+    /** Leave out classrooms of other programs (limited staff). Shared classrooms stay. */
+    programIds?: string[];
+  } = {},
 ): Promise<StaffClassroomOption[]> {
   const { data, error } = await supabase
     .from("classroom_staff_assignments")
@@ -1263,7 +1267,8 @@ export async function listStaffClassroomsForTeacher(
       role,
       classrooms!inner (
         id,
-        name
+        name,
+        program_id
       )
     `,
     )
@@ -1275,9 +1280,19 @@ export async function listStaffClassroomsForTeacher(
   const classrooms = (data ?? [])
     .map((row) => {
       const classroom = unwrapRelation(
-        row.classrooms as { id?: string; name?: string } | { id?: string; name?: string }[] | null,
+        row.classrooms as
+          | { id?: string; name?: string; program_id?: string | null }
+          | { id?: string; name?: string; program_id?: string | null }[]
+          | null,
       );
       if (!classroom?.id) return null;
+      if (
+        options.programIds &&
+        classroom.program_id &&
+        !options.programIds.includes(String(classroom.program_id))
+      ) {
+        return null;
+      }
       const role = row.role === "assistant" ? "assistant" : "lead";
       return {
         id: String(classroom.id),

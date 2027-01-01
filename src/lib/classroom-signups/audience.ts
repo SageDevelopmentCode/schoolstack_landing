@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ClassroomSignup } from "./types";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 type FamilyStudentRow = {
   family_id: string;
@@ -11,11 +12,14 @@ async function assignedFamilyStudents(
   organizationId: string,
   staffMemberId: string,
 ): Promise<FamilyStudentRow[]> {
-  const { data: assignments, error: assignmentError } = await admin
-    .from("student_teacher_assignments")
-    .select("student_id")
-    .eq("organization_id", organizationId)
-    .eq("staff_member_id", staffMemberId);
+  const [{ data: assignments, error: assignmentError }, scope] = await Promise.all([
+    admin
+      .from("student_teacher_assignments")
+      .select("student_id")
+      .eq("organization_id", organizationId)
+      .eq("staff_member_id", staffMemberId),
+    loadStaffProgramScope(admin, organizationId, staffMemberId),
+  ]);
 
   if (assignmentError) throw assignmentError;
 
@@ -31,12 +35,16 @@ async function assignedFamilyStudents(
   if (studentsError) throw studentsError;
 
   const enrolledStudentIds = new Set<string>();
-  const { data: enrollments, error: enrollmentsError } = await admin
+  let enrollmentsQuery = admin
     .from("enrollments")
     .select("student_id")
     .eq("organization_id", organizationId)
     .eq("status", "enrolled")
     .in("student_id", studentIds);
+  const programIds = scopedProgramIds(scope);
+  if (programIds) enrollmentsQuery = enrollmentsQuery.in("program_id", programIds);
+
+  const { data: enrollments, error: enrollmentsError } = await enrollmentsQuery;
 
   if (enrollmentsError) throw enrollmentsError;
   for (const row of enrollments ?? []) {

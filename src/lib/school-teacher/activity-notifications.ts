@@ -27,6 +27,7 @@ import {
   isUnreadActivityNotificationEvent,
   type ActivityEventForNotification,
 } from "@/lib/school-admin/activity-notifications";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 export { formatRelativeTime };
 
@@ -522,15 +523,23 @@ export function isTeacherActivityEventVisible(
   return false;
 }
 
+/** Enrolled students this staff member may hear about. */
 async function loadEnrolledStudentIds(
   supabase: SupabaseClient,
   organizationId: string,
+  staffMemberId: string,
 ): Promise<Set<string>> {
-  const { data, error } = await supabase
+  const programIds = scopedProgramIds(
+    await loadStaffProgramScope(supabase, organizationId, staffMemberId),
+  );
+  let query = supabase
     .from("enrollments")
     .select("student_id")
     .eq("organization_id", organizationId)
     .eq("status", "enrolled");
+  if (programIds) query = query.in("program_id", programIds);
+
+  const { data, error } = await query;
 
   if (error) throw error;
 
@@ -580,7 +589,7 @@ async function buildTeacherNotificationFilterContext(
   viewerUserId?: string | null,
 ): Promise<TeacherNotificationFilterContext> {
   const [enrolledStudentIds, threadStaffMemberIdsByThreadId] = await Promise.all([
-    loadEnrolledStudentIds(supabase, organizationId),
+    loadEnrolledStudentIds(supabase, organizationId, staffMemberId),
     resolveThreadStaffMemberIds(supabase, organizationId, events),
   ]);
 

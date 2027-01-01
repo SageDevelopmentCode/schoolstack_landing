@@ -24,8 +24,9 @@ import { buildParentThemeTokens, parentThemeToAdminCompat } from "@/lib/organiza
 import type { OrganizationBranding } from "@/lib/organization-settings/types";
 import type { StaffRosterFilter } from "@/lib/school-admin/admin-staff-roster-metrics";
 import { staffProfileNeedsReview } from "@/lib/school-admin/admin-staff-roster-metrics";
-import { staffDisplayName } from "@/lib/staff/staff-display";
+import { staffDisplayName, staffProgramAccessLabel } from "@/lib/staff/staff-display";
 import { staffPortalChip } from "./staff-portal-chip";
+import StaffProgramAccessField, { programAccessError } from "./StaffProgramAccessField";
 import type { StaffMemberRecord, StaffPortalRole } from "@/lib/staff/staff-members";
 import { useStaffModel, type StaffAddDraft, type StaffModel } from "./useStaffModel";
 
@@ -213,6 +214,7 @@ function StaffWorkspace({
               title: staffDisplayName(member),
               meta: [
                 member.roleTitle || "No job title",
+                staffProgramAccessLabel(member, model.programs),
                 (member.assignedStudentCount ?? 0) > 0 ? plural(member.assignedStudentCount ?? 0, "learner") : null,
               ]
                 .filter(Boolean)
@@ -262,7 +264,15 @@ function StaffWorkspace({
 /* Add staff                                                           */
 /* ------------------------------------------------------------------ */
 
-const EMPTY_ADD: StaffAddDraft = { firstName: "", lastName: "", email: "", roleTitle: "", portalRole: "teacher" };
+const EMPTY_ADD: StaffAddDraft = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  roleTitle: "",
+  portalRole: "teacher",
+  programAccess: "all",
+  programIds: [],
+};
 
 function AddStaffDialog({
   model,
@@ -293,6 +303,7 @@ function AddStaffDialog({
     lastName: !draft.lastName.trim() ? "Add a last name." : null,
     email: !/^\S+@\S+\.\S+$/.test(draft.email.trim()) ? "Add a valid email. Sign-in codes go here." : null,
     roleTitle: !draft.roleTitle.trim() ? "Add a job title, like Lead Teacher." : null,
+    programs: programAccessError(draft),
   };
   const invalid = Object.values(errors).some(Boolean);
   const show = (key: keyof typeof errors) => (touched ? errors[key] : null);
@@ -397,6 +408,15 @@ function AddStaffDialog({
             ]}
           />
         </GardenField>
+        {model.programs.length > 1 ? (
+          <StaffProgramAccessField
+            programs={model.programs}
+            value={draft}
+            onChange={(next) => setDraft({ ...draft, ...next })}
+            error={show("programs")}
+            disabled={model.adding}
+          />
+        ) : null}
       </form>
     </GDialog>
   );

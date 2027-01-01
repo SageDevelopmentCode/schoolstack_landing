@@ -1,16 +1,21 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { listStaffClassroomsForTeacher } from "@/lib/school-admin/classrooms";
 import type { TeacherClassroomOption } from "./types";
+import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 export async function loadTeacherClassroomOptions(
   admin: SupabaseClient,
   organizationId: string,
   staffMemberId: string,
 ): Promise<TeacherClassroomOption[]> {
+  const programIds = scopedProgramIds(
+    await loadStaffProgramScope(admin, organizationId, staffMemberId),
+  );
   const staffClassrooms = await listStaffClassroomsForTeacher(
     admin,
     organizationId,
     staffMemberId,
+    { programIds },
   );
 
   if (staffClassrooms.length > 0) {
@@ -33,7 +38,7 @@ export async function loadTeacherClassroomOptions(
   const studentIds = (assignments ?? []).map((row) => String(row.student_id));
   if (studentIds.length === 0) return [];
 
-  const { data: junctionRows, error } = await admin
+  let junctionQuery = admin
     .from("enrollment_classrooms")
     .select(
       "classroom_id, classrooms ( id, name ), enrollments!inner ( student_id, status, students ( family_id ) )",
@@ -41,6 +46,11 @@ export async function loadTeacherClassroomOptions(
     .eq("organization_id", organizationId)
     .eq("enrollments.status", "enrolled")
     .in("enrollments.student_id", studentIds);
+  if (programIds) {
+    junctionQuery = junctionQuery.in("enrollments.program_id", programIds);
+  }
+
+  const { data: junctionRows, error } = await junctionQuery;
 
   if (error) throw error;
 

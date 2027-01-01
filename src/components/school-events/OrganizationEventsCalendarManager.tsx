@@ -63,6 +63,8 @@ type OrganizationEventsCalendarManagerProps = {
    * so errors are still reported as teacher_portal).
    */
   garden?: boolean;
+  /** Staff limited to certain programs: show and offer only these, plus school-wide events. */
+  programIds?: string[];
 };
 
 function sortOrganizationEvents(events: OrganizationEvent[]): OrganizationEvent[] {
@@ -100,6 +102,7 @@ export default function OrganizationEventsCalendarManager({
   toastVariant = "admin",
   emptyHint = "No events yet — click a day to add one, or use Add event.",
   garden: gardenProp,
+  programIds,
 }: OrganizationEventsCalendarManagerProps) {
   const supabase = useMemo(() => createClient(), []);
   const toasts = useEventToasts(toastVariant);
@@ -151,9 +154,15 @@ export default function OrganizationEventsCalendarManager({
   const selectedEvent = events.find((e) => e.id === selectedEventId) ?? null;
   const interactionsDisabled = readOnly;
 
+  const programIdsKey = programIds?.join(",");
   const fetchEvents = useCallback(async () => {
-    return listEventsForOrg(supabase, organizationId);
-  }, [organizationId, supabase]);
+    return listEventsForOrg(supabase, organizationId, {
+      audienceScope:
+        programIdsKey === undefined
+          ? undefined
+          : { mode: "programs", programIds: programIdsKey.split(",").filter(Boolean) },
+    });
+  }, [organizationId, programIdsKey, supabase]);
 
   const reportReloadError = useCallback(
     (err: unknown) => {
@@ -205,7 +214,8 @@ export default function OrganizationEventsCalendarManager({
     queueMicrotask(async () => {
       try {
         const rows = await listPrograms(supabase, organizationId);
-        if (!cancelled) setProgramOptions(rows);
+        const allowed = programIdsKey?.split(",");
+        if (!cancelled) setProgramOptions(allowed ? rows.filter((row) => allowed.includes(row.id)) : rows);
       } catch (err) {
         reportCalendarError("calendar.programs.load", err);
         if (!cancelled) setProgramOptions([]);
@@ -214,7 +224,7 @@ export default function OrganizationEventsCalendarManager({
     return () => {
       cancelled = true;
     };
-  }, [organizationId, reportCalendarError, supabase]);
+  }, [organizationId, programIdsKey, reportCalendarError, supabase]);
 
   useEffect(() => {
     onLoadingChange?.(loading);

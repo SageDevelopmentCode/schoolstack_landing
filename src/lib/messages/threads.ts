@@ -32,6 +32,11 @@ import type {
   MessageThreadSummary,
   PortalMessage,
 } from "./types";
+import {
+  loadStaffProgramScope,
+  scopedProgramIds,
+  WHOLE_SCHOOL_SCOPE,
+} from "@/lib/staff/staff-program-scope";
 
 async function loadFamilyPrimaryGuardianIds(
   admin: SupabaseClient,
@@ -152,8 +157,9 @@ export async function loadFamilyEnrolledStudentsForMessages(
   admin: SupabaseClient,
   organizationId: string,
   familyIds: string[],
+  options: { programIds?: string[] } = {},
 ): Promise<Map<string, AdminEnrolledStudentSummary[]>> {
-  return listFamilyEnrolledStudents(admin, organizationId, familyIds);
+  return listFamilyEnrolledStudents(admin, organizationId, familyIds, options);
 }
 
 export function formatFamilyEnrolledStudentSubtitle(
@@ -268,10 +274,15 @@ async function loadDisplayContext(
   }
 
   if (options.viewer === "teacher" && mergedFamilyIds.length > 0) {
+    // A limited teacher can write to the parents but not see a sibling in another program.
+    const scope = options.currentStaffMemberId
+      ? await loadStaffProgramScope(admin, organizationId, options.currentStaffMemberId)
+      : WHOLE_SCHOOL_SCOPE;
     const studentsByFamily = await loadFamilyEnrolledStudentsForMessages(
       admin,
       organizationId,
       mergedFamilyIds,
+      { programIds: scopedProgramIds(scope) },
     );
     for (const [familyId, students] of studentsByFamily) {
       familyEnrolledStudents.set(familyId, students);

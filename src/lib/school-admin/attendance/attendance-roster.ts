@@ -115,12 +115,27 @@ const ATTENDANCE_ENROLLMENT_SELECT = `
   )
 `;
 
+type AttendanceScopeOptions = {
+  /** Only learners of these programs (limited staff). Omit for the whole school. */
+  programIds?: string[];
+};
+
 export async function loadAttendanceRoster(
   admin: SupabaseClient,
   organizationId: string,
   date: string,
+  options: AttendanceScopeOptions = {},
 ): Promise<AttendanceRosterResponse> {
   const attendanceDate = parseAttendanceDate(date);
+
+  let enrollmentsQuery = admin
+    .from("enrollments")
+    .select(ATTENDANCE_ENROLLMENT_SELECT)
+    .eq("organization_id", organizationId)
+    .eq("status", "enrolled");
+  if (options.programIds) {
+    enrollmentsQuery = enrollmentsQuery.in("program_id", options.programIds);
+  }
 
   const [{ data: settingsRow }, { data: programs }, { data: enrollmentRows }] =
     await Promise.all([
@@ -133,11 +148,7 @@ export async function loadAttendanceRoster(
         .from("programs")
         .select("id, parent_portal_settings")
         .eq("organization_id", organizationId),
-      admin
-        .from("enrollments")
-        .select(ATTENDANCE_ENROLLMENT_SELECT)
-        .eq("organization_id", organizationId)
-        .eq("status", "enrolled"),
+      enrollmentsQuery,
     ]);
 
   const orgFeatures = mergeFeatures(
@@ -284,8 +295,19 @@ export async function assertStudentEligibleForAttendance(
   organizationId: string,
   studentId: string,
   date: string,
+  options: AttendanceScopeOptions = {},
 ): Promise<{ familyId: string; currentStatus: AttendanceRosterStudent["attendanceStatus"] }> {
   const attendanceDate = parseAttendanceDate(date);
+  let enrollmentsQuery = admin
+    .from("enrollments")
+    .select("program_id, status, students!inner ( family_id )")
+    .eq("organization_id", organizationId)
+    .eq("status", "enrolled")
+    .eq("student_id", studentId);
+  if (options.programIds) {
+    enrollmentsQuery = enrollmentsQuery.in("program_id", options.programIds);
+  }
+
   const [{ data: settingsRow }, { data: programs }, { data: enrollments }] =
     await Promise.all([
       admin
@@ -297,12 +319,7 @@ export async function assertStudentEligibleForAttendance(
         .from("programs")
         .select("id, parent_portal_settings")
         .eq("organization_id", organizationId),
-      admin
-        .from("enrollments")
-        .select("program_id, status, students!inner ( family_id )")
-        .eq("organization_id", organizationId)
-        .eq("status", "enrolled")
-        .eq("student_id", studentId),
+      enrollmentsQuery,
     ]);
 
   const orgFeatures = mergeFeatures(

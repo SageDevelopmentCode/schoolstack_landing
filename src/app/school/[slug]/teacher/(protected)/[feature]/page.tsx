@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import nextDynamic from "next/dynamic";
 import type { ComponentType } from "react";
@@ -23,6 +23,8 @@ import { getStaffPortalRoleForUser } from "@/lib/staff/teacher-portal-access";
 import {
   getCachedStaffMemberIdForUser,
   getCachedStaffUserProfile,
+  getCachedTeacherFeatures,
+  getCachedTeacherProgramScope,
   getTeacherPortalPageUser,
 } from "@/lib/staff/teacher-portal-access-request";
 import {
@@ -34,6 +36,7 @@ import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 import { isSchoolGalleryEnabled } from "@/lib/school-gallery/gallery-enabled";
 import { isSchoolGalleryFeatureKey } from "@/lib/school-gallery/gallery-nav";
+import { scopedProgramIds } from "@/lib/staff/staff-program-scope";
 
 const dynamicFeaturePage = <P extends object>(
   importer: () => Promise<{ default: ComponentType<P> }>,
@@ -175,6 +178,10 @@ export default async function SchoolTeacherFeaturePage({
   if (feature === "dashboard") {
     const user = await getTeacherPortalPageUser(org.id);
     const staffMemberIdPromise = getCachedStaffMemberIdForUser(user.id, org.id);
+    const [features, programScope] = await Promise.all([
+      getCachedTeacherFeatures(user.id, org.id, org.features),
+      getCachedTeacherProgramScope(user.id, org.id),
+    ]);
 
     const [userProfile, staffMember, portalRole, staffMemberId, initialSummary] =
       await Promise.all([
@@ -191,10 +198,11 @@ export default async function SchoolTeacherFeaturePage({
           loadTeacherDashboardInitialData({
             organizationId: org.id,
             slug,
-            features: org.features,
+            features,
             userId: user.id,
             schoolName: org.name,
             staffMemberId,
+            programScope,
           }),
         ),
       ]);
@@ -205,7 +213,7 @@ export default async function SchoolTeacherFeaturePage({
         slug={slug}
         schoolName={org.name}
         branding={org.branding}
-        features={org.features}
+        features={features}
         userProfile={userProfile}
         roleTitle={
           typeof staffMember.data?.role_title === "string"
@@ -230,6 +238,7 @@ export default async function SchoolTeacherFeaturePage({
         staffMemberId={initialData.staffMemberId}
         initialStudents={initialData.students}
         initialClassrooms={initialData.staffClassrooms}
+        programIds={scopedProgramIds(await getCachedTeacherProgramScope(user.id, org.id))}
       />
     );
   }
@@ -323,7 +332,12 @@ export default async function SchoolTeacherFeaturePage({
   }
 
   if (feature === "attendance") {
-    await getTeacherPortalPageUser(org.id);
+    const user = await getTeacherPortalPageUser(org.id);
+    const features = await getCachedTeacherFeatures(user.id, org.id, org.features);
+    if (!isTeacherFeatureEnabled(features, "attendance")) {
+      // None of this person's programs take attendance. Sign-in may still point here.
+      redirect(`/school/${slug}/teacher`);
+    }
 
     return (
       <TeacherAttendancePage

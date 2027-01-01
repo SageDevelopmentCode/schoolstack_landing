@@ -8,6 +8,11 @@ import {
   teacherDocumentationPath,
 } from "@/lib/organization-settings/teacher-routes";
 import { staffPreviewBasePath } from "@/lib/staff/staff-preview-access";
+import {
+  loadStaffProgramScope,
+  resolveScopedTeacherFeatures,
+} from "@/lib/staff/staff-program-scope";
+import { createAdminClient } from "@/utils/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +43,14 @@ export default async function StaffTeacherPreviewDocumentationPage({
     notFound();
   }
 
+  const admin = createAdminClient();
+  const features = await resolveScopedTeacherFeatures(
+    admin,
+    org.id,
+    org.features,
+    await loadStaffProgramScope(admin, org.id, staffMemberId),
+  );
+
   const teacherBasePath = staffPreviewBasePath(slug, staffMemberId);
   const documentationBasePath = teacherDocumentationPath(slug, { teacherBasePath });
   const bulletinEnabled = Boolean(org.features.admin?.bulletin);
@@ -48,7 +61,7 @@ export default async function StaffTeacherPreviewDocumentationPage({
         slug={slug}
         schoolName={org.name}
         branding={org.branding}
-        features={org.features}
+        features={features}
         bulletinEnabled={bulletinEnabled}
         teacherBasePath={teacherBasePath}
         documentationBasePath={documentationBasePath}

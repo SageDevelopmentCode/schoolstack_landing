@@ -7,6 +7,10 @@ import {
   isTeacherPortalEnabled,
   teacherDocumentationPath,
 } from "@/lib/organization-settings/teacher-routes";
+import {
+  getCachedTeacherFeatures,
+  getTeacherPortalPageUser,
+} from "@/lib/staff/teacher-portal-access-request";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +39,9 @@ export default async function SchoolTeacherDocumentationRoute({ params }: PagePr
     notFound();
   }
 
+  const user = await getTeacherPortalPageUser(org.id);
+  const features = await getCachedTeacherFeatures(user.id, org.id, org.features);
+
   const documentationBasePath = teacherDocumentationPath(slug);
   const bulletinEnabled = Boolean(org.features.admin?.bulletin);
 
@@ -44,7 +51,7 @@ export default async function SchoolTeacherDocumentationRoute({ params }: PagePr
         slug={slug}
         schoolName={org.name}
         branding={org.branding}
-        features={org.features}
+        features={features}
         bulletinEnabled={bulletinEnabled}
         documentationBasePath={documentationBasePath}
       />

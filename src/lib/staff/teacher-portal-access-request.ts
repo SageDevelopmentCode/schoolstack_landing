@@ -4,9 +4,16 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import type { User } from "@supabase/supabase-js";
 import { getRequestUser } from "@/lib/auth/session";
+import type { OrganizationFeatures } from "@/lib/organization-settings/types";
+import {
+  resolveScopedTeacherFeatures,
+  type StaffProgramScope,
+} from "@/lib/staff/staff-program-scope";
+import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 import {
   TeacherPortalAuthError,
+  getTeacherPortalProgramScopeForUser,
   getTeacherPortalStaffMemberIdForUser,
   getStaffUserProfile,
   userHasTeacherPortalAccess,
@@ -25,6 +32,31 @@ export const getCachedStaffMemberIdForUser = cache(
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore);
     return getTeacherPortalStaffMemberIdForUser(supabase, userId, organizationId);
+  },
+);
+
+export const getCachedTeacherProgramScope = cache(
+  async (userId: string, organizationId: string): Promise<StaffProgramScope> => {
+    const cookieStore = await cookies();
+    const supabase = createClient(cookieStore);
+    return getTeacherPortalProgramScopeForUser(supabase, userId, organizationId);
+  },
+);
+
+/** The school's features as the signed-in staff member gets them. */
+export const getCachedTeacherFeatures = cache(
+  async (
+    userId: string,
+    organizationId: string,
+    features: OrganizationFeatures,
+  ): Promise<OrganizationFeatures> => {
+    const scope = await getCachedTeacherProgramScope(userId, organizationId);
+    return resolveScopedTeacherFeatures(
+      createAdminClient(),
+      organizationId,
+      features,
+      scope,
+    );
   },
 );
 

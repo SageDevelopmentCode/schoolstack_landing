@@ -71,6 +71,7 @@ export default function TeacherCalendarPage({
                 C={C}
                 organizationId={organizationId}
                 readOnly={previewMode}
+                programIds={initialData.programIds}
                 toastVariant="parent"
                 garden
                 emptyHint="No events yet — click a day to add one, or use Add event."
