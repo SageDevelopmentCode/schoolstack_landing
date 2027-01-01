@@ -8,11 +8,17 @@ import {
   resolveAudienceFamilyIds,
 } from "@/lib/classroom-signups/audience";
 import { loadTeacherClassroomSignupsPageData } from "@/lib/classroom-signups/load-classroom-signups-page-data";
+import {
+  getParentVisibleClassroomSignup,
+  listParentVisibleSignupIds,
+  loadParentClassroomSignupsPageData,
+} from "@/lib/classroom-signups/load-parent-signups";
 import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teacher-classrooms";
 import {
   ClassroomSignupScopeError,
   publishClassroomSignup,
   upsertClassroomSignupResponse,
+  withdrawClassroomSignupResponse,
 } from "@/lib/classroom-signups/mutations";
 import { resolveParticipantsForContact } from "@/lib/messages/api-helpers";
 import { listTeacherMessageContacts } from "@/lib/messages/contacts";
@@ -26,7 +32,11 @@ import { listEventsForOrg } from "@/lib/school-events/events";
 import { assertTeacherCanOpenStudentAttendance } from "@/lib/school-teacher/attendance/require-teacher-attendance-access";
 import { loadTeacherFormFamilyOptions } from "@/lib/school-teacher/forms-documents/load-form-family-options";
 import { loadTeacherFormsDocumentsPageData } from "@/lib/school-teacher/forms-documents/load-forms-documents-page-data";
-import { publishTeacherParentForm } from "@/lib/school-teacher/forms-documents/mutations";
+import { getTeacherParentFormById } from "@/lib/school-teacher/forms-documents/load-teacher-forms";
+import {
+  publishTeacherParentForm,
+  updateTeacherParentForm,
+} from "@/lib/school-teacher/forms-documents/mutations";
 import { sendTeacherParentFormPublishedNotifications } from "@/lib/school-teacher/forms-documents/teacher-parent-form-notifications";
 import { createTestAdminClient, integrationTestsEnabled } from "@/test/integration/helpers";
 import { addStaffPortalAccess, listStaffMembers, updateStaffMember } from "./staff-members";
@@ -473,6 +483,95 @@ describeIntegration("staff program access in service-role code", () => {
         assert.deepEqual(form?.familyIds, [sharedFamilyId]);
         assert.deepEqual(form?.familyNames, ["Shared"]);
         assert.doesNotMatch(JSON.stringify(page), /Gus|Gia|GradesOnly/);
+      });
+    });
+
+    it("counts only the families a limited teacher can see, without changing the saved totals", async () => {
+      const room = await publishForm(wholeId, "classrooms");
+      const picked = await publishForm(wholeId, "families", [gradesFamilyId, sharedFamilyId]);
+      for (const form of [room, picked]) {
+        const { error } = await admin.rpc("sign_teacher_parent_form_response_atomic", {
+          p_organization_id: orgId,
+          p_form_id: form.id,
+          p_family_id: sharedFamilyId,
+          p_responses: {},
+          p_signed_at: new Date().toISOString(),
+        });
+        assert.equal(error, null, error?.message);
+      }
+
+      const counts = (form: { signedFamilies: number; totalFamilies: number } | null | undefined) =>
+        form && [form.signedFamilies, form.totalFamilies];
+
+      await whileLimited(wholeId, async () => {
+        const page = await loadTeacherFormsDocumentsPageData(admin, orgId, wholeId);
+        for (const { id } of [room, picked]) {
+          assert.deepEqual(counts(page.forms.find((form) => form.id === id)), [1, 1]);
+          assert.deepEqual(page.responsesByFormId[id]?.map((row) => row.status), ["signed"]);
+          assert.deepEqual(counts(await getTeacherParentFormById(admin, orgId, wholeId, id)), [1, 1]);
+        }
+
+        const renamed = await updateTeacherParentForm(admin, orgId, wholeId, room.id, { title: "Renamed" });
+        assert.equal(renamed.title, "Renamed");
+        assert.deepEqual(counts(renamed), [1, 1]);
+      });
+
+      const { data, error } = await admin
+        .from("teacher_parent_forms")
+        .select("signed_families, total_families")
+        .in("id", [room.id, picked.id]);
+      assert.equal(error, null, error?.message);
+      assert.deepEqual(data, [
+        { signed_families: 1, total_families: 2 },
+        { signed_families: 1, total_families: 2 },
+      ]);
+      assert.deepEqual(counts(await getTeacherParentFormById(admin, orgId, wholeId, room.id)), [1, 2]);
+    });
+
+    it("keeps a saved signup reachable for its family until it withdraws", async () => {
+      const answered = await publishSignup(wholeId);
+      const unanswered = await publishSignup(wholeId);
+      await upsertClassroomSignupResponse(admin, {
+        organizationId: orgId,
+        signupId: answered.id,
+        familyId: gradesFamilyId,
+        studentId: students.Gia,
+        selectedSlotIds: ["slot-1"],
+        selectedRoleIds: [],
+        note: null,
+      });
+
+      /** What the family sees of one signup: in its list, on its own page, in notifications. */
+      const seen = async (signupId: string) => {
+        const items = await loadParentClassroomSignupsPageData(admin, orgId, gradesFamilyId);
+        const item = items.find((entry) => entry.signup.id === signupId);
+        const detail = await getParentVisibleClassroomSignup(admin, orgId, gradesFamilyId, signupId);
+        const notified = await listParentVisibleSignupIds(admin, orgId, gradesFamilyId, [signupId]);
+        return {
+          list: item ? [item.listStatus, item.signup.outsideAudience ?? false] : null,
+          detail: detail ? [detail.status, detail.outsideAudience ?? false] : null,
+          notified: notified.has(signupId),
+        };
+      };
+      const hidden = { list: null, detail: null, notified: false };
+
+      assert.deepEqual(await seen(answered.id), {
+        list: ["signed_up", false],
+        detail: ["open", false],
+        notified: true,
+      });
+
+      await whileLimited(wholeId, async () => {
+        assert.deepEqual(await resolveAudienceFamilyIds(admin, answered), [sharedFamilyId]);
+        assert.deepEqual(await seen(answered.id), {
+          list: ["signed_up", true],
+          detail: ["open", true],
+          notified: true,
+        });
+        assert.deepEqual(await seen(unanswered.id), hidden);
+
+        await withdrawClassroomSignupResponse(admin, orgId, answered.id, gradesFamilyId);
+        assert.deepEqual(await seen(answered.id), hidden);
       });
     });
 

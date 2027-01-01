@@ -57,8 +57,11 @@ export function useSignupResponseForm({
   const toast = useGardenToast();
   const { readOnly: previewReadOnly, notifyReadOnly } = useGardenReadOnlyGate();
   const { reportError } = useMobileErrorReporter(organizationId);
-  /** Same as the Story form's `readOnly`: closed or previewing. */
-  const readOnly = closed || previewReadOnly;
+  /** The signup left this family's audience: it can give up its spot, not change it. */
+  const withdrawOnly = !closed && signup.outsideAudience === true;
+  /** Nothing can be picked: show the saved answer. */
+  const choicesLocked = closed || withdrawOnly;
+  const readOnly = choicesLocked || previewReadOnly;
 
   const [studentId, setStudentId] = useState(
     existingResponse?.studentId ?? studentOptions[0]?.id ?? '',
@@ -93,7 +96,7 @@ export function useSignupResponseForm({
 
   const toggleSlot = useCallback(
     (slotId: string) => {
-      if (closed) return;
+      if (choicesLocked) return;
       if (previewReadOnly) {
         notifyReadOnly();
         return;
@@ -118,7 +121,7 @@ export function useSignupResponseForm({
       }
     },
     [
-      closed,
+      choicesLocked,
       notifyFull,
       notifyReadOnly,
       previewReadOnly,
@@ -131,7 +134,7 @@ export function useSignupResponseForm({
 
   const toggleRole = useCallback(
     (roleId: string) => {
-      if (closed) return;
+      if (choicesLocked) return;
       if (previewReadOnly) {
         notifyReadOnly();
         return;
@@ -152,7 +155,7 @@ export function useSignupResponseForm({
       );
     },
     [
-      closed,
+      choicesLocked,
       notifyFull,
       notifyReadOnly,
       previewReadOnly,
@@ -258,7 +261,9 @@ export function useSignupResponseForm({
 
       toast.success("You've withdrawn", {
         id: `signup-withdrawn-${signup.id}`,
-        description: `${signup.title} is back in Needs response if you change your mind.`,
+        description: withdrawOnly
+          ? `You're no longer signed up for ${signup.title}.`
+          : `${signup.title} is back in Needs response if you change your mind.`,
       });
       setJustSignedUp(false);
       onWithdrawn(familyId, nextResponses);
@@ -282,6 +287,7 @@ export function useSignupResponseForm({
     signup.title,
     studentId,
     toast,
+    withdrawOnly,
   ]);
 
   const handleWithdraw = useCallback(async () => {
@@ -293,23 +299,34 @@ export function useSignupResponseForm({
     if (submitting || withdrawing) return;
     const confirmed = await confirmDestructive({
       title: 'Withdraw from this signup?',
-      message: `Your teacher will no longer see you signed up for ${signup.title}. You can sign up again while it's open.`,
+      message: `Your teacher will no longer see you signed up for ${signup.title}. ${
+        withdrawOnly ? "You won't be able to sign up again." : "You can sign up again while it's open."
+      }`,
       confirmLabel: 'Withdraw',
       cancelLabel: 'Stay signed up',
     });
     if (confirmed) await withdrawNow();
-  }, [closed, notifyReadOnly, previewReadOnly, signup.title, submitting, withdrawing, withdrawNow]);
+  }, [
+    closed,
+    notifyReadOnly,
+    previewReadOnly,
+    signup.title,
+    submitting,
+    withdrawing,
+    withdrawNow,
+    withdrawOnly,
+  ]);
 
   const selectStudent = useCallback(
     (id: string) => {
-      if (closed) return;
+      if (choicesLocked) return;
       if (previewReadOnly) {
         notifyReadOnly();
         return;
       }
       setStudentId(id);
     },
-    [closed, notifyReadOnly, previewReadOnly],
+    [choicesLocked, notifyReadOnly, previewReadOnly],
   );
 
   const onStudentBlocked = useCallback(() => {
@@ -317,17 +334,18 @@ export function useSignupResponseForm({
       notifyReadOnly();
       return;
     }
-    if (hasResponse && !closed) {
+    if (hasResponse && !choicesLocked) {
       toast.info('Withdraw to change the child', {
         id: `signup-child-locked-${signup.id}`,
         description: 'Your signup is saved for this child. Withdraw first to sign up someone else.',
       });
     }
-  }, [closed, hasResponse, notifyReadOnly, previewReadOnly, signup.id, toast]);
+  }, [choicesLocked, hasResponse, notifyReadOnly, previewReadOnly, signup.id, toast]);
 
   let hint: string;
   if (closed) hint = 'This signup is closed.';
   else if (previewReadOnly) hint = "Preview mode — signups can't be answered here.";
+  else if (withdrawOnly) hint = "Your choice can't be changed, but you can withdraw.";
   else if (!choiceMade) hint = missingChoiceHint(signup);
   else if (hasResponse && !isDirty) hint = "You're signed up. Change your choices to update.";
   else hint = hasResponse ? 'Ready to update your response' : 'Ready to confirm';
@@ -335,7 +353,9 @@ export function useSignupResponseForm({
   return {
     readOnly,
     previewReadOnly,
+    choicesLocked,
     closed,
+    withdrawOnly,
     hasResponse,
     studentId,
     selectStudent,

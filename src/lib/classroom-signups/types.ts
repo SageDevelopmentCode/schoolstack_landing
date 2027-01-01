@@ -53,6 +53,11 @@ export type ClassroomSignup = {
   closedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /**
+   * Parent reads only: the signup is no longer for this family, which still sees it
+   * because it signed up before. The family can withdraw, not respond.
+   */
+  outsideAudience?: true;
 };
 
 export type ClassroomSignupResponse = {

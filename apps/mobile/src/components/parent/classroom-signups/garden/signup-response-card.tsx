@@ -64,10 +64,10 @@ export function SignupResponseCard({
   return (
     <GCard
       index={3}
-      title={form.closed ? 'What you signed up for' : chooseStepLabel(signup)}
+      title={form.choicesLocked ? 'What you signed up for' : chooseStepLabel(signup)}
       testID="parent-signup-response-card"
       bodyStyle={styles.body}>
-      {!form.closed ? (
+      {!form.choicesLocked ? (
         <GStepList
           steps={buildSteps(signup, form, showChildStep)}
           accessibilityLabel="Signup progress"
@@ -83,13 +83,13 @@ export function SignupResponseCard({
           onChange={form.selectStudent}
           disabled={form.readOnly || form.hasResponse}
           onBlocked={form.onStudentBlocked}
-          helper={form.hasResponse && !form.closed ? 'Withdraw to change the child.' : undefined}
+          helper={form.hasResponse && !form.choicesLocked ? 'Withdraw to change the child.' : undefined}
         />
       ) : null}
 
       {signup.signupType === 'time_slots' ? (
         <View style={styles.options}>
-          {!form.closed ? (
+          {!form.choicesLocked ? (
             <Text style={styles.helper}>
               {multipleSlots ? 'Pick as many times as you like.' : 'Pick one time.'}
             </Text>
@@ -105,7 +105,7 @@ export function SignupResponseCard({
               capacity={slot.capacity}
               selected={form.selectedSlotIds.includes(slot.id)}
               multiple={multipleSlots}
-              interactive={!form.closed}
+              interactive={!form.choicesLocked}
               onPress={() => form.toggleSlot(slot.id)}
             />
           ))}
@@ -114,7 +114,7 @@ export function SignupResponseCard({
 
       {signup.signupType === 'roles' ? (
         <View style={styles.options}>
-          {!form.closed ? (
+          {!form.choicesLocked ? (
             <Text style={styles.helper}>Choose one or more roles.</Text>
           ) : null}
           {(signup.config.roles ?? []).map((role) => (
@@ -127,7 +127,7 @@ export function SignupResponseCard({
               capacity={role.quantityNeeded}
               selected={form.selectedRoleIds.includes(role.id)}
               multiple
-              interactive={!form.closed}
+              interactive={!form.choicesLocked}
               onPress={() => form.toggleRole(role.id)}
             />
           ))}
@@ -144,7 +144,7 @@ export function SignupResponseCard({
           numberOfLines={4}
           textAlignVertical="top"
           placeholder="A sentence or two is plenty."
-          helper={form.closed ? undefined : 'Your teacher will see this note.'}
+          helper={form.choicesLocked ? undefined : 'Your teacher will see this note.'}
         />
       ) : null}
 
@@ -155,23 +155,25 @@ export function SignupResponseCard({
             accessibilityLiveRegion="polite">
             {form.hint}
           </Text>
-          <GToyButton
-            testID="parent-signup-submit"
-            label={
-              form.submitting
-                ? 'Saving…'
-                : form.hasResponse
-                  ? 'Update response'
-                  : 'Confirm signup'
-            }
-            icon={form.hasResponse ? 'checkmark' : 'arrow-forward'}
-            size="md"
-            fullWidth
-            loading={form.submitting}
-            disabled={!form.previewReadOnly && (!form.canSubmit || busy)}
-            accessibilityHint={form.canSubmit ? undefined : form.hint}
-            onPress={() => void form.handleSubmit()}
-          />
+          {!form.withdrawOnly ? (
+            <GToyButton
+              testID="parent-signup-submit"
+              label={
+                form.submitting
+                  ? 'Saving…'
+                  : form.hasResponse
+                    ? 'Update response'
+                    : 'Confirm signup'
+              }
+              icon={form.hasResponse ? 'checkmark' : 'arrow-forward'}
+              size="md"
+              fullWidth
+              loading={form.submitting}
+              disabled={!form.previewReadOnly && (!form.canSubmit || busy)}
+              accessibilityHint={form.canSubmit ? undefined : form.hint}
+              onPress={() => void form.handleSubmit()}
+            />
+          ) : null}
           {form.hasResponse ? (
             <GOutlineButton
               testID="parent-signup-withdraw"

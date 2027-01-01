@@ -3,7 +3,7 @@ import { loadTeacherClassroomOptions } from "@/lib/classroom-signups/load-teache
 import { loadStaffProgramScope, scopedProgramIds } from "@/lib/staff/staff-program-scope";
 import { countFormAudienceForType } from "./audience";
 import { assertTeacherFamilyAccess } from "./load-form-family-options";
-import { limitFormFamiliesToScope } from "./load-teacher-forms";
+import { limitFormsToScope } from "./load-teacher-forms";
 import {
   fetchClassroomNames,
   fetchFamilyNames,
@@ -149,9 +149,8 @@ export async function updateTeacherParentForm(
     );
   }
 
-  const programIds = scopedProgramIds(
-    await loadStaffProgramScope(admin, organizationId, staffMemberId),
-  );
+  const scope = await loadStaffProgramScope(admin, organizationId, staffMemberId);
+  const programIds = scopedProgramIds(scope);
   const resolvedIds = resolveAudienceIds(
     nextAudienceType,
     nextClassroomIds,
@@ -255,7 +254,10 @@ export async function updateTeacherParentForm(
     );
   }
 
-  return mapTeacherParentFormRow(data as TeacherParentFormRow);
+  const [form] = await limitFormsToScope(admin, organizationId, scope, [
+    mapTeacherParentFormRow(data as TeacherParentFormRow),
+  ]);
+  return form;
 }
 
 export async function archiveTeacherParentForm(
@@ -279,7 +281,7 @@ export async function archiveTeacherParentForm(
     .single();
 
   if (error) throw error;
-  const [form] = await limitFormFamiliesToScope(
+  const [form] = await limitFormsToScope(
     admin,
     organizationId,
     await loadStaffProgramScope(admin, organizationId, staffMemberId),
@@ -348,7 +350,7 @@ export async function duplicateTeacherParentForm(
     .single();
 
   if (error) throw error;
-  const [form] = await limitFormFamiliesToScope(
+  const [form] = await limitFormsToScope(
     admin,
     organizationId,
     await loadStaffProgramScope(admin, organizationId, staffMemberId),

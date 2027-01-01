@@ -8,6 +8,7 @@ import {
   type ClassroomSignupResponseRow,
   type ClassroomSignupRow,
 } from "./db-mapper";
+import { getFamilyClassroomSignupResponse } from "./load-teacher-signups";
 import type {
   ClassroomSignup,
   ClassroomSignupResponse,
@@ -68,6 +69,11 @@ export async function loadParentSignupAttentionItems(
   return items;
 }
 
+/**
+ * The signup as this family may see it: when it is in the audience, or when it already
+ * signed up. A confirmed response holds a spot, so the family must be able to withdraw it
+ * even after the audience changed (see `outsideAudience`).
+ */
 export async function getParentVisibleClassroomSignup(
   admin: SupabaseClient,
   organizationId: string,
@@ -87,14 +93,23 @@ export async function getParentVisibleClassroomSignup(
   const signup = mapClassroomSignupRow(data as ClassroomSignupRow);
   if (signup.status === "draft") return null;
 
-  const visible = await isFamilyInSignupAudience(admin, signup, familyId);
-  return visible ? signup : null;
+  if (await isFamilyInSignupAudience(admin, signup, familyId)) return signup;
+
+  const response = await getFamilyClassroomSignupResponse(
+    admin,
+    organizationId,
+    signupId,
+    familyId,
+  );
+  return response?.status === "confirmed"
+    ? { ...signup, outsideAudience: true }
+    : null;
 }
 
 /**
  * Of `signupIds`, the ones this family would see on its Classroom signups page:
- * open signups whose audience includes the family, and closed signups the
- * family confirmed. Used to keep signup notifications to that same audience.
+ * signups the family confirmed, and open signups whose audience includes it.
+ * Used to keep signup notifications to those same signups.
  */
 export async function listParentVisibleSignupIds(
   admin: SupabaseClient,
@@ -138,9 +153,11 @@ export async function listParentVisibleSignupIds(
 
   for (const row of signupRows) {
     const signup = mapClassroomSignupRow(row);
-    if (signup.status === "closed" && !confirmedSignupIds.has(signup.id)) {
+    if (confirmedSignupIds.has(signup.id)) {
+      visible.add(signup.id);
       continue;
     }
+    if (signup.status === "closed") continue;
     if (await isFamilyInSignupAudience(admin, signup, familyId)) {
       visible.add(signup.id);
     }
@@ -187,28 +204,12 @@ export async function loadParentClassroomSignupsPageData(
 
   for (const row of signupRows) {
     const signup = mapClassroomSignupRow(row);
-    const visible = await isFamilyInSignupAudience(admin, signup, familyId);
-    if (!visible) continue;
-
-    const familyResponse = responseBySignupId.get(signup.id) ?? null;
-    const hasConfirmed = familyResponse?.status === "confirmed";
-
-    if (signup.status === "open") {
-      items.push({
-        signup,
-        familyResponse: hasConfirmed ? familyResponse : null,
-        listStatus: hasConfirmed ? "signed_up" : "needs_response",
-      });
-      continue;
-    }
-
-    if (signup.status === "closed" && hasConfirmed) {
-      items.push({
-        signup,
-        familyResponse,
-        listStatus: "closed",
-      });
-    }
+    const inAudience = await isFamilyInSignupAudience(admin, signup, familyId);
+    const item = classifyParentClassroomSignupListItem(
+      inAudience ? signup : { ...signup, outsideAudience: true },
+      responseBySignupId.get(signup.id) ?? null,
+    );
+    if (item) items.push(item);
   }
 
   return items;
@@ -238,6 +239,7 @@ export function classifyParentClassroomSignupListItem(
   familyResponse: ClassroomSignupResponse | null,
 ): ParentClassroomSignupListItem | null {
   const hasConfirmed = familyResponse?.status === "confirmed";
+  if (signup.outsideAudience && !hasConfirmed) return null;
 
   if (signup.status === "open") {
     return {

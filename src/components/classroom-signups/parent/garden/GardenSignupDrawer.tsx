@@ -167,8 +167,11 @@ export default function GardenSignupDrawer({
   const canViewClosedSignup = signup?.status === "closed" && hasConfirmedResponse;
   const canRespond = signup?.status === "open";
   const canShowContent = Boolean(signup && (canRespond || canViewClosedSignup));
-  const formReadOnly = readOnly || signup?.status === "closed";
-  const showFooter = !isLoadingDetail && !detailError && canShowContent && !formReadOnly;
+  const outsideAudience = signup?.outsideAudience === true;
+  const formReadOnly = readOnly || signup?.status === "closed" || outsideAudience;
+  const withdrawOnly = outsideAudience && signup?.status === "open" && !readOnly;
+  const showFooter =
+    !isLoadingDetail && !detailError && canShowContent && (!formReadOnly || withdrawOnly);
   const deadline = signup ? signupDeadlineLabel(signup) : null;
 
   const statusChip = !signup ? null : signup.status === "closed" ? (
@@ -240,6 +243,7 @@ export default function GardenSignupDrawer({
           studentOptions={detailStudentOptions}
           readOnly={readOnly}
           formReadOnly={formReadOnly}
+          withdrawOnly={withdrawOnly}
           footerEl={showFooter ? footerEl : null}
           confirmWithdraw={confirmWithdraw}
           setConfirmWithdraw={setConfirmWithdraw}
@@ -259,7 +263,8 @@ export default function GardenSignupDrawer({
             setResponse(null);
             setResponses((current) => current.filter((entry) => entry.familyId !== familyId));
             onWithdrawn(signup.id);
-            void refreshCounts();
+            // Outside the audience the signup is gone for this family once it withdraws.
+            if (!withdrawOnly) void refreshCounts();
           }}
         />
       )}
@@ -318,6 +323,7 @@ function SignupDrawerContent({
   studentOptions,
   readOnly,
   formReadOnly,
+  withdrawOnly,
   footerEl,
   confirmWithdraw,
   setConfirmWithdraw,
@@ -333,6 +339,7 @@ function SignupDrawerContent({
   studentOptions: ParentClassroomSignupStudentOption[];
   readOnly: boolean;
   formReadOnly: boolean;
+  withdrawOnly: boolean;
   footerEl: HTMLDivElement | null;
   confirmWithdraw: boolean;
   setConfirmWithdraw: (open: boolean) => void;
@@ -347,6 +354,7 @@ function SignupDrawerContent({
     allResponses: responses,
     studentOptions,
     readOnly: formReadOnly,
+    withdrawOnly,
     onSubmitted,
     onWithdrawn,
     onRejected,
@@ -358,6 +366,8 @@ function SignupDrawerContent({
     ? selectionSummary(signup, response.selectedSlotIds, response.selectedRoleIds, response.note ?? "")
     : "";
   const closed = signup.status === "closed";
+  /** Shows what the family saved; nothing here can be picked any more. */
+  const showsSavedOnly = closed || signup.outsideAudience === true;
   const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((id) => b.includes(id));
   // Nothing changed since the last save: step 3 shows as done.
   const unchanged =
@@ -400,25 +410,27 @@ function SignupDrawerContent({
           {missingChoiceHint(signup)}
         </p>
       ) : null}
-      <button
-        type="button"
-        className={gBtnPopSm}
-        disabled={!form.canSubmit || form.submitting}
-        aria-busy={form.submitting || undefined}
-        onClick={() => void form.handleSubmit()}
-        data-testid="parent-signup-submit"
-      >
-        {form.submitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            Saving…
-          </>
-        ) : form.hasResponse ? (
-          "Update response"
-        ) : (
-          "Confirm signup"
-        )}
-      </button>
+      {!withdrawOnly ? (
+        <button
+          type="button"
+          className={gBtnPopSm}
+          disabled={!form.canSubmit || form.submitting}
+          aria-busy={form.submitting || undefined}
+          onClick={() => void form.handleSubmit()}
+          data-testid="parent-signup-submit"
+        >
+          {form.submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Saving…
+            </>
+          ) : form.hasResponse ? (
+            "Update response"
+          ) : (
+            "Confirm signup"
+          )}
+        </button>
+      ) : null}
     </>
   );
 
@@ -449,6 +461,14 @@ function SignupDrawerContent({
             {!formReadOnly ? (
               <p className="m-0 mt-1.5 text-[12.5px] font-semibold text-[var(--sf-ink)]/65">
                 Need a change? Adjust below and press Update response, or withdraw.
+              </p>
+            ) : withdrawOnly ? (
+              <p
+                className="m-0 mt-1.5 text-[12.5px] font-semibold text-[var(--sf-ink)]/65"
+                data-testid="parent-signup-withdraw-only"
+              >
+                This signup is no longer open to your family, so your choice can&apos;t be changed. You can still
+                withdraw.
               </p>
             ) : null}
           </div>
@@ -497,8 +517,8 @@ function SignupDrawerContent({
       <section>
         <StepHeading
           n={chooseN}
-          title={closed ? "Your signup" : chooseStepLabel(signup)}
-          hint={closed ? undefined : chooseHint}
+          title={showsSavedOnly ? "Your signup" : chooseStepLabel(signup)}
+          hint={showsSavedOnly ? undefined : chooseHint}
           done={form.hasChoice && currentStep > chooseN}
           current={currentStep === chooseN}
         />
@@ -608,11 +628,9 @@ function SignupDrawerContent({
         theme={theme}
         open={confirmWithdraw}
         title={`Withdraw from ${signup.title}?`}
-        description={
-          savedSummary
-            ? `This frees up your spot (${savedSummary}). You can sign up again while it's open.`
-            : "You can sign up again while it's open."
-        }
+        description={`${savedSummary ? `This frees up your spot (${savedSummary}). ` : ""}${
+          withdrawOnly ? "You won't be able to sign up again." : "You can sign up again while it's open."
+        }`}
         confirmLabel="Withdraw"
         loadingLabel="Withdrawing…"
         destructive

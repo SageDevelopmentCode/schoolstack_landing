@@ -3,6 +3,7 @@ import { getOrderedPortalAccountUserIds } from "@/lib/auth/portal-account-link-c
 import type { OrganizationEventAudienceScope } from "@/lib/school-events/events";
 import type { OrganizationFeatures } from "@/lib/organization-settings/types";
 import { buildProgramAttendanceEnabledMap } from "@/lib/school-admin/attendance/program-attendance-enabled";
+import { chunkArray, fetchAllPostgrestRows } from "@/lib/supabase/fetch-all-rows";
 
 /**
  * Which programs a staff member's portal covers.
@@ -188,6 +189,9 @@ export type StaffScopedLearners = {
   familyNameById: Map<string, string>;
 };
 
+/** Keeps each family `.in()` under the URL length limit. */
+const FAMILY_LOOKUP_CHUNK_SIZE = 200;
+
 /** Of these families, the ones in scope and their learners in scope. Null when not limited. */
 export async function loadStaffScopedLearners(
   client: SupabaseClient,
@@ -201,21 +205,27 @@ export async function loadStaffScopedLearners(
   const uniqueFamilyIds = [...new Set(familyIds)];
   if (scope.programIds.length === 0 || uniqueFamilyIds.length === 0) return learners;
 
-  const { data, error } = await client
-    .from("enrollments")
-    .select("student_id, students!inner ( family_id, families ( name ) )")
-    .eq("organization_id", organizationId)
-    .eq("status", "enrolled")
-    .in("program_id", scope.programIds)
-    .in("students.family_id", uniqueFamilyIds);
-  if (error) throw error;
+  for (const familyIdChunk of chunkArray(uniqueFamilyIds, FAMILY_LOOKUP_CHUNK_SIZE)) {
+    // A row cut off by the row cap would read as a family out of scope, so read every page.
+    const rows = await fetchAllPostgrestRows(async (from, to) =>
+      client
+        .from("enrollments")
+        .select("student_id, students!inner ( family_id, families ( name ) )")
+        .eq("organization_id", organizationId)
+        .eq("status", "enrolled")
+        .in("program_id", scope.programIds)
+        .in("students.family_id", familyIdChunk)
+        .order("id", { ascending: true })
+        .range(from, to),
+    );
 
-  for (const row of data ?? []) {
-    const student = firstRelation<{ family_id?: unknown; families?: unknown }>(row.students);
-    if (!student?.family_id) continue;
-    const family = firstRelation<{ name?: unknown }>(student.families);
-    learners.studentIds.add(String(row.student_id));
-    learners.familyNameById.set(String(student.family_id), String(family?.name ?? "Family"));
+    for (const row of rows) {
+      const student = firstRelation<{ family_id?: unknown; families?: unknown }>(row.students);
+      if (!student?.family_id) continue;
+      const family = firstRelation<{ name?: unknown }>(student.families);
+      learners.studentIds.add(String(row.student_id));
+      learners.familyNameById.set(String(student.family_id), String(family?.name ?? "Family"));
+    }
   }
   return learners;
 }

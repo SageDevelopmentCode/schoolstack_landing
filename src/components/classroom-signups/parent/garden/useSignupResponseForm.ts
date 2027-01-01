@@ -23,6 +23,7 @@ export function useSignupResponseForm({
   allResponses,
   studentOptions,
   readOnly,
+  withdrawOnly,
   onSubmitted,
   onWithdrawn,
   onRejected,
@@ -33,6 +34,8 @@ export function useSignupResponseForm({
   allResponses: ClassroomSignupResponse[];
   studentOptions: { id: string; name: string }[];
   readOnly: boolean;
+  /** The choices are locked, but the family can still give up its spot for good. */
+  withdrawOnly: boolean;
   onSubmitted: (response: ClassroomSignupResponse) => void;
   onWithdrawn: () => void;
   /** A submit was rejected (e.g. a slot filled meanwhile): refresh the counts. */
@@ -150,7 +153,7 @@ export function useSignupResponseForm({
   };
 
   const handleWithdraw = async (): Promise<boolean> => {
-    if (readOnly) return false;
+    if (readOnly && !withdrawOnly) return false;
     setWithdrawing(true);
     setLastError(null);
 
@@ -172,7 +175,9 @@ export function useSignupResponseForm({
       parentToast.success("You've withdrawn", {
         id: `parent-signup-withdrawn-${signup.id}`,
         position: DRAWER_TOAST_POSITION,
-        description: `${signup.title} is back in Needs response if you change your mind.`,
+        description: withdrawOnly
+          ? `You're no longer signed up for ${signup.title}.`
+          : `${signup.title} is back in Needs response if you change your mind.`,
       });
       setSelectedSlotIds([]);
       setSelectedRoleIds([]);

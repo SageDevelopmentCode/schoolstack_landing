@@ -62,6 +62,7 @@ export function classifyParentClassroomSignupListItem(
   familyResponse: ClassroomSignupResponse | null,
 ): ParentClassroomSignupListItem | null {
   const hasConfirmed = familyResponse?.status === 'confirmed';
+  if (signup.outsideAudience && !hasConfirmed) return null;
 
   if (signup.status === 'open') {
     return {
